@@ -1,913 +1,970 @@
 {
- "_actualizado": "2026-11-21",
- "tarea": "C363b",
- "aviso": "Pistas de voces sobre actores, redes y productos que no concretan token, red o producto. NO son hechos: cada una lleva estado y nivel. «sin concretar» = la voz o la fuente no lo dice.",
- "estados": {
-  "confirmada_concreta": "Fuente fiable con token, red y producto precisos",
-  "confirmada_sin_concretar": "Hay fuente de que ocurre, pero sin token, red o producto",
-  "matizada": "Parte cierta, parte distinta de lo dicho",
-  "sin_confirmar": "Sin fuente primaria localizada",
-  "desmentida": "Contradicha por fuentes"
- },
- "niveles": {
-  "P": "Primaria leída",
-  "S": "Prensa o agregador",
-  "V": "Solo en el vídeo",
-  "ESP": "Especulación"
- },
- "pistas": [
-  {
-   "id": "pista-db-ripple",
-   "actor": "Deutsche Bank",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v193",
-   "que_dijo": "«Deutsche Bank seguirá usando tecnología de Ripple» (el canal añade que así se salta Swift).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "sin concretar"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "S",
-   "fuente_url": "https://yellow.com/news/deutsche-bank-turns-to-ripple-infrastructure-as-swift-races-to-build-blockchain-ledger",
-   "fecha": "2026-02-19",
-   "nota": "Origen: Der Aktionär (mediados de feb-2026) vía agregadores: integración de tecnología ligada a Ripple en pagos, FX y custodia. Ni Deutsche Bank ni Ripple han publicado comunicado (la nota de db.com del 16-sep no nombra proveedores). V01 la marcó confirmada sin concretar; en esta revisión solo hay prensa [S], sin primaria. No implica XRP: un banco puede usar software de Ripple sin el token. Incentivo de las fuentes: medios cripto/XRP.",
-   "verificar": "Comunicado de Deutsche Bank o Ripple; qué producto (Payments, Custody), qué red y si hay XRP."
+  "_actualizado": "2026-11-29",
+  "tarea": "C363b",
+  "aviso": "Pistas de voces sobre actores, redes y productos que no concretan token, red o producto. NO son hechos: cada una lleva estado y nivel. «sin concretar» = la voz o la fuente no lo dice.",
+  "estados": {
+    "confirmada_concreta": "Fuente fiable con token, red y producto precisos",
+    "confirmada_sin_concretar": "Hay fuente de que ocurre, pero sin token, red o producto",
+    "matizada": "Parte cierta, parte distinta de lo dicho",
+    "sin_confirmar": "Sin fuente primaria localizada",
+    "desmentida": "Contradicha por fuentes"
   },
-  {
-   "id": "pista-db-salta-swift",
-   "actor": "Deutsche Bank",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v193",
-   "que_dijo": "Deutsche Bank se salta por completo Swift usando Ripple.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "sin concretar"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://www.swift.com/about-us/media-centre/press-releases/swift-add-blockchain-based-ledger-its-infrastructure-stack-groundbreaking-move-accelerate-and-scale-benefits-digital-finance-across-more-200-countries-and-territories-worldwide",
-   "fecha": "2025-09-29",
-   "nota": "Swift lista a Deutsche Bank entre los 30+ bancos del grupo de diseño de su libro mayor (nota localizada en buscador, no leída entera). Contradice «se salta Swift»: el banco participa en ambos mundos. Es una lectura del canal, sin cita del banco.",
-   "verificar": "Leer la lista de bancos en la nota de Swift; sin cita de Deutsche Bank sobre «saltarse» Swift."
+  "niveles": {
+    "P": "Primaria leída",
+    "S": "Prensa o agregador",
+    "V": "Solo en el vídeo",
+    "ESP": "Especulación"
   },
-  {
-   "id": "pista-db-custodia",
-   "actor": "Deutsche Bank",
-   "red_o_ambito": null,
-   "voz_id": "v186",
-   "que_dijo": "Pone en marcha la custodia de bitcoin, ether y stablecoins para clientes institucionales europeos.",
-   "concreta": {
-    "token": "BTC, ETH, USDC, EURC (EURAU según prensa)",
-    "red": "sin concretar",
-    "producto": "Custodia de activos digitales (clientes de Corporate Bank e Investment Bank)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.db.com/news/detail/20260916-deutsche-bank-to-launch-digital-asset-custody-solution-for-institutional-and-corporate-clients",
-   "fecha": "2026-09-16",
-   "nota": "Leído en db.com: «go-live with first clients this year» sujeto al calendario regulatorio; usará «proveedores externos de tecnología e infraestructura» sin nombrarlos. Registro MiCA del 12-oct (Cointelegraph/crypto.news [S]). Decrypt (11-nov) dice «live»; la fecha de arranque no está confirmada en primaria. La nota no nombra cadena. [C357b] Reclasificada: la red queda «sin concretar», por regla no puede ser confirmada_concreta.",
-   "verificar": "Fecha real de go-live; proveedores (Taurus y Bitpanda según The Block [S]); en qué cadenas custodia.",
-   "comprobado": "Nota de db.com leída: lanza custodia de activos digitales; no nombra cadena ni proveedor. Los tokens BTC/ETH/stablecoins los dan la nota y la prensa, no una lista cerrada."
-  },
-  {
-   "id": "pista-db-hedera",
-   "actor": "Deutsche Bank",
-   "red_o_ambito": "hedera",
-   "voz_id": null,
-   "que_dijo": "Deutsche Bank, cliente de Taurus, podría usar Hedera (staking y tokenización) tras la integración de Taurus.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Hedera",
-    "producto": "HBAR staking y tokenización vía Taurus"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "S",
-   "fuente_url": "https://ffnews.com/news/taurus-unlocks-full-hedera-stack-for-40-global-banks-to-scale-digital-asset-tokenization",
-   "fecha": "2026-08-05",
-   "nota": "Taurus dice que 40+ bancos usan su tecnología (entre ellos Deutsche Bank y State Street); ningún banco anuncia producto vivo en Hedera. La conexión DB-Hedera es inferencia de un medio secundario: pista a vigilar, no hecho.",
-   "verificar": "Comunicado de Deutsche Bank o Taurus con producto en Hedera."
-  },
-  {
-   "id": "pista-swift-ledger-17",
-   "actor": "Swift (17 bancos piloto)",
-   "red_o_ambito": null,
-   "voz_id": "v014",
-   "que_dijo": "Libro mayor de Swift «listo para uso inicial» con 17 bancos en pilotos de depósitos tokenizados 24/7.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Sin confirmar en documentación de Swift: la prensa dice Linea (Consensys) o Besu",
-    "producto": "Depósitos tokenizados en el libro mayor de Swift"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://www.swift.com/news-events/press-releases/swifts-blockchain-ledger-ready-use-17-banks-set-pioneer-tokenised-cross-border-payments-trusted-global-infrastructure",
-   "fecha": "2026-07-09",
-   "nota": "Nota de Swift del 9-jul-2026 localizada (no leída entera). Las fuentes discrepan sobre la tecnología; Swift lo presenta como capa de orquestación y la liquidación final sigue en raíles existentes. Hecho: pilotos; opinión: que sustituya a nada.",
-   "verificar": "Leer la nota literal; stack tecnológico; lista completa de los 17 bancos."
-  },
-  {
-   "id": "pista-citi-swift",
-   "actor": "Citi",
-   "red_o_ambito": null,
-   "voz_id": "v014",
-   "que_dijo": "Citi procesó transacciones en vivo en el libro mayor de Swift con FAB y OCBC.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Pagos en USD sobre el libro mayor de Swift (depósitos tokenizados según la nota, sin confirmar para estas operaciones)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.citigroup.com/global/news/press-release/2026/citi-services-pioneers-live-transactions-swift-ledger-fab-ocbc-redefine-always-on-global-payments",
-   "fecha": "2026-09-02",
-   "nota": "Leído en citigroup.com: primeras operaciones en vivo (FAB en Oriente Medio, OCBC en Sudeste Asiático); DBS y UOB «previstas». No nombra la cadena subyacente. [C357b] Reclasificada: token y red «sin concretar».",
-   "verificar": "Si fueron depósitos tokenizados; cadena subyacente.",
-   "comprobado": "Nota de citigroup.com leída: operaciones en vivo con FAB y OCBC en el libro mayor de Swift. No nombra token (depósitos tokenizados sin confirmar para estas operaciones) ni cadena."
-  },
-  {
-   "id": "pista-citi-token-services",
-   "actor": "Citi",
-   "red_o_ambito": null,
-   "voz_id": null,
-   "que_dijo": "Citi Token Services opera en 7 jurisdicciones sobre una cadena privada permisionada.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Cadena privada permisionada (sin nombre)",
-    "producto": "Citi Token Services"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://www.citigroup.com/global/news/press-release/2026/citi-token-services-expands-global-footprint-japan-united-arab-emirates",
-   "fecha": "2026-09-28",
-   "nota": "Visto vía buscador, no leído entero. Sin red pública.",
-   "verificar": "Leer la nota; confirmar jurisdicciones."
-  },
-  {
-   "id": "pista-citi-solana",
-   "actor": "Citi",
-   "red_o_ambito": "solana",
-   "voz_id": null,
-   "que_dijo": "Citi habría hecho una prueba de concepto con PwC y Solana (letra de cambio tokenizada).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Solana",
-    "producto": "PoC interno de letra de cambio"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "S",
-   "fuente_url": "https://finance.yahoo.com/markets/crypto/articles/beincrypto-100-institutional-awards-nomination-012931296.html",
-   "fecha": "2026-01-01",
-   "nota": "Una sola fuente secundaria (BeInCrypto/Yahoo); sin primaria de Citi. Fecha aproximada.",
-   "verificar": "Fuente de Citi o PwC."
-  },
-  {
-   "id": "pista-jpmd-canton",
-   "actor": "JPMorgan (Kinexys)",
-   "red_o_ambito": "canton",
-   "voz_id": "v041",
-   "que_dijo": "Emitirá JPM Coin (JPMD) de forma nativa en Canton, por fases en 2026.",
-   "concreta": {
-    "token": "JPMD",
-    "red": "Canton (y ya Base)",
-    "producto": "Depósito tokenizado JPM Coin"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://ffnews.com/news/digital-asset-and-kinexys-by-j-p-morgan-announce-intention-to-bring-usd-jpm-coin-jpmd-natively-to-the-canton-network",
-   "fecha": "2026-01-07",
-   "nota": "El titular recogido por FF News habla de «intención» de traer JPMD a Canton. Ninguna fuente localizada confirma emisión en vivo. En Base sí (nov-2025 [S]).",
-   "verificar": "Primera emisión o redención real en Canton; nota de Kinexys."
-  },
-  {
-   "id": "pista-jpm-dtcc-cme",
-   "actor": "J.P. Morgan (con DTCC)",
-   "red_o_ambito": "canton",
-   "voz_id": "v042",
-   "que_dijo": "Convirtió QQQ y SPY a forma tokenizada y depositó activos tokenizados como margen ante CME.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar (la página de DTCC no nombra red)",
-    "producto": "Colateral tokenizado"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/digital-assets/tokenization/live-production-trades",
-   "fecha": "2026-07-15",
-   "nota": "Página de la jornada en dtcc.com (ya cotejada en el repo). No implica XRP ni XLM. [C357b] Se retira «Canton / Besu» como dato de la página: la red es «sin concretar» en esta fuente.",
-   "verificar": "Si se repite en producción tras el 28-oct.",
-   "comprobado": "Página dtcc.com (15-jul) releída el 21-nov: JPMorgan tokeniza QQQ y deposita activos tokenizados como margen ante CME; ~40 firmas; NO nombra Canton, Besu ni ninguna red ni token. La etiqueta «Canton / Besu» anterior no salía de esa página."
-  },
-  {
-   "id": "pista-kinexys-8-divisas",
-   "actor": "JPMorgan (Kinexys)",
-   "red_o_ambito": null,
-   "voz_id": "v043",
-   "que_dijo": "Más de 4 billones $ procesados y depósitos en blockchain en 8 divisas.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Blockchain Deposit Accounts / JPM Coin"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/",
-   "fecha": "2026-06-30",
-   "nota": "Medios coinciden; nota oficial no localizada. Es un acumulado desde el lanzamiento. Kinexys es plataforma propia: red pública no precisada.",
-   "verificar": "Nota oficial de JPMorgan."
-  },
-  {
-   "id": "pista-barclays-dtcc",
-   "actor": "Barclays",
-   "red_o_ambito": "solana",
-   "voz_id": "v213",
-   "que_dijo": "Valora el modelo multicadena de DTCC; querría ver Solana adoptada por otros depositarios; el primer valor está en mover colateral.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Solana (deseo de un directivo, no plan de Barclays)",
-    "producto": "Colateral tokenizado intra-banco"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://decrypt.co/383316/dtcc-barclays-say-tokenizations-real-prize-is-unlocking-idle-collateral",
-   "fecha": "2026-11-16",
-   "nota": "Barclays figura entre los 20 participantes de DTC con acuerdo firmado (nota DTCC 28-oct, cotejada por el repo) [P]. Las frases sobre Solana son opinión citada por prensa [S], no compromiso.",
-   "verificar": "Cita original en el vídeo del Breakpoint de Londres."
-  },
-  {
-   "id": "pista-bofa-dtcc",
-   "actor": "Bank of America",
-   "red_o_ambito": "canton",
-   "voz_id": "v214",
-   "que_dijo": "Entre los participantes de DTC con acuerdo firmado para el servicio de tokenización.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Canton y Besu (red del servicio, no elección de BofA)",
-    "producto": "Acceso al DTCC Tokenization Service"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
-   "fecha": "2026-10-28",
-   "nota": "BofA figura entre los 20 firmantes (cotejado por el repo el 19-nov). Qué activos o cuándo opera: sin concretar. Aparte, prensa [S] habla de una red de depósitos tokenizados con Citi, Wells Fargo y JPMorgan vía The Clearing House para 1S-2027, sin primaria.",
-   "verificar": "Comunicado primario de la red de The Clearing House."
-  },
-  {
-   "id": "pista-dtcc-stellar-solana",
-   "actor": "DTCC",
-   "red_o_ambito": "stellar",
-   "voz_id": "v181",
-   "que_dijo": "Conectará su servicio a Stellar (1S-2027) y a Solana (2S-2027).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Stellar, Solana",
-    "producto": "DTCC Tokenization Service"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2026/tokenization-service-to-connect-with-stellar-public-blockchain-as-dtc-advances-multi-chain-strategy",
-   "fecha": "2026-05-27",
-   "nota": "Notas del 27-may (Stellar) y 12-nov (Solana). No mencionan XLM ni SOL como medio de liquidación. Plan con fecha, no producción. [C357b] Reclasificada por token «sin concretar».",
-   "verificar": "Qué otras redes entran en 2027; XRPL no consta.",
-   "comprobado": "Notas de DTCC (27-may Stellar, 12-nov Solana) leídas: conexión del servicio a esas redes; no mencionan XLM ni SOL como medio de liquidación; token «sin concretar». Plan con fecha, no producción."
-  },
-  {
-   "id": "pista-dtcc-l1",
-   "actor": "DTCC (Frank La Salla)",
-   "red_o_ambito": null,
-   "voz_id": "v005",
-   "que_dijo": "Trabaja con «some very good L1s», sin nombrarlas.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "sin concretar"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://www.ledgerinsights.com/dtcc-explores-l1-blockchains-for-tokenization-has-scalability-concerns/",
-   "fecha": "2026-05-06",
-   "nota": "Declaración en Consensus (voz v005). Las redes oficiales hoy son Canton, Besu, y planes de Stellar y Solana. No usar para deducir XRPL.",
-   "verificar": "Lista oficial de redes en la hoja de ruta."
-  },
-  {
-   "id": "pista-ripple-prime-dtcc",
-   "actor": "Ripple Prime",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v215",
-   "que_dijo": "Figura en el grupo de trabajo de DTCC (50+ firmas).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Participación en grupo de trabajo"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2026/dtcc-advances-development-of-new-tokenization-service",
-   "fecha": "2026-05-04",
-   "nota": "La nota no menciona redes ni XRP; estar en el grupo no implica usar XRPL.",
-   "verificar": "Cualquier mención posterior de XRPL en DTCC."
-  },
-  {
-   "id": "pista-socgen-xrpl",
-   "actor": "Société Générale (SG-FORGE)",
-   "red_o_ambito": "xrpl",
-   "voz_id": null,
-   "que_dijo": "Despliega su stablecoin euro EURCV en el XRP Ledger con Ripple Custody.",
-   "concreta": {
-    "token": "EURCV",
-    "red": "XRPL (tras Ethereum y Solana)",
-    "producto": "Stablecoin euro MiCA"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "S",
-   "fuente_url": "https://ffnews.com/newsarticle/after-ethereum-and-solana-societe-generale-forge-announces-its-intention-to-deploy-its-eur-mica-compliant-stablecoin-on-the-xrp-ledger/",
-   "fecha": "2026-02-18",
-   "nota": "Intención anunciada el 14-nov-2024 (leído en FF News); salida en vivo el 18-feb-2026 según Cointelegraph y Finextra (buscador [S]). Ripple es proveedor de custodia (ex-Metaco). Hecho: emisión; no implica uso de XRP. Suministro ~66-78 M€ con cifras dispares.",
-   "verificar": "Nota oficial de SG-FORGE; suministro en cadena."
-  },
-  {
-   "id": "pista-mastercard-rlusd",
-   "actor": "Mastercard",
-   "red_o_ambito": "xrpl",
-   "voz_id": null,
-   "que_dijo": "Amplía su liquidación a stablecoins regulados (USDC, PYUSD, USDG, USDP, RLUSD, SoFiUSD) en varias cadenas incluida XRPL.",
-   "concreta": {
-    "token": "RLUSD y otros",
-    "red": "XRPL, Ethereum, Solana, Base, Canton, Polygon, Arbitrum, Tempo",
-    "producto": "Liquidación con stablecoin"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "S",
-   "fuente_url": "https://www.mastercard.com/us/en/news-and-trends/press/2026/june/mastercard-expands-settlement-capabilities-to-include-stablecoin.html",
-   "fecha": "2026-06-03",
-   "nota": "La web de Mastercard devolvió 403 al fetch; contenido por The Block y Cointelegraph (buscador [S]). Anunciar capacidad no es volumen. Piloto Ripple-Mastercard-WebBank-Gemini desde Swell 2025.",
-   "verificar": "Leer la nota en Chrome; volumen real en XRPL."
-  },
-  {
-   "id": "pista-visa-9-cadenas",
-   "actor": "Visa",
-   "red_o_ambito": "stellar",
-   "voz_id": null,
-   "que_dijo": "Liquidación con stablecoins en 9 cadenas: Avalanche, Ethereum, Solana, Stellar, Arc, Base, Canton, Polygon y Tempo; 7.000 M$ anualizados.",
-   "concreta": {
-    "token": "USDC",
-    "red": "sin concretar",
-    "producto": "Piloto de liquidación con stablecoins"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://investor.visa.com/news/news-details/2026/Visa-Accelerates-Stablecoin-Momentum-Adding-Five-Blockchains-for-Settlement/default.aspx",
-   "fecha": "2026-04-29",
-   "nota": "Leído en investor.visa.com: ni XRPL ni Ripple aparecen; solo USDC como stablecoin. Piloto; cifra de la propia empresa. [C357b] Reclasificada: la red de cada flujo no se precisa.",
-   "verificar": "Volumen por cadena (no desglosado).",
-   "comprobado": "Nota de investor.visa.com leída: 9 cadenas, USDC. El reparto y el volumen por cadena no se publican; la red concreta de cada operación es «sin concretar»."
-  },
-  {
-   "id": "pista-euroclear-clearstream",
-   "actor": "Euroclear / Clearstream / DTCC",
-   "red_o_ambito": null,
-   "voz_id": null,
-   "que_dijo": "Libro blanco conjunto de Euroclear, Clearstream y DTCC (con Boston Consulting Group) sobre interoperabilidad de valores digitales.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "sin concretar"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2026/mapping-the-course-to-interoperability",
-   "fecha": "2026-03-04",
-   "nota": "[C357b] Sustituye la fuente anterior (discurso de Cipollone, solo buscador). Hecho: publicación conjunta. Opinión de las entidades: la fragmentación es un riesgo. Parte interesada: los tres operadores defienden su papel. No equivale a que usen XRPL ni Stellar.",
-   "verificar": "Si Euroclear, Clearstream o DTCC publican pilotos concretos de interoperabilidad con red y calendario.",
-   "comprobado": "Leídas la nota de DTCC y la página de Euroclear (4-mar-2026): libro blanco «Building the Path Towards Digital Asset Securities Interoperability» con cinco fundamentos (activos y pasivos, reconocimiento de la propiedad, ciclo de vida y movimiento, libros mayores, cumplimiento legal). No nombra ninguna cadena, token ni producto; advierte de la fragmentación entre redes DLT; sin fechas ni compromisos. Es un marco, no un producto."
-  },
-  {
-   "id": "pista-pontes",
-   "actor": "BCE / Eurosistema",
-   "red_o_ambito": null,
-   "voz_id": "v027",
-   "que_dijo": "Pontes arranca el 21-sep-2026 para liquidar activos tokenizados en dinero de banco central.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Pontes (puente entre plataformas DLT y TARGET)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260921~e754847a7b.pt.html",
-   "fecha": "2026-09-21",
-   "nota": "Nota del BCE localizada en buscador (no leída entera). Qué plataformas DLT se conectan al arranque: sin concretar. [C357b] Reclasificada: token y red «sin concretar» y nivel S.",
-   "verificar": "Leer la nota; plataformas conectadas.",
-   "comprobado": "Nota del BCE solo vista en buscador [S]; no se leyó entera. Qué plataformas DLT y qué tokens: «sin concretar»."
-  },
-  {
-   "id": "pista-goldman-bny-mmf",
-   "actor": "Goldman Sachs y BNY",
-   "red_o_ambito": null,
-   "voz_id": null,
-   "que_dijo": "Fondos monetarios tokenizados: GS DAP registra los tokens y BNY mantiene los libros oficiales.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "GS DAP (cadena privada de Goldman)",
-    "producto": "Fondos monetarios tokenizados"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "S",
-   "fuente_url": "https://goldmansachs.com/pressroom/press-releases/2025/bny-goldman-sachs-launch-tokenized-money-market-funds-solution",
-   "fecha": "2025-07-23",
-   "nota": "Dato de 2025, visto vía resumen de buscador. Sin red pública. [C357b] Reclasificada por token «sin concretar».",
-   "verificar": "Estado actual y volúmenes.",
-   "comprobado": "Resumen de buscador [S] de la nota de Goldman (jul-2025): fondos monetarios tokenizados sobre GS DAP; token «sin concretar»; dato de 2025 no releído."
-  },
-  {
-   "id": "pista-goldman-13f",
-   "actor": "Goldman Sachs",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v218",
-   "que_dijo": "Declara ≈144 M$ en ETF de XRP y ≈117 M$ en ETF de Solana a 30-sep-2026.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "XRPL y Solana (exposición por ETF, no en cadena)",
-    "producto": "ETF spot"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000886982&type=13F-HR",
-   "fecha": "2026-09-30",
-   "nota": "Lectura propia del XML del 13F hecha en el repo. Tener ETF no es adopción de la red. [C357b] Reclasificada por token «sin concretar».",
-   "verificar": "Si se mantiene en el 13F del 4T-2026.",
-   "comprobado": "13F-HR leído por script en el repo (v218): cinco ETF de XRP y tres de Solana; los tickers están en etf-13f.json; en esta pista el token queda «sin concretar» y es exposición por ETF, no uso de la red."
-  },
-  {
-   "id": "pista-franklin-dbs-ripple",
-   "actor": "Franklin Templeton, DBS y Ripple",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v040",
-   "que_dijo": "Memorando para préstamos con un fondo tokenizado y RLUSD sobre XRPL.",
-   "concreta": {
-    "token": "RLUSD",
-    "red": "XRPL",
-    "producto": "Préstamos con colateral de fondo tokenizado (MoU)"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "S",
-   "fuente_url": "https://www.crowdfundinsider.com/2025/09/251630-ripple-dbs-franklin-templeton-to-enhance-lending-with-tokenized-funds-and-rlusd-stablecoin/",
-   "fecha": "2025-09-01",
-   "nota": "Es un MoU, no un pago transfronterizo ni un producto vivo.",
-   "verificar": "Producto en vivo."
-  },
-  {
-   "id": "pista-ripple-bce",
-   "actor": "Ripple (Qivalis / BCE)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v192",
-   "que_dijo": "Ripple publicó que trabaja con el BCE y lo borró.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "sin concretar"
-   },
-   "estado": "desmentida",
-   "nivel": "S",
-   "fuente_url": "https://pluang.com/en/news-feed/ripple-hapus-postingan-qivalis-setelah-kritikan",
-   "fecha": "2026-11-13",
-   "nota": "El post borrado era sobre el consorcio Qivalis (BBVA, DZ Bank), no sobre el BCE. Lo del BCE no se sostiene.",
-   "verificar": "Si Qivalis usa Ripple (eligió Fireblocks según prensa [S])."
-  },
-  {
-   "id": "pista-old-glory",
-   "actor": "Old Glory Bank",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v191",
-   "que_dijo": "Usará XRP ya en la primera fase.",
-   "concreta": {
-    "token": "XRP (dicho) frente a ETH, Polygon, PulseChain (fuentes)",
-    "red": "Ethereum, Polygon, PulseChain; XRP posterior sin fecha",
-    "producto": "Banco con stablecoin"
-   },
-   "estado": "desmentida",
-   "nivel": "S",
-   "fuente_url": "https://youtu.be/xw8ZpJuF3ZE",
-   "fecha": "2026-11-13",
-   "nota": "Voz contradicha en el repo: XRP y Bitcoin entrarían después. Sin URL primaria abierta.",
-   "verificar": "FAQ oficial del banco."
-  },
-  {
-   "id": "pista-usbank-stellar",
-   "actor": "U.S. Bank",
-   "red_o_ambito": "stellar",
-   "voz_id": "v030",
-   "que_dijo": "Piloto de su stablecoin USBDC sobre Stellar.",
-   "concreta": {
-    "token": "USBDC",
-    "red": "Stellar",
-    "producto": "Stablecoin interno (piloto)"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "P",
-   "fuente_url": "https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-launches-usbdc-stablecoin",
-   "fecha": "2026-09-09",
-   "nota": "Interno, sin clientes ni importe publicados.",
-   "verificar": "Importe y clientes."
-  },
-  {
-   "id": "pista-moneygram-stellar",
-   "actor": "MoneyGram",
-   "red_o_ambito": "stellar",
-   "voz_id": "v031",
-   "que_dijo": "Lanzó MGUSD en Stellar y tarjeta Visa con USDC en Colombia.",
-   "concreta": {
-    "token": "MGUSD, USDC",
-    "red": "Stellar",
-    "producto": "Stablecoin y tarjeta"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "S",
-   "fuente_url": "https://theblock.co/news/business/2026-09-10-moneygram-card-stablecoin-visa-colombia-414137",
-   "fecha": "2026-09-10",
-   "nota": "Prensa; sin primaria leída.",
-   "verificar": "Comunicado de MoneyGram."
-  },
-  {
-   "id": "pista-bis-xrpl",
-   "actor": "BIS",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v013",
-   "que_dijo": "Prueba de concepto de huellas estadísticas en el XRPL (DevNet).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "XRPL DevNet",
-    "producto": "Ancla de datos SDMX"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.bis.org/publications/working-paper-1374-verifiable-official-statistics-blockchain-based-approach",
-   "fecha": "2026-09-02",
-   "nota": "El BIS lo plantea agnóstico de cadena; red de pruebas con datos sintéticos y sin liquidez; no genera demanda de XRP. [C357b] Reclasificada por token «sin concretar».",
-   "verificar": "Piloto en red principal (no consta).",
-   "comprobado": "Documento de trabajo del BIS leído: prueba de concepto en XRPL DevNet con datos sintéticos; no concreta token (el BIS lo plantea agnóstico de cadena)."
-  },
-  {
-   "id": "pista-csdbr-btg",
-   "actor": "CSD BR, Ripple y BTG Pactual",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v028",
-   "que_dijo": "Espejo en XRPL de participaciones de fondos de BTG Pactual, con KYC.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "XRPL",
-    "producto": "Espejo de fondos con permisos"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://ripple.com/ripple-press/csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure/",
-   "fecha": "2026-09-29",
-   "nota": "Nota de Ripple (parte interesada). El registro oficial sigue siendo CSD BR. [C357b] Reclasificada por token «sin concretar».",
-   "verificar": "Nota de CSD BR.",
-   "comprobado": "Nota de Ripple leída (parte interesada): espejo en XRPL de participaciones de fondos de BTG; token «sin concretar»; nota de CSD BR no localizada."
-  },
-  {
-   "id": "pista-euroclear-canton",
-   "actor": "Euroclear (y DTCC)",
-   "red_o_ambito": "canton",
-   "voz_id": null,
-   "que_dijo": "(Sin voz concreta; sale del cruce de actores.) Euroclear copreside la Canton Foundation con DTCC.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Canton",
-    "producto": "Gobernanza (Canton Foundation); no es un producto"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities",
-   "fecha": "2025-12-17",
-   "comprobado": "Leída la nota de DTCC (17-dic-2025): DTCC toma un asiento de copresidencia en la Canton Foundation «con Euroclear». No hay nota propia de Euroclear localizada (euroclear.com dio 403 en una nota de Project Ensemble, no esencial). Que Euroclear tokeniza oro, eurobonos y gilts como colateral en Canton: solo página de Canton vista en buscador [S]; la URL dio 404 al leerla.",
-   "nota": "Copresidir una fundación es gobernanza, no producción ni token. Un perfil de baja autoridad dice que Euroclear no tenía producto en producción sobre Canton en abr-2026: [VERIFICAR].",
-   "verificar": "Nota de Euroclear en su sala de prensa (probar Chrome); producto vivo en Canton."
-  },
-  {
-   "id": "pista-dtcc-canton-treasuries",
-   "actor": "DTCC y Digital Asset (Canton)",
-   "red_o_ambito": "canton",
-   "voz_id": "v041",
-   "que_dijo": "La voz sitúa a DTCC y a bancos en Canton para colateral tokenizado.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Canton",
-    "producto": "Bonos del Tesoro de EE. UU. custodiados en DTC, tokenizados (MVP en entorno de producción controlado, 1S-2026)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities",
-   "fecha": "2025-12-17",
-   "comprobado": "Nota de DTCC leída: acuerdo con Digital Asset para tokenizar un subconjunto de bonos del Tesoro en la red Canton; «MVP» en 1S-2026; no nombra token. Hito de producción real (Digital Asset, >30 firmas): solo resumen de buscador [S], sin nota fechada de DTCC localizada; la página de DTCC del 15-jul no nombra Canton.",
-   "nota": "Digital Asset desarrolla Canton: parte interesada. No implica XRP ni XLM. Discrepancia de calendario entre medios (1S o 2S-2026): [VERIFICAR].",
-   "verificar": "Nota de DTCC con la fecha del paso a producción en Canton y token concreto."
-  },
-  {
-   "id": "pista-bitwise-solana-2031",
-   "actor": "Bitwise (informe sobre Solana)",
-   "red_o_ambito": "solana",
-   "voz_id": "v187",
-   "que_dijo": "Escenarios de SOL para 2031: 1.100 $ alcista, 385 $ base, 80 $ bajista.",
-   "concreta": {
-    "token": "SOL",
-    "red": "Solana",
-    "producto": "Informe de escenarios de precio (no es un producto)"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "ESP",
-   "fuente_url": "https://bitwiseinvestments.com/crypto-market-insights/tokenization-247-trading-and-the-economics-of-solana",
-   "fecha": "2026-11-16",
-   "comprobado": "Página de Bitwise leída el 21-nov: autores Kam Benbrik y Rafal Klich; caso base 385 $ en 2031 (+36 % anual compuesto). Los 1.100 $ y 80 $ y los supuestos no figuran en la página; v212 los leyó en el PDF y aquí no se releyó. Lo confirmado es que Bitwise los publica; el precio es [ESPECULACIÓN].",
-   "nota": "Bitwise emite ETF de Solana y XRP: conflicto de interés. Un escenario alcista no es previsión. Caso bajista del propio informe: 80 $.",
-   "verificar": "Releer el PDF para los escenarios extremos y supuestos."
-  },
-  {
-   "id": "pista-bitwise-cuota-solana",
-   "actor": "Bitwise (cuota de Solana en acciones tokenizadas)",
-   "red_o_ambito": "solana",
-   "voz_id": "v198",
-   "que_dijo": "13.400 M$ de 31.400 M$ negociados en acciones tokenizadas (42,7 %) fueron en Solana, ene-sep 2026.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "Solana",
-    "producto": "Acciones tokenizadas (volumen negociado)"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://www.theblock.co/news/markets/2026-11-16-bitwise-solana-price-prediction-1100-2031-441407",
-   "fecha": "2026-11-16",
-   "comprobado": "La página de Bitwise leída dice solo «más del 40 % de las acciones tokenizadas del mundo se negocian en Solana»; las cifras 13.400/31.400 M$ y 42,7 % no aparecen ahí (vienen de The Block, resumen). Cierto en orden de magnitud; la cifra exacta, sin comprobar.",
-   "nota": "Es cuota del volumen actual, no del reparto futuro. Cifra de un emisor de ETF de Solana. Token «sin concretar»: el volumen no mide demanda de SOL.",
-   "verificar": "PDF de Bitwise o RWA.xyz para el 42,7 %."
-  },
-  {
-   "id": "pista-jupiter-blsh",
-   "actor": "Jupiter (Kash Dhanda) y Bullish",
-   "red_o_ambito": "solana",
-   "voz_id": "v188",
-   "que_dijo": "La tokenización es la línea de salida; Jupiter dará préstamos contra acciones tokenizadas.",
-   "concreta": {
-    "token": "BLSH (acción de Bullish tokenizada por el emisor)",
-    "red": "Solana",
-    "producto": "Mercado de préstamos con permisos en Jupiter Lend"
-   },
-   "estado": "confirmada_concreta",
-   "nivel": "S",
-   "fuente_url": "https://decrypt.co/383333/tokenization-is-not-the-finish-line-jupiter-to-let-users-borrow-against-bullish-shares",
-   "fecha": "2026-11-16",
-   "comprobado": "Decrypt leída: anuncio en Breakpoint (Londres, 16-nov) de un mercado con permisos, liquidaciones en cadena y custodios cualificados; Global Passport con KYC ya activo; no estará en todas las jurisdicciones. Es un anuncio, sin fecha de lanzamiento. Fuente primaria de Jupiter no leída.",
-   "nota": "Jupiter vende liquidez y crédito sobre Solana y Bullish también tiene interés. Anunciar no es operar.",
-   "verificar": "Entrada del blog de Jupiter, fecha y jurisdicciones."
-  },
-  {
-   "id": "pista-jupiter-cifras-rwa",
-   "actor": "Jupiter (cifras de RWA.xyz y DefiLlama)",
-   "red_o_ambito": null,
-   "voz_id": "v197",
-   "que_dijo": "~460.000 M$ tokenizados, ~39.500 M$ visibles fuera del emisor, ~3.400 M$ en DeFi.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Cifras de mercado agregadas"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://decrypt.co/383333/tokenization-is-not-the-finish-line-jupiter-to-let-users-borrow-against-bullish-shares",
-   "fecha": "2026-11-16",
-   "comprobado": "Decrypt confirma que Dhanda dio esas cifras y las atribuye a RWA.xyz (460.000 y 39.500 M$) y DefiLlama (3.400 M$). No se contrastaron con RWA.xyz ni DefiLlama; no es una cifra propia.",
-   "nota": "La clasificación de «visible fuera del emisor» es metodología de terceros. Hecho: lo dijo; el dato, sin verificar.",
-   "verificar": "RWA.xyz y DefiLlama en esa fecha."
-  },
-  {
-   "id": "pista-bullish-equiniti",
-   "actor": "Bullish (Goldman Sachs asesor)",
-   "red_o_ambito": null,
-   "voz_id": "v221",
-   "que_dijo": "Vigilar si la compra de Equiniti cierra en enero de 2027.",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Agente de transferencia para valores tokenizados (compra de Equiniti)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.bullish.com/news-insights/bullish-to-acquire-equiniti-from-siris-in-4-2-billion-transaction-creating-the-global-transfer-agent-for-tokenized-securities",
-   "fecha": "2026-05-05",
-   "comprobado": "Nota de Bullish leída: 4.200 M$, acciones a 38,48 $, cierre previsto en enero de 2027 con aprobaciones; Goldman Sachs, asesor financiero exclusivo de Bullish. No nombra cadena concreta.",
-   "nota": "Parte interesada (la nota es de Bullish). Pendiente de cierre y aprobaciones.",
-   "verificar": "Cierre y aprobaciones regulatorias."
-  },
-  {
-   "id": "pista-jpm-colateral-btc-eth",
-   "actor": "JPMorgan",
-   "red_o_ambito": null,
-   "voz_id": "v064",
-   "que_dijo": "«JPMorgan ya está adoptando Bitcoin.»",
-   "concreta": {
-    "token": "BTC, ETH",
-    "red": "sin concretar",
-    "producto": "Préstamos con BTC y ETH como colateral (institucionales)"
-   },
-   "estado": "matizada",
-   "nivel": "S",
-   "fuente_url": "https://www.theblock.co/post/376038/jpmorgan-to-let-institutional-clients-pledge-btc-eth-loan-collateral",
-   "fecha": "2025-10-24",
-   "comprobado": "The Block leída: informa de un plan que cita a Bloomberg y fuentes anónimas (24-oct-2025), lanzamiento «a finales de año», custodio externo sin nombrar. The Block no lo confirmó. Es un plan reportado, no un hecho; no hay primaria de JPMorgan.",
-   "nota": "La voz dice «adoptando»; lo comprobado es intención reportada con fuentes anónimas y de hace un año.",
-   "verificar": "Comunicado de JPMorgan o confirmación posterior del lanzamiento."
-  },
-  {
-   "id": "pista-13f-jpm-ms-xrp-etf",
-   "actor": "JPMorgan, Morgan Stanley, Rakuten, Rothschild Investment LLC",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v196",
-   "que_dijo": "Tienen posiciones en ETF de XRP (13F 3T-2026).",
-   "concreta": {
-    "token": "XRP (vía ETF)",
-    "red": "sin concretar",
-    "producto": "ETF spot de XRP (tenencia en acciones)"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "S",
-   "fuente_url": "https://news.bitcoin.com/7-major-banks-reveal-xrp-etf-holdings-latest-sec-filings/",
-   "fecha": "2026-09-30",
-   "comprobado": "Solo prensa (bitcoin.com); no se abrieron los XML 13F de esas firmas. En el repo sí consta la lectura propia del 13F de Goldman (pista aparte).",
-   "nota": "Tener ETF no es adopción de la red XRPL. Importes pequeños en algunos casos (JPMorgan 539 acciones según la prensa). Medio cripto como fuente.",
-   "verificar": "13F-HR de cada firma en EDGAR."
-  },
-  {
-   "id": "pista-dm-goldman-historial-13f",
-   "actor": "Goldman Sachs (Despeja La X, David Martínez)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v195",
-   "que_dijo": "«Goldman tenía más de 80 M$ en XRP en dic-2025, en marzo declaró cero y en junio otra vez más de 80 M$.»",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar (exposición por ETF)",
-    "producto": "ETF spot de XRP"
-   },
-   "estado": "matizada",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000519/",
-   "fecha": "2026-11-17",
-   "nota": "Voz: David Martínez, vídeo del 17-nov. Dic-2025 y 2T cuadran con «más de 80», pero la cifra real de dic fue casi el doble; marzo NO fue cero. Declara Goldman Sachs Group (CIK 886982); Goldman Sachs & Co. (CIK 769993) solo presenta 13F-NT. El 13F no da causa ni precio de entrada: la inferencia del canal («sabía que no habría ley») es [ESPECULACIÓN].",
-   "verificar": "13F-HR del 4T-2026 (≈15-feb-2027).",
-   "comprobado": "Leído hoy en EDGAR (Chrome, XML de cada 13F-HR): 31-dic-2025 153,8 M$ (7,06 M acc.); 31-mar-2026 1,21 M$ (110.000 acc. de REX-Osprey XRPR, no cero); 30-jun-2026 87,4 M$; 30-sep-2026 145,3 M$ (8,68 M acc., 6 ETF)."
-  },
-  {
-   "id": "pista-dm-goldman-3t-144m-xrpr",
-   "actor": "Goldman Sachs (Despeja La X, David Martínez)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v195",
-   "que_dijo": "«Goldman sube y ya tiene más de 144 M$ en ETF de XRP.»",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar (exposición por ETF)",
-    "producto": "ETF spot de XRP (6 fondos)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000647/",
-   "fecha": "2026-09-30",
-   "nota": "Relectura primaria hoy, independiente de la lectura del repo (C280). Incluye 110.000 acciones de XRPR (1,34 M$), que Goldman nunca soltó. Tener ETF no es adopción de la red XRPL. Goldman es también asesor de Bullish y miembro de DTCC (incentivos cruzados, ver v220).",
-   "verificar": "Si se mantiene en el 13F del 4T-2026.",
-   "comprobado": "Leído hoy el XML del 13F-HR 0000886982-26-000647: Bitwise 38,38; Franklin 47,78; Canary 33,26; Grayscale 14,50; 21Shares 10,08; XRPR 1,34 = 145,34 M$. Coincide con «más de 144 M$»."
-  },
-  {
-   "id": "pista-dm-jane-street-20m",
-   "actor": "Jane Street (Despeja La X, David Martínez)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v219",
-   "que_dijo": "«Jane Street (ligada a BlackRock) tiene más de 20 M$ en ETF de XRP.»",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar (exposición por ETF)",
-    "producto": "ETF spot de XRP (tenencia de creador de mercado)"
-   },
-   "estado": "confirmada_sin_concretar",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/Archives/edgar/data/1595888/000159588826000162/",
-   "fecha": "2026-09-30",
-   "nota": "La cifra es cierta, pero Jane Street es creador de mercado/participante autorizado: sostiene acciones de ETF por su función, no necesariamente por tesis. «Ligada a BlackRock» no se pudo contrastar y es vaga. Solo acciones (sin opciones).",
-   "verificar": "Si «ligada a BlackRock» tiene base documental; 13F del 4T-2026.",
-   "comprobado": "Leído hoy el XML del 13F-HR 0001595888-26-000162 (presentado 12-nov-2026): Bitwise 12,20 + Franklin 5,00 + Canary 3,13 + XRPR 0,53 = 20,86 M$ a 30-sep-2026."
-  },
-  {
-   "id": "pista-dm-jpm-abre-posicion",
-   "actor": "JPMorgan (Despeja La X, David Martínez)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v196",
-   "que_dijo": "«JP Morgan abre posición» en ETF de XRP.",
-   "concreta": {
-    "token": "XRP (vía ETF)",
-    "red": "sin concretar",
-    "producto": "ETF spot de XRP (Bitwise)"
-   },
-   "estado": "matizada",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000404/",
-   "fecha": "2026-09-30",
-   "nota": "Existe, pero es insignificante: 539 acciones del Bitwise XRP ETF. Sobre si es «nueva» (la prensa dice que ya había posición en el 2T): no leído el 13F del 2T. Complementa pista-13f-jpm-ms-xrp-etf (sin_confirmar, solo prensa); aquí ya hay primaria del 3T.",
-   "verificar": "13F-HR de JPMorgan del 2T-2026 (0000019617-26-000325) para saber si era nueva.",
-   "comprobado": "Leído hoy el XML del 13F-HR 0000019617-26-000404 (12-nov-2026): Bitwise XRP ETF 8.996 $ y 539 acciones."
-  },
-  {
-   "id": "pista-dm-morgan-stanley-xrp-etf",
-   "actor": "Morgan Stanley (Despeja La X, David Martínez)",
-   "red_o_ambito": "xrpl",
-   "voz_id": "v196",
-   "que_dijo": "«Han entrado … Morgan Stanley» en los ETF de XRP.",
-   "concreta": {
-    "token": "XRP (vía ETF)",
-    "red": "sin concretar",
-    "producto": "ETF spot de XRP (Franklin, REX-Osprey, Bitwise)"
-   },
-   "estado": "matizada",
-   "nivel": "P",
-   "fuente_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000309/",
-   "fecha": "2026-09-30",
-   "nota": "Existe, pero ≈116 mil $ entre tres ETF: tenencia mínima para un banco de ese tamaño. «Entrar» es lectura del canal; no se leyó el 2T. Un 13F no distingue cartera propia de clientes ni cobertura.",
-   "verificar": "13F-HR del 2T-2026 para saber si es nueva; 4T-2026.",
-   "comprobado": "Leído hoy el XML del 13F-HR 0000895421-26-000309 (13-nov-2026): Franklin 111.885 $ (6.915 acc.), XRPR 3.098 $ (255), Bitwise 1.114 $ (67) = 116.097 $."
-  },
-  {
-   "id": "pista-dm-fed-ultimo-apreton",
-   "actor": "Reserva Federal (Despeja La X, David Martínez)",
-   "red_o_ambito": "usa",
-   "voz_id": "v211",
-   "que_dijo": "Avisa de un posible «último apretón» de la Fed (vídeo del 13-nov).",
-   "concreta": {
-    "token": "no aplica",
-    "red": "no aplica",
-    "producto": "Tipos de interés oficiales"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "ESP",
-   "fuente_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-   "fecha": "2026-11-13",
-   "nota": "Predicción del canal (el presentador declara haber recomprado su cartera). Lo comprobable: la Fed mantuvo los tipos el 28-oct tras subir en septiembre (v147). No hay hecho que confirme otro movimiento. Sesgo: tenedor de XRP, relato que absorbe datos contrarios (v211).",
-   "verificar": "Comunicado y proyecciones del FOMC de diciembre-2026 (federalreserve.gov).",
-   "comprobado": "Leída hoy la nota oficial del FOMC del 28-oct-2026: «maintain the target range for the federal funds rate at 3-3/4 to 4 percent». Contrasta solo el contexto, no la predicción."
-  },
-  {
-   "id": "pista-dm-clarity-vuelve-a-la-mesa",
-   "actor": "Congreso de EE. UU. / demócratas (Despeja La X, David Martínez)",
-   "red_o_ambito": "usa",
-   "voz_id": "v083",
-   "que_dijo": "La «ley propia» de los demócratas no entierra la Clarity: es postura negociadora y ambos bandos volverán a la mesa en el periodo de transición (conversaciones con colegas sin nombre).",
-   "concreta": {
-    "token": "sin concretar",
-    "red": "sin concretar",
-    "producto": "Ley de estructura de mercado cripto (CLARITY, H.R. 3633)"
-   },
-   "estado": "sin_confirmar",
-   "nivel": "ESP",
-   "fuente_url": "https://www.congress.gov/bill/119th-congress/house-bill/3633",
-   "fecha": "2026-11-05",
-   "nota": "Predicción con fuente anónima. Contrapuntos documentados: Gallego (4-nov) dice que tras ganar las elecciones buscarán cambios mayores; McHenry y Witt ven posible una votación tras las midterms. Sin texto ni calendario demócrata.",
-   "verificar": "Votación en el Senado antes del 3-ene-2027 (fin del 119.º Congreso) en congress.gov.",
-   "comprobado": "No contrastable hoy: no hay acto legislativo que lo confirme ni lo desmienta; sigue abierta hasta el fin del Congreso."
-  },
-  {
-   "id": "pista-dm-china-no-compra-deuda",
-   "actor": "China (Despeja La X, David Martínez)",
-   "red_o_ambito": "china",
-   "voz_id": null,
-   "que_dijo": "China «ya no acude» a comprar deuda de EE. UU. (vídeo del 28-oct).",
-   "concreta": {
-    "token": "no aplica",
-    "red": "no aplica",
-    "producto": "Bonos del Tesoro de EE. UU."
-   },
-   "estado": "sin_confirmar",
-   "nivel": "V",
-   "fuente_url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/mfh.txt",
-   "fecha": "2026-10-28",
-   "nota": "Contraste pendiente: el archivo de tenencias del Tesoro (TIC) abierto hoy en Chrome mostraba columnas de 2022-2023 (copia vieja o en caché), así que no sirve para 2026. «Dejar de comprar» (flujo) no es lo mismo que tenencia (stock): puede vender o dejar vencer.",
-   "verificar": "Serie mensual actual de tenencias de China, TIC (home.treasury.gov), y flujos netos.",
-   "comprobado": "No verificable hoy: la fuente primaria abierta estaba desactualizada. No se concluye nada."
-  },
-  {
-   "id": "pista-dm-brics-sistema-propio-mbridge",
-   "actor": "BRICS / China (Despeja La X, David Martínez)",
-   "red_o_ambito": "china",
-   "voz_id": null,
-   "que_dijo": "Los BRICS crearon «su propio sistema» de cambio de divisas (vídeo del 28-oct).",
-   "concreta": {
-    "token": "sin concretar (e-CNY, ~95 % del volumen según prensa)",
-    "red": "mBridge (cadena permisionada del consorcio)",
-    "producto": "Pagos mayoristas transfronterizos entre bancos centrales"
-   },
-   "estado": "matizada",
-   "nivel": "P",
-   "fuente_url": "https://www.bis.org/about/bisih/topics/cbdc/mcbdc_bridge.htm",
-   "fecha": "2026-10-28",
-   "nota": "mBridge existe y opera, pero no es un sistema «de los BRICS»: lo forman China, Hong Kong, Tailandia y Emiratos (Arabia Saudí dijo en sept-2026 que ya no participa) y el BIS lo traspasó a los socios en oct-2024. Las cifras de volumen (~55,5 mil M$) son de prensa [S], sin primaria.",
-   "verificar": "Informe del consorcio o del PBoC sobre volumen; ver informes/research/2026-10-15-R01P-brics-pagos-profundo.md.",
-   "comprobado": "Leída hoy la página del BIS: «handing the project over to the partners» (oct-2024). Lo de «BRICS» no se confirma."
-  }
- ]
+  "pistas": [
+    {
+      "id": "pista-db-ripple",
+      "actor": "Deutsche Bank",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v193",
+      "que_dijo": "«Deutsche Bank seguirá usando tecnología de Ripple» (el canal añade que así se salta Swift).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "S",
+      "fuente_url": "https://yellow.com/news/deutsche-bank-turns-to-ripple-infrastructure-as-swift-races-to-build-blockchain-ledger",
+      "fecha": "2026-02-19",
+      "nota": "Origen: Der Aktionär (mediados de feb-2026) vía agregadores: integración de tecnología ligada a Ripple en pagos, FX y custodia. Ni Deutsche Bank ni Ripple han publicado comunicado (la nota de db.com del 16-sep no nombra proveedores). V01 la marcó confirmada sin concretar; en esta revisión solo hay prensa [S], sin primaria. No implica XRP: un banco puede usar software de Ripple sin el token. Incentivo de las fuentes: medios cripto/XRP.",
+      "verificar": "Comunicado de Deutsche Bank o Ripple; qué producto (Payments, Custody), qué red y si hay XRP."
+    },
+    {
+      "id": "pista-db-salta-swift",
+      "actor": "Deutsche Bank",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v193",
+      "que_dijo": "Deutsche Bank se salta por completo Swift usando Ripple.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://www.swift.com/about-us/media-centre/press-releases/swift-add-blockchain-based-ledger-its-infrastructure-stack-groundbreaking-move-accelerate-and-scale-benefits-digital-finance-across-more-200-countries-and-territories-worldwide",
+      "fecha": "2025-09-29",
+      "nota": "Swift lista a Deutsche Bank entre los 30+ bancos del grupo de diseño de su libro mayor (nota localizada en buscador, no leída entera). Contradice «se salta Swift»: el banco participa en ambos mundos. Es una lectura del canal, sin cita del banco.",
+      "verificar": "Leer la lista de bancos en la nota de Swift; sin cita de Deutsche Bank sobre «saltarse» Swift."
+    },
+    {
+      "id": "pista-db-custodia",
+      "actor": "Deutsche Bank",
+      "red_o_ambito": null,
+      "voz_id": "v186",
+      "que_dijo": "Pone en marcha la custodia de bitcoin, ether y stablecoins para clientes institucionales europeos.",
+      "concreta": {
+        "token": "BTC, ETH, USDC, EURC (EURAU según prensa)",
+        "red": "sin concretar",
+        "producto": "Custodia de activos digitales (clientes de Corporate Bank e Investment Bank)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.db.com/news/detail/20260916-deutsche-bank-to-launch-digital-asset-custody-solution-for-institutional-and-corporate-clients",
+      "fecha": "2026-09-16",
+      "nota": "Leído en db.com: «go-live with first clients this year» sujeto al calendario regulatorio; usará «proveedores externos de tecnología e infraestructura» sin nombrarlos. Registro MiCA del 12-oct (Cointelegraph/crypto.news [S]). Decrypt (11-nov) dice «live»; la fecha de arranque no está confirmada en primaria. La nota no nombra cadena. [C357b] Reclasificada: la red queda «sin concretar», por regla no puede ser confirmada_concreta.",
+      "verificar": "Fecha real de go-live; proveedores (Taurus y Bitpanda según The Block [S]); en qué cadenas custodia.",
+      "comprobado": "Nota de db.com leída: lanza custodia de activos digitales; no nombra cadena ni proveedor. Los tokens BTC/ETH/stablecoins los dan la nota y la prensa, no una lista cerrada."
+    },
+    {
+      "id": "pista-db-hedera",
+      "actor": "Deutsche Bank",
+      "red_o_ambito": "hedera",
+      "voz_id": null,
+      "que_dijo": "Deutsche Bank, cliente de Taurus, podría usar Hedera (staking y tokenización) tras la integración de Taurus.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Hedera",
+        "producto": "HBAR staking y tokenización vía Taurus"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "S",
+      "fuente_url": "https://ffnews.com/news/taurus-unlocks-full-hedera-stack-for-40-global-banks-to-scale-digital-asset-tokenization",
+      "fecha": "2026-08-05",
+      "nota": "Taurus dice que 40+ bancos usan su tecnología (entre ellos Deutsche Bank y State Street); ningún banco anuncia producto vivo en Hedera. La conexión DB-Hedera es inferencia de un medio secundario: pista a vigilar, no hecho.",
+      "verificar": "Comunicado de Deutsche Bank o Taurus con producto en Hedera."
+    },
+    {
+      "id": "pista-swift-ledger-17",
+      "actor": "Swift (17 bancos piloto)",
+      "red_o_ambito": null,
+      "voz_id": "v014",
+      "que_dijo": "Libro mayor de Swift «listo para uso inicial» con 17 bancos en pilotos de depósitos tokenizados 24/7.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Sin confirmar en documentación de Swift: la prensa dice Linea (Consensys) o Besu",
+        "producto": "Depósitos tokenizados en el libro mayor de Swift"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://www.swift.com/news-events/press-releases/swifts-blockchain-ledger-ready-use-17-banks-set-pioneer-tokenised-cross-border-payments-trusted-global-infrastructure",
+      "fecha": "2026-07-09",
+      "nota": "Nota de Swift del 9-jul-2026 localizada (no leída entera). Las fuentes discrepan sobre la tecnología; Swift lo presenta como capa de orquestación y la liquidación final sigue en raíles existentes. Hecho: pilotos; opinión: que sustituya a nada.",
+      "verificar": "Leer la nota literal; stack tecnológico; lista completa de los 17 bancos."
+    },
+    {
+      "id": "pista-citi-swift",
+      "actor": "Citi",
+      "red_o_ambito": null,
+      "voz_id": "v014",
+      "que_dijo": "Citi procesó transacciones en vivo en el libro mayor de Swift con FAB y OCBC.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Pagos en USD sobre el libro mayor de Swift (depósitos tokenizados según la nota, sin confirmar para estas operaciones)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.citigroup.com/global/news/press-release/2026/citi-services-pioneers-live-transactions-swift-ledger-fab-ocbc-redefine-always-on-global-payments",
+      "fecha": "2026-09-02",
+      "nota": "Leído en citigroup.com: primeras operaciones en vivo (FAB en Oriente Medio, OCBC en Sudeste Asiático); DBS y UOB «previstas». No nombra la cadena subyacente. [C357b] Reclasificada: token y red «sin concretar».",
+      "verificar": "Si fueron depósitos tokenizados; cadena subyacente.",
+      "comprobado": "Nota de citigroup.com leída: operaciones en vivo con FAB y OCBC en el libro mayor de Swift. No nombra token (depósitos tokenizados sin confirmar para estas operaciones) ni cadena."
+    },
+    {
+      "id": "pista-citi-token-services",
+      "actor": "Citi",
+      "red_o_ambito": null,
+      "voz_id": null,
+      "que_dijo": "Citi Token Services opera en 7 jurisdicciones sobre una cadena privada permisionada.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Cadena privada permisionada (sin nombre)",
+        "producto": "Citi Token Services"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://www.citigroup.com/global/news/press-release/2026/citi-token-services-expands-global-footprint-japan-united-arab-emirates",
+      "fecha": "2026-09-28",
+      "nota": "Visto vía buscador, no leído entero. Sin red pública.",
+      "verificar": "Leer la nota; confirmar jurisdicciones."
+    },
+    {
+      "id": "pista-citi-solana",
+      "actor": "Citi",
+      "red_o_ambito": "solana",
+      "voz_id": null,
+      "que_dijo": "Citi habría hecho una prueba de concepto con PwC y Solana (letra de cambio tokenizada).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Solana",
+        "producto": "PoC interno de letra de cambio"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "S",
+      "fuente_url": "https://finance.yahoo.com/markets/crypto/articles/beincrypto-100-institutional-awards-nomination-012931296.html",
+      "fecha": "2026-01-01",
+      "nota": "Una sola fuente secundaria (BeInCrypto/Yahoo); sin primaria de Citi. Fecha aproximada.",
+      "verificar": "Fuente de Citi o PwC."
+    },
+    {
+      "id": "pista-jpmd-canton",
+      "actor": "JPMorgan (Kinexys)",
+      "red_o_ambito": "canton",
+      "voz_id": "v041",
+      "que_dijo": "Emitirá JPM Coin (JPMD) de forma nativa en Canton, por fases en 2026.",
+      "concreta": {
+        "token": "JPMD",
+        "red": "Canton (y ya Base)",
+        "producto": "Depósito tokenizado JPM Coin"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://ffnews.com/news/digital-asset-and-kinexys-by-j-p-morgan-announce-intention-to-bring-usd-jpm-coin-jpmd-natively-to-the-canton-network",
+      "fecha": "2026-01-07",
+      "nota": "El titular recogido por FF News habla de «intención» de traer JPMD a Canton. Ninguna fuente localizada confirma emisión en vivo. En Base sí (nov-2025 [S]).",
+      "verificar": "Primera emisión o redención real en Canton; nota de Kinexys."
+    },
+    {
+      "id": "pista-jpm-dtcc-cme",
+      "actor": "J.P. Morgan (con DTCC)",
+      "red_o_ambito": "canton",
+      "voz_id": "v042",
+      "que_dijo": "Convirtió QQQ y SPY a forma tokenizada y depositó activos tokenizados como margen ante CME.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar (la página de DTCC no nombra red)",
+        "producto": "Colateral tokenizado"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/digital-assets/tokenization/live-production-trades",
+      "fecha": "2026-07-15",
+      "nota": "Página de la jornada en dtcc.com (ya cotejada en el repo). No implica XRP ni XLM. [C357b] Se retira «Canton / Besu» como dato de la página: la red es «sin concretar» en esta fuente.",
+      "verificar": "Si se repite en producción tras el 28-oct.",
+      "comprobado": "Página dtcc.com (15-jul) releída el 21-nov: JPMorgan tokeniza QQQ y deposita activos tokenizados como margen ante CME; ~40 firmas; NO nombra Canton, Besu ni ninguna red ni token. La etiqueta «Canton / Besu» anterior no salía de esa página."
+    },
+    {
+      "id": "pista-kinexys-8-divisas",
+      "actor": "JPMorgan (Kinexys)",
+      "red_o_ambito": null,
+      "voz_id": "v043",
+      "que_dijo": "Más de 4 billones $ procesados y depósitos en blockchain en 8 divisas.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Blockchain Deposit Accounts / JPM Coin"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://cryptobriefing.com/jpmorgan-kinexys-blockchain-eight-currencies/",
+      "fecha": "2026-06-30",
+      "nota": "Medios coinciden; nota oficial no localizada. Es un acumulado desde el lanzamiento. Kinexys es plataforma propia: red pública no precisada.",
+      "verificar": "Nota oficial de JPMorgan."
+    },
+    {
+      "id": "pista-barclays-dtcc",
+      "actor": "Barclays",
+      "red_o_ambito": "solana",
+      "voz_id": "v213",
+      "que_dijo": "Valora el modelo multicadena de DTCC; querría ver Solana adoptada por otros depositarios; el primer valor está en mover colateral.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Solana (deseo de un directivo, no plan de Barclays)",
+        "producto": "Colateral tokenizado intra-banco"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://decrypt.co/383316/dtcc-barclays-say-tokenizations-real-prize-is-unlocking-idle-collateral",
+      "fecha": "2026-11-16",
+      "nota": "Barclays figura entre los 20 participantes de DTC con acuerdo firmado (nota DTCC 28-oct, cotejada por el repo) [P]. Las frases sobre Solana son opinión citada por prensa [S], no compromiso.",
+      "verificar": "Cita original en el vídeo del Breakpoint de Londres."
+    },
+    {
+      "id": "pista-bofa-dtcc",
+      "actor": "Bank of America",
+      "red_o_ambito": "canton",
+      "voz_id": "v214",
+      "que_dijo": "Entre los participantes de DTC con acuerdo firmado para el servicio de tokenización.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Canton y Besu (red del servicio, no elección de BofA)",
+        "producto": "Acceso al DTCC Tokenization Service"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live",
+      "fecha": "2026-10-28",
+      "nota": "BofA figura entre los 20 firmantes (cotejado por el repo el 19-nov). Qué activos o cuándo opera: sin concretar. Aparte, prensa [S] habla de una red de depósitos tokenizados con Citi, Wells Fargo y JPMorgan vía The Clearing House para 1S-2027, sin primaria.",
+      "verificar": "Comunicado primario de la red de The Clearing House."
+    },
+    {
+      "id": "pista-dtcc-stellar-solana",
+      "actor": "DTCC",
+      "red_o_ambito": "stellar",
+      "voz_id": "v181",
+      "que_dijo": "Conectará su servicio a Stellar (1S-2027) y a Solana (2S-2027).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Stellar, Solana",
+        "producto": "DTCC Tokenization Service"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2026/tokenization-service-to-connect-with-stellar-public-blockchain-as-dtc-advances-multi-chain-strategy",
+      "fecha": "2026-05-27",
+      "nota": "Notas del 27-may (Stellar) y 12-nov (Solana). No mencionan XLM ni SOL como medio de liquidación. Plan con fecha, no producción. [C357b] Reclasificada por token «sin concretar».",
+      "verificar": "Qué otras redes entran en 2027; XRPL no consta.",
+      "comprobado": "Notas de DTCC (27-may Stellar, 12-nov Solana) leídas: conexión del servicio a esas redes; no mencionan XLM ni SOL como medio de liquidación; token «sin concretar». Plan con fecha, no producción."
+    },
+    {
+      "id": "pista-dtcc-l1",
+      "actor": "DTCC (Frank La Salla)",
+      "red_o_ambito": null,
+      "voz_id": "v005",
+      "que_dijo": "Trabaja con «some very good L1s», sin nombrarlas.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://www.ledgerinsights.com/dtcc-explores-l1-blockchains-for-tokenization-has-scalability-concerns/",
+      "fecha": "2026-05-06",
+      "nota": "Declaración en Consensus (voz v005). Las redes oficiales hoy son Canton, Besu, y planes de Stellar y Solana. No usar para deducir XRPL.",
+      "verificar": "Lista oficial de redes en la hoja de ruta."
+    },
+    {
+      "id": "pista-ripple-prime-dtcc",
+      "actor": "Ripple Prime",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v215",
+      "que_dijo": "Figura en el grupo de trabajo de DTCC (50+ firmas).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Participación en grupo de trabajo"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2026/dtcc-advances-development-of-new-tokenization-service",
+      "fecha": "2026-05-04",
+      "nota": "La nota no menciona redes ni XRP; estar en el grupo no implica usar XRPL.",
+      "verificar": "Cualquier mención posterior de XRPL en DTCC."
+    },
+    {
+      "id": "pista-socgen-xrpl",
+      "actor": "Société Générale (SG-FORGE)",
+      "red_o_ambito": "xrpl",
+      "voz_id": null,
+      "que_dijo": "Despliega su stablecoin euro EURCV en el XRP Ledger con Ripple Custody.",
+      "concreta": {
+        "token": "EURCV",
+        "red": "XRPL (tras Ethereum y Solana)",
+        "producto": "Stablecoin euro MiCA"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "S",
+      "fuente_url": "https://ffnews.com/newsarticle/after-ethereum-and-solana-societe-generale-forge-announces-its-intention-to-deploy-its-eur-mica-compliant-stablecoin-on-the-xrp-ledger/",
+      "fecha": "2026-02-18",
+      "nota": "Intención anunciada el 14-nov-2024 (leído en FF News); salida en vivo el 18-feb-2026 según Cointelegraph y Finextra (buscador [S]). Ripple es proveedor de custodia (ex-Metaco). Hecho: emisión; no implica uso de XRP. Suministro ~66-78 M€ con cifras dispares.",
+      "verificar": "Nota oficial de SG-FORGE; suministro en cadena."
+    },
+    {
+      "id": "pista-mastercard-rlusd",
+      "actor": "Mastercard",
+      "red_o_ambito": "xrpl",
+      "voz_id": null,
+      "que_dijo": "Amplía su liquidación a stablecoins regulados (USDC, PYUSD, USDG, USDP, RLUSD, SoFiUSD) en varias cadenas incluida XRPL.",
+      "concreta": {
+        "token": "RLUSD y otros",
+        "red": "XRPL, Ethereum, Solana, Base, Canton, Polygon, Arbitrum, Tempo",
+        "producto": "Liquidación con stablecoin"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "S",
+      "fuente_url": "https://www.mastercard.com/us/en/news-and-trends/press/2026/june/mastercard-expands-settlement-capabilities-to-include-stablecoin.html",
+      "fecha": "2026-06-03",
+      "nota": "La web de Mastercard devolvió 403 al fetch; contenido por The Block y Cointelegraph (buscador [S]). Anunciar capacidad no es volumen. Piloto Ripple-Mastercard-WebBank-Gemini desde Swell 2025.",
+      "verificar": "Leer la nota en Chrome; volumen real en XRPL."
+    },
+    {
+      "id": "pista-visa-9-cadenas",
+      "actor": "Visa",
+      "red_o_ambito": "stellar",
+      "voz_id": null,
+      "que_dijo": "Liquidación con stablecoins en 9 cadenas: Avalanche, Ethereum, Solana, Stellar, Arc, Base, Canton, Polygon y Tempo; 7.000 M$ anualizados.",
+      "concreta": {
+        "token": "USDC",
+        "red": "sin concretar",
+        "producto": "Piloto de liquidación con stablecoins"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://investor.visa.com/news/news-details/2026/Visa-Accelerates-Stablecoin-Momentum-Adding-Five-Blockchains-for-Settlement/default.aspx",
+      "fecha": "2026-04-29",
+      "nota": "Leído en investor.visa.com: ni XRPL ni Ripple aparecen; solo USDC como stablecoin. Piloto; cifra de la propia empresa. [C357b] Reclasificada: la red de cada flujo no se precisa.",
+      "verificar": "Volumen por cadena (no desglosado).",
+      "comprobado": "Nota de investor.visa.com leída: 9 cadenas, USDC. El reparto y el volumen por cadena no se publican; la red concreta de cada operación es «sin concretar»."
+    },
+    {
+      "id": "pista-euroclear-clearstream",
+      "actor": "Euroclear / Clearstream / DTCC",
+      "red_o_ambito": null,
+      "voz_id": null,
+      "que_dijo": "Libro blanco conjunto de Euroclear, Clearstream y DTCC (con Boston Consulting Group) sobre interoperabilidad de valores digitales.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2026/mapping-the-course-to-interoperability",
+      "fecha": "2026-03-04",
+      "nota": "[C357b] Sustituye la fuente anterior (discurso de Cipollone, solo buscador). Hecho: publicación conjunta. Opinión de las entidades: la fragmentación es un riesgo. Parte interesada: los tres operadores defienden su papel. No equivale a que usen XRPL ni Stellar.",
+      "verificar": "Si Euroclear, Clearstream o DTCC publican pilotos concretos de interoperabilidad con red y calendario.",
+      "comprobado": "Leídas la nota de DTCC y la página de Euroclear (4-mar-2026): libro blanco «Building the Path Towards Digital Asset Securities Interoperability» con cinco fundamentos (activos y pasivos, reconocimiento de la propiedad, ciclo de vida y movimiento, libros mayores, cumplimiento legal). No nombra ninguna cadena, token ni producto; advierte de la fragmentación entre redes DLT; sin fechas ni compromisos. Es un marco, no un producto."
+    },
+    {
+      "id": "pista-pontes",
+      "actor": "BCE / Eurosistema",
+      "red_o_ambito": null,
+      "voz_id": "v027",
+      "que_dijo": "Pontes arranca el 21-sep-2026 para liquidar activos tokenizados en dinero de banco central.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Pontes (puente entre plataformas DLT y TARGET)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260921~e754847a7b.pt.html",
+      "fecha": "2026-09-21",
+      "nota": "Nota del BCE localizada en buscador (no leída entera). Qué plataformas DLT se conectan al arranque: sin concretar. [C357b] Reclasificada: token y red «sin concretar» y nivel S.",
+      "verificar": "Leer la nota; plataformas conectadas.",
+      "comprobado": "Nota del BCE solo vista en buscador [S]; no se leyó entera. Qué plataformas DLT y qué tokens: «sin concretar»."
+    },
+    {
+      "id": "pista-goldman-bny-mmf",
+      "actor": "Goldman Sachs y BNY",
+      "red_o_ambito": null,
+      "voz_id": null,
+      "que_dijo": "Fondos monetarios tokenizados: GS DAP registra los tokens y BNY mantiene los libros oficiales.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "GS DAP (cadena privada de Goldman)",
+        "producto": "Fondos monetarios tokenizados"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "S",
+      "fuente_url": "https://goldmansachs.com/pressroom/press-releases/2025/bny-goldman-sachs-launch-tokenized-money-market-funds-solution",
+      "fecha": "2025-07-23",
+      "nota": "Dato de 2025, visto vía resumen de buscador. Sin red pública. [C357b] Reclasificada por token «sin concretar».",
+      "verificar": "Estado actual y volúmenes.",
+      "comprobado": "Resumen de buscador [S] de la nota de Goldman (jul-2025): fondos monetarios tokenizados sobre GS DAP; token «sin concretar»; dato de 2025 no releído."
+    },
+    {
+      "id": "pista-goldman-13f",
+      "actor": "Goldman Sachs",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v218",
+      "que_dijo": "Declara ≈144 M$ en ETF de XRP y ≈117 M$ en ETF de Solana a 30-sep-2026.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "XRPL y Solana (exposición por ETF, no en cadena)",
+        "producto": "ETF spot"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000886982&type=13F-HR",
+      "fecha": "2026-09-30",
+      "nota": "Lectura propia del XML del 13F hecha en el repo. Tener ETF no es adopción de la red. [C357b] Reclasificada por token «sin concretar».",
+      "verificar": "Si se mantiene en el 13F del 4T-2026.",
+      "comprobado": "13F-HR leído por script en el repo (v218): cinco ETF de XRP y tres de Solana; los tickers están en etf-13f.json; en esta pista el token queda «sin concretar» y es exposición por ETF, no uso de la red."
+    },
+    {
+      "id": "pista-franklin-dbs-ripple",
+      "actor": "Franklin Templeton, DBS y Ripple",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v040",
+      "que_dijo": "Memorando para préstamos con un fondo tokenizado y RLUSD sobre XRPL.",
+      "concreta": {
+        "token": "RLUSD",
+        "red": "XRPL",
+        "producto": "Préstamos con colateral de fondo tokenizado (MoU)"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "S",
+      "fuente_url": "https://www.crowdfundinsider.com/2025/09/251630-ripple-dbs-franklin-templeton-to-enhance-lending-with-tokenized-funds-and-rlusd-stablecoin/",
+      "fecha": "2025-09-01",
+      "nota": "Es un MoU, no un pago transfronterizo ni un producto vivo.",
+      "verificar": "Producto en vivo."
+    },
+    {
+      "id": "pista-ripple-bce",
+      "actor": "Ripple (Qivalis / BCE)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v192",
+      "que_dijo": "Ripple publicó que trabaja con el BCE y lo borró.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "desmentida",
+      "nivel": "S",
+      "fuente_url": "https://pluang.com/en/news-feed/ripple-hapus-postingan-qivalis-setelah-kritikan",
+      "fecha": "2026-11-13",
+      "nota": "El post borrado era sobre el consorcio Qivalis (BBVA, DZ Bank), no sobre el BCE. Lo del BCE no se sostiene.",
+      "verificar": "Si Qivalis usa Ripple (eligió Fireblocks según prensa [S])."
+    },
+    {
+      "id": "pista-old-glory",
+      "actor": "Old Glory Bank",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v191",
+      "que_dijo": "Usará XRP ya en la primera fase.",
+      "concreta": {
+        "token": "XRP (dicho) frente a ETH, Polygon, PulseChain (fuentes)",
+        "red": "Ethereum, Polygon, PulseChain; XRP posterior sin fecha",
+        "producto": "Banco con stablecoin"
+      },
+      "estado": "desmentida",
+      "nivel": "S",
+      "fuente_url": "https://youtu.be/xw8ZpJuF3ZE",
+      "fecha": "2026-11-13",
+      "nota": "Voz contradicha en el repo: XRP y Bitcoin entrarían después. Sin URL primaria abierta.",
+      "verificar": "FAQ oficial del banco."
+    },
+    {
+      "id": "pista-usbank-stellar",
+      "actor": "U.S. Bank",
+      "red_o_ambito": "stellar",
+      "voz_id": "v030",
+      "que_dijo": "Piloto de su stablecoin USBDC sobre Stellar.",
+      "concreta": {
+        "token": "USBDC",
+        "red": "Stellar",
+        "producto": "Stablecoin interno (piloto)"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "P",
+      "fuente_url": "https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-launches-usbdc-stablecoin",
+      "fecha": "2026-09-09",
+      "nota": "Interno, sin clientes ni importe publicados.",
+      "verificar": "Importe y clientes."
+    },
+    {
+      "id": "pista-moneygram-stellar",
+      "actor": "MoneyGram",
+      "red_o_ambito": "stellar",
+      "voz_id": "v031",
+      "que_dijo": "Lanzó MGUSD en Stellar y tarjeta Visa con USDC en Colombia.",
+      "concreta": {
+        "token": "MGUSD, USDC",
+        "red": "Stellar",
+        "producto": "Stablecoin y tarjeta"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "S",
+      "fuente_url": "https://theblock.co/news/business/2026-09-10-moneygram-card-stablecoin-visa-colombia-414137",
+      "fecha": "2026-09-10",
+      "nota": "Prensa; sin primaria leída.",
+      "verificar": "Comunicado de MoneyGram."
+    },
+    {
+      "id": "pista-bis-xrpl",
+      "actor": "BIS",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v013",
+      "que_dijo": "Prueba de concepto de huellas estadísticas en el XRPL (DevNet).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "XRPL DevNet",
+        "producto": "Ancla de datos SDMX"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.bis.org/publications/working-paper-1374-verifiable-official-statistics-blockchain-based-approach",
+      "fecha": "2026-09-02",
+      "nota": "El BIS lo plantea agnóstico de cadena; red de pruebas con datos sintéticos y sin liquidez; no genera demanda de XRP. [C357b] Reclasificada por token «sin concretar».",
+      "verificar": "Piloto en red principal (no consta).",
+      "comprobado": "Documento de trabajo del BIS leído: prueba de concepto en XRPL DevNet con datos sintéticos; no concreta token (el BIS lo plantea agnóstico de cadena)."
+    },
+    {
+      "id": "pista-csdbr-btg",
+      "actor": "CSD BR, Ripple y BTG Pactual",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v028",
+      "que_dijo": "Espejo en XRPL de participaciones de fondos de BTG Pactual, con KYC.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "XRPL",
+        "producto": "Espejo de fondos con permisos"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://ripple.com/ripple-press/csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure/",
+      "fecha": "2026-09-29",
+      "nota": "Nota de Ripple (parte interesada). El registro oficial sigue siendo CSD BR. [C357b] Reclasificada por token «sin concretar».",
+      "verificar": "Nota de CSD BR.",
+      "comprobado": "Nota de Ripple leída (parte interesada): espejo en XRPL de participaciones de fondos de BTG; token «sin concretar»; nota de CSD BR no localizada."
+    },
+    {
+      "id": "pista-euroclear-canton",
+      "actor": "Euroclear (y DTCC)",
+      "red_o_ambito": "canton",
+      "voz_id": null,
+      "que_dijo": "(Sin voz concreta; sale del cruce de actores.) Euroclear copreside la Canton Foundation con DTCC.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Canton",
+        "producto": "Gobernanza (Canton Foundation); no es un producto"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities",
+      "fecha": "2025-12-17",
+      "comprobado": "Leída la nota de DTCC (17-dic-2025): DTCC toma un asiento de copresidencia en la Canton Foundation «con Euroclear». No hay nota propia de Euroclear localizada (euroclear.com dio 403 en una nota de Project Ensemble, no esencial). Que Euroclear tokeniza oro, eurobonos y gilts como colateral en Canton: solo página de Canton vista en buscador [S]; la URL dio 404 al leerla.",
+      "nota": "Copresidir una fundación es gobernanza, no producción ni token. Un perfil de baja autoridad dice que Euroclear no tenía producto en producción sobre Canton en abr-2026: [VERIFICAR].",
+      "verificar": "Nota de Euroclear en su sala de prensa (probar Chrome); producto vivo en Canton."
+    },
+    {
+      "id": "pista-dtcc-canton-treasuries",
+      "actor": "DTCC y Digital Asset (Canton)",
+      "red_o_ambito": "canton",
+      "voz_id": "v041",
+      "que_dijo": "La voz sitúa a DTCC y a bancos en Canton para colateral tokenizado.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Canton",
+        "producto": "Bonos del Tesoro de EE. UU. custodiados en DTC, tokenizados (MVP en entorno de producción controlado, 1S-2026)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.dtcc.com/press-releases/2025/dtcc-and-digital-asset-partner-to-tokenize-dtc-custodied-us-treasury-securities",
+      "fecha": "2025-12-17",
+      "comprobado": "Nota de DTCC leída: acuerdo con Digital Asset para tokenizar un subconjunto de bonos del Tesoro en la red Canton; «MVP» en 1S-2026; no nombra token. Hito de producción real (Digital Asset, >30 firmas): solo resumen de buscador [S], sin nota fechada de DTCC localizada; la página de DTCC del 15-jul no nombra Canton.",
+      "nota": "Digital Asset desarrolla Canton: parte interesada. No implica XRP ni XLM. Discrepancia de calendario entre medios (1S o 2S-2026): [VERIFICAR].",
+      "verificar": "Nota de DTCC con la fecha del paso a producción en Canton y token concreto."
+    },
+    {
+      "id": "pista-bitwise-solana-2031",
+      "actor": "Bitwise (informe sobre Solana)",
+      "red_o_ambito": "solana",
+      "voz_id": "v187",
+      "que_dijo": "Escenarios de SOL para 2031: 1.100 $ alcista, 385 $ base, 80 $ bajista.",
+      "concreta": {
+        "token": "SOL",
+        "red": "Solana",
+        "producto": "Informe de escenarios de precio (no es un producto)"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "ESP",
+      "fuente_url": "https://bitwiseinvestments.com/crypto-market-insights/tokenization-247-trading-and-the-economics-of-solana",
+      "fecha": "2026-11-16",
+      "comprobado": "Página de Bitwise leída el 21-nov: autores Kam Benbrik y Rafal Klich; caso base 385 $ en 2031 (+36 % anual compuesto). Los 1.100 $ y 80 $ y los supuestos no figuran en la página; v212 los leyó en el PDF y aquí no se releyó. Lo confirmado es que Bitwise los publica; el precio es [ESPECULACIÓN].",
+      "nota": "Bitwise emite ETF de Solana y XRP: conflicto de interés. Un escenario alcista no es previsión. Caso bajista del propio informe: 80 $.",
+      "verificar": "Releer el PDF para los escenarios extremos y supuestos."
+    },
+    {
+      "id": "pista-bitwise-cuota-solana",
+      "actor": "Bitwise (cuota de Solana en acciones tokenizadas)",
+      "red_o_ambito": "solana",
+      "voz_id": "v198",
+      "que_dijo": "13.400 M$ de 31.400 M$ negociados en acciones tokenizadas (42,7 %) fueron en Solana, ene-sep 2026.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "Solana",
+        "producto": "Acciones tokenizadas (volumen negociado)"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://www.theblock.co/news/markets/2026-11-16-bitwise-solana-price-prediction-1100-2031-441407",
+      "fecha": "2026-11-16",
+      "comprobado": "La página de Bitwise leída dice solo «más del 40 % de las acciones tokenizadas del mundo se negocian en Solana»; las cifras 13.400/31.400 M$ y 42,7 % no aparecen ahí (vienen de The Block, resumen). Cierto en orden de magnitud; la cifra exacta, sin comprobar.",
+      "nota": "Es cuota del volumen actual, no del reparto futuro. Cifra de un emisor de ETF de Solana. Token «sin concretar»: el volumen no mide demanda de SOL.",
+      "verificar": "PDF de Bitwise o RWA.xyz para el 42,7 %."
+    },
+    {
+      "id": "pista-jupiter-blsh",
+      "actor": "Jupiter (Kash Dhanda) y Bullish",
+      "red_o_ambito": "solana",
+      "voz_id": "v188",
+      "que_dijo": "La tokenización es la línea de salida; Jupiter dará préstamos contra acciones tokenizadas.",
+      "concreta": {
+        "token": "BLSH (acción de Bullish tokenizada por el emisor)",
+        "red": "Solana",
+        "producto": "Mercado de préstamos con permisos en Jupiter Lend"
+      },
+      "estado": "confirmada_concreta",
+      "nivel": "S",
+      "fuente_url": "https://decrypt.co/383333/tokenization-is-not-the-finish-line-jupiter-to-let-users-borrow-against-bullish-shares",
+      "fecha": "2026-11-16",
+      "comprobado": "Decrypt leída: anuncio en Breakpoint (Londres, 16-nov) de un mercado con permisos, liquidaciones en cadena y custodios cualificados; Global Passport con KYC ya activo; no estará en todas las jurisdicciones. Es un anuncio, sin fecha de lanzamiento. Fuente primaria de Jupiter no leída.",
+      "nota": "Jupiter vende liquidez y crédito sobre Solana y Bullish también tiene interés. Anunciar no es operar.",
+      "verificar": "Entrada del blog de Jupiter, fecha y jurisdicciones."
+    },
+    {
+      "id": "pista-jupiter-cifras-rwa",
+      "actor": "Jupiter (cifras de RWA.xyz y DefiLlama)",
+      "red_o_ambito": null,
+      "voz_id": "v197",
+      "que_dijo": "~460.000 M$ tokenizados, ~39.500 M$ visibles fuera del emisor, ~3.400 M$ en DeFi.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Cifras de mercado agregadas"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://decrypt.co/383333/tokenization-is-not-the-finish-line-jupiter-to-let-users-borrow-against-bullish-shares",
+      "fecha": "2026-11-16",
+      "comprobado": "Decrypt confirma que Dhanda dio esas cifras y las atribuye a RWA.xyz (460.000 y 39.500 M$) y DefiLlama (3.400 M$). No se contrastaron con RWA.xyz ni DefiLlama; no es una cifra propia.",
+      "nota": "La clasificación de «visible fuera del emisor» es metodología de terceros. Hecho: lo dijo; el dato, sin verificar.",
+      "verificar": "RWA.xyz y DefiLlama en esa fecha."
+    },
+    {
+      "id": "pista-bullish-equiniti",
+      "actor": "Bullish (Goldman Sachs asesor)",
+      "red_o_ambito": null,
+      "voz_id": "v221",
+      "que_dijo": "Vigilar si la compra de Equiniti cierra en enero de 2027.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Agente de transferencia para valores tokenizados (compra de Equiniti)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.bullish.com/news-insights/bullish-to-acquire-equiniti-from-siris-in-4-2-billion-transaction-creating-the-global-transfer-agent-for-tokenized-securities",
+      "fecha": "2026-05-05",
+      "comprobado": "Nota de Bullish leída: 4.200 M$, acciones a 38,48 $, cierre previsto en enero de 2027 con aprobaciones; Goldman Sachs, asesor financiero exclusivo de Bullish. No nombra cadena concreta.",
+      "nota": "Parte interesada (la nota es de Bullish). Pendiente de cierre y aprobaciones.",
+      "verificar": "Cierre y aprobaciones regulatorias."
+    },
+    {
+      "id": "pista-jpm-colateral-btc-eth",
+      "actor": "JPMorgan",
+      "red_o_ambito": null,
+      "voz_id": "v064",
+      "que_dijo": "«JPMorgan ya está adoptando Bitcoin.»",
+      "concreta": {
+        "token": "BTC, ETH",
+        "red": "sin concretar",
+        "producto": "Préstamos con BTC y ETH como colateral (institucionales)"
+      },
+      "estado": "matizada",
+      "nivel": "S",
+      "fuente_url": "https://www.theblock.co/post/376038/jpmorgan-to-let-institutional-clients-pledge-btc-eth-loan-collateral",
+      "fecha": "2025-10-24",
+      "comprobado": "The Block leída: informa de un plan que cita a Bloomberg y fuentes anónimas (24-oct-2025), lanzamiento «a finales de año», custodio externo sin nombrar. The Block no lo confirmó. Es un plan reportado, no un hecho; no hay primaria de JPMorgan.",
+      "nota": "La voz dice «adoptando»; lo comprobado es intención reportada con fuentes anónimas y de hace un año.",
+      "verificar": "Comunicado de JPMorgan o confirmación posterior del lanzamiento."
+    },
+    {
+      "id": "pista-13f-jpm-ms-xrp-etf",
+      "actor": "JPMorgan, Morgan Stanley, Rakuten, Rothschild Investment LLC",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v196",
+      "que_dijo": "Tienen posiciones en ETF de XRP (13F 3T-2026).",
+      "concreta": {
+        "token": "XRP (vía ETF)",
+        "red": "sin concretar",
+        "producto": "ETF spot de XRP (tenencia en acciones)"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "S",
+      "fuente_url": "https://news.bitcoin.com/7-major-banks-reveal-xrp-etf-holdings-latest-sec-filings/",
+      "fecha": "2026-09-30",
+      "comprobado": "Solo prensa (bitcoin.com); no se abrieron los XML 13F de esas firmas. En el repo sí consta la lectura propia del 13F de Goldman (pista aparte).",
+      "nota": "Tener ETF no es adopción de la red XRPL. Importes pequeños en algunos casos (JPMorgan 539 acciones según la prensa). Medio cripto como fuente.",
+      "verificar": "13F-HR de cada firma en EDGAR."
+    },
+    {
+      "id": "pista-dm-goldman-historial-13f",
+      "actor": "Goldman Sachs (Despeja La X, David Martínez)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v195",
+      "que_dijo": "«Goldman tenía más de 80 M$ en XRP en dic-2025, en marzo declaró cero y en junio otra vez más de 80 M$.»",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar (exposición por ETF)",
+        "producto": "ETF spot de XRP"
+      },
+      "estado": "matizada",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000519/",
+      "fecha": "2026-11-17",
+      "nota": "Voz: David Martínez, vídeo del 17-nov. Dic-2025 y 2T cuadran con «más de 80», pero la cifra real de dic fue casi el doble; marzo NO fue cero. Declara Goldman Sachs Group (CIK 886982); Goldman Sachs & Co. (CIK 769993) solo presenta 13F-NT. El 13F no da causa ni precio de entrada: la inferencia del canal («sabía que no habría ley») es [ESPECULACIÓN].",
+      "verificar": "13F-HR del 4T-2026 (≈15-feb-2027).",
+      "comprobado": "Leído hoy en EDGAR (Chrome, XML de cada 13F-HR): 31-dic-2025 153,8 M$ (7,06 M acc.); 31-mar-2026 1,21 M$ (110.000 acc. de REX-Osprey XRPR, no cero); 30-jun-2026 87,4 M$; 30-sep-2026 145,3 M$ (8,68 M acc., 6 ETF)."
+    },
+    {
+      "id": "pista-dm-goldman-3t-144m-xrpr",
+      "actor": "Goldman Sachs (Despeja La X, David Martínez)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v195",
+      "que_dijo": "«Goldman sube y ya tiene más de 144 M$ en ETF de XRP.»",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar (exposición por ETF)",
+        "producto": "ETF spot de XRP (6 fondos)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698226000647/",
+      "fecha": "2026-09-30",
+      "nota": "Relectura primaria hoy, independiente de la lectura del repo (C280). Incluye 110.000 acciones de XRPR (1,34 M$), que Goldman nunca soltó. Tener ETF no es adopción de la red XRPL. Goldman es también asesor de Bullish y miembro de DTCC (incentivos cruzados, ver v220).",
+      "verificar": "Si se mantiene en el 13F del 4T-2026.",
+      "comprobado": "Leído hoy el XML del 13F-HR 0000886982-26-000647: Bitwise 38,38; Franklin 47,78; Canary 33,26; Grayscale 14,50; 21Shares 10,08; XRPR 1,34 = 145,34 M$. Coincide con «más de 144 M$»."
+    },
+    {
+      "id": "pista-dm-jane-street-20m",
+      "actor": "Jane Street (Despeja La X, David Martínez)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v219",
+      "que_dijo": "«Jane Street (ligada a BlackRock) tiene más de 20 M$ en ETF de XRP.»",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar (exposición por ETF)",
+        "producto": "ETF spot de XRP (tenencia de creador de mercado)"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/Archives/edgar/data/1595888/000159588826000162/",
+      "fecha": "2026-09-30",
+      "nota": "La cifra es cierta, pero Jane Street es creador de mercado/participante autorizado: sostiene acciones de ETF por su función, no necesariamente por tesis. «Ligada a BlackRock» no se pudo contrastar y es vaga. Solo acciones (sin opciones).",
+      "verificar": "Si «ligada a BlackRock» tiene base documental; 13F del 4T-2026.",
+      "comprobado": "Leído hoy el XML del 13F-HR 0001595888-26-000162 (presentado 12-nov-2026): Bitwise 12,20 + Franklin 5,00 + Canary 3,13 + XRPR 0,53 = 20,86 M$ a 30-sep-2026."
+    },
+    {
+      "id": "pista-dm-jpm-abre-posicion",
+      "actor": "JPMorgan (Despeja La X, David Martínez)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v196",
+      "que_dijo": "«JP Morgan abre posición» en ETF de XRP.",
+      "concreta": {
+        "token": "XRP (vía ETF)",
+        "red": "sin concretar",
+        "producto": "ETF spot de XRP (Bitwise)"
+      },
+      "estado": "matizada",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000404/",
+      "fecha": "2026-09-30",
+      "nota": "Existe, pero es insignificante: 539 acciones del Bitwise XRP ETF. Sobre si es «nueva» (la prensa dice que ya había posición en el 2T): no leído el 13F del 2T. Complementa pista-13f-jpm-ms-xrp-etf (sin_confirmar, solo prensa); aquí ya hay primaria del 3T.",
+      "verificar": "13F-HR de JPMorgan del 2T-2026 (0000019617-26-000325) para saber si era nueva.",
+      "comprobado": "Leído hoy el XML del 13F-HR 0000019617-26-000404 (12-nov-2026): Bitwise XRP ETF 8.996 $ y 539 acciones."
+    },
+    {
+      "id": "pista-dm-morgan-stanley-xrp-etf",
+      "actor": "Morgan Stanley (Despeja La X, David Martínez)",
+      "red_o_ambito": "xrpl",
+      "voz_id": "v196",
+      "que_dijo": "«Han entrado … Morgan Stanley» en los ETF de XRP.",
+      "concreta": {
+        "token": "XRP (vía ETF)",
+        "red": "sin concretar",
+        "producto": "ETF spot de XRP (Franklin, REX-Osprey, Bitwise)"
+      },
+      "estado": "matizada",
+      "nivel": "P",
+      "fuente_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542126000309/",
+      "fecha": "2026-09-30",
+      "nota": "Existe, pero ≈116 mil $ entre tres ETF: tenencia mínima para un banco de ese tamaño. «Entrar» es lectura del canal; no se leyó el 2T. Un 13F no distingue cartera propia de clientes ni cobertura.",
+      "verificar": "13F-HR del 2T-2026 para saber si es nueva; 4T-2026.",
+      "comprobado": "Leído hoy el XML del 13F-HR 0000895421-26-000309 (13-nov-2026): Franklin 111.885 $ (6.915 acc.), XRPR 3.098 $ (255), Bitwise 1.114 $ (67) = 116.097 $."
+    },
+    {
+      "id": "pista-dm-fed-ultimo-apreton",
+      "actor": "Reserva Federal (Despeja La X, David Martínez)",
+      "red_o_ambito": "usa",
+      "voz_id": "v211",
+      "que_dijo": "Avisa de un posible «último apretón» de la Fed (vídeo del 13-nov).",
+      "concreta": {
+        "token": "no aplica",
+        "red": "no aplica",
+        "producto": "Tipos de interés oficiales"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "ESP",
+      "fuente_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "fecha": "2026-11-13",
+      "nota": "Predicción del canal (el presentador declara haber recomprado su cartera). Lo comprobable: la Fed mantuvo los tipos el 28-oct tras subir en septiembre (v147). No hay hecho que confirme otro movimiento. Sesgo: tenedor de XRP, relato que absorbe datos contrarios (v211).",
+      "verificar": "Comunicado y proyecciones del FOMC de diciembre-2026 (federalreserve.gov).",
+      "comprobado": "Leída hoy la nota oficial del FOMC del 28-oct-2026: «maintain the target range for the federal funds rate at 3-3/4 to 4 percent». Contrasta solo el contexto, no la predicción."
+    },
+    {
+      "id": "pista-dm-clarity-vuelve-a-la-mesa",
+      "actor": "Congreso de EE. UU. / demócratas (Despeja La X, David Martínez)",
+      "red_o_ambito": "usa",
+      "voz_id": "v083",
+      "que_dijo": "La «ley propia» de los demócratas no entierra la Clarity: es postura negociadora y ambos bandos volverán a la mesa en el periodo de transición (conversaciones con colegas sin nombre).",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "Ley de estructura de mercado cripto (CLARITY, H.R. 3633)"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "ESP",
+      "fuente_url": "https://www.congress.gov/bill/119th-congress/house-bill/3633",
+      "fecha": "2026-11-05",
+      "nota": "Predicción con fuente anónima. Contrapuntos documentados: Gallego (4-nov) dice que tras ganar las elecciones buscarán cambios mayores; McHenry y Witt ven posible una votación tras las midterms. Sin texto ni calendario demócrata.",
+      "verificar": "Votación en el Senado antes del 3-ene-2027 (fin del 119.º Congreso) en congress.gov.",
+      "comprobado": "No contrastable hoy: no hay acto legislativo que lo confirme ni lo desmienta; sigue abierta hasta el fin del Congreso."
+    },
+    {
+      "id": "pista-dm-china-no-compra-deuda",
+      "actor": "China (Despeja La X, David Martínez)",
+      "red_o_ambito": "china",
+      "voz_id": null,
+      "que_dijo": "China «ya no acude» a comprar deuda de EE. UU. (vídeo del 28-oct).",
+      "concreta": {
+        "token": "no aplica",
+        "red": "no aplica",
+        "producto": "Bonos del Tesoro de EE. UU."
+      },
+      "estado": "sin_confirmar",
+      "nivel": "V",
+      "fuente_url": "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/mfh.txt",
+      "fecha": "2026-10-28",
+      "nota": "Contraste pendiente: el archivo de tenencias del Tesoro (TIC) abierto hoy en Chrome mostraba columnas de 2022-2023 (copia vieja o en caché), así que no sirve para 2026. «Dejar de comprar» (flujo) no es lo mismo que tenencia (stock): puede vender o dejar vencer.",
+      "verificar": "Serie mensual actual de tenencias de China, TIC (home.treasury.gov), y flujos netos.",
+      "comprobado": "No verificable hoy: la fuente primaria abierta estaba desactualizada. No se concluye nada."
+    },
+    {
+      "id": "pista-dm-brics-sistema-propio-mbridge",
+      "actor": "BRICS / China (Despeja La X, David Martínez)",
+      "red_o_ambito": "china",
+      "voz_id": null,
+      "que_dijo": "Los BRICS crearon «su propio sistema» de cambio de divisas (vídeo del 28-oct).",
+      "concreta": {
+        "token": "sin concretar (e-CNY, ~95 % del volumen según prensa)",
+        "red": "mBridge (cadena permisionada del consorcio)",
+        "producto": "Pagos mayoristas transfronterizos entre bancos centrales"
+      },
+      "estado": "matizada",
+      "nivel": "P",
+      "fuente_url": "https://www.bis.org/about/bisih/topics/cbdc/mcbdc_bridge.htm",
+      "fecha": "2026-10-28",
+      "nota": "mBridge existe y opera, pero no es un sistema «de los BRICS»: lo forman China, Hong Kong, Tailandia y Emiratos (Arabia Saudí dijo en sept-2026 que ya no participa) y el BIS lo traspasó a los socios en oct-2024. Las cifras de volumen (~55,5 mil M$) son de prensa [S], sin primaria.",
+      "verificar": "Informe del consorcio o del PBoC sobre volumen; ver informes/research/2026-10-15-R01P-brics-pagos-profundo.md.",
+      "comprobado": "Leída hoy la página del BIS: «handing the project over to the partners» (oct-2024). Lo de «BRICS» no se confirma."
+    },
+    {
+      "id": "pista-dlx-xrpl-lending-vault",
+      "actor": "Despeja La X (vídeo 27-nov)",
+      "red_o_ambito": "xrpl",
+      "voz_id": null,
+      "que_dijo": "Las enmiendas de préstamos y bóvedas de XRPL están a punto de activarse.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "XRPL",
+        "producto": "LendingProtocol, SingleAssetVault y V1_1"
+      },
+      "estado": "confirmada_sin_concretar",
+      "nivel": "P",
+      "fuente_url": "https://data.xrpl.org/v1/network/amendments/vote/main",
+      "fecha": "2026-11-29",
+      "nota": "Los votos son reales: 30/35 validadores (85,71 %, umbral 28/35); SingleAssetVault ETA 9-dic y LendingProtocol y V1_1 ETA 11-dic [P]. La ETA no es activación: si cae un validador, el reloj se reinicia. No dice qué tokens ni volúmenes usarán estas funciones.",
+      "verificar": "Resultado de la activación el 9 y 11-dic.",
+      "comprobado": "Cotejado en origen el 29-nov-2026 (ver informe 2026-11-29-voz-dlx-a/b/c)."
+    },
+    {
+      "id": "pista-dlx-cftc-colateral",
+      "actor": "Despeja La X (vídeo 27-nov)",
+      "red_o_ambito": "eeuu",
+      "voz_id": null,
+      "que_dijo": "La CFTC abre la puerta a usar cripto como garantía.",
+      "concreta": {
+        "token": "sin concretar (bitcoin, ether y stablecoins de pago)",
+        "red": "EE. UU. (SEF, DCM, DCO)",
+        "producto": "Aviso del personal CFTC 9331-26 / Letter 26-31 (23-nov)"
+      },
+      "estado": "matizada",
+      "nivel": "P",
+      "fuente_url": "https://www.cftc.gov/PressRoom/PressReleases/9331-26",
+      "fecha": "2026-11-29",
+      "nota": "Es un aviso del personal, no una norma: permite contar esos activos, con recortes, para los recursos financieros propios de las plataformas; no es margen de clientes ni nombra XRP, XLM o Solana [P].",
+      "verificar": "Si habrá norma posterior; no hay texto sobre XRP/XLM.",
+      "comprobado": "Cotejado en origen el 29-nov-2026 (ver informe 2026-11-29-voz-dlx-a/b/c)."
+    },
+    {
+      "id": "pista-dlx-bis-xrpl",
+      "actor": "Despeja La X (vídeo 27-nov)",
+      "red_o_ambito": "global",
+      "voz_id": null,
+      "que_dijo": "El BIS y XRPL estarían conectados en un proyecto.",
+      "concreta": {
+        "token": "sin concretar",
+        "red": "sin concretar",
+        "producto": "sin concretar"
+      },
+      "estado": "sin_confirmar",
+      "nivel": "V",
+      "fuente_url": "https://www.bis.org/",
+      "fecha": "2026-11-29",
+      "nota": "No se halló fuente primaria que enlace al BIS con XRPL en ese sentido; queda como afirmación del vídeo [S].",
+      "verificar": "Nota o proyecto del BIS que lo nombre.",
+      "comprobado": "Cotejado en origen el 29-nov-2026 (ver informe 2026-11-29-voz-dlx-a/b/c)."
+    }
+  ]
 }

@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-11-29 18:28 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-11-29 19:25 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -156,7 +156,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (64) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · KR/politica
 - 🔴 Predicciones: Vencidas sin resultado (2) → W06 · #80, #76
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (49) → rutina de cada tema (ver explorador/frescura.json) · verdes 38, amarillos 36, rojos 13, grises 0. Rojos: bancos-eba, bonos-manual, cb
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (48) → rutina de cada tema (ver explorador/frescura.json) · verdes 39, amarillos 35, rojos 13, grises 0. Rojos: bancos-eba, bonos-manual, cb
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 - 🟡 Voces: No se pudo leer (ValueError) (0) → W06
 
