@@ -2190,6 +2190,7 @@ function pVoces0(){
         t.push(v.comprobado_el?'comprobado el '+v.comprobado_el:'sin fecha de comprobación');
         if(v.proxima_cita)t.push('próxima cita: '+v.proxima_cita);else if(v.revisar_en)t.push('revisar: '+v.revisar_en);else if(ap&&ap!=='cumplido')t.push('sin próxima cita fijada');
         z.append(document.createTextNode(' '+t.join(' · ')));it.append(z)}}
+    if(v.nota_verificacion)it.append(el('div','plazo-v','Comprobación del 29-nov: '+v.nota_verificacion));
     {const en=el('div');for(const cid of (v.capas||[]).slice(0,3))if(D.capas.some(c=>c.id===cid))en.append(enlace('Capa '+capaNom(cid)+' en la línea de tiempo',()=>irTiempoCapa(cid)));if(en.children.length)it.append(en)}
     if(v.fuente&&v.fuente.url){const a=el('a',null,' · '+(v.fuente.n||'fuente'));a.href=v.fuente.url;a.target='_blank';it.append(a)}
     ls.append(it)}
