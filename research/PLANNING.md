@@ -1,17 +1,17 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-11-28 17:20 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-11-29 07:09 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Evento: España: elecciones generales anticipadas
-**Periódicas (próxima):** W10 11-28 · W01 11-30 · W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W04 12-10 · W08 12-23
+**Periódicas (próxima):** W01 11-30 · W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W04 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (62):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (11-26) · C340 (11-26) · C341 (11-26) · C342 (11-26) · C68B (11-26) · C230 (12-25) · C245 (12-25) · C267 (12-25)
-**Hechas en 7 días (2):** C355, C360
+**Hechas en 7 días (0):** ninguna
 
-## Hoy (sáb 2026-11-28): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 21 días
+## Hoy (dom 2026-11-29): solo lo casi obligatorio
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 22 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -136,21 +136,21 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-11-26 (2 d) · EE. UU. propone nuevos aranceles contra 15 socios, incluidos China y la UE.
-- [alta] 2026-11-26 (2 d) · España aprueba una norma que permitiría congelar cuentas cripto sin orden judicial.
-- [alta] 2026-11-27 (1 d) · Incidente de buque tanque en el Estrecho de Ormuz.
-- [media] 2025-06-17 (529 d) · 130 compromisos
-- [media] 2025-06-22 (524 d) · 2,1 %
-- [media] 2025-08-15 (470 d) · La cumbre de Alaska duró cerca de tres horas
-- [media] 2025-08-22 (463 d) · Reacción de mercado el 22-ago-2025
-- [media] 2025-10-30 (394 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
-- … y 211 más en el Seguimiento
+- [alta] 2026-11-26 (3 d) · EE. UU. propone nuevos aranceles contra 15 socios, incluidos China y la UE.
+- [alta] 2026-11-26 (3 d) · España aprueba una norma que permitiría congelar cuentas cripto sin orden judicial.
+- [alta] 2026-11-27 (2 d) · Incidente de buque tanque en el Estrecho de Ormuz.
+- [media] 2025-06-17 (530 d) · 130 compromisos
+- [media] 2025-06-22 (525 d) · 2,1 %
+- [media] 2025-08-15 (471 d) · La cumbre de Alaska duró cerca de tres horas
+- [media] 2025-08-22 (464 d) · Reacción de mercado el 22-ago-2025
+- [media] 2025-10-30 (395 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
+- … y 209 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (53) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (64) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · KR/politica
 - 🔴 Predicciones: Vencidas sin resultado (2) → W06 · #80, #76
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (48) → rutina de cada tema (ver explorador/frescura.json) · verdes 39, amarillos 36, rojos 12, grises 0. Rojos: bancos-eba, bonos-manual, em
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (50) → rutina de cada tema (ver explorador/frescura.json) · verdes 37, amarillos 37, rojos 13, grises 0. Rojos: bancos-eba, bonos-manual, cb
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 - 🟡 Voces: No se pudo leer (ValueError) (0) → W06
 
@@ -159,8 +159,6 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-18 · APEC en Shenzhen: cumbre de líderes (medio) → ✓ revisado (hecho)
-- 2026-11-18 · Reino Unido: IPC de octubre (ONS) (medio) → ✓ revisado (hecho)
-- 2026-11-18 · Zona euro: IPCA definitivo de octubre (Eurostat) (medio) → ✓ revisado (hecho)
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
 - 2026-11-24 · EE. UU.: subasta de notas del Tesoro a 5 años ($70 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
 - 2026-11-25 · PCE de octubre y PIB de EE. UU. (2.ª estimación) (medio) → ◐ rutina ejecutada (W01 del 2026-11-25); dato sin marcar como leído
