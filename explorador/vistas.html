@@ -1501,7 +1501,7 @@ const fichaDePais=n=>{const q=String(n||'').toLowerCase(),F=(D.paises_fichas||{}
 function irPais(n){const f=fichaDePais(n);if(!f)return false;const g=Object.keys(GRUPOS_ENL).find(k=>GRUPOS_ENL[k](f));if(g)grupoPa=g;paisSel=f.id;saltar('paises');return true}
 function irTiempoCapa(capa){capasOff=new Set(D.capas.filter(c=>c.id!==capa).map(c=>c.id));rango='todo';buscaTL='';selMov=null;saltar('tiempo')}
 function irTiempoPais(n){const q=String(n||'').toLowerCase(),j=R.jurisdicciones.find(x=>{const a=x.nombre.toLowerCase();return a===q||a.includes(q)||q.includes(a)});if(!j)return false;$('fpais').value=j.id;capasOff=new Set();rango='todo';selMov=null;saltar('tiempo');pintarTodo();return true}
-function irVoces(q){vBusca=q||'';vNivel='';vTipo='';vConf='';vCapa='';vHilo='';saltar('voces')}
+function irVoces(q){vApl='';vBusca=q||'';vNivel='';vTipo='';vConf='';vCapa='';vHilo='';saltar('voces')}
 const enlace=(txt,f,tit)=>{const b=el('button','chip',txt);b.style.cssText='cursor:pointer;padding:2px 10px;margin:2px 4px 2px 0;font:inherit;font-size:.85em';if(tit)b.title=tit;b.onclick=f;return b};
 function ficha(lado,mv){
   lado.append(el('b',null,mv.fecha+' · '+mv.actor),el('p',null,mv.texto));
@@ -1912,7 +1912,16 @@ function pNoticias(){
 }
 
 /* ---------- 7 · Voces ---------- */
-let vNivel='',vConf='',vBusca='',vCapa='',vHilo='',vTipo='';
+let vNivel='',vConf='',vBusca='',vCapa='',vHilo='',vTipo='',vApl='';
+/* 29-nov · «Dicho frente a hecho»: una voz puede estar confirmada como DICHA (consta en la fuente) y a la vez sin aplicar. Estado de aplicación derivado de plazo/revisar_en/vigilar; autoridad por cargo (razonado, no dato) */
+const APL={cumplido:['Aplicado / cumplido','#3fb68b'],en_plazo:['Anunciado, aún sin aplicar (en plazo)','#d4a84b'],vencido:['Plazo vencido sin aplicar','#e06c6c'],distinto:['Aplicado distinto de lo dicho','#e0954b'],sin_plazo:['Dicho, sin plazo ni comprobación de aplicación','#8b95a5']};
+function aplicacion(v){const t=v.tipo||'declaracion';if(t==='dato'||t==='tesis'||t==='evolucion')return null;
+  const pz=v.plazo;if(pz&&pz.estado){const e=pz.estado;return e==='cumplido'?'cumplido':e==='distinto'?'distinto':(e==='incumplido'||e==='retrasado')?'vencido':'en_plazo'}
+  if(v.aplicacion&&APL[v.aplicacion])return v.aplicacion;
+  const r=v.revisar_en;if(r&&/^\d{4}-\d{2}-\d{2}/.test(r))return r.slice(0,10)<HOYS?'vencido':'en_plazo';
+  return 'sin_plazo'}
+const diasDesde=f=>f&&/^\d{4}-\d{2}-\d{2}/.test(f)?Math.round((new Date(HOYS+'T00:00:00')-new Date(f.slice(0,10)+'T00:00:00'))/864e5):null;
+const autoridadVoz=q=>/presidente|president|primer ministro|ministr|putin|xi jinping|trump|biden|lagarde|powell|selig|atkins|secretari|canciller|CEO|consejero delegado|gobernador|banco central|BCE|Fed|BIS|FMI|IMF|SEC|CFTC|FSB|OTAN|NATO|ONU|G20|BRICS/i.test(q||'')?'cargo o institución oficial':null;
 /* ---------- Países: política (C58) + indicadores (C59) + estabilidad (C61), todo por país, solo cifras publicadas ---------- */
 let grupoPa='UE',subEs='eco',paisSel='';
 const NOMI={ipc:'IPC',paro:'Paro',paro_juvenil:'Paro juvenil',pib:'PIB',deuda:'Deuda pública',deficit:'Déficit',pobreza:'Pobreza',gini:'Gini',salario_minimo:'Salario mínimo',balanza_corriente:'Balanza por cuenta corriente',poblacion:'Población',electricidad_pc:'Electricidad por habitante',gasto_defensa:'Gasto en defensa'};
@@ -2151,8 +2160,10 @@ function pVoces0(){
   const sh=el('select');sh.append(Object.assign(el('option',null,'Todos los hilos'),{value:''}));for(const h of HI){const o=el('option',null,'Relacionado: '+h.tema);o.value=h.id;sh.append(o)}sh.value=vHilo;sh.onchange=()=>{vHilo=sh.value;pVoces()};
   const hiloVoz=id=>HI.filter(h=>(h.voz||[]).includes(id));
   const enHilo=vHilo?new Set((HI.find(h=>h.id===vHilo)||{}).voz||[]):null;
-  f.append(st,sn,sc,sk);if(HI.length)f.append(sh);f.append(q);c.append(f);
-  const l=V.voces.filter(v=>(!enHilo||enHilo.has(v.id))&&(!vTipo||tipoDe(v)===vTipo)&&(!vNivel||v.nivel===vNivel)&&(!vConf||v.conf===vConf)&&(!vCapa||(v.capas||[]).includes(vCapa))&&(!vBusca||(v.quien+' '+v.texto).toLowerCase().includes(vBusca.toLowerCase())));
+  const sa=el('select');sa.append(Object.assign(el('option',null,'Toda aplicación (dicho frente a hecho)'),{value:''}));for(const k in APL){const o=el('option',null,APL[k][0]);o.value=k;sa.append(o)}sa.value=vApl;sa.onchange=()=>{vApl=sa.value;pVoces()};
+  f.append(st,sn,sc,sa,sk);if(HI.length)f.append(sh);f.append(q);c.append(f);
+  c.append(el('div','nota-v','Dos preguntas distintas: (1) ¿consta que lo dijo? («Confirmada» = lo dicho está en la fuente) y (2) ¿se ha aplicado lo anunciado? (insignia «Aplicación»). Una declaración puede estar confirmada como dicha y seguir sin aplicar: hasta que se cumpla no es un hecho. Un cargo oficial (jefe de Estado, banco central, regulador) da más peso a que lo dijo, no a que se cumpla.'));
+  const l=V.voces.filter(v=>(!enHilo||enHilo.has(v.id))&&(!vTipo||tipoDe(v)===vTipo)&&(!vNivel||v.nivel===vNivel)&&(!vConf||v.conf===vConf)&&(!vCapa||(v.capas||[]).includes(vCapa))&&(!vApl||aplicacion(v)===vApl)&&(!vBusca||(v.quien+' '+v.texto).toLowerCase().includes(vBusca.toLowerCase())));
   const cnt={};for(const v of l)cnt[v.conf]=(cnt[v.conf]||0)+1;
   c.append(el('div','nota-v',l.length+' voces · '+Object.keys(cnt).map(k=>V.confirmaciones[k][0]+' '+cnt[k]).join(' · ')));
   if(!l.length){const a=el('div','alt');a.append(el('h4',null,'Ninguna voz con estos filtros. Las más recientes de las '+V.voces.length+':'));
@@ -2171,6 +2182,14 @@ function pVoces0(){
     if(v.vigilar){const vg=el('div','plazo-v');vg.append(el('span','badge V','VIGILAR'),document.createTextNode('Lo confirmaría: '+(v.vigilar.confirma||'—')+' · Lo refutaría: '+(v.vigilar.refuta||'—')+(v.revisar_en?' · Revisar: '+v.revisar_en:'')));it.append(vg)}
     else if(v.revisar_en){it.append(el('div','plazo-v','Revisar: '+v.revisar_en))}
     it.append(m);
+    {const ap=aplicacion(v),au=autoridadVoz(v.quien),dd=diasDesde(v.cuando);
+      if(ap||au){const z=el('div','plazo-v');
+        if(ap){const b=el('span','badge','Aplicación: '+APL[ap][0]);b.style.color=APL[ap][1];b.style.borderColor=APL[ap][1];b.style.background=APL[ap][1]+'24';z.append(b)}
+        if(au){const b=el('span','badge','Autoridad: '+au+' [RAZONADO]');z.append(b)}
+        const t=[];if(dd!=null&&dd>=0)t.push('dicho hace '+dd+' d');
+        t.push(v.comprobado_el?'comprobado el '+v.comprobado_el:'sin fecha de comprobación');
+        if(v.proxima_cita)t.push('próxima cita: '+v.proxima_cita);else if(v.revisar_en)t.push('revisar: '+v.revisar_en);else if(ap&&ap!=='cumplido')t.push('sin próxima cita fijada');
+        z.append(document.createTextNode(' '+t.join(' · ')));it.append(z)}}
     {const en=el('div');for(const cid of (v.capas||[]).slice(0,3))if(D.capas.some(c=>c.id===cid))en.append(enlace('Capa '+capaNom(cid)+' en la línea de tiempo',()=>irTiempoCapa(cid)));if(en.children.length)it.append(en)}
     if(v.fuente&&v.fuente.url){const a=el('a',null,' · '+(v.fuente.n||'fuente'));a.href=v.fuente.url;a.target='_blank';it.append(a)}
     ls.append(it)}
