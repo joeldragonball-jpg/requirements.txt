@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-11-29 19:48 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-11-29 20:02 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Evento: España: elecciones generales anticipadas
 **Periódicas (próxima):** W01 11-30 · W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W04 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
-**Parciales (69):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
+**Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (11-26) · C341 (11-26) · C342 (11-26) · C68B (11-26) · C340 (12-11) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -100,7 +100,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
 - C407 ◐ en parte · W03b Etiopía y Egipto con Chrome: 11 celdas de regulacion.json; evidencia negati · Sonnet S · ~~3 % · `Cumbres y OSINT`
 - C408 ◐ en parte · Cumbres histórica: visita de Trump a Pekín (14-15 may 2026); hoja de la Casa Bla · Sonnet S · ~~3 % · `Cumbres y OSINT`
 - C42 ◐ en parte · Centro · Rendimientos y colateral: staking, lending CeFi/DeFi, AMM XRPL/Stellar, · Sonnet M · ~3 % · `research/prompts/C42-rendimientos-colateral.md`
-- C431 · Al empezar cada sesión autónoma: mirar «proximas» de cumbres.json con fecha ya p · Sonnet M · ~~3 % · `Cumbres y OSINT`
+- C431 ◐ en parte · Al empezar cada sesión autónoma: mirar «proximas» de cumbres.json con fecha ya p · Sonnet M · ~~3 % · `Cumbres y OSINT`
 - C437 ◐ en parte · Al empezar sesión autónoma: resultados del Consejo Europeo 26-27 nov (presupuest · Sonnet M · ~~4 % · `Cumbres y OSINT`
 - C439 ◐ en parte · OTAN y ONU: seguir lo que dicen sus informes y comunicados (OTAN: Rutte, gasto d · Sonnet L · ~~6 % · `Sigue CLAUDE.md (español, sin recomendaciones, fuente y fecha en cada dato, niveles P/D/S/RAZONADO/ESPECULACIÓN/VERIFICAR, sin API de Anthropic, sin commit sin «sube»). Coteja en origen lo sensible (no te fíes del resumen de un agente); 403/CAPTCHA se anota, no se evade; descarta cifras de 2025 etiquetadas como 2026. Lee los textos oficiales (nato.int, un.org, press.un.org, iaea.org) y resume lo que cambia para mercados y geopolítica. Devuelve informe en informes/research/ y una propuesta de estructura de las pestañas (qué datos, qué fuentes, qué calendario) antes de tocar la Órbita.`
 - C441 ◐ en parte · Vídeos de voces que pasará Joel: transcribir, extraer afirmaciones contrastables · Sonnet M · ~~4 % · `Sigue CLAUDE.md (español, sin recomendaciones, fuente y fecha en cada dato, niveles P/D/S/RAZONADO/ESPECULACIÓN/VERIFICAR, sin API de Anthropic, sin commit sin «sube»). Coteja en origen lo sensible (no te fíes del resumen de un agente); 403/CAPTCHA se anota, no se evade; descarta cifras de 2025 etiquetadas como 2026. Espera a que Joel pase los enlaces. Para cada vídeo: afirmaciones con minuto, qué se puede verificar en origen, caso alcista y bajista, y conflicto de interés. No copies la tesis privada.`
@@ -162,7 +162,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W08, W09, W10
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Votos de noticias
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-18 · APEC en Shenzhen: cumbre de líderes (medio) → ✓ revisado (hecho)
