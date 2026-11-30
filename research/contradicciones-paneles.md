@@ -1,4 +1,4 @@
-# Contradicciones entre paneles (autogenerado 2026-11-23, no editar a mano)
+# Contradicciones entre paneles (autogenerado 2026-11-30, no editar a mano)
 
 Lo regenera `python scripts/contradicciones_paneles.py`. Compara la terminal (`explorador/paneles.json`) con el móvil (`docs/movil/data.json`). Una diferencia = el móvil está desfasado: `python scripts/construir_movil.py`.
 
@@ -7,5 +7,5 @@ Lo regenera `python scripts/contradicciones_paneles.py`. Compara la terminal (`e
 ## Avisos (no son errores)
 
 - Bonos 10 a. (valor): sin pareja en el otro lado → CHN, DEU, ITA
-- Brent: terminal 89.87 (2026-11-20) y móvil 89.53 (2026-11-23) son de días distintos: no comparables
-- Brent spot EIA 92.94 (2026-11-17) frente al futuro 89.87 (2026-11-20): son medidas distintas (spot fechado vs futuro), con fechas lejanas
+- Brent: terminal 90.84 (2026-11-27) y móvil 91.87 (2026-11-30) son de días distintos: no comparables
+- Brent spot EIA 91.8 (2026-11-24) frente al futuro 90.84 (2026-11-27): son medidas distintas (spot fechado vs futuro), con fechas lejanas

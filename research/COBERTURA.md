@@ -1,4 +1,4 @@
-# Cobertura, huecos y repeticiones (2026-11-23)
+# Cobertura, huecos y repeticiones (2026-11-30)
 
 Generado por `scripts/auditar_cobertura.py` (local, sin IA). Los hallazgos son datos objetivos; interpretarlos es aparte.
 
@@ -8,32 +8,32 @@ Ojo: solo cuenta la Línea de tiempo; la Matriz de regulación es otro almacén 
 
 | Capa | Hechos | Último | Días | Niveles |
 |---|---|---|---|---|
-| Depósitos tokenizados | 7 | 2026-10-19 | 35 | {'S': 2, 'P': 5} |
-| Bancos centrales y CBDC | 18 | 2026-11-10 | 13 | {'S': 4, 'P': 14} |
-| Liquidación y custodia | 16 | 2026-11-11 | 12 | {'P': 10, 'sin nivel': 3, 'S': 3} |
-| Stablecoins | 36 | 2026-11-13 | 10 | {'P': 26, 'S': 7, 'sin nivel': 3} |
-| Deuda soberana y bonos | 30 | 2026-11-16 | 7 | {'P': 25, 'S': 5} |
-| Redes y activo puente | 30 | 2026-11-17 | 6 | {'sin nivel': 6, 'P': 19, 'S': 5} |
-| Tokenización (RWA) | 32 | 2026-11-20 | 3 | {'P': 23, 'S': 9} |
-| Política y elecciones | 63 | 2026-11-20 | 3 | {'S': 16, 'P': 46, 'V': 1} |
-| Matriz de riesgos | 26 | 2026-11-20 | 3 | {'sin nivel': 7, 'P': 16, 'S': 3} |
-| Fondos, ETF y tesorerías | 20 | 2026-11-20 | 3 | {'sin nivel': 1, 'S': 5, 'P': 14} |
-| Regulación y política monetaria | 82 | 2026-11-22 | 1 | {'P': 66, 'S': 15, 'sin nivel': 1} |
-| Liquidez y tipos oficiales | 40 | 2026-11-22 | 1 | {'P': 32, 'S': 8} |
-| Energía y Ormuz | 34 | 2026-11-22 | 1 | {'P': 21, 'S': 12, 'V': 1} |
+| Depósitos tokenizados | 7 | 2026-10-19 | 42 | {'S': 2, 'P': 5} |
+| Bancos centrales y CBDC | 18 | 2026-11-10 | 20 | {'S': 4, 'P': 14} |
+| Liquidación y custodia | 16 | 2026-11-11 | 19 | {'P': 10, 'sin nivel': 3, 'S': 3} |
+| Stablecoins | 36 | 2026-11-13 | 17 | {'P': 26, 'S': 7, 'sin nivel': 3} |
+| Tokenización (RWA) | 32 | 2026-11-20 | 10 | {'P': 23, 'S': 9} |
+| Fondos, ETF y tesorerías | 20 | 2026-11-20 | 10 | {'sin nivel': 1, 'S': 5, 'P': 14} |
+| Deuda soberana y bonos | 44 | 2026-11-24 | 6 | {'P': 39, 'S': 5} |
+| Matriz de riesgos | 32 | 2026-11-25 | 5 | {'sin nivel': 7, 'P': 22, 'S': 3} |
+| Regulación y política monetaria | 89 | 2026-11-29 | 1 | {'P': 73, 'S': 15, 'sin nivel': 1} |
+| Política y elecciones | 76 | 2026-11-29 | 1 | {'S': 16, 'P': 59, 'V': 1} |
+| Liquidez y tipos oficiales | 53 | 2026-11-29 | 1 | {'P': 44, 'S': 9} |
+| Energía y Ormuz | 35 | 2026-11-29 | 1 | {'P': 21, 'S': 13, 'V': 1} |
+| Redes y activo puente | 30 | 2026-11-30 | 0 | {'sin nivel': 6, 'P': 19, 'S': 5} |
 
 ## 2. Concentración por país en los hechos
 
-Menciones totales: 436. Las 3 primeras: EE. UU. 125 (28 %), Internacional 55 (12 %), España 54 (12 %).
+Menciones totales: 490. Las 3 primeras: EE. UU. 138 (28 %), España 65 (13 %), Internacional 55 (11 %).
 
 - Países con ficha pero **0 hechos** en la Órbita (3): Venezuela, Cuba, México.
-- Países con hechos pero **sin ficha**: Hong Kong, Unión Europea, Luxemburgo, Arabia Saudí, Corea del Sur, Zona euro, Taiwán, Catar, Singapur, Australia, UE, Ucrania, Filipinas, Türkiye, Bélgica, Portugal.
+- Países con hechos pero **sin ficha**: Hong Kong, Unión Europea, Luxemburgo, Arabia Saudí, Corea del Sur, Zona euro, Taiwán, Catar, Singapur, Australia, UE, Ucrania, Filipinas, Türkiye, Bélgica, Portugal, Hungría, Suiza, Tailandia, Malasia.
 
 ## 3. Calidad de los hechos
 
-- Sin nivel de certeza: 21 de 436.
-- Sin informe de respaldo: 20 de 436.
-- Con fecha futura: 2.
+- Sin nivel de certeza: 21 de 489.
+- Sin informe de respaldo: 22 de 489.
+- Con fecha futura: 1.
 
 ## 4. Posibles repeticiones (mismo actor y fecha, o texto casi igual)
 
@@ -47,19 +47,19 @@ Menciones totales: 436. Las 3 primeras: EE. UU. 125 (28 %), Internacional 55 (12
 - 2026-07-27 · Tribunal de Cuentas (España): Informe 1.685 (CSD, Team España y PRTR, 2021-2024): subvención directa de 12 M€  ⟷ Informe 1.686 (programa 133A, Instituciones Penitenciarias, 2023-2024): 2.185 co ⟷ Informe 1.687 (Consorcio Casa del Mediterráneo, 2024-2025): gasto de 1,5 M€ al a
 - 2026-11-19 · Kremlin (Putin, rueda de prensa): Putin dice que en la reunión a tres se habló de reformar el Consejo de Seguridad ⟷ Putin dice que el puente de Crimea sufrió daños serios en la calzada y que el fe
 - 2026-11-17 · INE: Compraventas de viviendas en sep-2026: 54.548 (nueva 12.145; segunda mano 42.403 ⟷ Hipotecas sobre viviendas en ago-2026: 33.841 (+2,3 % anual); importe 6.134,9 M€
-- 2026-11-21 · Google News · Ormuz/Irán (EN): Dos petroleros impactados por proyectiles sin identificar en el Estrecho de Ormu ⟷ Cae el crudo que pasa por Ormuz mientras aumentan los ataques iraníes.
-- 2026-11-22 · Google News · Mercados (EN): Trump pide bajar tipos, pero el mercado da más del 90 % a una subida de la Fed e ⟷ Cook (Fed): las subidas podrían ir más allá de diciembre.
+- 2026-11-24 · Consejo de Ministros (España): Aprueba un RDL que prorroga en 2027 el impuesto sobre el margen de intereses de  ⟷ Aprueba un RDL sobre contratos de crédito al consumo, sobreendeudamiento y fraud ⟷ Aprueba un RDL de transporte público: bonificación de abonos en 2027 y financiac
+- 2026-11-28 · Google News · Ormuz/Irán (EN): El petróleo cae cerca de un 20 % en noviembre pese al riesgo de la guerra con Ir ⟷ El petróleo sube tras el endurecimiento de sanciones de EE. UU. a Irán.
+- 2026-11-28 · Google News · Mercados (EN): La Fed entra en su periodo de silencio con la subida de diciembre dada por hecha ⟷ El empleo estable en EE. UU. mantiene a la Fed centrada en la inflación.
 - 2026-09-16 · capas distintas: Sube 25 pb los tipos, a 3,75-4,00 %. ⟷ Sube los tipos (ola de subidas de septiembre).
 - 2026-09-24 · capas distintas: Propuestas de reglas de la GENIUS Act para comentario (hasta el 30-nov). ⟷ Sube el tipo hasta el 1,25 %.
-- 2026-10-08 · capas distintas: Custodia de BTC, ETH, SOL y USDC en la UE; sin XRP ni XLM. ⟷ Publica la Resolución CVM 249, que crea el Programa Piloto DLT: pruebas de emisi
 
 ## 5. Tensiones entre hechos del mismo tema (revisar a mano)
 
-- Hechos que hablan de tipos: {'tipos: sube': 5, 'tipos: baja': 1}. Si hay de ambos signos en el mismo mes, comprobar que no se contradicen.
+- Hechos que hablan de tipos: {'tipos: sube': 5}. Si hay de ambos signos en el mismo mes, comprobar que no se contradicen.
 
 ## 6. Sincronía entre almacenes (para corregir, no para interpretar)
 
-- Celdas de la Matriz con fuente [P] de los últimos 75 días **sin ningún hecho de la Línea de tiempo cerca** (±10 d, mismo país): 16.
+- Celdas de la Matriz con fuente [P] de los últimos 75 días **sin ningún hecho de la Línea de tiempo cerca** (±10 d, mismo país): 13.
   - 2026-11-21 · sv · tokenizacion
   - 2026-11-14 · es · stablecoins
   - 2026-11-14 · es · custodia
@@ -73,9 +73,6 @@ Menciones totales: 436. Las 3 primeras: EE. UU. 125 (28 %), Internacional 55 (12
   - 2026-10-16 · ar · custodia
   - 2026-10-12 · brics · stablecoins
   - 2026-10-01 · sv · ley_marco
-  - 2026-09-15 · Canadá · etf
-  - 2026-09-14 · brics · fiscal
-  - 2026-09-12 · brics · cbdc
 - Celdas de la Matriz **caducadas**: 0.
 - Celdas con «próxima fecha» **ya pasada** (falta anotar qué ocurrió): 0.
 - Tipos oficiales: el panel y la Matriz **no coinciden** en: ninguno.
