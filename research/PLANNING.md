@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-11-30 21:11 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-11-30 21:39 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -155,9 +155,9 @@ Hechas en este periodo: W01, W04, W07, W08
 - [alta] 2026-11-29 (1 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
 - [alta] 2026-11-29 (1 d) · La probabilidad de subida de la Fed el 9 de diciembre sube al 98,4 %.
 - [alta] 2026-11-30 (0 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
+- [alta] 2026-11-30 (0 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
 - [media] 2025-06-17 (531 d) · 130 compromisos
-- [media] 2025-06-22 (526 d) · 2,1 %
-- … y 211 más en el Seguimiento
+- … y 212 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (61) → W03 · Se revisan con la rutina de países
@@ -167,7 +167,7 @@ Hechas en este periodo: W01, W04, W07, W08
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Votos de noticias
+- Votos de noticias, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
