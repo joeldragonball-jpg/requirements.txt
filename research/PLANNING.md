@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-11-30 07:13 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-11-30 08:09 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W01 Tipos de interés · Gemini Noticias XRP / XLM de las últimas 24 h
+**Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
 **Periódicas (próxima):** W01 11-30 · W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W04 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
@@ -12,7 +12,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Hoy (lun 2026-11-30): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 23 días
-- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-11-25 · `research/prompts/W01-*.md`
+- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-11-30 · `research/prompts/W01-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -22,14 +22,13 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W01 · Tipos de interés · ~2 % · cada lunes · último 2026-11-25 · `research/prompts/W01-*.md`
 - W02 · Deuda y subastas · ~2 % · cada martes · último 2026-11-25 · `research/prompts/W02-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-11-25 · `research/prompts/W03-*.md`
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-11-25 · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-11-27 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-11-28 · `research/prompts/W10-*.md`
-Hechas en este periodo: W04, W07, W08
+Hechas en este periodo: W01, W04, W07, W08
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -161,8 +160,7 @@ Hechas en este periodo: W04, W07, W08
 - … y 210 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (64) → W03 · Se revisan con la rutina de países
-- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · KR/politica
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (61) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (44) → W06 · 25 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (2) → W06 · #80, #76
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (50) → rutina de cada tema (ver explorador/frescura.json) · verdes 37, amarillos 37, rojos 13, grises 0. Rojos: bancos-eba, bonos-manual, cb
@@ -174,7 +172,7 @@ Hechas en este periodo: W04, W07, W08
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
 - 2026-11-24 · EE. UU.: subasta de notas del Tesoro a 5 años ($70 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
-- 2026-11-25 · PCE de octubre y PIB de EE. UU. (2.ª estimación) (medio) → ◐ rutina ejecutada (W01 del 2026-11-25); dato sin marcar como leído
+- 2026-11-25 · PCE de octubre y PIB de EE. UU. (2.ª estimación) (medio) → ◐ rutina ejecutada (W01 del 2026-11-30); dato sin marcar como leído
 - 2026-11-25 · EE. UU.: subasta de notas del Tesoro a 7 años ($44 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
 - 2026-11-26 · Corea: próxima reunión del Banco de Corea sobre el tipo base (hoy 3,00 (medio) → ✓ revisado (hecho)
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
@@ -196,7 +194,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembr (medio) → cubre W10 (Energía y geopolítica)
 - 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85  (medio) → cubre W01 (Tipos de interés)
 - 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → cubre W01 (Tipos de interés)
-- 2026-12-10 · Inflación EE. UU. (IPC de noviembre) (alto) → cubre W01 (Datos macro y tipos)
+- 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → cubre W01 (Tipos de interés)
 
 ## Predicciones que vencen en 14 días
 - #80 · 2026-11-22 · Despeja La X (David Martínez), en vídeo
