@@ -1,0 +1,39 @@
+# Calendario «próximas» de cumbres.json: revisión a 1-dic-2026
+
+Alcance: filas de `explorador/cumbres.json > proximas` con fecha hasta el 1-dic y citas clave de dic-2026. Búsqueda web (buscador sin acceso a noticias posteriores al 29-nov; varias webs oficiales devuelven 402/403 y no se han evadido). Marcas: [P] leído en fuente oficial/primaria hoy, [S] secundaria, [VERIFICAR] sin confirmar.
+
+## Resumen
+
+HECHOS confirmados hoy en fuente primaria:
+- **FOMC**: reunión 8-9 dic con proyecciones (federalreserve.gov, fomccalendars, leído 1-dic) [P]. El rango vigente no se pudo leer ahí; la fila actual mezcla «rango 3,75-4,00 %» con «FedWatch: subida 98,4 %», lo cual es incoherente a simple vista [VERIFICAR el tipo vigente en el comunicado del 28-oct].
+- **BCE**: 16-17 dic en Fráncfort, rueda de prensa el 17 (ecb.europa.eu, leído 1-dic) [P]. Calendario 2027: 3-4 feb, 17-18 mar, 28-29 abr, 9-10 jun, 21-22 jul, 8-9 sep, 27-28 oct, 15-16 dic. La siguiente (3-4 feb) coincide con lo ya anotado.
+- **XRPL** (libro mayor, nodo xrplcluster.com, ledger validado 108682719, 1-dic) [P]: SingleAssetVault tiene mayoría desde 25-nov 19:38:51 UTC; LendingProtocol y LendingProtocolV1_1 desde 27-nov 14:22:02 UTC; los tres siguen `enabled: false`. Con 80 % dos semanas, la activación sería en el primer flag ledger tras 9-dic 19:38 UTC y 11-dic 14:22 UTC respectivamente, solo si no pierden la mayoría (precedente: PermissionDelegationV1_1 la perdió en 23-sep con 28/35, según prensa [S]).
+
+Resultados de lo ya pasado:
+- **Strategy sale del MSCI**: confirmado por MSCI en la revisión de noviembre, efectivo tras el cierre del 30-nov, incluye MSCI USA; Metaplanet y Upexi también marcados (Cointelegraph/Reuters vía buscador [S]). Primera decisión bajo la regla de «empresa no operativa». Estimación previa de JPMorgan: 2.800 M$ de salidas (11.600 M$ si otros índices lo copian), calculada para la propuesta, no la decisión final.
+- **Elecciones 29-N**: la convocatoria consta (Interior publicó el dispositivo de resultados provisionales, interior.gob.es). No he podido leer cifras de escaños (las páginas de resultados están vacías o son previas); los 132/116/52 de la fila siguen [S] [VERIFICAR].
+- **Escrutinio general**: la fila tiene dos fechas (2 y 4-dic). Maldita/officialpress hablan de «quinto día» (= 4-dic); mi lectura de la LOREG art. 103 es «tercer día siguiente a la votación» (= miércoles 2-dic, como en 2023: votación domingo, escrutinio miércoles). Discrepancia no resuelta: [VERIFICAR] en BOE (LOREG art. 103) o en la Junta Electoral Central. Recomiendo dejar una sola fila con «2-dic (art. 103 LOREG) [VERIFICAR]».
+- **OPEP+**: la reunión ministerial se esperaba el 29-nov para fijar el marco de 2027 (Rystad vía Reuters; algún medio dice 30-nov). No encontré el resultado. Contexto: siete miembros mantuvieron objetivos de diciembre sin cambios (1-nov) y el mecanismo de capacidad máxima sostenible fija líneas base 2027; niveles actuales vigentes hasta 31-dic-2026. [VERIFICAR] en opec.org (devuelve 402).
+- **G20 Doral (Miami) 14-15 dic**: fechas confirmadas por prensa. Asistencia: Bloomberg (22-sep) dijo que Putin no piensa ir; el Kremlin dijo que no había decisión; Trump dudaba. Rubio dijo que se esperaba a Xi (julio) [S]. Sin noticias de oct-nov que lo confirmen [VERIFICAR].
+- **Consejo Europeo 17-18 dic**: sin cambios respecto a la fila (consilium.europa.eu, ya citado). No releído hoy.
+- Sin resolver por falta de acceso: PIB India T2 (30-nov), ETFs 3x GraniteShares, plazo GENIUS (Tesoro), Colombia, PMI China, JOLTS/escrow XRP del 1-dic, IPC flash eurozona del 1-dic (Eurostat), todos [VERIFICAR] (ninguna web oficial consultada hoy). Sugerencia: pasar de «próximas» a «resultados» solo las que se lean en su fuente.
+
+## Acciones propuestas
+
+Ver bloque JSON.
+
+```json
+[
+  {"fecha": "2026-12-09", "que": "FOMC (8-9 dic, con proyecciones)", "estado": "Fechas confirmadas [P] el 1-dic. Rango vigente y probabilidades FedWatch incoherentes en la fila actual; releer comunicado del 28-oct", "fuente": "Federal Reserve, calendario FOMC 2026 (leído 1-dic-2026)", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", "accion": "actualizar"},
+  {"fecha": "2026-12-17", "que": "BCE: decisión de política monetaria (16-17 dic)", "estado": "Fechas confirmadas [P] el 1-dic; siguiente 3-4 feb-2027", "fuente": "BCE, calendario de reuniones (leído 1-dic-2026)", "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html", "accion": "actualizar"},
+  {"fecha": "2026-12-09", "que": "XRPL: SingleAssetVault (mayoría desde 25-nov 19:38:51 UTC)", "estado": "Mayoría vigente y sin activar a 1-dic [P, libro mayor ledger 108682719]; activación posible en el primer flag ledger tras 9-dic 19:38 UTC", "fuente": "Libro mayor XRPL vía xrplcluster.com (objeto Amendments), 1-dic-2026", "url": "https://livenet.xrpl.org/amendments", "accion": "actualizar"},
+  {"fecha": "2026-12-11", "que": "XRPL: LendingProtocol y LendingProtocolV1_1 (mayoría desde 27-nov 14:22:02 UTC)", "estado": "Mayoría vigente y sin activar a 1-dic [P]; activación posible tras 11-dic 14:22 UTC si mantienen 80 %", "fuente": "Libro mayor XRPL vía xrplcluster.com, 1-dic-2026", "url": "https://livenet.xrpl.org/amendments", "accion": "actualizar"},
+  {"fecha": "2026-11-30", "que": "Strategy sale del índice MSCI", "estado": "Confirmado por MSCI en revisión de noviembre; efectivo tras cierre del 30-nov; Metaplanet y Upexi también [S]", "fuente": "Cointelegraph / Reuters vía buscador, nov-2026", "url": "https://cointelegraph.com/news/msci-confirms-strategys-removal-from-indexes-end-november", "accion": "actualizar"},
+  {"fecha": "2026-12-02", "que": "Escrutinio general elecciones 29-N", "estado": "Dos fechas (2 vs 4-dic); LOREG art. 103 sugiere el tercer día = 2-dic, Maldita/officialpress dicen quinto día = 4-dic [VERIFICAR]; dejar una sola fila", "fuente": "Maldita.es / officialpress.es / LOREG", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1985-11672", "accion": "actualizar"},
+  {"fecha": "2026-12-04", "que": "Escrutinio general (fila duplicada)", "estado": "Duplica la del 2-dic; quitar tras verificar", "fuente": "fila actual de cumbres.json", "url": "https://www.juntaelectoralcentral.es/", "accion": "quitar"},
+  {"fecha": "2026-11-29", "que": "OPEP+: reunión ministerial y marco de producción 2027", "estado": "Resultado no hallado; esperada 29-nov (algún medio 30-nov); niveles actuales hasta 31-dic [VERIFICAR]", "fuente": "Rystad vía Reuters/Daily Sabah, 1-nov-2026", "url": "https://www.dailysabah.com/business/energy/opec-keeps-december-output-intact-ahead-of-tougher-call-for-2027/amp", "accion": "añadir"},
+  {"fecha": "2026-12-14", "que": "G20 Doral (Miami) 14-15 dic", "estado": "Fechas confirmadas por prensa; asistencia de Putin (Bloomberg 22-sep: no piensa ir) y Xi sin confirmar [VERIFICAR]", "fuente": "Al Jazeera 24-sep-2026; Bloomberg vía prensa", "url": "https://aljazeera.com/news/2026/9/24/trump-invites-putin-to-miami-g20-why-that-matters", "accion": "actualizar"},
+  {"fecha": "2026-12-17", "que": "Consejo Europeo 17-18 dic", "estado": "Sin cambios; no releído hoy [VERIFICAR] orden del día final", "fuente": "Consilium (Costa, 27-nov-2026)", "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/11/27/remarks-by-president-antonio-costa-at-the-press-conference-following-the-special-european-council-meeting-of-26-november-2026/", "accion": "actualizar"},
+  {"fecha": "2026-11-29", "que": "Elecciones generales: escaños provisionales", "estado": "Cifras 132/116/52 sin confirmar en fuente oficial; buscador solo devuelve encuestas previas [VERIFICAR]", "fuente": "Ministerio del Interior (dispositivo provisional)", "url": "https://www.interior.gob.es/opencms/es/detalle/articulo/Dispositivo-de-recepcion-de-resultados-provisionales-para-las-Elecciones-Generales-del-29-de-noviembre-de-2026/", "accion": "actualizar"}
+]
+```
