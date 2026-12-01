@@ -200,3 +200,5 @@ actualizado: 2026-10-07
 - Serie SGS 432 del Banco Central de Brasil (SELIC): incluye días futuros con el valor arrastrado; filtrar por fecha ≤ hoy (W07, 25-nov).
 - Un 403 a script no es un enlace roto: de 398 enlaces, 72 dan 403 (SEC, The Block, RBA, BLS, IEA, FMI web…) y solo 3 son 404 reales (W07, 25-nov).
 - Si una fuente primaria da 403 por script (SEC web/atom, FMI DataMapper), se cita como [S] hasta abrirla en navegador; no se salta el anti-bots.
+
+- Un 403 del Senado (senate.gov) no equivale a ausencia de votos: la prensa [S] sin noticia de moción de cierre no prueba que no exista; dejar la fila abierta (W06, 27-nov).
