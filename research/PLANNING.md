@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-01 12:59 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-01 13:13 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -152,13 +152,13 @@ Hechas en este periodo: W01, W02, W04
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-11-28 (3 d) · La SEC propone una 'Regulation Crypto Assets' con exención para captar hasta 75 M$.
 - [alta] 2026-11-29 (2 d) · Carguero en llamas tras impactar mina naval en el Estrecho de Ormuz.
-- [alta] 2026-11-29 (2 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
 - [alta] 2026-11-29 (2 d) · La probabilidad de subida de la Fed el 9 de diciembre sube al 98,4 %.
+- [alta] 2026-11-29 (2 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
 - [alta] 2026-11-30 (1 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
 - [alta] 2026-11-30 (1 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
-- [media] 2025-06-17 (532 d) · 130 compromisos
-- [media] 2025-06-22 (527 d) · 2,1 %
-- … y 201 más en el Seguimiento
+- [alta] 2026-12-01 (0 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
+- [alta] 2026-12-01 (0 d) · La inflación de la eurozona se modera desde máximos de tres años, pero sigue la amenaza de subida de tipos.
+- … y 203 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (68) → W03 · Se revisan con la rutina de países
@@ -169,7 +169,7 @@ Hechas en este periodo: W01, W02, W04
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- ninguno
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
