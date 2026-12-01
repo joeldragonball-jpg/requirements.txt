@@ -241,7 +241,7 @@ def _entidad(q):
     return re.split(r"\s*[(,]", b)[0].strip()
 
 
-def voces(n=60, max_entidad=3):
+def voces(n=120, max_entidad=3):
     """Voces del móvil: máximo 3 por entidad (C157) para que una sola fuente no domine; el resto sigue en explorador/voces.json."""
     v = cargar("explorador/voces.json")
     lista = v["voces"] if isinstance(v, dict) else v
@@ -257,7 +257,9 @@ def voces(n=60, max_entidad=3):
         salida.append({"quien": x["quien"], "texto": x["texto"], "nivel": x["nivel"], "conf": x["conf"], "cuando": x.get("cuando", ""),
                        "fuente": x.get("fuente"), "video": x.get("video"), "plazo": x.get("plazo"), "nota": x.get("nota", ""),
                        "tipo": x.get("tipo", "declaracion"), "vigilar": x.get("vigilar"), "revisar_en": x.get("revisar_en"),
-                       "contra": "Contrapeso" in x.get("nota", "")})
+                       "contra": "Contrapeso" in x.get("nota", ""),
+                       "aplicacion": x.get("aplicacion"), "comprobado_el": x.get("comprobado_el"), "proxima_cita": x.get("proxima_cita"),
+                       "nota_verificacion": x.get("nota_verificacion", "")})
     contra = [x for x in salida if x["contra"]]
     return (salida[:n - len(contra)] + contra) if len(salida) > n else salida
 
