@@ -500,7 +500,7 @@ const usd=x=>x==null?'—':'$'+(Math.abs(x)>=1e12?num(x/1e12,2)+' billones':Math
 /* C164 · separador de miles también en números de 4 cifras (es-ES no agrupa 1234) */
 const miles=t=>typeof t!=='string'?t:t.replace(/(?<![\d.,])\d{4,}(?=,\d|[^\d.,]|$)/g,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
 const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['voces','Voces'],['cumbres','Cumbres'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['activos','Fichas por activo'],['cadenas','Cadenas']];
-let R,D,V,CUM,BCE,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
+let R,D,V,CUM,BCE,ENC,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
 
 /* ---------- utilidades de pintado ---------- */
 /* subida en verde y bajada en rojo, siempre y con flecha (también bonos, tipos, TIC, stablecoins, índices y ETF); un cambio cero queda gris */
@@ -588,7 +588,7 @@ function cargar(){
   (function sinJerga(o){const f=t=>t.replace(/ValueError:?\s*sin dato\s*\(NaN\)/g,'sin dato').replace(/ValueError:?\s*/g,'').replace(/\bnull\b/g,'sin dato').replace(/\(NaN\)/g,'');
     const bad=t=>t.length>4&&!/^https?:/.test(t)&&/null|ValueError|NaN/.test(t);
     const w=x=>{if(Array.isArray(x)){for(let i=0;i<x.length;i++){const v=x[i];if(typeof v==='string'){if(bad(v))x[i]=f(v)}else if(v&&typeof v==='object')w(v)}}else if(x&&typeof x==='object'){for(const k in x){const v=x[k];if(typeof v==='string'){if(bad(v))x[k]=f(v)}else if(v&&typeof v==='object')w(v)}}};try{w(o)}catch(e){}})(G);
-  D=G;window.ORM=G.ormuz;R=G.radar;V=G.voces;CUM=G.cumbres;BCE=G.bancos_centrales;P=G.paneles;CAL=G.calificaciones;FMI=G.deuda_fmi;VAL=G.valoracion;window.ENL=G.enlaces;BAN=G.bancos;RES=G.reservas;window.RWAM=G.rwa_cadena_manual;window.CBDCB=G.cbdc_blockchains;
+  D=G;window.ORM=G.ormuz;R=G.radar;V=G.voces;CUM=G.cumbres;BCE=G.bancos_centrales;ENC=G.en_curso;P=G.paneles;CAL=G.calificaciones;FMI=G.deuda_fmi;VAL=G.valoracion;window.ENL=G.enlaces;BAN=G.bancos;RES=G.reservas;window.RWAM=G.rwa_cadena_manual;window.CBDCB=G.cbdc_blockchains;
   X=G.calendario?{calendario:G.calendario,docs:Object.fromEntries(G.capas.map(c=>[c.id,c.docs]))}:null;
   $('estado').textContent='Datos reales: radar '+R.revisado+' · Órbita '+(D.movimientos.map(m=>m.fecha).filter(f=>f<=HOYS).sort().pop()||D.version)+(P?' · paneles '+P.leido:'');
   for(const j of R.jurisdicciones){const o=el('option',null,j.nombre);o.value=j.id;$('fpais').append(o)}
@@ -950,6 +950,22 @@ function nReservas(){
   return w}
 
 /* ---------- 1 · Resumen ---------- */
+/* 1-dic · «En curso ahora»: lo que se vota, aprueba o aplica y toca blockchain, rendimientos, stablecoins y tokenización (explorador/en-curso.json). Todo con textContent. */
+function cajaEnCurso(id,filtro,titulo){
+  if(!ENC||!(ENC.en_curso||[]).length)return null;
+  const hoy=new Date().toISOString().slice(0,10);
+  const NV=(CUM&&CUM.niveles)||{};
+  const l=ENC.en_curso.filter(filtro).slice().sort((a,b)=>(a.hito||'9999')<(b.hito||'9999')?-1:1);if(!l.length)return null;
+  const c=el('div','caja');c.id=id;c.append(el('h2',null,titulo),el('p','nota-v',ENC.aviso||''));
+  const dias=f=>f&&/^\d{4}-\d{2}-\d{2}$/.test(f)?Math.round((new Date(f+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5):null;
+  c.append(scrollX(tabla([{t:'Red',f:r=>r.red},{t:'Qué',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Cuándo',f:r=>{const n=dias(r.hito);return (n==null?'':(n<0?'hace '+(-n)+' d · ':n===0?'hoy · ':'en '+n+' d · '))+(r.hito_txt||r.hito||'')}},{t:'Dato leído',f:r=>r.dato+(r.nota?' · '+r.nota:'')},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente y comprobado',f:r=>{const sp=el('span');const a=el('a',null,r.fuente||'abrir');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';sp.append(a,document.createTextNode(' · '+(r.comprobado||'')));return sp}}],l)));
+  return c}
+function cajaEntradas(id,titulo){
+  if(!ENC||!(ENC.entradas||[]).length)return null;
+  const NV=(CUM&&CUM.niveles)||{};
+  const c=el('div','caja');c.id=id;c.append(el('h2',null,titulo),el('p','nota-v','Últimas entradas de tokenización y stablecoins en las redes que seguimos, de la más reciente a la más antigua. Cada fila dice la cifra, la fecha y de dónde sale.'));
+  c.append(scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Red',f:r=>r.red},{t:'Qué',f:r=>el('b',null,r.titulo)},{t:'Detalle',f:r=>r.texto},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');const a=el('a',null,r.fuente||'abrir');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';sp.append(a);return sp}}],ENC.entradas.slice().sort((a,b)=>a.fecha<b.fecha?1:-1))));
+  return c}
 function pResumenCompleto(){
   const s=$('v-resumen');s.textContent='';
   const c1=el('div','caja');c1.append(el('h2',null,'Cifras clave'));
@@ -1654,7 +1670,7 @@ const isoMas=n=>{const d=new Date(HOYS+'T12:00:00Z');d.setUTCDate(d.getUTCDate()
 let foco=false;try{foco=localStorage.getItem('orbita-foco')==='1'}catch(e){}
 function pResumen(){
   const s=$('v-resumen');
-  if(!foco){pResumenCompleto();s.insertBefore(barraFoco(),s.firstChild);marcarGlosario();return}
+  if(!foco){pResumenCompleto();const ec=cajaEnCurso('res-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica');s.insertBefore(barraFoco(),s.firstChild);if(ec)s.children[0].after(ec);marcarGlosario();return}
   s.textContent='';s.append(barraFoco(),focoPanel());marcarGlosario()}
 function barraFoco(){
   const b=el('div','caja foco-b');const bt=el('button','foco-bt'+(foco?' act':''),foco?'Modo foco: activado (ver todo el Resumen)':'Activar modo foco: solo lo que cambió y lo que caduca');bt.type='button';bt.setAttribute('aria-pressed',foco?'true':'false');
@@ -2967,10 +2983,10 @@ function pCadenas0(){
       if((D1.sin_dato||[]).length)b.append(lista('Sin dato todavía',D1.sin_dato));S.append(b)}
     const R1=C.rendimiento_redes;
     if(R1){const b=caja('cad-prestamos','Préstamos y bóvedas: XRPL frente a Stellar y Solana',R1.nota);const xv=R1.xrpl||{};
-      b.append(kpis([[xv.vault.votos+' de '+xv.vault.total,'SingleAssetVault (XLS-65): votos de validadores; umbral '+xv.vault.umbral],[xv.lending.votos+' de '+xv.lending.total,'LendingProtocol (XLS-66): votos de validadores; umbral '+xv.lending.umbral],['sin activar','ambas, enabled=false en la red principal (19-nov-2026)']]));
+      b.append(kpis([[xv.vault.votos+' de '+xv.vault.total,'SingleAssetVault (XLS-65): votos de validadores; umbral '+xv.vault.umbral],[xv.lending.votos+' de '+xv.lending.total,'LendingProtocol (XLS-66): votos de validadores; umbral '+xv.lending.umbral],['cuenta atrás','mayoría de 14 días: Vault ~9-dic y préstamos ~11-dic; enabled=false el 1-dic-2026']]));
       b.append(scrollX(tabla([{t:'Red',f:r=>r.red},{t:'Protocolo',f:r=>r.protocolo},{t:'TVL (M$)',n:1,f:r=>mm(r.tvl)},{t:'Prestado (M$)',n:1,f:r=>mm(r.prestado)},{t:'Estado',f:r=>r.estado},{t:'Fuente, fecha y nivel',f:r=>src(r.celda)}],R1.filas)));
-      b.append(el('h3',null,'Votos de validadores del XRPL'),hecho(xv.votos));
-      if(xv.historia&&xv.historia.t)b.append(el('h3',null,'Por qué siguen sin activarse'),hecho(xv.historia));
+      b.append(el('h3',null,'Votos de validadores del XRPL y cuenta atrás'),hecho(xv.votos));
+      if(xv.historia&&xv.historia.t)b.append(el('h3',null,'Estado de la activación'),hecho(xv.historia));
       if(xv.tvl_volumen&&xv.tvl_volumen.t)b.append(hecho(xv.tvl_volumen));
       if((R1.sin_dato||[]).length)b.append(lista('Sin dato todavía',R1.sin_dato));S.append(b)}
     const B1=C.brecha_rwa;
@@ -3105,12 +3121,13 @@ const usFu=(t,u)=>{const s=el('span','cad-f');if(t)s.append(document.createTextN
 const usSg=n=>n==null?cxVac():(n>0?'+':'')+num(n,1)+' %';
 const usSeg=s=>s==null?cxVac():(s>=120?num(s/60,1)+' min ('+num(s,0)+' s)':num(s,1)+' s');
 /* Subpestañas de Cadenas: reparte los bloques ya construidos por pCadenas0 en 7 grupos (solo vista; los datos no cambian) */
-const CAD_SUB=[['res','Resumen',['ap-cruzado','cad-vigilar']],['mat','Matriz y fichas',['cad-matriz','cad-fichas']],
-  ['tok','Tokenización',['cad-sec-3','cad-tokenizado','cad-brecha','cad-instituciones']],
-  ['pag','Pagos y rendimientos',['cad-dex','cad-prestamos','cad-rendimientos','cad-corredores','cad-profundidad','cad-swift']],
+const CAD_SUB=[['res','Resumen',['cad-encurso','ap-cruzado','cad-vigilar']],['mat','Matriz y fichas',['cad-matriz','cad-fichas']],
+  ['tok','Tokenización',['cad-entradas','cad-sec-3','cad-tokenizado','cad-brecha','cad-instituciones']],
+  ['pag','Pagos y rendimientos',['cad-encurso2','cad-dex','cad-prestamos','cad-rendimientos','cad-corredores','cad-profundidad','cad-swift']],
   ['int','Interconexión',['cad-relaciones','cad-dtcc','cad-interconexion']],['esc','Escenarios',['cad-escenarios','cad-calculadora']]];
 function pCadenas(){
   pCadenas0();const S=$('v-cadenas');if(!S||!S.children.length||!$('cad-matriz'))return;
+  {const e1=cajaEnCurso('cad-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica'),e2=cajaEnCurso('cad-encurso2',r=>/XRPL|Stellar/.test(r.red),'En curso en XRPL y Stellar (rendimientos y préstamos)'),e3=cajaEntradas('cad-entradas','Últimas entradas de tokenización');[e1,e2,e3].forEach(x=>{if(x)S.append(x)})}
   const kids=[...S.children],cab=kids.find(k=>k.classList.contains('caja')&&!k.id),top=S.querySelector(':scope > .cad-top');
   const nav=S.querySelector(':scope > nav.idx');if(nav)nav.remove();
   const sub={};CAD_SUB.forEach(([k,,ids])=>{const d=el('div','cad-sub');d.dataset.k=k;sub[k]=d;ids.forEach(i=>{const b=document.getElementById(i);if(b)d.append(b)})});
