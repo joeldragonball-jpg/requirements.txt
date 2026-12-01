@@ -1,5 +1,5 @@
 {
- "leido": "2026-11-25",
+ "leido": "2026-12-01",
  "tarea": "C309",
  "nivel_general": "S",
  "aviso": "Swift (swift.com) se leyó en directo desde Chrome [P] salvo los PDF del Global Currency Tracker (ilegibles): las cifras de cuota del RMB vienen de prensa especializada [S]. Niveles: P = fuente oficial leída; S = secundaria; V = por verificar.",
@@ -69,10 +69,10 @@
  "pilotos_tokenizacion_cbdc": [
   {
    "nombre": "Pontes (BCE)",
-   "estado": "Producción inicial desde sep-2026 según explorador/cbdc-blockchains.json (lectura del 29-oct)",
-   "fuente": "https://www.ecb.europa.eu/",
-   "nivel": "S",
-   "nota": "Ver explorador/cbdc-blockchains.json; no releído hoy."
+   "estado": "Producción desde 21-sep-2026; 13 entidades + Bundesbank y 4 operadores DLT; sin volúmenes (BCE, 21-sep-2026)",
+   "fuente": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260921~.en.html",
+   "nivel": "P",
+   "nota": "Relectura del 1-dic-2026 en agente; enlace del comunicado por comprobar [VERIFICAR]."
   },
   {
    "nombre": "mBridge",
@@ -88,9 +88,15 @@
   },
   {
    "nombre": "Project Agorá (BIS)",
-   "estado": "Sin resultados leídos en 2026",
-   "fuente": "",
-   "nivel": "V"
+   "estado": "Prueba de valor real jul-2026: 28 instituciones, 30 operaciones, ~CHF 800.000 (BIS)",
+   "fuente": "https://www.bis.org/project/agora",
+   "nivel": "P"
+  },
+  {
+   "nombre": "HKMA EnsembleTX",
+   "estado": "Liquidación 24/7 en dinero de banco central tokenizado desde 2-nov-2026; 12 bancos, 20 pioneros; sin volúmenes",
+   "fuente": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/",
+   "nivel": "P"
   }
  ],
  "iso20022": {
@@ -98,7 +104,7 @@
   "fuente": "https://www.swift.com/standards/iso-20022/iso-20022-faqs/iso-20022-removal-unstructured-address",
   "hechos": [
    "22-nov-2025: fin de la coexistencia MT/ISO 20022 para instrucciones de pago transfronterizo (CBPR+); Swift habla de ~97 % de adopción tras el cambio [S: paymentexpert 21-nov-2025 y Swift].",
-   "14-nov-2026: fecha original para que CBPR+ rechace direcciones no estructuradas (solo estructuradas o híbridas; mínimo ciudad y país). Hoy ~65 % de los mensajes aún llevan direcciones no estructuradas (Swift) [P].",
+   "14-nov-2026: fecha original para que CBPR+ rechace direcciones no estructuradas; Swift aplazó el calendario de SR2026 el 27-ago-2026 y la fecha nueva está pendiente (esperada como tarde en dic-2026) [S]. Hoy ~65 % de los mensajes aún llevan direcciones no estructuradas (Swift) [P].",
    "27-ago-2026: Swift anuncia un cambio en el calendario de la Standards Release 2026; la página dice que los plazos vigentes están en la zona de clientes (no leída) [P]. Prensa: actualización esperada como tarde en dic-2026 [S].",
    "~65 infraestructuras de mercado aún sin plan de alinearse [P]."
   ]
