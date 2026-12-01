@@ -2106,7 +2106,10 @@ function pCumbres(){
   const lk=(t,u)=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
   const lista=(tit,arr)=>{if(!arr||!arr.length)return document.createDocumentFragment();const d=el('div','alt');d.append(el('h4',null,tit));const u=el('ul');arr.forEach(t=>u.append(el('li',null,t)));d.append(u);return d};
   const c=el('div','caja');c.append(el('h2',null,'Cumbres y declaraciones con impacto en mercado'),el('p','nota-v',CUM.aviso));
-  const sel=el('div','cad-sel');let cur=CUM.cumbres[0].id;const host=el('div');
+  const hoyC=new Date().toISOString().slice(0,10);
+  const futC=CUM.cumbres.filter(k=>(k.fecha||'')>hoyC).sort((x,y)=>x.fecha<y.fecha?-1:1);
+  const pasC=CUM.cumbres.filter(k=>(k.fecha||'')<=hoyC).sort((x,y)=>x.fecha<y.fecha?1:-1);
+  const sel=el('div');let cur=(pasC[0]||futC[0]).id;const host=el('div');
   function pinta(){host.textContent='';const k=CUM.cumbres.find(x=>x.id===cur);
     host.append(el('h3',null,k.titulo),el('p','nota-v',[k.fecha,k.lugar,(k.participantes||[]).join(', ')].filter(Boolean).join(' · ')));
     const ti=el('div','alt');ti.append(el('h4',null,'En una línea'),el('p',null,k.titular||''),el('p','nota-v',k.formato||''));host.append(ti);
@@ -2140,7 +2143,8 @@ function pCumbres(){
     if((k.seguimiento||[]).length)host.append(el('h3',null,'Qué ha pasado después (seguimiento)'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Novedad',f:r=>r.texto},{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>{const sp=el('span');sp.append(r.url?lk(r.fuente||'abrir',r.url):document.createTextNode(r.fuente||''));return sp}}],k.seguimiento)));
     host.append(lista('Sesgos de las fuentes',k.sesgos),lista('Contexto',k.contexto),lista('Pendiente de verificar [VERIFICAR]',k.pendientes));
     if((k.fuentes||[]).length)host.append(el('h3',null,'Fuentes'),scrollX(tabla([{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>r.nombre},{t:'Nota',f:r=>r.nota},{t:'Enlace',f:r=>{const sp=el('span');sp.append(lk('abrir',r.url));return sp}}],k.fuentes)))}
-  CUM.cumbres.forEach(k=>{const b=el('button',null,k.fecha+' · '+k.titulo.split(' (')[0]);b.type='button';if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;[...sel.children].forEach(x=>x.classList.toggle('on',x===b));pinta()});sel.append(b)});
+  const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel');arr.forEach(k=>{const b=el('button',null,k.fecha+' · '+k.titulo.split(' (')[0]);b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl)};
+  filaC('Próximas cumbres (de la más cercana a la más lejana)',futC);filaC('Ya celebradas (de la más reciente a la más antigua)',pasC);
   c.append(sel,host);
   if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>r.fuente}],CUM.proximas)))}
   c.append(el('p','nota-v',CUM.como_se_usa));
@@ -2156,9 +2160,10 @@ function pBancos(){
   const c=el('div','caja');c.append(el('h2',null,'Bancos centrales: quién manda, qué leyes aplican y qué viene'),el('p','nota-v',BCE.aviso||''));
   const todos=[];BCE.bancos.forEach(b=>(b.calendario||[]).forEach(e=>todos.push({...e,banco:b.nombre})));
   const prox=todos.filter(e=>(e.fecha||'')>=hoy.slice(0,7)).sort((a,b)=>(a.fecha||'')<(b.fecha||'')?-1:1).slice(0,25);
-  if(prox.length){c.append(el('h3',null,'Próximas citas de todos los bancos (por fecha)'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Banco',f:r=>r.banco},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],prox)))}
+  const plegs=[];const plega=(tit,cont)=>{const dt=el('details','cad-mas');dt.append(el('summary',null,tit),cont);return dt};
+  if(prox.length){plegs.push(plega('Próximas citas de todos los bancos (por fecha) · desplegar',scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Banco',f:r=>r.banco},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],prox))))}
   const rel=[];BCE.bancos.forEach(b=>(b.dirigentes||[]).forEach(d=>{if(d.hasta&&d.hasta>=hoy.slice(0,7))rel.push({...d,banco:b.nombre})}));
-  if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);c.append(el('h3',null,'Mandatos que vencen o relevos anunciados'),scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel)))}
+  if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
@@ -2169,7 +2174,7 @@ function pBancos(){
       for(const d of b.postura_tokenizacion){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel),el('b',null,' '+d.quien+' · '+(d.cuando||'')));it.append(hd,el('div',null,d.texto||''));if(d.url){const m=el('small','nota-v');m.append(lk(d.url));it.append(m)}host.append(it)}}
     if((b.notas||[]).length){const u=el('ul');b.notas.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
   BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
-  c.append(sel,host,el('p','nota-v',BCE.como_se_usa||''));
+  c.append(sel,host,...plegs,el('p','nota-v',BCE.como_se_usa||''));
   s.append(c);pinta()}
 function pVoces0(){
   const s=$('v-voces');s.textContent='';
