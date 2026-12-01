@@ -1,21 +1,25 @@
+<<<<<<< Updated upstream
 # PLANNING (autogenerado, no editar a mano) · 2026-11-30 21:39 UTC
+=======
+# PLANNING (autogenerado, no editar a mano) · 2026-11-30 23:38 UTC
+>>>>>>> Stashed changes
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
-**Periódicas (próxima):** W01 11-30 · W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W04 12-10 · W08 12-23
+**Hoy (máx. 3):** R00 Apertura del día · W02 Deuda y subastas · Gemini Macro y tipos
+**Periódicas (próxima):** W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W04 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (11-26) · C341 (11-26) · C342 (11-26) · C68B (11-26) · C340 (12-11) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
-## Hoy (lun 2026-11-30): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 23 días
-- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-11-30 · `research/prompts/W01-*.md`
+## Hoy (mar 2026-12-01): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 23 días
+- Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
-- Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
+- Gemini del día: toca **Macro y tipos** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
 - Norma: 1 consulta ligera al día (unas 15 fuentes), sin repetirla. Rutina G (C20): una rotación por día; si Gemini avisa de límite o llegas al 80 %, se para por hoy y se anota en «parada». La cuota se comparte con NotebookLM.
 - Aviso de límite (antes del 2026-10-27): Una consulta de ~47 fuentes lanzada 2-3 veces agotó el límite; la cuota ya estaba gastada en NotebookLM.
 - Aviso de límite (2026-10-27): Tras W03 Sudáfrica+Indonesia, Deep Research queda desactivado hasta las 04:00 (hora de Madrid) del 27-oct, con el uso general en ~4 %. Hizo 200+ búsquedas web aunque el prompt pedía máx. 15 fuentes: el tope del prompt no se respeta. Límite oficial de Deep Research sin confirmar; de momento, 1 Deep Research por ventana (reinicio 04:00).
@@ -26,9 +30,11 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-11-25 · `research/prompts/W03-*.md`
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-11-25 · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · `research/prompts/W06-*.md`
+- W07 · Research de fuentes · ~3 % · 1.ª semana del mes · último 2026-11-25 · `research/prompts/W07-*.md`
+- W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-11-27 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-11-28 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W04, W07, W08
+Hechas en este periodo: W01, W04
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -149,6 +155,7 @@ Hechas en este periodo: W01, W04, W07, W08
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+<<<<<<< Updated upstream
 - [alta] 2026-11-28 (2 d) · La SEC propone una 'Regulation Crypto Assets' con exención para captar hasta 75 M$.
 - [alta] 2026-11-28 (2 d) · La Fed entra en su periodo de silencio con la subida de diciembre dada por hecha.
 - [alta] 2026-11-29 (1 d) · Carguero en llamas tras impactar mina naval en el Estrecho de Ormuz.
@@ -158,16 +165,32 @@ Hechas en este periodo: W01, W04, W07, W08
 - [alta] 2026-11-30 (0 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
 - [media] 2025-06-17 (531 d) · 130 compromisos
 - … y 212 más en el Seguimiento
+=======
+- [alta] 2026-11-28 (3 d) · La SEC propone una 'Regulation Crypto Assets' con exención para captar hasta 75 M$.
+- [alta] 2026-11-28 (3 d) · La Fed entra en su periodo de silencio con la subida de diciembre dada por hecha.
+- [alta] 2026-11-29 (2 d) · Carguero en llamas tras impactar mina naval en el Estrecho de Ormuz.
+- [alta] 2026-11-29 (2 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
+- [alta] 2026-11-29 (2 d) · La probabilidad de subida de la Fed el 9 de diciembre sube al 98,4 %.
+- [alta] 2026-11-30 (1 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
+- [media] 2025-06-17 (532 d) · 130 compromisos
+- [media] 2025-06-22 (527 d) · 2,1 %
+- … y 210 más en el Seguimiento
+>>>>>>> Stashed changes
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (61) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (44) → W06 · 25 llevan más de 14 días
-- 🔴 Predicciones: Vencidas sin resultado (2) → W06 · #80, #76
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (50) → rutina de cada tema (ver explorador/frescura.json) · verdes 37, amarillos 37, rojos 13, grises 0. Rojos: bancos-eba, bonos-manual, cb
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (68) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · IN/cbdc; CH/fiscal
+- 🔴 Voces: Voces sin confirmar (20) → W06 · 12 llevan más de 14 días
+- 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (40) → rutina de cada tema (ver explorador/frescura.json) · verdes 47, amarillos 28, rojos 12, grises 0. Rojos: bancos-eba, bonos-manual, cb
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
+<<<<<<< Updated upstream
 - Votos de noticias, Paneles de datos
+=======
+- ninguno
+>>>>>>> Stashed changes
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-11-25); dato sin marcar como leído
@@ -183,7 +206,6 @@ Hechas en este periodo: W01, W04, W07, W08
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
 ## Calendario: próximos 14 días de impacto y qué los cubre
-- 2026-11-30 · EE. UU.: fin de comentarios a las propuestas de la Fed sobre (medio) → sin rutina: valorar research EV
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
 - 2026-12-01 · Estonia: cierre de los pasos fronterizos con Rusia (medio) → sin rutina: valorar research EV
 - 2026-12-01 · Abu Dabi: audiencia sobre si 18 empresas deben mantener cong (medio) → sin rutina: valorar research EV
@@ -195,6 +217,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85  (medio) → cubre W01 (Tipos de interés)
 - 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → cubre W01 (Tipos de interés)
 - 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → cubre W01 (Tipos de interés)
+- 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → cubre W01 (Tipos de interés)
 
 ## Predicciones que vencen en 14 días
 - #80 · 2026-11-22 · Despeja La X (David Martínez), en vídeo
@@ -204,10 +227,10 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
 
 ## Próximas fechas clave
-- 2026-11-30 · EE. UU.: fin de comentarios a las propuestas de la Fed sobre stablecoins
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat)
 - 2026-12-01 · Estonia: cierre de los pasos fronterizos con Rusia
 - 2026-12-01 · Abu Dabi: audiencia sobre si 18 empresas deben mantener congelados los fondos del hackeo a
 - 2026-12-02 · Reunión del RBI (India)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre)
 - 2026-12-05 · CFTC: vence (≈) el plazo de 30 días para retirar restricciones geográficas de acceso a los
+- 2026-12-07 · SEC: fin de comentarios a la propuesta de custodia
