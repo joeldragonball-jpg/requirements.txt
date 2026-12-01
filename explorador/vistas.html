@@ -1670,7 +1670,7 @@ const isoMas=n=>{const d=new Date(HOYS+'T12:00:00Z');d.setUTCDate(d.getUTCDate()
 let foco=false;try{foco=localStorage.getItem('orbita-foco')==='1'}catch(e){}
 function pResumen(){
   const s=$('v-resumen');
-  if(!foco){pResumenCompleto();const ec=cajaEnCurso('res-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica');s.insertBefore(barraFoco(),s.firstChild);if(ec)s.children[0].after(ec);marcarGlosario();return}
+  if(!foco){pResumenCompleto();const ec=cajaEnCurso('res-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica');s.insertBefore(barraFoco(),s.firstChild);if(ec)s.append(ec);marcarGlosario();return}
   s.textContent='';s.append(barraFoco(),focoPanel());marcarGlosario()}
 function barraFoco(){
   const b=el('div','caja foco-b');const bt=el('button','foco-bt'+(foco?' act':''),foco?'Modo foco: activado (ver todo el Resumen)':'Activar modo foco: solo lo que cambió y lo que caduca');bt.type='button';bt.setAttribute('aria-pressed',foco?'true':'false');
