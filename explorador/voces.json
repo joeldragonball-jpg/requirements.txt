@@ -7702,7 +7702,7 @@
         "n": "API de votos de data.xrpl.org (leída por mí el 29-nov-2026)",
         "url": "https://data.xrpl.org/v1/network/amendments/vote/main"
       },
-      "nota": "[29-nov] Cotejado [P]: 30/35 (85,71 %) en las tres enmiendas; Lending y V1_1 llegaron a mayoría el 27-nov, un día después de lo que dice el vídeo. Margen de 2 votos sobre el umbral de 28; si se pierden 3 validadores, el reloj de 14 días se reinicia. Es el dato mejor contrastado del vídeo.",
+      "nota": "[29-nov] Cotejado [P]: 30/35 (85,71 %) en las tres enmiendas; Lending y V1_1 llegaron a mayoría el 27-nov, un día después de lo que dice el vídeo. Margen de 2 votos sobre el umbral de 28; si se pierden 3 validadores, el reloj de 14 días se reinicia. Es el dato mejor contrastado del vídeo. [1-dic] Actualización: las tres enmiendas (SingleAssetVault, LendingProtocol y V1_1) tienen mayoría 30/35 (85,7 %) y siguen sin activar; no están «a un voto».",
       "video": {
         "canal": "Despeja La X",
         "fecha": "2026-11-27",
@@ -7714,7 +7714,8 @@
         "prometido": "2026-12-09",
         "estado": "pendiente",
         "resultado": "ETA 9-dic 19:38 UTC (Vault) y 11-dic 14:22 UTC (Lending y V1_1); no son activación hasta que ocurra."
-      }
+      },
+      "comprobado_el": "2026-12-01"
     },
     {
       "id": "v271",
@@ -9459,6 +9460,270 @@
         "url": "https://youtu.be/wDdQGJbu940"
       },
       "proxima_cita": "2027 (relevos BCE) [VERIFICAR]"
+    },
+    {
+      "id": "v332",
+      "tipo": "dato",
+      "quien": "DefiLlama",
+      "cuando": "2026-12-01",
+      "texto": "RLUSD en XRPL cae a ~622 M$ (729 M$ el 30-nov, 885 M$ el 7-nov) mientras Ethereum sube a ~2.092 M$; el total RLUSD en todas las cadenas ~3.991 M$ (4.068 M$ el 30-nov), con lo que la bajada es sobre todo reparto entre cadenas.",
+      "nivel": "P",
+      "conf": "confirmada",
+      "capas": [
+        "stable"
+      ],
+      "redes": [
+        "XRPL",
+        "Ethereum"
+      ],
+      "tokens": [
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "stablecoins.llama.fi, 2026-12-01",
+        "url": "https://stablecoins.llama.fi/stablecoin/250"
+      },
+      "nota": "Dato del 1-dic parcial; ver si hay reposición el 2-4-dic. [RAZONADO] la caída de RLUSD en XRPL encaja con quema/reacuñación mensual y rotación a Ethereum; prueba: si XRPL vuelve a 700-850 M$ el 2-4-dic es ruido de gestión.",
+      "comprobado_el": "2026-12-01",
+      "vigilar": {
+        "confirma": "RLUSD en XRPL vuelve a 700-850 M$ el 2-4-dic (ciclo mensual de quema y reacuñación).",
+        "refuta": "RLUSD en XRPL sigue por debajo de 650 M$ y el de Ethereum sigue subiendo (migración real)."
+      },
+      "revisar_en": "2026-12-05"
+    },
+    {
+      "id": "v333",
+      "tipo": "dato",
+      "quien": "Ripple (emisor RLUSD)",
+      "cuando": "2026-05-01",
+      "texto": "El emisor de RLUSD quema oferta en XRPL cerca de fin de mes y la reacuña a principios del siguiente (p. ej. 119,25 M$ quemados el 30-abr; oferta XRPL ~253 M$); el 31-oct-2026 DefiLlama muestra -284 M$ en XRPL y +141 M$ el 3-nov.",
+      "nivel": "D",
+      "conf": "compatible",
+      "capas": [
+        "stable"
+      ],
+      "redes": [
+        "XRPL"
+      ],
+      "tokens": [
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "blockonomi.com, 2026-05-01",
+        "url": "https://blockonomi.com/rlusd-supply-drops-after-ripple-executes-120m-end-month-burn/"
+      },
+      "nota": "El artículo no explica el motivo; relación con 31-oct y 1-dic es inferencia. [RAZONADO] la caída de RLUSD en XRPL encaja con quema/reacuñación mensual y rotación a Ethereum; prueba: si XRPL vuelve a 700-850 M$ el 2-4-dic es ruido de gestión.",
+      "comprobado_el": "2026-12-01",
+      "vigilar": {
+        "confirma": "RLUSD en XRPL vuelve a 700-850 M$ el 2-4-dic (ciclo mensual de quema y reacuñación).",
+        "refuta": "RLUSD en XRPL sigue por debajo de 650 M$ y el de Ethereum sigue subiendo (migración real)."
+      },
+      "revisar_en": "2026-12-05"
+    },
+    {
+      "id": "v334",
+      "tipo": "dato",
+      "quien": "Ripple Stablecoin Tracker / Etherscan vía KuCoin News",
+      "cuando": "2026-05-20",
+      "texto": "Ripple acuñó 200 M$ RLUSD en XRPL y quemó 100 M$ en Ethereum el mismo día: la oferta se traslada entre cadenas con mint/burn, no necesariamente con puente.",
+      "nivel": "D",
+      "conf": "compatible",
+      "capas": [
+        "stable"
+      ],
+      "redes": [
+        "XRPL",
+        "Ethereum"
+      ],
+      "tokens": [
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "www.kucoin.com, 2026-05-20",
+        "url": "https://www.kucoin.com/news/flash/ripple-mints-200m-rlusd-on-xrpl-burns-100m-on-ethereum"
+      },
+      "nota": "Fuente secundaria cripto; tracker comunitario. [RAZONADO] la caída de RLUSD en XRPL encaja con quema/reacuñación mensual y rotación a Ethereum; prueba: si XRPL vuelve a 700-850 M$ el 2-4-dic es ruido de gestión.",
+      "comprobado_el": "2026-12-01",
+      "vigilar": {
+        "confirma": "RLUSD en XRPL vuelve a 700-850 M$ el 2-4-dic (ciclo mensual de quema y reacuñación).",
+        "refuta": "RLUSD en XRPL sigue por debajo de 650 M$ y el de Ethereum sigue subiendo (migración real)."
+      },
+      "revisar_en": "2026-12-05"
+    },
+    {
+      "id": "v335",
+      "tipo": "dato",
+      "quien": "Validadores del XRPL (votos de enmiendas, vía XRPScan)",
+      "cuando": "2026-11-27",
+      "texto": "LendingProtocol y LendingProtocolV1_1 alcanzaron mayoría el 27-nov con 30/35 validadores (85,7 %), y SingleAssetVault el 25-nov con el mismo apoyo; ninguna está activada todavía.",
+      "nivel": "D",
+      "conf": "compatible",
+      "capas": [
+        "deuda",
+        "fondos"
+      ],
+      "redes": [
+        "XRPL"
+      ],
+      "tokens": [
+        "XRP",
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "XRPScan API de enmiendas (api.xrpscan.com/api/v1/amendments), leída 2026-12-01; fechas convertidas desde tiempo Ripple por el lector",
+        "url": "https://api.xrpscan.com/api/v1/amendments"
+      },
+      "nota": "Actualiza v270 (Lending «a un voto»). Fechas exactas [VERIFICAR] en livenet.xrpl.org/amendments.",
+      "comprobado_el": "2026-12-01",
+      "proxima_cita": "2026-12-09: activación prevista de SingleAssetVault; ~2026-12-11 LendingProtocol, si el apoyo se mantiene >80 % dos semanas"
+    },
+    {
+      "id": "v336",
+      "tipo": "dato",
+      "quien": "RippleX / XRPL blog (caso Heurist y t54; cita de Jasmine Cooper, Head of Product de RippleX)",
+      "cuando": "2026-11-24",
+      "texto": "Dice que se han liquidado más de 15 millones de pagos agénticos en el XRPL en un año (media de 7 días: 134.618 tx/día) y que cuestan ~0,014 USD por 1.000 llamadas frente a 1,03 USD en Solana y 1,08 USD en Base.",
+      "nivel": "P",
+      "conf": "compatible",
+      "capas": [
+        "stable",
+        "token"
+      ],
+      "redes": [
+        "XRPL"
+      ],
+      "tokens": [
+        "XRP",
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "XRPL blog, «How Heurist and t54 built a machine scale payments rail on XRPL» (24-nov-2026)",
+        "url": "https://xrpl.org/blog/2026/heurist-t54-xrpl-case-study-agentic-payments"
+      },
+      "nota": "Caso de éxito del propio ecosistema; sin autor/fecha visibles en la página (la fecha 24-nov viene del listado del blog). Comparativa de costes no contrastada por terceros. Página leída por resumen: cotejar cifras. [VERIFICAR] cifras leídas con un lector que resume; cotejar en la página del blog.",
+      "comprobado_el": "2026-12-01"
+    },
+    {
+      "id": "v337",
+      "tipo": "dato",
+      "quien": "RippleX / XRPL blog (caso Heurist y t54)",
+      "cuando": "2026-11-24",
+      "texto": "Afirma que los agentes pueden pagar en XRP o RLUSD y convertir de una a otra en una sola transacción atómica, y que Credentials (desde sept-2025) y Permissioned Domains (desde feb-2026) permiten restringir qué agentes pagan a qué comercios.",
+      "nivel": "P",
+      "conf": "compatible",
+      "capas": [
+        "stable",
+        "reg"
+      ],
+      "redes": [
+        "XRPL"
+      ],
+      "tokens": [
+        "XRP",
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "XRPL blog, caso Heurist y t54 (24-nov-2026)",
+        "url": "https://xrpl.org/blog/2026/heurist-t54-xrpl-case-study-agentic-payments"
+      },
+      "nota": "Las fechas de activación de Credentials y Permissioned Domains son las que da el blog; coherente con known-amendments (PermissionedDEX activada 2026-02-18). [VERIFICAR] cifras leídas con un lector que resume; cotejar en la página del blog.",
+      "comprobado_el": "2026-12-01"
+    },
+    {
+      "id": "v338",
+      "tipo": "dato",
+      "quien": "RippleX / XRPL blog (caso Heurist y t54)",
+      "cuando": "2026-11-24",
+      "texto": "Dice que el estándar x402 empezó en Coinbase, pasó a la Linux Foundation en abril de 2026 y que Ripple se unió como miembro Premier en julio de 2026.",
+      "nivel": "P",
+      "conf": "compatible",
+      "capas": [
+        "stable",
+        "token"
+      ],
+      "redes": [
+        "XRPL"
+      ],
+      "tokens": [
+        "XRP",
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "XRPL blog, caso Heurist y t54 (24-nov-2026)",
+        "url": "https://xrpl.org/blog/2026/heurist-t54-xrpl-case-study-agentic-payments"
+      },
+      "nota": "Afirmación de la fuente interesada sobre su propia membresía; [VERIFICAR] en la Linux Foundation/x402. [VERIFICAR] cifras leídas con un lector que resume; cotejar en la página del blog.",
+      "comprobado_el": "2026-12-01"
+    },
+    {
+      "id": "v339",
+      "tipo": "dato",
+      "quien": "Jake Hall (DevRel, Hedera)",
+      "cuando": "2026-11-30",
+      "texto": "Actualizó su guía con tres plantillas más hasta ocho para testnet de Hedera: bono ERC-3643, cupones en stablecoin programados (HIP-1215), DvP atómico, token regulado, colateral con letra del Tesoro tokenizada y auditoría en HCS.",
+      "nivel": "P",
+      "conf": "confirmada",
+      "capas": [
+        "token",
+        "stable",
+        "deuda",
+        "reg"
+      ],
+      "redes": [
+        "Hedera"
+      ],
+      "tokens": [
+        "HBAR"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "Hedera blog, «Hedera finance templates for tokenized asset workflows» (publicado 20-nov, actualizado 30-nov-2026)",
+        "url": "https://hedera.com/blog/hedera-finance-templates/"
+      },
+      "nota": "Material para desarrolladores en testnet, no producción. Cita a Lloyds/Aberdeen vía Archax como uso real (afirmación del blog, [VERIFICAR]).",
+      "comprobado_el": "2026-12-01"
+    },
+    {
+      "id": "v340",
+      "tipo": "vigilar",
+      "quien": "Ripple, SDF (Denelle Dixon), Canton",
+      "cuando": "2026-12-01",
+      "texto": "En la ventana 24-nov a 1-dic no se encontró en sus webs oficiales (ripple.com/insights, stellar.org/blog, canton.network/news) ninguna declaración o anuncio nuevo sobre tokenización o stablecoins; lo más reciente es Swell (16-nov), Soroban Rust SDK v30 (23-nov) y DTCC en vivo (28-oct).",
+      "nivel": "D",
+      "conf": "compatible",
+      "capas": [
+        "token",
+        "stable"
+      ],
+      "redes": [
+        "XRPL",
+        "Stellar",
+        "Canton"
+      ],
+      "tokens": [
+        "XRP",
+        "XLM",
+        "RLUSD"
+      ],
+      "usos": [],
+      "fuente": {
+        "n": "Listados de ripple.com/insights, stellar.org/blog y canton.network/news leídos el 2026-12-01",
+        "url": "https://stellar.org/blog"
+      },
+      "nota": "Ausencia de evidencia, no evidencia de ausencia: X oficial no consultado y ripple.com/ripple-press dio 404. Revisar de nuevo en la próxima sesión.",
+      "comprobado_el": "2026-12-01",
+      "vigilar": {
+        "confirma": "Nueva publicación oficial que lo confirme.",
+        "refuta": "Publicación oficial que lo contradiga o ausencia prolongada."
+      },
+      "revisar_en": "2026-12-15"
     }
   ],
   "canales": [
