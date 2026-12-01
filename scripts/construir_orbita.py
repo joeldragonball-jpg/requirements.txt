@@ -44,6 +44,19 @@ def sincronizar_manuales():
     if nuevo != crudo:
         ruta.write_bytes(nuevo.encode("utf-8"))
 
+    # 1-dic: el bloque manual de liquidez que lleva paneles.json puede estar desfasado; se copia siempre el de liquidez-manual.json (fuente viva)
+    try:
+        rp = RAIZ / "explorador" / "paneles.json"
+        cp = rp.read_bytes().decode("utf-8")
+        pan = json.loads(cp)
+        vivo = json.loads((RAIZ / "explorador" / "liquidez-manual.json").read_text(encoding="utf-8"))
+        if isinstance(pan.get("liquidez"), dict) and pan["liquidez"].get("manual") != vivo:
+            pan["liquidez"]["manual"] = vivo
+            sep = "\r\n" if "\r\n" in cp else "\n"
+            rp.write_bytes(json.dumps(pan, ensure_ascii=False, indent=2).replace("\n", sep).encode("utf-8"))
+    except Exception:
+        pass
+
 
 def main():
     try:    # C366: añade el último punto de cada ETF a explorador/etf-historial.jsonl (sin IA, idempotente)
