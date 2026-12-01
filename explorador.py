@@ -285,6 +285,10 @@ def _html(conceptos, publico=False):
         datos["paneles"] = json.loads((CARPETA / "paneles.json").read_text(encoding="utf-8"))
     except Exception:
         datos["paneles"] = None
+    try:                              # 1-dic: bancos centrales (dirigentes, leyes, calendario, postura sobre tokenización)
+        datos["bancos_centrales"] = json.loads((CARPETA / "bancos-centrales.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["bancos_centrales"] = None
     try:                              # 24-nov: cumbres y declaraciones de líderes con impacto en mercado
         datos["cumbres"] = json.loads((CARPETA / "cumbres.json").read_text(encoding="utf-8"))
     except Exception:

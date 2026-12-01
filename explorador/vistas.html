@@ -476,6 +476,7 @@ i.ap-ce{width:24px;height:22px;cursor:default;flex:none}
 <section class="vista" id="v-noticias"></section>
 <section class="vista" id="v-voces"></section>
 <section class="vista" id="v-cumbres"></section>
+<section class="vista" id="v-bancos"></section>
 <section class="vista" id="v-paises"></section>
 <section class="vista" id="v-espana"></section>
 <section class="vista" id="v-paneles"></section>
@@ -498,8 +499,8 @@ const num=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-ES',{max
 const usd=x=>x==null?'—':'$'+(Math.abs(x)>=1e12?num(x/1e12,2)+' billones':Math.abs(x)>=1e9?num(x/1e9,1)+' mil M':Math.abs(x)>=1e6?num(x/1e6,0)+' M':num(x,0));
 /* C164 · separador de miles también en números de 4 cifras (es-ES no agrupa 1234) */
 const miles=t=>typeof t!=='string'?t:t.replace(/(?<![\d.,])\d{4,}(?=,\d|[^\d.,]|$)/g,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
-const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['voces','Voces'],['cumbres','Cumbres'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['activos','Fichas por activo'],['cadenas','Cadenas']];
-let R,D,V,CUM,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
+const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['voces','Voces'],['cumbres','Cumbres'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['activos','Fichas por activo'],['cadenas','Cadenas']];
+let R,D,V,CUM,BCE,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
 
 /* ---------- utilidades de pintado ---------- */
 /* subida en verde y bajada en rojo, siempre y con flecha (también bonos, tipos, TIC, stablecoins, índices y ETF); un cambio cero queda gris */
@@ -587,7 +588,7 @@ function cargar(){
   (function sinJerga(o){const f=t=>t.replace(/ValueError:?\s*sin dato\s*\(NaN\)/g,'sin dato').replace(/ValueError:?\s*/g,'').replace(/\bnull\b/g,'sin dato').replace(/\(NaN\)/g,'');
     const bad=t=>t.length>4&&!/^https?:/.test(t)&&/null|ValueError|NaN/.test(t);
     const w=x=>{if(Array.isArray(x)){for(let i=0;i<x.length;i++){const v=x[i];if(typeof v==='string'){if(bad(v))x[i]=f(v)}else if(v&&typeof v==='object')w(v)}}else if(x&&typeof x==='object'){for(const k in x){const v=x[k];if(typeof v==='string'){if(bad(v))x[k]=f(v)}else if(v&&typeof v==='object')w(v)}}};try{w(o)}catch(e){}})(G);
-  D=G;window.ORM=G.ormuz;R=G.radar;V=G.voces;CUM=G.cumbres;P=G.paneles;CAL=G.calificaciones;FMI=G.deuda_fmi;VAL=G.valoracion;window.ENL=G.enlaces;BAN=G.bancos;RES=G.reservas;window.RWAM=G.rwa_cadena_manual;window.CBDCB=G.cbdc_blockchains;
+  D=G;window.ORM=G.ormuz;R=G.radar;V=G.voces;CUM=G.cumbres;BCE=G.bancos_centrales;P=G.paneles;CAL=G.calificaciones;FMI=G.deuda_fmi;VAL=G.valoracion;window.ENL=G.enlaces;BAN=G.bancos;RES=G.reservas;window.RWAM=G.rwa_cadena_manual;window.CBDCB=G.cbdc_blockchains;
   X=G.calendario?{calendario:G.calendario,docs:Object.fromEntries(G.capas.map(c=>[c.id,c.docs]))}:null;
   $('estado').textContent='Datos reales: radar '+R.revisado+' · Órbita '+(D.movimientos.map(m=>m.fecha).filter(f=>f<=HOYS).sort().pop()||D.version)+(P?' · paneles '+P.leido:'');
   for(const j of R.jurisdicciones){const o=el('option',null,j.nombre);o.value=j.id;$('fpais').append(o)}
@@ -648,7 +649,7 @@ function contar(sec){
 function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:document.querySelectorAll('table:not(.mat),.mis .cols2>div,details.bl,.grp,.mcol>.grp');
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
-function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,paises:pPaises,espana:pEspana,paneles:pPaneles,activos:pActivos,cadenas:pCadenas})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);
+function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,activos:pActivos,cadenas:pCadenas})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);
   if(tab==='espana')[...$('v-espana').querySelectorAll('details')].filter(d=>!d.parentElement.closest('details')).forEach(d=>{let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);d.open=(d.dataset.cerr&&cer[k]===undefined)?false:!cer[k];d.addEventListener('toggle',()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');if(d.open){if(d.dataset.cerr)c2[k]=0;else delete c2[k]}else c2[k]=1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}})});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
@@ -2143,6 +2144,32 @@ function pCumbres(){
   c.append(sel,host);
   if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>r.fuente}],CUM.proximas)))}
   c.append(el('p','nota-v',CUM.como_se_usa));
+  s.append(c);pinta()}
+/* 1-dic · Bancos centrales: dirigentes y relevos, leyes aplicadas, calendario y postura sobre tokenización (explorador/bancos-centrales.json). Todo texto con textContent. */
+function pBancos(){
+  const s=$('v-bancos');s.textContent='';
+  if(!BCE||!(BCE.bancos||[]).length){s.textContent='No se pudo leer bancos-centrales.json';return}
+  const NV=(CUM&&CUM.niveles)||{};
+  const nv=n=>{const x=NV[n]||[n,'#888',''];const b=el('span','badge',x[0]);b.style.color=x[1];b.style.borderColor=x[1];b.style.background=x[1]+'24';b.title=x[2];return b};
+  const lk=(u)=>{if(!u)return el('span',null,'—');const a=el('a',null,'abrir');a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+  const hoy=new Date().toISOString().slice(0,10);
+  const c=el('div','caja');c.append(el('h2',null,'Bancos centrales: quién manda, qué leyes aplican y qué viene'),el('p','nota-v',BCE.aviso||''));
+  const todos=[];BCE.bancos.forEach(b=>(b.calendario||[]).forEach(e=>todos.push({...e,banco:b.nombre})));
+  const prox=todos.filter(e=>(e.fecha||'')>=hoy.slice(0,7)).sort((a,b)=>(a.fecha||'')<(b.fecha||'')?-1:1).slice(0,25);
+  if(prox.length){c.append(el('h3',null,'Próximas citas de todos los bancos (por fecha)'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Banco',f:r=>r.banco},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],prox)))}
+  const rel=[];BCE.bancos.forEach(b=>(b.dirigentes||[]).forEach(d=>{if(d.hasta&&d.hasta>=hoy.slice(0,7))rel.push({...d,banco:b.nombre})}));
+  if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);c.append(el('h3',null,'Mandatos que vencen o relevos anunciados'),scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel)))}
+  const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
+  function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
+    host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
+    if((b.dirigentes||[]).length)host.append(el('h3',null,'Dirigentes y mandatos'),scrollX(tabla([{t:'Nombre',f:r=>r.nombre},{t:'Cargo',f:r=>r.cargo},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Nota',f:r=>r.nota||''}],b.dirigentes)));
+    if((b.leyes||[]).length)host.append(el('h3',null,'Leyes y normas aplicadas o en trámite'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Norma',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.leyes)));
+    if((b.calendario||[]).length)host.append(el('h3',null,'Calendario futuro'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.calendario)));
+    if((b.postura_tokenizacion||[]).length){host.append(el('h3',null,'Postura sobre tokenización, stablecoins y dinero digital (quién lo dijo y cuándo)'));
+      for(const d of b.postura_tokenizacion){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel),el('b',null,' '+d.quien+' · '+(d.cuando||'')));it.append(hd,el('div',null,d.texto||''));if(d.url){const m=el('small','nota-v');m.append(lk(d.url));it.append(m)}host.append(it)}}
+    if((b.notas||[]).length){const u=el('ul');b.notas.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
+  BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
+  c.append(sel,host,el('p','nota-v',BCE.como_se_usa||''));
   s.append(c);pinta()}
 function pVoces0(){
   const s=$('v-voces');s.textContent='';
