@@ -158,7 +158,7 @@ Hechas en este periodo: W01, W02, W04
 - [alta] 2026-11-30 (1 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
 - [media] 2025-06-17 (532 d) · 130 compromisos
 - [media] 2025-06-22 (527 d) · 2,1 %
-- … y 197 más en el Seguimiento
+- … y 199 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (68) → W03 · Se revisan con la rutina de países
