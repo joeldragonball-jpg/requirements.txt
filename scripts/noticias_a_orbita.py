@@ -9,11 +9,13 @@ Los movimientos escritos a mano (sin origen «noticia») no se tocan.
 Caducidad según el tema (diseño en informes/research/2026-10-28-C38-auditoria-cobertura.md, apartado 5):
   24h -> caduca a los 2 días · 7d -> 14 días · 30d -> 60 días · fija -> no caduca.
 Tope: MAX_POR_CAPA noticias vigentes por capa (las demás pasan al archivo con motivo «tope»).
+Excepción: una noticia con verificación en eventos/verificados.json (confirmado/matizado/dudoso/desmentido) no se archiva ni por caducidad ni por tope.
 """
 import json
 import re
 import subprocess
 import sys
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -37,6 +39,36 @@ TEMAS = {
     "Geopolítica y política": None,
 }
 PRIVADO = re.compile(r"cartera|tesis|tu XRP|tu XLM", re.I)   # el repo es público
+
+
+def norm(x):
+    return "".join(c for c in unicodedata.normalize("NFD", x or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def leer_verificados():
+    try:
+        return json.loads((RAIZ / "eventos" / "verificados.json").read_text(encoding="utf-8")).get("eventos", [])
+    except Exception:
+        return []
+
+
+def registro_de(texto, fecha, registros):
+    """Registro de eventos/verificados.json que casa con la noticia: «contiene» (>= 25 caracteres normalizados) dentro del texto
+    y, si el registro trae fecha, a ±3 días de la noticia. Misma regla que las vistas PC y móvil. Devuelve None si no hay."""
+    t = norm(texto)
+    f0 = str(fecha or "")[:10]
+    for v in registros:
+        c = norm(v.get("contiene")).strip()
+        if len(c) < 25 or c not in t or v.get("estado") not in ("confirmado", "matizado", "dudoso", "desmentido"):
+            continue
+        fv = str(v.get("fecha") or "")[:10]
+        try:
+            if fv and f0 and abs((date.fromisoformat(fv) - date.fromisoformat(f0)).days) > 3:
+                continue
+        except ValueError:
+            pass
+        return v
+    return None
 
 
 def _fecha(s):
@@ -120,9 +152,11 @@ def main():
     for c in nuevas:       # una noticia que vuelve a salir renueva `revisado` y recalcula `caduca`
         previas[c["mov"]["url"]] = con_ficha(c["mov"], hoy)
 
+    registros = leer_verificados()
+    verif = lambda m: registro_de(m.get("texto"), m.get("fecha"), registros) is not None   # con verificación: no se archiva
     vigentes, retiradas = [], []
     for m in previas.values():
-        if m.get("caduca") and m["caduca"] < hoy.isoformat():
+        if m.get("caduca") and m["caduca"] < hoy.isoformat() and not verif(m):
             retiradas.append((m, "caducada"))
         else:
             vigentes.append(m)
@@ -132,7 +166,11 @@ def main():
     vigentes = []
     for capa, lista in por_capa.items():
         vigentes += lista[:MAX_POR_CAPA]
-        retiradas += [(m, "tope") for m in lista[MAX_POR_CAPA:]]
+        for m in lista[MAX_POR_CAPA:]:
+            if verif(m):
+                vigentes.append(m)
+            else:
+                retiradas.append((m, "tope"))
 
     urls_arch = {a["url"] for a in arch["archivadas"]}
     for m, motivo in retiradas:

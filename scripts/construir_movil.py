@@ -157,7 +157,7 @@ def verificados():
         d = json.loads((RAIZ / "eventos" / "verificados.json").read_text(encoding="utf-8"))
     except Exception:
         return []
-    return [{"c": e["contiene"], "estado": e["estado"], "con": (e.get("con") or "")[:220], "url": e.get("url", "")} for e in d.get("eventos", []) if e.get("contiene") and e.get("estado")]
+    return [{"c": e["contiene"], "estado": e["estado"], "con": (e.get("con") or "")[:220], "url": e.get("url", ""), "f": (e.get("fecha") or "")[:10], "v": (e.get("verificado") or "")[:10]} for e in d.get("eventos", []) if e.get("contiene") and e.get("estado")]
 
 
 def zona_madrid():

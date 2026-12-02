@@ -1882,24 +1882,24 @@ function tip(ev,x,j,t){
 function normT(x){return (x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 /* El TIPO de fuente (primaria/prensa) no es la verificación. Primaria = confirmada sola; el resto, según eventos/verificados.json. */
 function verifNoticia(m){
-  const reg=(D.verificados||[]).find(v=>(!v.fecha||v.fecha===m.fecha)&&v.contiene&&normT(m.texto).includes(normT(v.contiene)));
-  if(reg){const con=reg.con?' · '+reg.con:'';
-    if(reg.estado==='confirmado')return {cl:'ok',t:'✔ Confirmado'+con};
-    if(reg.estado==='matizado')return {cl:'ok',t:'✔ Confirmado con matiz'+con};   /* el hecho es cierto; la cifra, la hora o el contrato difieren entre fuentes */
-    if(reg.estado==='desmentido')return {cl:'mal',t:'✖ Desmentido'+con};
-    return {cl:'mal',t:'✖ Dudoso (abierto hasta que otra fuente lo confirme o lo desmienta)'+con}}
-  if(m.nivel==='P')return {cl:'ok',t:'✔ Confirmado (fuente primaria)'};
+  /* Cruce flexible: «contiene» (>=25 caracteres normalizados) dentro del texto + fecha del registro a ±3 días de la noticia (si el registro trae fecha). */
+  const tx=normT(m.texto),f0=Date.parse((m.fecha||'').slice(0,10));
+  const reg=(D.verificados||[]).find(v=>{const c=normT(v.contiene).trim();if(c.length<25||!tx.includes(c))return false;
+    const fv=Date.parse((v.fecha||'').slice(0,10));return isNaN(fv)||isNaN(f0)||Math.abs(fv-f0)<=3*864e5});
+  if(reg){const est=reg.estado==='matizado'?'matizado':reg.estado==='desmentido'?'desmentido':reg.estado==='confirmado'?'confirmado':'dudoso';
+    const t='Verificado: '+est+' · Verificado por Claude con '+(reg.con||'fuente sin detallar')+(reg.verificado?', '+String(reg.verificado).slice(0,10):'');
+    return {cl:(est==='confirmado'||est==='matizado')?'ok':'mal',t:(est==='confirmado'||est==='matizado'?'✔ ':'✖ ')+t,tit:reg.url||''}}
   const imp=m.origen!=='noticia'||(m.nota_bot||0)>=7;
   if(imp&&dias(m.fecha)>7)return {cl:'alerta',t:'◐ Sin contrastar (más de 7 días)'};
   return {cl:'sc',t:'◐ Sin contrastar'};
 }
 function pNoticias(){
   const s=$('v-noticias');s.textContent='';
-  const c=el('div','caja');c.append(el('h2',null,'Noticias con caducidad (24 h · 7 días · 30 días)'));
+  const c=el('div','caja');c.append(el('h2',null,'Antigüedad de la noticia (24 h · 7 días · 30 días)'));
   const g={n24:[],n7:[],n30:[],arch:[],prox:[]};
   for(const m of D.movimientos.filter(paisOk)){const a=dias(m.fecha);if(a<0)g.prox.push(m);else if(a<=1)g.n24.push(m);else if(a<=7)g.n7.push(m);else if(a<=30)g.n30.push(m);else g.arch.push(m)}
   const nNot=D.movimientos.filter(m=>m.origen==='noticia').length;
-  c.append(el('div','nota-v','Hoy es '+HOYS+'. '+nNot+' noticias vigentes llegan del bot (nota ≥ 7) con caducidad; el resto son hechos del research. Lo de más de 30 días pasa al archivo ('+g.arch.length+' ahora).'));
+  c.append(el('div','nota-v','Hoy es '+HOYS+'. '+nNot+' noticias vigentes llegan del bot (nota ≥ 7); la verificación se muestra aparte y no caduca; el resto son hechos del research. Lo de más de 30 días pasa al archivo ('+g.arch.length+' ahora).'));
   const cols=el('div','noticias');
   const tit={n24:'Últimas 24 h',n7:'Hasta 7 días',n30:'Hasta 30 días'};
   cols.style.gridTemplateColumns=['n24','n7','n30'].map(k=>g[k].length?'minmax(0,1fr)':'minmax(190px,.5fr)').join(' ');
