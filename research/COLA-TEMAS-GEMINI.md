@@ -20,6 +20,7 @@ Fuente de la lista: documento «01 Prompt maestro» de la carpeta de Drive «Gem
 | T15 | BRICS sin cubrir | **Hecho 27-oct** (informes/research/2026-10-27-T15-brics.md): Etiopía, mBridge y BRICS Pay; quedan [VERIFICAR] el aviso etíope de jul-2026, el texto del FT y las celdas ETF/custodia/tokenización/fiscal de los cinco países |
 | T16 | Organismos internacionales | **Hecho 27-oct** (informes/research/2026-10-27-T16-organismos.md): BIS, FSB, FMI y GAFI leídos [P]; quedan [VERIFICAR] los dos documentos del FMI de oct-2026 (imf.org bloquea), el informe del GAFI de stablecoins (mar-2026) y el G20 Implementation Monitoring Review 2026 |
 | W03 25-nov | Corea y Brasil (huecos ETF/fiscal/CBDC) | Pasada corta 25-nov (`informes/research/2026-11-25-W03-paises.md`): Brasil fiscal mejorado (IN RFB 2.291 y MP 1.303 «vigência encerrada» [P]); Corea y Drex sin avance (lector no carga law.go.kr ni bcb.gov.br) [VERIFICAR con Chrome] |
+| W03 2-dic | Hong Kong y Corea (custodia, tokenización, CBDC, ETF) | Pasada corta 2-dic (`informes/research/2026-12-02-W03-hongkong-corea.md`): HK tokenización a etapa 5 [P] (SFC 26PR174), Ensemble liquida en dinero de banco central tokenizado [P] (HKMA 2-nov), HK custodia y ETF a [P]; Corea custodia y tokenización a [P]; Hangang fase 2 sigue [S] (web del BOK sin nota) |
 | T25 | Tema libre | **Pendiente**; ver el orden de abajo |
 
 ## Orden propuesto (por caducidad y valor)
