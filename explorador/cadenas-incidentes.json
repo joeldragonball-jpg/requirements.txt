@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-01 21:35 UTC",
+  "generado_utc": "2026-12-02 07:05 UTC",
   "nivel": "S",
-  "ventana": "2025-12-01 a 2026-12-01",
+  "ventana": "2025-12-02 a 2026-12-02",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1383,
-  "incidentes_sin_red_mapeada": 149,
+  "total_incidentes_en_fuente": 1387,
+  "incidentes_sin_red_mapeada": 152,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -145,8 +145,8 @@
     },
     "ethereum": {
       "base": {
-        "n": 104,
-        "importe_usd": 262144786.17000002,
+        "n": 103,
+        "importe_usd": 261814786.17000002,
         "ultimo": "2026-11-21",
         "casos": [
           {
@@ -404,10 +404,18 @@
     },
     "solana": {
       "base": {
-        "n": 19,
-        "importe_usd": 378003588.7,
-        "ultimo": "2026-11-24",
+        "n": 20,
+        "importe_usd": 378356588.7,
+        "ultimo": "2026-11-27",
         "casos": [
+          {
+            "fecha": "2026-11-27",
+            "nombre": "DiversiFi",
+            "importe_usd": 353000,
+            "tecnica": "Supply Chain Attack",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-11-24",
             "nombre": "Bullpen",
@@ -485,14 +493,6 @@
             "nombre": "Hyperliquid Malaysia",
             "importe_usd": null,
             "tecnica": "Private Key Compromised",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-07-21",
-            "nombre": "FlashTrade",
-            "importe_usd": 98000,
-            "tecnica": "Missing Input Validation",
             "recuperado_usd": null,
             "otras_redes": []
           }

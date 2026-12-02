@@ -1,21 +1,21 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-01 21:38 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-02 07:09 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Macro y tipos
-**Periódicas (próxima):** W02 12-01 · W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W04 12-10 · W08 12-23
+**Hoy (máx. 3):** R00 Apertura del día · W03 Países (huecos del radar) · Gemini Cripto y regulación
+**Periódicas (próxima):** W03 12-02 · W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W04 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (11-26) · C341 (11-26) · C342 (11-26) · C68B (11-26) · C340 (12-11) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
-## Hoy (mar 2026-12-01): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 24 días
+## Hoy (mié 2026-12-02): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 24 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
-- Gemini del día: toca **Macro y tipos** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
+- Gemini del día: toca **Cripto y regulación** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
 - Norma: 1 consulta ligera al día (unas 15 fuentes), sin repetirla. Rutina G (C20): una rotación por día; si Gemini avisa de límite o llegas al 80 %, se para por hoy y se anota en «parada». La cuota se comparte con NotebookLM.
 - Aviso de límite (antes del 2026-10-27): Una consulta de ~47 fuentes lanzada 2-3 veces agotó el límite; la cuota ya estaba gastada en NotebookLM.
 - Aviso de límite (2026-10-27): Tras W03 Sudáfrica+Indonesia, Deep Research queda desactivado hasta las 04:00 (hora de Madrid) del 27-oct, con el uso general en ~4 %. Hizo 200+ búsquedas web aunque el prompt pedía máx. 15 fuentes: el tope del prompt no se respeta. Límite oficial de Deep Research sin confirmar; de momento, 1 Deep Research por ventana (reinicio 04:00).
@@ -150,20 +150,20 @@ Hechas en este periodo: W01, W02, W04
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-11-29 (2 d) · Carguero en llamas tras impactar mina naval en el Estrecho de Ormuz.
-- [alta] 2026-11-29 (2 d) · La probabilidad de subida de la Fed el 9 de diciembre sube al 98,4 %.
-- [alta] 2026-11-29 (2 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
-- [alta] 2026-11-30 (1 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
-- [alta] 2026-11-30 (1 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
-- [alta] 2026-12-01 (0 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
-- [alta] 2026-12-01 (0 d) · La inflación de la eurozona se modera desde máximos de tres años, pero sigue la amenaza de subida de tipos.
-- [media] 2025-06-17 (532 d) · 130 compromisos
-- … y 204 más en el Seguimiento
+- [alta] 2026-11-29 (3 d) · Los ETF de bitcoin marcan récord de salidas mensuales en noviembre.
+- [alta] 2026-11-30 (2 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
+- [alta] 2026-11-30 (2 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
+- [alta] 2026-12-01 (1 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
+- [alta] 2026-12-01 (1 d) · La inflación de la eurozona se modera desde máximos de tres años, pero sigue la amenaza de subida de tipos.
+- [media] 2025-06-17 (533 d) · 130 compromisos
+- [media] 2025-06-22 (528 d) · 2,1 %
+- [media] 2025-08-15 (474 d) · La cumbre de Alaska duró cerca de tres horas
+- … y 202 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (68) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · IN/cbdc; CH/fiscal
-- 🔴 Voces: Voces sin confirmar (23) → W06 · 13 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (23) → W06 · 14 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (35) → rutina de cada tema (ver explorador/frescura.json) · verdes 54, amarillos 27, rojos 8, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
@@ -181,13 +181,11 @@ Hechas en este periodo: W01, W02, W04
 - 2026-11-27 · España: IPC adelantado de noviembre (INE) (medio) → ✓ revisado (hecho)
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ⏳ SIN research: decidir (EV)
 - 2026-11-29 · OPEP+: reunión mensual (fecha según prensa) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
 ## Calendario: próximos 14 días de impacto y qué los cubre
-- 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
-- 2026-12-01 · Estonia: cierre de los pasos fronterizos con Rusia (medio) → sin rutina: valorar research EV
-- 2026-12-01 · Abu Dabi: audiencia sobre si 18 empresas deben mantener cong (medio) → sin rutina: valorar research EV
 - 2026-12-02→12-04 · Reunión del RBI (India) (medio) → cubre W01 (Tipos de interés)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → cubre W01 (Datos macro y tipos)
 - 2026-12-05 · CFTC: vence (≈) el plazo de 30 días para retirar restriccion (medio) → sin rutina: valorar research EV
@@ -197,6 +195,9 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura) (medio) → cubre W02 (Deuda y subastas)
 - 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → cubre W01 (Tipos de interés)
 - 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → cubre W01 (Tipos de interés)
+- 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → cubre W01 (Tipos de interés)
+- 2026-12-10 · Inflación EE. UU. (IPC de noviembre) (alto) → cubre W01 (Datos macro y tipos)
+- 2026-12-10 · EE. UU.: entra en vigor la orden de FinCEN que veta las tran (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
 - #80 · 2026-11-22 · Despeja La X (David Martínez), en vídeo
@@ -206,10 +207,10 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
 
 ## Próximas fechas clave
-- 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat)
-- 2026-12-01 · Estonia: cierre de los pasos fronterizos con Rusia
-- 2026-12-01 · Abu Dabi: audiencia sobre si 18 empresas deben mantener congelados los fondos del hackeo a
 - 2026-12-02 · Reunión del RBI (India)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre)
 - 2026-12-05 · CFTC: vence (≈) el plazo de 30 días para retirar restricciones geográficas de acceso a los
 - 2026-12-07 · SEC: fin de comentarios a la propuesta de custodia
+- 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre)
+- 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85 % vigente)
+- 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura)
