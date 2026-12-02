@@ -342,8 +342,9 @@ if RUTA_REC.exists():
         a25 = next((f for f in rc.get("anual", []) if f.get("anio") == 2025), None)
         if a25 and cifras.get(("Ingresos tributarios totales", "2025")) not in (None, a25["total"]):
             aviso("recaudación 2025", f"el total {a25['total']} no coincide con el manual {cifras[('Ingresos tributarios totales', '2025')]}")
-        if tot and cifras.get(("Ingresos tributarios netos, enero-septiembre", "ene-sep 2026")) not in (None, tot[0]["v2026"]):
-            aviso("recaudación ene-sep 2026", "no coincide con el manual")
+        _ab = {"enero-septiembre": ("septiembre", "ene-sep 2026"), "enero-octubre": ("octubre", "ene-oct 2026")}.get(rc.get("acumulado_2026", {}).get("periodo"))
+        if tot and _ab and cifras.get(("Ingresos tributarios netos, enero-" + _ab[0], _ab[1])) not in (None, tot[0]["v2026"]):
+            aviso("recaudación " + _ab[1], "no coincide con el manual")
 else:
     aviso("recaudación", "no existe explorador/espana-recaudacion.json (python scripts/espana_recaudacion.py)")
 

@@ -59,3 +59,6 @@ Resuelto por navegador: D04 China (ChinaBond, navegador integrado, 29-oct).
 - **Transportes y Adif: abren sin bloqueo** (sin captcha). `adif.es/sobre-adif/transparencia/economica` redirige a la home; rutas de presupuestos inventadas = 404. Capitulo 6 no localizado: probable origen es el tomo de Presupuestos en sepg.pap.hacienda.gob.es (PDF).
 
 - cnmv.es (11-nov-2026): funciona en Chrome. Buscador de entidades: /portal/Consultas/BusquedaPorEntidad; advertencias: /portal/BusquedaAdvertencias. La lista «Otras entidades» es PDF y Chrome no la lee. Las URL inventadas dan error.
+
+## 2-dic-2026 (auditoría de bloqueos con Chrome)
+- Resultado y prioridades en `research/BLOQUEOS-PRIORIDAD.md`. Funcionan con Chrome: opec.org (`/press-releases.html` y enlaces READ MORE con JS), g20.org/events, aft.gouv.fr (TEC 10 en la portada /en), cftc.gov, sec.gov, livenet.xrpl.org. No funcionan: congress.gov (Cloudflare) y consilium.europa.eu (verificación de navegador).
