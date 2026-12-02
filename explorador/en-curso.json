@@ -1,5 +1,5 @@
 {
-  "_actualizado": "2026-12-01",
+  "_actualizado": "2026-12-02",
   "aviso": "Lo que se está votando, aprobando o aplicando ahora y toca blockchain, rendimientos, stablecoins y tokenización. Cada fila dice qué paso falta y cuándo; cuándo se confirma lo lleva la rutina diaria (W21/W20). Hechos con fuente y nivel; las fechas de activación son ventanas, no promesas [VERIFICAR el día].",
   "en_curso": [
     {
@@ -7,30 +7,30 @@
       "red": "XRPL",
       "ambito": "Rendimientos / bóvedas",
       "titulo": "SingleAssetVault (XLS-65): bóvedas de un solo activo",
-      "estado": "Mayoría mantenida: cuenta atrás de 14 días",
-      "hito": "2026-12-09",
-      "hito_txt": "Activación posible desde el 9-dic (~19:38 UTC) si mantiene ≥28 de 35 validadores 14 días seguidos",
-      "dato": "Mayoría desde el 25-nov 19:38 UTC · 30 de 35 validadores (85,71 %; umbral 28) el 29-nov",
-      "fuente": "Libro mayor validado del XRPL (ledger 108.693.672, 1-dic-2026, nodo s1.ripple.com) y livenet.xrpl.org/amendments",
+      "estado": "Mayoría perdida el 1-dic: cuenta atrás cancelada",
+      "hito": "",
+      "hito_txt": "Sin fecha: la cuenta atrás de 14 días solo empieza de nuevo cuando vuelva a haber ≥28 de 35 votos; la activación del 9-dic ya no procede",
+      "dato": "Mayoría desde el 25-nov hasta el 1-dic (~16:51 UTC); el 2-dic xrpscan da 13 de 35 votos [S]; el libro mayor validado ya no registra mayoría [P]",
+      "fuente": "Libro mayor validado del XRPL (ledger 108.697.600 con mayoría y 108.697.601 sin ella; nodo s1.ripple.com, leído el 2-dic-2026) y api.xrpscan.com/api/v1/amendments",
       "url": "https://livenet.xrpl.org/amendments",
       "nivel": "P",
-      "comprobado": "2026-12-01",
-      "nota": "Si baja de 28 votos, la cuenta atrás se reinicia. Activar no crea préstamos por sí solo: son los protocolos de abajo."
+      "comprobado": "2026-12-02",
+      "nota": "Motivo según prensa (cryptonews, crypto.news, Coingape) citando a XRPL Operations: la verificación formal final halló problemas en el código de préstamos; Vault se retiró para votarse junto con la versión corregida. Sin fondos en riesgo (no estaba activada). El comunicado oficial no se localizó en xrpl.org/blog (última entrada 24-nov) [VERIFICAR]."
     },
     {
       "id": "xrpl-lending",
       "red": "XRPL",
       "ambito": "Rendimientos / préstamos",
       "titulo": "LendingProtocol (XLS-66) y V1_1: préstamos nativos a plazo fijo",
-      "estado": "Mayoría mantenida: cuenta atrás de 14 días",
-      "hito": "2026-12-11",
-      "hito_txt": "Activación posible desde el 11-dic (~14:22 UTC) con las mismas condiciones",
-      "dato": "Mayoría desde el 27-nov 14:22 UTC · 30 de 35 validadores (85,71 %; umbral 28) el 29-nov",
-      "fuente": "Libro mayor validado del XRPL (ledger 108.693.672, 1-dic-2026) y data.xrpl.org",
+      "estado": "Mayoría perdida el 1-dic: cuenta atrás cancelada",
+      "hito": "",
+      "hito_txt": "Sin fecha: la activación del 11-dic ya no procede; tras corregir y verificar, habría que recuperar ≥28 votos y esperar 14 días",
+      "dato": "Mayoría desde el 27-nov hasta el 1-dic (~16:51 UTC); el 2-dic xrpscan da 13 de 35 votos [S]; sin mayoría en el libro mayor [P]",
+      "fuente": "Libro mayor validado del XRPL (ledger 108.697.601, 1-dic-2026, s1.ripple.com) y api.xrpscan.com/api/v1/amendments",
       "url": "https://livenet.xrpl.org/amendments",
       "nivel": "P",
-      "comprobado": "2026-12-01",
-      "nota": "El préstamo usa fondos de una bóveda XLS-65, por eso Vault va antes. Hasta que se active no hay TVL ni volumen: sin dato, no cero medido."
+      "comprobado": "2026-12-02",
+      "nota": "Causa según prensa: problemas hallados en la verificación formal del código de préstamos [S, comunicado oficial sin leer]. Los recuentos de votos de la prensa discrepan (28 y 25; 19 de 35). Hasta que se active no hay TVL ni volumen: sin dato, no cero medido."
     },
     {
       "id": "stellar-p30",
@@ -139,6 +139,15 @@
     }
   ],
   "entradas": [
+    {
+      "fecha": "2026-12-01",
+      "red": "XRPL",
+      "titulo": "Los validadores retiran el apoyo a Vault y Lending: la activación de diciembre queda cancelada",
+      "texto": "Las tres enmiendas (SingleAssetVault, LendingProtocol y V1_1) perdieron la mayoría el 1-dic (~16:51 UTC). Según prensa, la verificación formal final encontró problemas en el código de préstamos; se corregirá y se verificará de forma independiente antes de votar otra vez. Sin fondos en riesgo.",
+      "fuente": "Libro mayor validado del XRPL (leído el 2-dic-2026) y prensa citando a XRPL Operations",
+      "url": "https://crypto.news/ripple-xrpl-lending-vote-reset/",
+      "nivel": "D"
+    },
     {
       "fecha": "2026-12-01",
       "red": "Stellar",

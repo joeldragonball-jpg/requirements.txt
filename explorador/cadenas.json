@@ -6668,34 +6668,34 @@
     "nota": "Préstamos y bóvedas: estado nativo en el XRPL frente a protocolos de préstamos en Stellar y Solana. TVL = valor bloqueado en el protocolo; «prestado» = importe prestado. Importes en M$ (millones de dólares). DefiLlama y xrpscan son agregadores [S]: el TVL fluctúa con precios y metodología y no se leyeron los contratos. No se ha verificado si hay préstamos en el XRPL por otras vías (sidechain EVM, etc.): sin dato.",
     "xrpl": {
       "estado": {
-        "t": "LendingProtocol (XLS-66) y SingleAssetVault (XLS-65) siguen enabled=false en la red principal, pero ya tienen mayoría y están en cuenta atrás: SingleAssetVault tiene mayoría desde el 25-nov (19:38 UTC) y LendingProtocol y LendingProtocolV1_1 desde el 27-nov (14:22 UTC). Con 30 de 35 validadores (85,71 %; umbral 28) el 29-nov. Una enmienda se activa si mantiene la mayoría 14 días seguidos: Vault podría activarse desde el 9-dic (~19:38 UTC) y los préstamos desde el 11-dic (~14:22 UTC). Si los votos bajan de 28, la cuenta atrás se reinicia. Las especificaciones figuran como Draft (15-sep-2026). Sin staking nativo (sin cambio).",
-        "f": "Libro mayor validado del XRPL (objeto Amendments, ledger 108.693.672, 1-dic-2026, s1.ripple.com) y método feature; votos de data.xrpl.org (29-nov); xls.xrpl.org XLS-65 y XLS-66",
+        "t": "LendingProtocol (XLS-66), LendingProtocolV1_1 y SingleAssetVault (XLS-65) siguen enabled=false en la red principal y han perdido la mayoría: el 1-dic-2026 (~16:51 UTC, ledger 108.697.601) los validadores retiraron su apoyo y el libro mayor validado ya no registra mayoría. La cuenta atrás de 14 días se cancela y solo empieza de nuevo cuando vuelva a haber ≥28 de 35 votos; la activación estimada del 9 y 11-dic ya no procede. Motivo según prensa citando a XRPL Operations: la verificación formal final halló problemas en el código de préstamos; se corregirá y verificará de forma independiente antes de votar otra vez. Sin fondos en riesgo (no estaba activada). Sin fecha nueva.",
+        "f": "Libro mayor validado del XRPL (objeto Amendments: ledger 108.697.600 con mayoría, 108.697.601 sin ella; s1.ripple.com, leído el 2-dic-2026); prensa (cryptonews, crypto.news, Coingape) para la causa; comunicado oficial no localizado [VERIFICAR]",
         "u": "https://livenet.xrpl.org/amendments",
-        "d": "2026-12-01",
+        "d": "2026-12-02",
         "n": "P"
       },
       "votos": {
-        "t": "Leído por mí el 1-dic-2026 en el libro mayor validado (ledger 108.693.672): SingleAssetVault en mayoría desde el 25-nov 19:38 UTC y LendingProtocol/LendingProtocolV1_1 desde el 27-nov 14:22 UTC. Votos: 30 de 35 validadores (85,71 %; umbral 28) según data.xrpl.org del 29-nov. Ventana de activación: 14 días de mayoría continua, es decir ~9-dic (Vault) y ~11-dic (préstamos). Los votos cambian a diario [VERIFICAR el 9 y el 11-dic].",
+        "t": "Leído por mí el 2-dic-2026: el libro mayor validado no registra mayoría para ninguna de las tres enmiendas desde el ledger 108.697.601 (1-dic, 16:51 UTC); hasta el 108.697.600 tenían mayoría (Vault desde el 25-nov, préstamos desde el 27-nov). Votos actuales según api.xrpscan.com: 13 de 35 (umbral 28) [S]; la prensa cita otros recuentos (28 y 25; 19 de 35) y no cuadran entre sí [VERIFICAR]. Antes: 30 de 35 el 29-nov (data.xrpl.org).",
         "f": "Libro mayor validado del XRPL y data.xrpl.org/livenet.xrpl.org/amendments",
         "u": "https://livenet.xrpl.org/amendments",
-        "d": "2026-12-01",
+        "d": "2026-12-02",
         "n": "P"
       },
       "vault": {
-        "votos": 30,
+        "votos": 13,
         "total": 35,
         "umbral": 28
       },
       "lending": {
-        "votos": 30,
+        "votos": 13,
         "total": 35,
         "umbral": 28
       },
       "historia": {
-        "t": "Las enmiendas LendingProtocol y SingleAssetVault se introdujeron en rippled 3.1.0; LendingProtocolV1_1 en 3.4.0. Estado el 1-dic-2026: las tres están enabled=false pero en fase «majority» (cuenta atrás de 14 días) desde el 25-nov (Vault) y el 27-nov (préstamos). Con las enmiendas sin activar no puede haber préstamos ni bóvedas en la red principal, de modo que TVL y volumen no existen todavía: sin dato, no cero medido. XLS-66 (Draft, 15-sep-2026) describe préstamos a plazo fijo, sin garantía, con fondos agrupados de una bóveda XLS-65, evaluación de riesgo fuera de la cadena y capital de primera pérdida; excluye a propósito la liquidación automática de garantías.",
+        "t": "Las enmiendas LendingProtocol y SingleAssetVault se introdujeron en rippled 3.1.0; LendingProtocolV1_1 en 3.4.0. Estado el 1-dic-2026: las tres están enabled=false pero en fase «majority» (cuenta atrás de 14 días) desde el 25-nov (Vault) y el 27-nov (préstamos). Con las enmiendas sin activar no puede haber préstamos ni bóvedas en la red principal, de modo que TVL y volumen no existen todavía: sin dato, no cero medido. XLS-66 (Draft, 15-sep-2026) describe préstamos a plazo fijo, sin garantía, con fondos agrupados de una bóveda XLS-65, evaluación de riesgo fuera de la cadena y capital de primera pérdida; excluye a propósito la liquidación automática de garantías. Actualización del 2-dic-2026: el 1-dic (~16:51 UTC) las tres perdieron la mayoría tras retirar los validadores su apoyo; sin fecha nueva.",
         "f": "s1.ripple.com (método feature y server_info, 19-nov-2026); api.xrpscan.com/api/v1/amendments; xls.xrpl.org XLS-66 (leída)",
         "u": "https://xls.xrpl.org/xls/XLS-0066-lending-protocol.html",
-        "d": "2026-12-01",
+        "d": "2026-12-02",
         "n": "P"
       },
       "tvl_volumen": null
@@ -7265,13 +7265,13 @@
     "nota": "Fechas y umbrales a seguir en esta pestaña. Son calendario, no previsiones: las fechas de DTCC son «previstas» (parte interesada) y la de XRPL no tiene fecha.",
     "filas": [
       {
-        "cuando": "9 y 11-dic-2026 (est.)",
-        "que": "XRPL: SingleAssetVault con mayoría desde el 25-nov (activación posible ~9-dic) y LendingProtocol + V1_1 con mayoría desde el 27-nov (~11-dic)",
+        "cuando": "Sin fecha (antes 9 y 11-dic)",
+        "que": "XRPL: SingleAssetVault y LendingProtocol + V1_1 perdieron la mayoría el 1-dic; la activación de diciembre queda cancelada y no hay fecha nueva",
         "celda": {
-          "t": "Leído por mí el 29-nov-2026 en el objeto Amendments del libro mayor validado (ledger 108.651.925, nodos públicos xrplcluster.com y s2.ripple.com): SingleAssetVault (XLS-65) en mayoría desde el 25-nov 19:38 UTC; LendingProtocol (XLS-66) y LendingProtocolV1_1 en mayoría desde el 27-nov 14:22 UTC. Se activan si mantienen ≥80 % de la UNL (35 validadores) durante 2 semanas: ~9-dic y ~11-dic. Si un validador cambia su voto, el reloj vuelve a empezar [VERIFICAR el día]. Que se activen no dice nada de uso ni de volumen [RAZONADO]. Mismo tramo que el FOMC del 9-dic (coincidencia de calendario, no causa).",
+          "t": "Leído por mí el 2-dic-2026 en el objeto Amendments del libro mayor validado (s1.ripple.com): sin mayoría para ninguna de las tres desde el ledger 108.697.601 (1-dic, 16:51 UTC); antes de ese punto tenían mayoría (Vault desde el 25-nov; préstamos desde el 27-nov). Causa según prensa: problemas hallados en la verificación formal del código de préstamos; faltan arreglos, verificación independiente y volver a votar [S, comunicado oficial sin leer].",
           "f": "Libro mayor del XRPL (objeto Amendments) y livenet.xrpl.org/amendments",
           "u": "https://livenet.xrpl.org/amendments",
-          "d": "2026-11-29",
+          "d": "2026-12-02",
           "n": "P"
         }
       },
