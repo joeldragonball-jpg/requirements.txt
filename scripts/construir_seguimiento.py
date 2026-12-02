@@ -368,7 +368,7 @@ def frescura():
         anadir("Radar regulatorio", "Celdas sin dato", len(sin_dato), f"Más huecos: {top}" if top else "", "W03", "aviso" if sin_dato else "ok")
         viejas = [c for c in celdas if c.get("revisado") and (hoy - date.fromisoformat(c["revisado"][:10])).days > 30]
         anadir("Radar regulatorio", "Celdas sin revisar en más de 30 días", len(viejas), "Se revisan con la rutina de países", "W03", "alerta" if len(viejas) > 10 else "aviso" if viejas else "ok")
-        pasadas = [c for c in celdas if isinstance(c.get("proxima"), dict) and c["proxima"].get("fecha", "9999")[:10] < hoy.isoformat()]
+        pasadas = [c for c in celdas if isinstance(c.get("proxima"), dict) and (c["proxima"].get("fecha", "9999")[:10] if len(c["proxima"].get("fecha", "9999")) > 7 else c["proxima"].get("fecha", "9999")[:7] + "-31") < hoy.isoformat()]
         anadir("Radar regulatorio", "Fechas previstas ya pasadas sin actualizar", len(pasadas),
                "; ".join(f"{c['jur'].upper()}/{c['tema']}" for c in pasadas[:4]), "W03", "alerta" if pasadas else "ok")
     except Exception as e:
