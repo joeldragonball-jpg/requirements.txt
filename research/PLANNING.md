@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-02 21:11 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-02 21:41 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -151,13 +151,13 @@ Hechas en este periodo: W01, W02, W03, W04
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-11-30 (2 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
 - [alta] 2026-11-30 (2 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
-- [alta] 2026-12-01 (1 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
 - [alta] 2026-12-01 (1 d) · La inflación de la eurozona se modera desde máximos de tres años, pero sigue la amenaza de subida de tipos.
+- [alta] 2026-12-01 (1 d) · Ripple retira su apoyo a las enmiendas de préstamos de XRPL.
+- [alta] 2026-12-01 (1 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
+- [alta] 2026-12-02 (0 d) · La Fed sube tipos por primera vez desde 2023.
 - [media] 2025-06-17 (533 d) · 130 compromisos
 - [media] 2025-06-22 (528 d) · 2,1 %
-- [media] 2025-08-15 (474 d) · La cumbre de Alaska duró cerca de tres horas
-- [media] 2025-08-22 (467 d) · Reacción de mercado el 22-ago-2025
-- … y 203 más en el Seguimiento
+- … y 208 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (62) → W03 · Se revisan con la rutina de países
@@ -167,7 +167,7 @@ Hechas en este periodo: W01, W02, W03, W04
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Votos de noticias, Despertador de la app
+- Votos de noticias, Despertador de la app, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
