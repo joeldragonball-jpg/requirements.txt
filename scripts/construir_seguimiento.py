@@ -374,6 +374,14 @@ def frescura():
     except Exception as e:
         anadir("Radar regulatorio", f"No se pudo leer ({type(e).__name__})", 0, "", "W03", "aviso")
     try:
+        # ETF de XRP: la serie diaria de flujos debe tener dato de menos de 7 días (Joel, 2-dic-2026: «actualizar por semana como mínimo»)
+        filas = [l for l in leer(RAIZ / "explorador" / "etf-flujos-diarios.csv").splitlines() if l and not l.startswith("#")]
+        ult = max(l.split(",")[0] for l in filas if l[:2] == "20")
+        edad = (hoy - date.fromisoformat(ult)).days
+        anadir("ETF de XRP", "Serie diaria de flujos (último día)", edad, f"Último dato {ult}; fuente SoSoValue (se lee con Chrome; si Cloudflare bloquea, otra fuente [S])", "W21", "alerta" if edad > 7 else "aviso" if edad > 4 else "ok")
+    except Exception as e:
+        anadir("ETF de XRP", f"No se pudo leer la serie ({type(e).__name__})", 0, "", "W21", "aviso")
+    try:
         fp = json.loads(leer(RAIZ / "explorador" / "paises.json")).get("paises", [])
 
         def _dias(f):
