@@ -668,22 +668,29 @@ def leer_ormuz():
 def leer_liquidez():
     """M2 de EE. UU. (FRED, variación interanual) y M3 de la zona euro (BCE, variación anual) [P]."""
     global FRED_CAIDO
+    m2 = {}
     try:
         with urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=2024-01-01", headers={"User-Agent": "cartera-joel/1.0 (uso personal)"}), timeout=15) as r:
             filas = list(csv.reader(io.StringIO(r.read().decode("utf-8"))))[1:]
+        m2 = {f: float(v) for f, v in filas if v not in (".", "")}
     except Exception:
-        FRED_CAIDO = True
-        raise
-    m2 = {f: float(v) for f, v in filas if v not in (".", "")}
-    ult = max(m2)
-    ant = f"{int(ult[:4]) - 1}{ult[4:]}"
+        FRED_CAIDO = True  # FRED no responde: se conserva el M2 anterior y se sigue con el M3 del BCE (antes todo el panel se quedaba parado)
+    ult = max(m2) if m2 else ""
+    ant = f"{int(ult[:4]) - 1}{ult[4:]}" if ult else ""
     peticion = urllib.request.Request("https://data-api.ecb.europa.eu/service/data/BSI/M.U2.Y.V.M30.X.I.U2.2300.Z01.A?lastNObservations=13&format=csvdata",
                                       headers={"Accept": "text/csv", "User-Agent": "cartera-joel/1.0 (uso personal)"})
     with urllib.request.urlopen(peticion, timeout=40) as r:
         m3 = [(f["TIME_PERIOD"], float(f["OBS_VALUE"])) for f in csv.DictReader(io.StringIO(r.read().decode("utf-8")))]
     manual = json.loads(LIQUIDEZ_MANUAL.read_text(encoding="utf-8")) if LIQUIDEZ_MANUAL.exists() else {}
+    us_previo = (PREVIO.get("liquidez") or {}).get("us") if isinstance(PREVIO, dict) else None
+    if m2:
+        us = {"serie": "M2 EE. UU.", "fecha": ult[:7], "valor_mil_m": round(m2[ult] / 1000, 2), "interanual": round((m2[ult] / m2[ant] - 1) * 100, 2) if ant in m2 else None}
+    elif us_previo:
+        us = us_previo  # [VERIFICAR] FRED no respondió: M2 de la lectura anterior
+    else:
+        raise TimeoutError("FRED no responde y no hay M2 anterior")
     return {"fuente": "FRED (M2SL) y BCE (BSI, M3)", "nivel": "P", "manual": manual,
-            "us": {"serie": "M2 EE. UU.", "fecha": ult[:7], "valor_mil_m": round(m2[ult] / 1000, 2), "interanual": round((m2[ult] / m2[ant] - 1) * 100, 2) if ant in m2 else None},
+            "us": us,
             "ea": {"serie": "M3 zona euro", "fecha": m3[-1][0], "interanual": round(m3[-1][1], 2), "hace_12m": round(m3[0][1], 2)}}
 
 
@@ -1521,7 +1528,7 @@ def leer_historia():
 
 
 FRED_CAIDO = False  # FRED no responde desde los runners de GitHub: tras el primer fallo se omite el resto
-LIMITE_S = 200  # tope total de descarga: el workflow corta a los 5 min y perdería todo
+LIMITE_S = 420  # tope total de descarga (el paso del workflow corta a los 8 min); con 200 s los últimos paneles (spreads…depeg) quedaban «omitidos por tiempo» desde el 8-nov
 
 
 def main():
