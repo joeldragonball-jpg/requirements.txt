@@ -1,9 +1,9 @@
 {
-  "generado_utc": "2026-12-02 21:38 UTC",
+  "generado_utc": "2026-12-03 21:39 UTC",
   "nivel": "S",
-  "ventana": "2025-12-02 a 2026-12-02",
+  "ventana": "2025-12-03 a 2026-12-03",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1387,
+  "total_incidentes_en_fuente": 1388,
   "incidentes_sin_red_mapeada": 152,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
@@ -245,10 +245,20 @@
         ]
       },
       "puentes": {
-        "n": 27,
-        "importe_usd": 347702562.378132,
-        "ultimo": "2026-11-27",
+        "n": 28,
+        "importe_usd": 357572562.378132,
+        "ultimo": "2026-12-02",
         "casos": [
+          {
+            "fecha": "2026-12-02",
+            "nombre": "ApeChain Bridge",
+            "importe_usd": 9870000,
+            "tecnica": "Unbacked Mint",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "ApeChain"
+            ]
+          },
           {
             "fecha": "2026-11-27",
             "nombre": "Atoshi Bridge",
@@ -326,14 +336,6 @@
             "nombre": "Payy Network",
             "importe_usd": 1828589.378132,
             "tecnica": "Bridge Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-09-19",
-            "nombre": "Fetch.ai",
-            "importe_usd": 1530000,
-            "tecnica": "Private Key Compromised",
             "recuperado_usd": null,
             "otras_redes": []
           }
