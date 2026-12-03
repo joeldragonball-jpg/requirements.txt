@@ -3733,6 +3733,13 @@ function bLeyesPais(fp){
       w.append(cxPest([['Todas ('+vs.length+')',()=>lista(vs)],...ord.map(g=>[g+' ('+grupos[g].length+')',()=>lista(grupos[g])])]));
       function lista(a){const u=el('ul','cad-lst');a.slice(0,60).forEach(v=>{const li=el('li');li.append(el('b',null,(v.cuando||'s/f')+' · '+v.quien+' '),chip(v.nivel),chip(v.conf),el('div',null,v.texto||''));const f=(v.fuente||{}).url;if(f)li.append(cxLk(f,'fuente ↗'));u.append(li)});return u}
       return w}]);
+    if((P.dichos||[]).length)defs.push(['Redes y dicho → hecho ('+P.dichos.length+')',()=>{const w=el('div');
+      w.append(el('p','nota-v','Lo que dicen en redes (Truth Social, X) y en entrevistas, a menudo antes que la prensa. Cada dicho lleva su estado: pendiente, cumplido, no cumplido, cambiado o por confirmar. Un post vale como declaración (D) de quien lo firma, no como hecho: se vigila si luego pasa.'));
+      const ds=P.dichos.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+      w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+(r.hora_es?' · '+r.hora_es:'')},{t:'Quién y dónde',f:r=>r.quien+' · '+(r.canal||'')+' · '+(r.bando||'')},{t:'Qué dijo',f:r=>r.texto},{t:'Nivel',f:r=>r.nivel},{t:'Dicho → hecho',f:r=>(r.estado||'pendiente').toUpperCase()+': '+(r.seguimiento||'')},{t:'Fuente',f:r=>cxLk(r.url,'post ↗')}],ds)));return w}]);
+    if((P.fuentes_rapidas||[]).length)defs.push(['Fuentes rápidas',()=>{const w=el('div');
+      w.append(el('p','nota-v','Dónde sale primero cada cosa en '+nomJ(id)+'. No se saltan bloqueos (403, Cloudflare): si una web oficial bloquea, se lee con Chrome o en un archivo público y se coteja.'));
+      const g=el('div','cx-grid');P.fuentes_rapidas.forEach(k=>{const d=el('div','cx-card');const h=el('b');h.append(document.createTextNode(k.canal+' '),chip(k.nivel));d.append(h,el('p',null,k.que),el('small',null,k.como+' '),cxLk(k.url,'abrir ↗'));g.append(d)});w.append(g);return w}]);
     defs.push(['Línea del tiempo',()=>{const pid=pidJ(id);const ms=(D.movimientos||[]).filter(m=>{const p=m.pais_id;const ok=Array.isArray(p)?p.includes(pid):p===pid;return ok&&LPCAP.includes(m.capa)}).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
       if(!ms.length)return el('p','nota-v','vacío: sin movimientos de regulación para '+nomJ(id)+' en la línea del tiempo.');
       const w=el('div');w.append(el('p','nota-v',ms.length+' movimientos (capas de regulación, stablecoins, CBDC, tokenización, custodia, fondos y depósitos); se muestran los 40 más recientes.'));
