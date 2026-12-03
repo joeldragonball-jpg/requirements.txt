@@ -147,6 +147,18 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/leer_ofac.py
 
+      # 3-dic: posts de Trump en Truth Social (sin IA ni claves). truthsocial.com tiene Cloudflare y no se salta; se usa el RSS
+      # del archivo publico trumpstruth.org. Lo descarga curl con su identificacion normal (el cliente de Python recibe 403;
+      # decision de Joel 3-dic). Si falla o el feed sale raro (<10 posts), no escribe nada.
+      - name: Leer Truth Social (archivo publico)
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          curl -sSf --max-time 30 -o "$RUNNER_TEMP/truth.xml" https://www.trumpstruth.org/feed
+          python scripts/leer_truth.py --archivo="$RUNNER_TEMP/truth.xml"
+
       - name: Construir los datos de la versión móvil
         id: movil
         continue-on-error: true
@@ -187,7 +199,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md
+          git add explorador/truth-trump.json explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Paneles de datos: actualización automática (sin IA)"
           git checkout -- .   # descarta restos generados que no se guardan (evita «unstaged changes» al hacer pull --rebase)
