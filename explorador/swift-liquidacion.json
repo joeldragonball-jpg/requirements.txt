@@ -2,7 +2,7 @@
  "leido": "2026-12-01",
  "tarea": "C309",
  "nivel_general": "S",
- "aviso": "Swift (swift.com) se leyó en directo desde Chrome [P] salvo los PDF del Global Currency Tracker (ilegibles): las cifras de cuota del RMB vienen de prensa especializada [S]. Niveles: P = fuente oficial leída; S = secundaria; V = por verificar.",
+ "aviso": "Swift (swift.com) se leyó en directo desde Chrome [P] incluido el PDF del Global Currency Tracker de oct-2026 (datos de sep-2026), leído el 3-dic-2026 [P]; las cifras anteriores de cuota del RMB vienen de prensa especializada [S]. Niveles: P = fuente oficial leída; S = secundaria; V = por verificar.",
  "que_es": {
   "nivel": "P",
   "fuente": "https://www.swift.com/about-us/media-centre/press-releases/swifts-blockchain-ledger-ready-use-17-banks-set-pioneer-tokenised-cross-border-payments-trusted-global-infrastructure",
@@ -110,7 +110,7 @@
   ]
  },
  "cuota_monedas": {
-  "nota": "El RMB Tracker se llama Global Currency Tracker desde feb-2026 (Swift) [P]. Última edición publicada: 22-oct-2026 (datos de septiembre); los PDF no se pudieron leer, por lo que la cifra de septiembre no está verificada. Comprobación del 3-dic-2026 en el mismo centro de documentos [P]: ya hay edición nueva «Global Currency Tracker November 2026» (actualizada el 26-nov-2026; datos de octubre), solo en PDF con botón de descarga (no descargado), así que la cuota del RMB de octubre sigue [VERIFICAR]; aviso oficial de Swift: el ranking del baht tailandés cambia por el paso de BAHTNET a conectividad API directa fuera de Swift desde el 16-oct-2026, sin que implique menos actividad en THB. Comprobación del 25-nov-2026 en swift.com/products/global-currency-tracker/document-centre [P]: entonces la última era la de oct-2026 (22-oct); Swift avisa de un error de datos del SGD en la edición de sep-2026, corregido en la de oct-2026; cifras de este archivo sin tocar. Lectura del 16-nov-2026 en el centro de documentos de Swift [P]: la edición de oct-2026 (22-oct) es la última; solo se ofrecen como «diapositivas» PDF con botón de descarga (no se descargó: abre diálogo de archivo). Aviso oficial de Swift en la misma página: un problema técnico de datos afectó a las cifras de SGD de la edición de sep-2026 y se corregirá en la de oct-2026, que sustituye a los resultados de septiembre para el dólar de Singapur.",
+  "nota": "El RMB Tracker se llama Global Currency Tracker desde feb-2026 (Swift) [P]. Última edición publicada: 22-oct-2026 (datos de septiembre); su PDF se leyó el 3-dic-2026 (copia local del PDF oficial) [P]: en pagos globales, RMB 3,33 % (5.º; USD 49,63 %, EUR 21,69 %, GBP 6,89 %, JPY 3,40 %); sin pagos dentro de la zona euro, RMB 2,43 % (6.º; USD 58,83 %, EUR 13,58 %, GBP 5,17 %, JPY 4,78 %, CAD 2,62 %). Comprobación del 3-dic-2026 en el mismo centro de documentos [P]: ya hay edición nueva «Global Currency Tracker November 2026» (actualizada el 26-nov-2026; datos de octubre), solo en PDF con botón de descarga (no descargado), así que la cuota del RMB de octubre sigue [VERIFICAR]; aviso oficial de Swift: el ranking del baht tailandés cambia por el paso de BAHTNET a conectividad API directa fuera de Swift desde el 16-oct-2026, sin que implique menos actividad en THB. Comprobación del 25-nov-2026 en swift.com/products/global-currency-tracker/document-centre [P]: entonces la última era la de oct-2026 (22-oct); Swift avisa de un error de datos del SGD en la edición de sep-2026, corregido en la de oct-2026; cifras de este archivo sin tocar. Lectura del 16-nov-2026 en el centro de documentos de Swift [P]: la edición de oct-2026 (22-oct) es la última; solo se ofrecen como «diapositivas» PDF con botón de descarga (no se descargó: abre diálogo de archivo). Aviso oficial de Swift en la misma página: un problema técnico de datos afectó a las cifras de SGD de la edición de sep-2026 y se corregirá en la de oct-2026, que sustituye a los resultados de septiembre para el dólar de Singapur.",
   "series": [
    {
     "mes": "2025-10",
@@ -135,9 +135,25 @@
     "detalle": "Valor de pagos globales. Mismo mes: USD 59,10 %, EUR 13,92 %, GBP 5,08 %, JPY 4,94 %. En financiación del comercio: USD 82,50 %, EUR 7,00 %, RMB 5,51 %",
     "fuente": "https://tradetreasurypayments.com/articles/usd-dominates-the-global-currency-and-trade-finance-market-swifts-global-currency-tracker-june-2026",
     "nivel": "S"
+   },
+   {
+    "mes": "2026-09",
+    "rmb_cuota_pct": 3.33,
+    "rango": 5,
+    "detalle": "Pagos globales (todas las divisas, valor). Mismo mes: USD 49,63 %, EUR 21,69 %, GBP 6,89 %, JPY 3,40 %, CAD 2,71 %. Edición oct-2026 del Global Currency Tracker, leída el 3-dic-2026",
+    "fuente": "https://www.swift.com/products/global-currency-tracker/document-centre",
+    "nivel": "P"
+   },
+   {
+    "mes": "2026-09",
+    "rmb_cuota_pct": 2.43,
+    "rango": 6,
+    "detalle": "Pagos internacionales SIN los pagos dentro de la zona euro (otra base). Mismo mes: USD 58,83 %, EUR 13,58 %, GBP 5,17 %, JPY 4,78 %, CAD 2,62 %. Misma edición y lectura",
+    "fuente": "https://www.swift.com/products/global-currency-tracker/document-centre",
+    "nivel": "P"
    }
   ],
-  "aviso_consistencia": "Las cifras de 2025-10, 2026-01 y 2026-06 no son una serie homogénea comprobada; no usar como tendencia sin leer los PDF de Swift."
+  "aviso_consistencia": "3-dic-2026: el PDF de oct-2026 confirma que Swift publica DOS bases: pagos globales (RMB 3,33 % en sep-2026) y sin zona euro (RMB 2,43 %). La cifra de jun-2026 (2,18 %, con USD 59,10 % y EUR 13,92 %) encaja con la base sin zona euro y la de ene-2026 (3,13 %) con la global [RAZONADO]. Antes: Las cifras de 2025-10, 2026-01 y 2026-06 no son una serie homogénea comprobada; no usar como tendencia sin leer los PDF de Swift."
  },
  "hipotesis": {
   "aviso": "Hechos a favor y en contra de dos ideas. NO se concluye. Los hechos son datos; la idea es una hipótesis de trabajo [ESPECULACIÓN].",
@@ -227,7 +243,7 @@
   }
  },
  "pendiente": [
-  "Leer los PDF del Global Currency Tracker de oct/sep-2026 (cuota exacta del RMB) con una vía que los abra.",
+  "Leer el PDF del Global Currency Tracker de nov-2026 (datos de oct-2026): la edición de oct-2026 ya se leyó el 3-dic-2026; la de nov no se pudo descargar desde el navegador integrado.",
   "Leer la nota de Swift del 27-ago-2026 sobre el calendario de la SR2026 (zona de clientes).",
   "Confirmar en la página del BIS la participación de Arabia Saudí en mBridge y el estado de Project Agorá."
  ]
