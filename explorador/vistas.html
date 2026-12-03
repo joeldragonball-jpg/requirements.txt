@@ -1861,7 +1861,7 @@ function pMatriz(){
   s.append(c);
   if(!fp||fp==='ue'||fp==='es'){const bm=bMica();if(bm)s.append(bm)}
   {const pc=bPaisCorr(fp);if(pc)s.append(pc)}
-  if(!fp||fp==='eeuu'){const le=bLeyEEUU(false);if(le)s.append(le)}  {const bs=bStableJur();if(bs)s.append(bs)}
+  if(!fp||fp==='eeuu'){const le=bLeyEEUU(false);if(le)s.append(le)}  {const bs=bStableJur();if(bs)s.append(bs)}  {const bo=bOfacSdn();if(bo)s.append(bo)}
 }
 /* Tablet/móvil: el toque emula mousemove pero nunca mouseleave, así que el tooltip se quedaba flotando al cambiar de pestaña. */
 let tocando=false;
@@ -3704,6 +3704,15 @@ function bPartidos(){
   const cal=()=>{const o=Q.calendario||{};const d=el('div');d.append(tabla([{t:'Qué',f:r=>r[0]},{t:'Detalle',f:r=>r[1]},{t:'Nivel',f:r=>cxNiv(cxNivTx(r[1],'S'))}],[['Días hábiles hasta el 3-ene-2027',o.dias_habiles],['Hitos legislativos en juego',o.hitos]].filter(r=>r[1])));return d};
   const caso=()=>{const g=el('div','cx-grid');[['Caso alcista',Q.caso_alcista],['Caso bajista',Q.caso_bajista],['Sesgos de las fuentes',Q.sesgos]].forEach(([t,x])=>{const d=el('div','cx-card');d.append(el('b',null,t),el('div','nota-v',x||'vacío'));g.append(d)});return g};
   c.append(cxPest([['Demócratas ('+(Q['demócratas']||[]).length+')',pers(Q['demócratas'])],['Republicanos ('+(Q.republicanos||[]).length+')',pers(Q.republicanos)],['Se negocia ('+(Q.se_negocia||[]).length+')',()=>cxLista(Q.se_negocia)],['Comisiones',com],['Calendario',cal],['Alcista · bajista · sesgos',caso]]));
+  return c}
+/* 3-dic · lista SDN de OFAC (regulacion.json > ofac_sdn; scripts/leer_ofac.py, sin IA) */
+function bOfacSdn(){
+  const O=(R&&R.ofac_sdn)||null;if(!O)return null;
+  const c=cxCaja('Sanciones de EE. UU. (OFAC, lista SDN): Irán, Rusia y direcciones cripto','mx-ofac-sdn');
+  const p0=el('p','nota-v');p0.append(el('b',null,'Publicada '+(O.publicada||'vacío')+' · leída '+(O.fecha_lectura||'vacío')+' · '),cxNiv('P'),document.createTextNode(' '+(O.fuente||'')));c.append(p0);
+  const k=O.por_categoria||{},m=O.cripto_por_moneda||{};
+  c.append(kpis([[num(O.total_registros,0)+' registros','Total SDN'],[num(k.iran,0)+' registros','Programas de Irán'],[num(k.rusia,0)+' registros','Programas de Rusia'],[num(k.cripto,0)+' registros','Con dirección cripto']]));
+  c.append(el('p','nota-v','Direcciones por moneda: '+Object.keys(m).map(x=>x+' '+num(m[x],0)).join(' · ')+'. Cambios: '+(O.cambios||'vacío')+' Limitaciones: '+(O.limitaciones||'')+' Filtro Irán/Rusia por prefijo de programa [VERIFICAR].'));
   return c}
 function bStableJur(){
   const S=(R&&R.stablecoins_jurisdiccion)||null;if(!S)return null;
