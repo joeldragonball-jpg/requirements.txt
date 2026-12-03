@@ -12,7 +12,7 @@ Uso: python scripts/voces_a_revisar.py [-n 10] [--json]
 Escribe nada; solo imprime. La rutina W20 lee esta salida y decide.
 """
 import argparse, json, re, sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -23,12 +23,15 @@ def fecha(s):
     if not s:
         return None
     s = str(s).strip()
-    for fmt, n in (("%Y-%m-%d", 10), ("%Y-%m", 7)):
-        try:
-            return datetime.strptime(s[:n], fmt).date()
-        except ValueError:
-            pass
-    return None
+    try:
+        return datetime.strptime(s[:10], "%Y-%m-%d").date()
+    except ValueError:
+        pass
+    try:   # 3-dic: «AAAA-MM» = durante ese mes; vence el último día (antes «2026-12» salía vencido el 1-dic)
+        d = datetime.strptime(s[:7], "%Y-%m").date()
+        return (d.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    except ValueError:
+        return None
 
 
 def puntuar(v, hoy):
