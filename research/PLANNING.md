@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-03 11:23 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-03 11:25 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -157,7 +157,7 @@ Hechas en este periodo: W01, W02, W03, W04
 - [media] 2025-11-22 (376 d) · Contenido de deuda, minerales y clima del texto
 - [media] 2025-11-22 (376 d) · hoja de ruta de combustibles fósiles
 - [media] 2026-01-20 (317 d) · Discurso de Carney sobre la «ruptura» del orden mundial
-- … y 204 más en el Seguimiento
+- … y 201 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (74) → W03 · Se revisan con la rutina de países
