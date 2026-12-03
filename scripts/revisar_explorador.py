@@ -748,7 +748,8 @@ try:
     def _recorre_c327(_o, _f, _ruta=""):
         if isinstance(_o, dict):
             _n = _o.get("n") if "n" in _o else _o.get("nivel")
-            _u = _o.get("u") if "u" in _o else _o.get("fuente")
+            # 3-dic: también vale la clave «url» (antes se contaban como «sin URL» ~170 celdas que sí la tenían)
+            _u = next((x for x in (_o.get("u"), _o.get("url"), _o.get("fuente")) if isinstance(x, str) and x.startswith("http")), None)
             _tiene_f = bool(_o.get("f") or _o.get("fuente"))
             if _n == "R":
                 _pend("nivel R", _f, f"{_ruta}: celda con nivel R (sin fuente verificable)")

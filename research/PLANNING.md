@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-03 10:44 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-03 11:17 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -149,19 +149,19 @@ Hechas en este periodo: W01, W02, W03, W04
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-11-30 (3 d) · Irán habla de una propuesta de dos días para abrir Ormuz.
-- [alta] 2026-11-30 (3 d) · Irak amenaza con salir de la OPEP por las cuotas de producción.
-- [alta] 2026-12-01 (2 d) · La inflación de la eurozona se modera desde máximos de tres años, pero sigue la amenaza de subida de tipos.
-- [alta] 2026-12-01 (2 d) · Ripple retira su apoyo a las enmiendas de préstamos de XRPL.
-- [alta] 2026-12-01 (2 d) · Tres petroleros se hunden en el Estrecho de Ormuz.
-- [alta] 2026-12-02 (1 d) · La Fed sube tipos por primera vez desde 2023.
 - [media] 2025-06-17 (534 d) · 130 compromisos
 - [media] 2025-06-22 (529 d) · 2,1 %
-- … y 208 más en el Seguimiento
+- [media] 2025-08-15 (475 d) · La cumbre de Alaska duró cerca de tres horas
+- [media] 2025-08-22 (468 d) · Reacción de mercado el 22-ago-2025
+- [media] 2025-10-30 (399 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
+- [media] 2025-11-22 (376 d) · Contenido de deuda, minerales y clima del texto
+- [media] 2025-11-22 (376 d) · hoja de ruta de combustibles fósiles
+- [media] 2026-01-20 (317 d) · Discurso de Carney sobre la «ruptura» del orden mundial
+- … y 204 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (74) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (31) → W06 · 14 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (30) → W06 · 14 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 54, amarillos 29, rojos 7, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1

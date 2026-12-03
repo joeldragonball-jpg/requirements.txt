@@ -18,9 +18,9 @@
     "id": "genius-clarity",
     "nombre": "GENIUS y CLARITY (EE. UU.)",
     "que_es": "GENIUS regula stablecoins de pago; CLARITY divide la supervisión de criptoactivos entre SEC y CFTC. El estado exacto está en ley-eeuu.json.",
-    "hecho": "CLARITY: el Senado rechazó la moción de cierre 49-50 el 15-sep-2026 (hacían falta 60); estado según prensa y bufetes.",
-    "nivel": "S",
-    "fuente": "explorador/ley-eeuu.json"
+    "hecho": "CLARITY (H.R. 3633): cierre sobre la moción de proceder no invocado en el Senado, 49-50, votación n.º 234, 15-sep-2026; ese mismo día el senador Tillis presentó moción de reconsideración (GovInfo BILLSTATUS, leído 3-dic-2026; updateDate 2026-09-17). El umbral de 60 y el estado posterior, según ley-eeuu.json y prensa [S].",
+    "nivel": "P",
+    "fuente": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3633.xml"
    },
    {
     "id": "sec",
@@ -116,10 +116,10 @@
     {
      "t": "Marco legal en EE. UU. (lo que condiciona al nexo estadounidense): GENIUS (stablecoins) está firmada y entra en vigor el 18-ene-2027; CLARITY (mercado de criptoactivos) sigue sin ley: el 15-sep-2026 el Senado rechazó el cierre del debate 49-50 y quedan por confirmar una segunda votación y el calendario. Según prensa, el 119.º Congreso termina el 3-ene-2027 y los demócratas ganaron ambas cámaras el 3-nov [VERIFICAR].",
      "hecho": {
-      "fuente": "ley-eeuu.json (prensa y fuentes del repo, leído 15-nov-2026)",
-      "url": "",
-      "nivel": "S",
-      "fecha": "2026-11-15"
+      "fuente": "GovInfo BILLSTATUS H.R. 3633 (el 49-50 del 15-sep-2026, leído 3-dic-2026, P); GENIUS, fin del Congreso y elecciones según prensa [VERIFICAR]",
+      "url": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr3633.xml",
+      "nivel": "P",
+      "fecha": "2026-12-03"
      }
     },
     {
@@ -134,7 +134,7 @@
     {
      "t": "Ruta de salida a la cadena B (cierre del escenario): lo que hoy tiene fuente primaria es USDC por CCTP (quema en A y emisión en B) y mensajes por CCIP; no hay fuente primaria de una ruta real de pago cuyo puente sea XRP o XLM entre dos redes que no sean la suya. [ESPECULACIÓN] Si existiera, exigiría tres cosas a la vez: licencia o aceptación del token en cada país, profundidad de mercado en ambos extremos y un banco dispuesto a mantener riesgo de precio unos segundos; razón: el puente en stablecoin evita esa exposición, así que un puente volátil tiene que compensar con menor coste de liquidez, y eso no está demostrado con cifras públicas.",
      "hecho": {
-      "fuente": "Síntesis del repo; sin fuente primaria de ruta real con XRP/XLM como puente",
+      "fuente": "Síntesis del repo; sin fuente primaria de ruta real con XRP/XLM como puente (sin URL localizada 3-dic)",
       "url": "",
       "nivel": "S",
       "fecha": "2026-11-18"
@@ -2285,5 +2285,41 @@
   "C331/C333 (18-nov): siguen sin lectura oficial el estado de CLARITY tras el 15-sep-2026 y una ruta real de pago con XRP/XLM como puente; Banco Mundial Remittance Prices, remesas de Somalia, aviso PBoC y capital nostro/vostro siguen en S/null.",
   "C333 2.ª pasada (18-nov): Somalia sin remesas en estadística del Banco Mundial (null 2019-2025); siguen sin leer Remittance Prices (403), declaración BRICS, mínimos técnicos de Agorá/Nexus y cifra primaria de ODL.",
   "C322 (19-nov): corregido Hedera/Acacia (el comunicado de 10-jul-2025 sí la nombra; el de resultados no). Polygon: el 12 % de la doc de recompensas es la asignación de suministro a staking y el 2 % la emisión anual (docs.polygon.technology, 19-nov-2026); BNB Chain: finalidad ~1,1 s y sin inflación según su doc; XDC: la doc fija 10 % anual para masternodes («propuesto») frente a 41,67 XDC por época y nodo (≈7,3 %); IOTA: ~767.000 IOTA por época (~6 % de inflación inicial)."
- ]
+ ],
+ "huecos_sin_stablecoin_3dic": {
+  "_nota": "C333 3.ª pasada (3-dic-2026): hechos leídos hoy en fuente oficial sobre rutas sin stablecoin (CBDC mayorista, depósitos tokenizados, pagos rápidos enlazados). Lo no leído va en «huecos»; ninguna cifra viene de memoria.",
+  "celdas": [
+   {
+    "t": "Proyecto Agorá (BIS, Eurosistema, Banco de Inglaterra, SNB y otros): la página oficial lo da como «Ongoing» y describe un prototipo de plataforma compartida con reservas y depósitos bancarios tokenizados. Prueba con valor real en julio de 2026: 28 instituciones y bancos centrales, unos 800.000 CHF en 17 escenarios (de 9.000 a 125.000 CHF), con un tiempo medio de iniciación a liquidación de unos 80 segundos sin integrarse aún con los RTGS. Es un prototipo, no un producto: la página dice que la prueba seguirá. Cubre divisas CHF, EUR, GBP, JPY, KRW y USD; ninguna divisa de corredor poco líquido.",
+    "f": "BIS Innovation Hub, Project Agorá (página del proyecto, leída 3-dic-2026; el encabezado dice «Last updated 27 May 2026» aunque el texto describe la prueba de julio de 2026)",
+    "u": "https://www.bis.org/about/bisih/topics/fmis/agora.htm",
+    "d": "2026-12-03",
+    "n": "P"
+   },
+   {
+    "t": "Proyecto Nexus (pagos rápidos nacionales enlazados): el BIS lo marca como «Concluded» y dice que lo entregó a Nexus Global Payments (NGP), entidad que en 2025 constituyeron los bancos centrales de India, Indonesia, Malasia, Filipinas, Singapur y Tailandia para pasar a implementación real. No he leído fecha de puesta en producción ni volumen [VERIFICAR]: es el único carril sin stablecoin ni activo puente que tiene calendario propio, pero no hay dato de uso.",
+    "f": "BIS Innovation Hub, Project Nexus (página del proyecto, leída 3-dic-2026)",
+    "u": "https://www.bis.org/about/bisih/topics/fmis/nexus.htm",
+    "d": "2026-12-03",
+    "n": "P"
+   },
+   {
+    "t": "mBridge, dato de partida: el informe del BIS de 26-oct-2022 recoge un piloto de seis semanas con 20 bancos comerciales de cuatro jurisdicciones (HKMA, Banco de Tailandia, PBoC e instituto de moneda digital, y Banco Central de EAU), con más de 12 M USD emitidos y más de 160 pagos y operaciones FX PvP por más de 22 M USD. Es una cifra de 2022: no he leído en el BIS el estado actual del proyecto [VERIFICAR].",
+    "f": "BIS Innovation Hub, «Project mBridge: connecting economies through CBDC» (informe de 26-oct-2022, leído 3-dic-2026)",
+    "u": "https://www.bis.org/publ/othp59.htm",
+    "d": "2026-12-03",
+    "n": "P"
+   },
+   {
+    "t": "Atlantic Council, CBDC Tracker (actualizado mayo 2026): 146 países y uniones monetarias, más del 98 % del PIB mundial, exploran una CBDC (87 en mayo de 2022); 77 están en fase avanzada (desarrollo, piloto o lanzamiento), hay 41 pilotos y solo tres lanzamientos completos (Bahamas, Jamaica y Nigeria); los 11 miembros de BRICS exploran una CBDC. Es un centro de estudios, no un organismo oficial, y las cifras son su recuento.",
+    "f": "Atlantic Council, CBDC Tracker (página leída 3-dic-2026, «Last updated: May 2026»)",
+    "u": "https://www.atlanticcouncil.org/cbdctracker/",
+    "d": "2026-12-03",
+    "n": "P"
+   }
+  ],
+  "huecos": [
+   "Huecos sin leer el 3-dic-2026: Banco Mundial Remittance Prices Worldwide (403 con Cloudflare, también en el navegador integrado; sin evadir), FMI COFER (429 por curl), estado actual de mBridge en bis.org (la URL de proyecto probada da 404), y cifra de depósitos tokenizados en producción. Los costes de remesas por corredor siguen sin dato primario."
+  ]
+ }
 }

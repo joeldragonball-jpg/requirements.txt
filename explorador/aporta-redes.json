@@ -36,14 +36,16 @@
      "fuente": "s1.ripple.com (métodos ledger y fee), en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "Un ledger «validado» ya no se puede deshacer, así que quien cobra sabe que el pago es definitivo en segundos. Ejemplo: una pasarela que recibe un pago en XRP puede entregar la mercancía o convertirlo sin esperar a «más confirmaciones», como ocurre en cadenas donde un bloque puede reorganizarse. 3,7 s es el tiempo medio de cierre medido hoy en el nodo público."
+     "por_que": "Un ledger «validado» ya no se puede deshacer, así que quien cobra sabe que el pago es definitivo en segundos. Ejemplo: una pasarela que recibe un pago en XRP puede entregar la mercancía o convertirlo sin esperar a «más confirmaciones», como ocurre en cadenas donde un bloque puede reorganizarse. 3,7 s es el tiempo medio de cierre medido hoy en el nodo público.",
+     "url": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/ledger-methods/ledger"
     },
     {
      "hecho": "Comisión mínima de 10 gotas ≈ 0,00001 USD por transacción",
      "fuente": "s1.ripple.com método fee; precio DefiLlama, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "Si cada transacción cuesta 0,00001 USD, mover un pago de 1 $ o de 1 millón cuesta lo mismo: apenas nada. Sirve para micropagos y para enviar mucho volumen sin que la comisión se coma el margen. Ojo: es una comisión mínima fija; sube si la red se congestiona."
+     "por_que": "Si cada transacción cuesta 0,00001 USD, mover un pago de 1 $ o de 1 millón cuesta lo mismo: apenas nada. Sirve para micropagos y para enviar mucho volumen sin que la comisión se coma el margen. Ojo: es una comisión mínima fija; sube si la red se congestiona.",
+     "url": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/server-info-methods/fee"
     },
     {
      "hecho": "Activadas en la red principal: Credentials, PermissionedDomains, PermissionedDEX, MPTokensV1, DeepFreeze y TokenEscrow",
@@ -108,7 +110,8 @@
      "fuente": "xrpl.org, informe de vulnerabilidades, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-10-09",
-     "por_que": "Un fallo corregido significa que el equipo detecta y arregla errores, lo cual es normal. Se anota como punto flaco porque muestra que el software sigue teniendo fallos; que la enmienda afectada no estuviera activada limita el riesgo real."
+     "por_que": "Un fallo corregido significa que el equipo detecta y arregla errores, lo cual es normal. Se anota como punto flaco porque muestra que el software sigue teniendo fallos; que la enmienda afectada no estuviera activada limita el riesgo real.",
+     "url": "https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009"
     },
     {
      "hecho": "El 24-sep-2026 el robo a Bitget (387 M$, clave de cartera caliente) figura con XRPL entre las redes afectadas: fallo del exchange, no del protocolo",
@@ -159,7 +162,8 @@
      "fecha": "2026-09-29",
      "hito": "CSD BR/BTG Pactual registra en XRPL espejos de fondos con permisos y KYC",
      "fuente": "cadenas.json (capas.emision); comunicado no releído aquí",
-     "nivel": "S"
+     "nivel": "S",
+     "url": "https://ripple.com/ripple-press/csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure/"
     }
    ],
    "quien_la_usa": [
@@ -194,7 +198,7 @@
      "tipo": "Bancos centrales",
      "ejemplos": "MAS (BLOOM, piloto); acuerdos antiguos con Bután, Montenegro, Georgia y Colombia sobre la plataforma CBDC privada de Ripple (no el XRPL público)",
      "estado": "piloto / exploratorio",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2026-03-25"
     },
@@ -204,7 +208,8 @@
      "estado": "producción según cadenas.json",
      "fuente": "cadenas.json",
      "nivel": "S",
-     "fecha": "2026-09-29"
+     "fecha": "2026-09-29",
+     "url": "https://ripple.com/ripple-press/csdbr-and-ripple-use-the-xrpl-blockchain-to-expand-brazils-financial-market-infrastructure/"
     }
    ],
    "para_que_sirve_mejor": [
@@ -239,19 +244,22 @@
      "hecho": "Préstamos y bóvedas nativas sin activar (dependen del voto de validadores)",
      "fuente": "nodo, método feature (cadenas-gobernanza.json)",
      "nivel": "P",
-     "fecha": "2026-11-15"
+     "fecha": "2026-11-15",
+     "url": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/server-info-methods/feature"
     },
     {
      "hecho": "Ripple no separa el volumen de ODL en XRP del total de Ripple Payments",
      "fuente": "ripple.com (cadenas.json, capas.liquidacion)",
      "nivel": "P",
-     "fecha": "2026-11-15"
+     "fecha": "2026-11-15",
+     "url": "https://ripple.com/products/cross-border-payments/"
     },
     {
      "hecho": "La comisión mediana del último ledger fue 0,0048 USD: sube con la carga",
      "fuente": "s1.ripple.com, en comparativa-liquidacion.json",
      "nivel": "P",
-     "fecha": "2026-11-15"
+     "fecha": "2026-11-15",
+     "url": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/server-info-methods/fee"
     }
    ]
   },
@@ -264,14 +272,16 @@
      "fuente": "Horizon fee_stats; precio DefiLlama, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "Cada transacción cuesta casi nada: unas 7 veces menos que los 0,00001 USD de XRPL. Sirve para micropagos y para emitir o mover muchos tokens sin que la comisión pese. Es una comisión mediana medida hoy; puede subir si hay congestión."
+     "por_que": "Cada transacción cuesta casi nada: unas 7 veces menos que los 0,00001 USD de XRPL. Sirve para micropagos y para emitir o mover muchos tokens sin que la comisión pese. Es una comisión mediana medida hoy; puede subir si hay congestión.",
+     "url": "https://developers.stellar.org/docs/data/apis/horizon/api-reference/aggregations/fee-stats"
     },
     {
      "hecho": "Ledger cada 5,0 s, final al cerrarse (SCP)",
      "fuente": "horizon.stellar.org, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "SCP es el protocolo de consenso de Stellar (cada validador elige en quién confía y se ponen de acuerdo por grupos). Que sea «final al cerrarse» significa que, cuando el ledger se cierra, el pago ya no se deshace; quien cobra puede actuar a los 5 s sin esperar confirmaciones adicionales."
+     "por_que": "SCP es el protocolo de consenso de Stellar (cada validador elige en quién confía y se ponen de acuerdo por grupos). Que sea «final al cerrarse» significa que, cuando el ledger se cierra, el pago ya no se deshace; quien cobra puede actuar a los 5 s sin esperar confirmaciones adicionales.",
+     "url": "https://developers.stellar.org/docs/learn/fundamentals/stellar-consensus-protocol"
     },
     {
      "hecho": "4.662,8 M$ en RWA distribuidos, 4.ª red tras Ethereum, BNB Chain y Solana (+31,6 % en 30 días)",
@@ -325,8 +335,8 @@
     },
     {
      "hecho": "Sin ETF spot en EE. UU. (solo el fideicomiso GXLM en OTCQX)",
-     "fuente": "Dossier ETF del repo",
-     "nivel": "P",
+     "fuente": "Dossier ETF del repo (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-10-09",
      "por_que": "Un ETF spot es un fondo cotizado que posee la moneda y permite comprarla desde una cuenta de valores normal. Sin él, el acceso institucional es más difícil. El fideicomiso GXLM cotiza en OTCQX, un mercado secundario con menos liquidez y visibilidad."
     },
@@ -416,7 +426,7 @@
      "tipo": "Bancos",
      "ejemplos": "SG-FORGE (EURCV, integración anunciada 20-feb-2025, estado [VERIFICAR]); VersaBank (piloto de recibos de depósito)",
      "estado": "anunciado / piloto",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2025-08-26"
     },
@@ -462,12 +472,13 @@
      "hecho": "Capacidad observada 107 tx/s en la muestra (no es el máximo del protocolo); uso del ledger 0,62",
      "fuente": "horizon.stellar.org, en comparativa-liquidacion.json y cadenas-onchain.json",
      "nivel": "P",
-     "fecha": "2026-11-15"
+     "fecha": "2026-11-15",
+     "url": "https://horizon.stellar.org/ledgers?order=desc&limit=1"
     },
     {
      "hecho": "Volumen de pagos liquidado en XLM (no en stablecoins) y conectores ISO 20022 de los anclajes: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -489,14 +500,16 @@
      "fuente": "mirror node público, en comparativa-liquidacion.json",
      "nivel": "S",
      "fecha": "2026-11-15",
-     "por_que": "aBFT es una forma de consenso que llega a un acuerdo definitivo aunque haya nodos que fallen o mientan y las comunicaciones se retrasen. El mirror node es un servidor que copia los registros para consultarlos. La cifra de 2,169 s es de registros, no de finalidad: la finalidad no está medida directamente."
+     "por_que": "aBFT es una forma de consenso que llega a un acuerdo definitivo aunque haya nodos que fallen o mientan y las comunicaciones se retrasen. El mirror node es un servidor que copia los registros para consultarlos. La cifra de 2,169 s es de registros, no de finalidad: la finalidad no está medida directamente.",
+     "url": "https://mainnet.mirrornode.hedera.com/api/v1/blocks?limit=1"
     },
     {
      "hecho": "30 nodos; coeficiente de Nakamoto (1/3) = 10",
      "fuente": "mirror node, en cadenas-validadores.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "El coeficiente de Nakamoto cuenta cuántos operadores tendrían que ponerse de acuerdo para controlar un tercio y parar la red. Un 10 con 30 nodos es una cifra concreta; Solana, con muchos más validadores (661), tiene 18, así que más nodos no implica mucho más reparto."
+     "por_que": "El coeficiente de Nakamoto cuenta cuántos operadores tendrían que ponerse de acuerdo para controlar un tercio y parar la red. Un 10 con 30 nodos es una cifra concreta; Solana, con muchos más validadores (661), tiene 18, así que más nodos no implica mucho más reparto.",
+     "url": "https://mainnet.mirrornode.hedera.com/api/v1/network/nodes"
     },
     {
      "hecho": "Staking nativo de HBAR sin bloqueo ni «slashing»",
@@ -618,7 +631,8 @@
      "estado": "producción según prensa",
      "fuente": "FF News",
      "nivel": "S",
-     "fecha": "2026-08-05"
+     "fecha": "2026-08-05",
+     "url": "https://ffnews.com/news/taurus-unlocks-full-hedera-stack-for-40-global-banks-to-scale-digital-asset-tokenization"
     },
     {
      "tipo": "Emisores de valores tokenizados",
@@ -626,15 +640,17 @@
      "estado": "anunciado",
      "fuente": "Blog de Hedera",
      "nivel": "S",
-     "fecha": "2026-06-11"
+     "fecha": "2026-06-11",
+     "url": "https://hedera.com/blog/archax-and-hedera-advance-tokenized-securities-with-real-time-streaming-cash-flows/"
     },
     {
      "tipo": "Bancos centrales (pruebas)",
      "ejemplos": "Banco de Inglaterra/BIS (desafío); RBA Acacia (Hedera entre las plataformas previstas según el RBA, jul-2025; casos concretos sin confirmar)",
      "estado": "prueba / piloto cerrado",
      "fuente": "pruebas-bancos.json",
-     "nivel": "S",
-     "fecha": "2026-05-18"
+     "nivel": "P",
+     "fecha": "2026-05-18",
+     "url": "https://hedera.com/blog/hedera-participates-in-the-bank-of-england-and-bis-innovation-hubs-dlt-innovation-challenge"
     }
    ],
    "para_que_sirve_mejor": [
@@ -661,19 +677,20 @@
     {
      "hecho": "La comisión de 0,0001 $ es la tarifa documentada, no una medida",
      "fuente": "comparativa-liquidacion.json",
-     "nivel": "S",
-     "fecha": "2026-11-15"
+     "nivel": "P",
+     "fecha": "2026-11-15",
+     "url": "https://docs.hedera.com/hedera/networks/mainnet/fees"
     },
     {
      "hecho": "Número exacto de miembros del Consejo y fecha de nodos sin permisos: sin cifra primaria",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
      "hecho": "Integración real con Swift o ISO 20022: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -737,21 +754,24 @@
      "fuente": "ethereum-rpc.publicnode.com, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "Finalidad es el momento en que una transacción ya no puede deshacerse. En la capa 1 de Ethereum tarda unos 18 minutos; en XRPL son 3,7 s. Esa espera no sirve para pagos al instante ni para liquidaciones rápidas."
+     "por_que": "Finalidad es el momento en que una transacción ya no puede deshacerse. En la capa 1 de Ethereum tarda unos 18 minutos; en XRPL son 3,7 s. Esa espera no sirve para pagos al instante ni para liquidaciones rápidas.",
+     "url": "https://ethereum.org/en/developers/docs/apis/json-rpc/"
     },
     {
      "hecho": "Transferencia simple ≈ 0,0109 USD en la capa 1, la comisión más alta de la comparativa en ese momento",
      "fuente": "eth_feeHistory; precio DefiLlama",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "Mover algo cuesta 0,0109 USD en la capa 1, unas 1.000 veces más que los 0,00001 USD de XRPL. Para valores grandes es irrelevante; para micropagos, no. Es una medida de un momento: varía con la demanda."
+     "por_que": "Mover algo cuesta 0,0109 USD en la capa 1, unas 1.000 veces más que los 0,00001 USD de XRPL. Para valores grandes es irrelevante; para micropagos, no. Es una medida de un momento: varía con la demanda.",
+     "url": "https://ethereum.org/en/developers/docs/apis/json-rpc/"
     },
     {
      "hecho": "Capacidad observada 21 tx/s en la capa 1 (las capas 2 no se miden)",
      "fuente": "ethereum-rpc.publicnode.com, en comparativa-liquidacion.json",
      "nivel": "P",
      "fecha": "2026-11-15",
-     "por_que": "21 transacciones por segundo en la capa 1 frente a 1.225 en Solana, unas 58 veces menos. Las capas 2 son redes que se apoyan en Ethereum y agrupan transacciones para dar más capacidad, pero no entran en esta medida."
+     "por_que": "21 transacciones por segundo en la capa 1 frente a 1.225 en Solana, unas 58 veces menos. Las capas 2 son redes que se apoyan en Ethereum y agrupan transacciones para dar más capacidad, pero no entran en esta medida.",
+     "url": "https://ethereum.org/en/developers/docs/apis/json-rpc/"
     },
     {
      "hecho": "105 incidentes en 12 meses en DefiLlama (incluye el de Binance de 6.360 M$ atribuido a varias redes; no sumar entre redes)",
@@ -819,7 +839,7 @@
     },
     {
      "tipo": "Gestoras",
-     "ejemplos": "BlackRock (BUIDL desde mar-2024, con Securitize y BNY); Franklin (iBENJI) [VERIFICAR]; BNP Paribas AM [VERIFICAR]",
+     "ejemplos": "BlackRock (BUIDL desde mar-2024, con Securitize y BNY); Franklin (iBENJI) [VERIFICAR]; BNP Paribas AM (no es producción: experimento intragrupo único y limitado, comunicado del 20-feb-2026 [P], ver pruebas-bancos.json)",
      "estado": "producción",
      "fuente": "pruebas-bancos.json",
      "nivel": "P",
@@ -832,7 +852,8 @@
      "estado": "producción / piloto",
      "fuente": "pruebas-bancos.json",
      "nivel": "P",
-     "fecha": "2026-05-11"
+     "fecha": "2026-05-11",
+     "url": "https://www.jpmorgan.com/kinexys/content-hub/kinexys-powers-finance-public-private-chains"
     },
     {
      "tipo": "Banco central y supranacional",
@@ -840,7 +861,8 @@
      "estado": "experimento completado",
      "fuente": "BEI, comunicado 2021-141",
      "nivel": "P",
-     "fecha": "2021-04-27"
+     "fecha": "2021-04-27",
+     "url": "https://www.eib.org/en/press/all/2021-141-european-investment-bank-eib-issues-its-first-ever-digital-bond-on-a-public-blockchain"
     },
     {
      "tipo": "Redes de pago",
@@ -881,14 +903,14 @@
    "limites_conocidos": [
     {
      "hecho": "Comisión variable en ETH y finalidad lenta en la capa 1; la velocidad depende de capas 2 que aquí no se miden",
-     "fuente": "comparativa-liquidacion.json",
-     "nivel": "P",
+     "fuente": "comparativa-liquidacion.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15"
     },
     {
      "hecho": "Reparto de BUIDL por cadena y parte de las comisiones de las L2 que llega a Ethereum: sin dato del emisor",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -899,8 +921,8 @@
    "puntos_fuertes": [
     {
      "hecho": "1.225,3 tx/s observadas en media hora y slot medio de 0,215 s",
-     "fuente": "api.mainnet-beta.solana.com, en comparativa-liquidacion.json",
-     "nivel": "P",
+     "fuente": "api.mainnet-beta.solana.com, en comparativa-liquidacion.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "1.225 tx/s medidas y un slot (el intervalo entre bloques) de 0,215 s significan que la red procesa mucho y casi sin esperar: unas 58 veces más transacciones que la capa 1 de Ethereum (21 tx/s). Importa para aplicaciones con muchas operaciones muy rápidas."
     },
@@ -930,8 +952,8 @@
     },
     {
      "hecho": "661 validadores activos; coeficiente de Nakamoto (1/3) = 18",
-     "fuente": "RPC público, en cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "RPC público, en cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "Un validador procesa y verifica bloques. 661 es un número alto, pero el coeficiente de Nakamoto 18 quiere decir que 18 operadores juntos controlan un tercio y podrían parar la red: el reparto es menos amplio de lo que sugiere el recuento."
     }
@@ -939,15 +961,15 @@
    "puntos_flacos": [
     {
      "hecho": "La finalidad real no es medible con el RPC público; no hay cifra medida",
-     "fuente": "api.mainnet-beta.solana.com, en comparativa-liquidacion.json",
-     "nivel": "P",
+     "fuente": "api.mainnet-beta.solana.com, en comparativa-liquidacion.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "Finalidad es el instante en que una transacción ya no puede revertirse. En Solana no se puede medir con el RPC público (la consulta abierta que usamos), así que no hay cifra y no se puede comparar con los 3,7 s de XRPL."
     },
     {
      "hecho": "El recuento de tx/s no separa los votos de los validadores en esta fuente",
-     "fuente": "getRecentPerformanceSamples",
-     "nivel": "P",
+     "fuente": "getRecentPerformanceSamples (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "En Solana los validadores votan con transacciones, y la fuente las cuenta junto con las de los usuarios. Los 1.225 tx/s incluyen por tanto votos, y las transacciones de usuarios reales son menos; sin separarlos, el dato impresiona más de lo que dice."
     },
@@ -969,8 +991,8 @@
     },
     {
      "hecho": "39 validadores morosos (delinquent) en la lectura",
-     "fuente": "RPC público, en cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "RPC público, en cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "Un validador moroso (delinquent) es el que no vota al día. 39 de 661 son pocos, pero si fallaran muchos la red avanzaría peor y la seguridad se apoyaría en menos nodos activos [RAZONADO]."
     }
@@ -993,7 +1015,7 @@
     {
      "fecha": "2026-06-03",
      "hito": "Mastercard anuncia liquidación de stablecoins en Solana (sin volúmenes)",
-     "fuente": "Dossier panorama del repo",
+     "fuente": "Dossier panorama del repo (sin URL localizada 3-dic)",
      "nivel": "S"
     },
     {
@@ -1027,7 +1049,8 @@
      "estado": "emisión completada / producción",
      "fuente": "pruebas-bancos.json",
      "nivel": "P",
-     "fecha": "2025-12-11"
+     "fecha": "2025-12-11",
+     "url": "https://www.jpmorgan.com/about-us/corporate-news/2025/jpmorgan-commercial-paper-issuance-solana-blockchain"
     },
     {
      "tipo": "Gestoras",
@@ -1042,7 +1065,7 @@
      "tipo": "Remesadoras y redes de pago",
      "ejemplos": "Western Union (USDPT) [S]; Visa (piloto) [P]; Mastercard [S]",
      "estado": "piloto / producción inicial",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2026-05"
     },
@@ -1086,8 +1109,8 @@
     },
     {
      "hecho": "Integración con ISO 20022 y volumen institucional por emisor: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -1191,7 +1214,8 @@
      "fecha": "2026-02",
      "hito": "Franklin y Binance anuncian iBENJI como colateral institucional fuera de bolsa con custodia de Ceffu",
      "fuente": "cadenas.json (sin_dato; prensa)",
-     "nivel": "S"
+     "nivel": "S",
+     "url": "https://decrypt.co/341095/franklin-templeton-taps-bnb-chain-for-benji-expansion-after-binance-team-up"
     },
     {
      "fecha": "2026-10-19",
@@ -1224,7 +1248,8 @@
      "estado": "producción",
      "fuente": "RWA.xyz y pruebas-bancos.json",
      "nivel": "S",
-     "fecha": "2026-11-14"
+     "fecha": "2026-11-14",
+     "url": "https://app.rwa.xyz/networks/bnb-chain"
     },
     {
      "tipo": "Emisores de stablecoins",
@@ -1239,7 +1264,7 @@
      "tipo": "Bancos centrales",
      "ejemplos": "Banco Nacional de Kazajistán (pruebas del tenge digital en 2022)",
      "estado": "sin evidencia de producción",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2022-10-27"
     }
@@ -1261,8 +1286,8 @@
    "limites_conocidos": [
     {
      "hecho": "Información primaria escasa por emisor; integración institucional fuera de Binance sin dato",
-     "fuente": "cadenas.json (sesgos y sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sesgos y sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
@@ -1296,8 +1321,8 @@
     },
     {
      "hecho": "604 validadores en la red primaria; coeficiente de Nakamoto (1/3) = 24, el más alto de las redes medidas",
-     "fuente": "API pública P-Chain, en cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "API pública P-Chain, en cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "El coeficiente de Nakamoto 24 significa que harían falta 24 operadores de acuerdo para controlar un tercio de la red: el mejor de las medidas (Solana 18, Hedera 10). Con 604 validadores, el control está más repartido."
     },
@@ -1329,8 +1354,8 @@
     },
     {
      "hecho": "Modelo de comisiones de las L1 institucionales y emisores del valor representado: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14",
      "por_que": "Sin dato sobre qué comisiones cobran las L1 institucionales ni quién emite el valor representado, no se puede evaluar el coste real ni de quién es el riesgo detrás de 11.403,5 M$. Un hueco de información, no una cifra mala."
     },
@@ -1339,7 +1364,8 @@
      "fuente": "pruebas-bancos.json",
      "nivel": "S",
      "fecha": "2026-11-15",
-     "por_que": "Citi y J.P. Morgan (Onyx) aparecen en pruebas con Avalanche, pero sin fecha ni documento oficial leído. Hasta confirmarlo con la fuente del banco, es un anuncio sin comprobar, no un uso demostrado."
+     "por_que": "Citi y J.P. Morgan (Onyx) aparecen en pruebas con Avalanche, pero sin fecha ni documento oficial leído. Hasta confirmarlo con la fuente del banco, es un anuncio sin comprobar, no un uso demostrado.",
+     "url": "https://avax.network/blog/citi-fx-solution-avalanche"
     },
     {
      "hecho": "Volumen DEX -40,7 % en 30 días (2.473 M$)",
@@ -1403,7 +1429,8 @@
      "estado": "prueba",
      "fuente": "pruebas-bancos.json",
      "nivel": "S",
-     "fecha": "2026-11-15"
+     "fecha": "2026-11-15",
+     "url": "https://avax.network/blog/citi-fx-solution-avalanche"
     },
     {
      "tipo": "Redes de pago",
@@ -1454,8 +1481,8 @@
     },
     {
      "hecho": "El peso de los validadores de la API puede incluir delegaciones [VERIFICAR]",
-     "fuente": "cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15"
     }
    ]
@@ -1596,13 +1623,14 @@
      "estado": "compromiso",
      "fuente": "polygon.technology/blog",
      "nivel": "P",
-     "fecha": "2026-03-18"
+     "fecha": "2026-03-18",
+     "url": "https://polygon.technology/blog/apex-group-commits-100b-in-tokenized-assets-to-t-rex-ledger-new-rwa-compliance-chain-built-with-polygon-cdk"
     },
     {
      "tipo": "Bancos (pilotos antiguos)",
      "ejemplos": "DBS, J.P. Morgan (Onyx) y SBI Digital Asset en el Proyecto Guardian de MAS (2022; cadena según The Block)",
      "estado": "piloto",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2022-11-02"
     }
@@ -1630,8 +1658,8 @@
    "limites_conocidos": [
     {
      "hecho": "Rentabilidad de staking en vivo no publicada (solo calendario de emisión)",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
@@ -1812,20 +1840,20 @@
    "limites_conocidos": [
     {
      "hecho": "No es una red abierta: los participantes necesitan permisos",
-     "fuente": "cadenas.json (tipo)",
-     "nivel": "P",
+     "fuente": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
      "hecho": "Volumen de transacciones de DTC en Canton y si los dominios privados pagan tráfico en CC: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
      "hecho": "Digital Asset, su desarrollador, es parte interesada",
-     "fuente": "cadenas.json (sesgos)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sesgos) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -1938,7 +1966,8 @@
      "estado": "plan (4T-2026)",
      "fuente": "DTCC",
      "nivel": "P",
-     "fecha": "2026-05-12"
+     "fecha": "2026-05-12",
+     "url": "https://www.dtcc.com/news/2026/may/12/dtcc-collaborates-with-chainlink-to-advance-24-7-collateral-management"
     },
     {
      "tipo": "Bancos",
@@ -1946,7 +1975,8 @@
      "estado": "prueba / piloto",
      "fuente": "Chainlink, blog",
      "nivel": "P",
-     "fecha": "2025-06-12"
+     "fecha": "2025-06-12",
+     "url": "https://chain.link/blog/cre-dvp-kinexys-jp-morgan-ondo-finance"
     },
     {
      "tipo": "Redes que integran CCIP",
@@ -1981,8 +2011,8 @@
    "limites_conocidos": [
     {
      "hecho": "Si CRE y CCIP pasan a producción con bancos fuera de pilotos: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
@@ -2088,7 +2118,8 @@
      "estado": "producción",
      "fuente": "docs.ondo.finance",
      "nivel": "P",
-     "fecha": "2026-11-14"
+     "fecha": "2026-11-14",
+     "url": "https://docs.ondo.finance/qualified-access-products/ousg/eligibility-and-onboarding.md"
     },
     {
      "tipo": "Bancos y redes de pago (piloto)",
@@ -2120,8 +2151,8 @@
    "limites_conocidos": [
     {
      "hecho": "Si Ondo Chain/Network está en producción y qué papel tendría ONDO: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
@@ -2139,8 +2170,8 @@
    "puntos_fuertes": [
     {
      "hecho": "Bloque cada 2,737 s, final al certificarse; tarifa mínima 0,001 ALGO ≈ 0,00008 USD",
-     "fuente": "algonode, en comparativa-liquidacion.json",
-     "nivel": "P",
+     "fuente": "algonode, en comparativa-liquidacion.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "Un bloque cada 2,7 s, final al certificarse, significa que el pago no se deshace al cerrar el bloque: quien cobra puede actuar enseguida. La tarifa mínima de 0,00008 USD es unas 8 veces la de XRPL (0,00001 USD), pero sigue siendo despreciable para un pago."
     },
@@ -2215,14 +2246,15 @@
      "fuente": "pruebas-bancos.json",
      "nivel": "S",
      "fecha": "2025-08-26",
-     "por_que": "El único hecho bancario es un piloto de VersaBank, de fuente secundaria (no oficial). Hay muy poca evidencia de uso bancario: una sola referencia y no confirmada."
+     "por_que": "El único hecho bancario es un piloto de VersaBank, de fuente secundaria (no oficial). Hay muy poca evidencia de uso bancario: una sola referencia y no confirmada.",
+     "url": "https://www.ledgerinsights.com/versabank-launches-us-tokenized-deposit-pilot-on-public-chains/"
     }
    ],
    "mejora_reciente": [
     {
      "fecha": "2026-01",
      "hito": "La Algorand Foundation pasa su sede a Delaware (EE. UU.); antes Singapur",
-     "fuente": "empresas-redes.json",
+     "fuente": "empresas-redes.json (sin URL localizada 3-dic)",
      "nivel": "S"
     },
     {
@@ -2272,13 +2304,14 @@
      "estado": "piloto",
      "fuente": "pruebas-bancos.json",
      "nivel": "S",
-     "fecha": "2025-08-26"
+     "fecha": "2025-08-26",
+     "url": "https://www.ledgerinsights.com/versabank-launches-us-tokenized-deposit-pilot-on-public-chains/"
     },
     {
      "tipo": "Inmuebles tokenizados",
      "ejemplos": "Lofty (250 propiedades, 100,6 M$ según el panel de la Fundación)",
      "estado": "producción según la Fundación",
-     "fuente": "cadenas.json (tipos_activo)",
+     "fuente": "cadenas.json (tipos_activo) (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2026-11-14"
     }
@@ -2300,14 +2333,14 @@
    "limites_conocidos": [
     {
      "hecho": "No hay API pública simple del número de proponentes/validadores",
-     "fuente": "cadenas-validadores.json",
+     "fuente": "cadenas-validadores.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2026-11-15"
     },
     {
      "hecho": "Pilotos con bancos o con ISO 20022: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -2326,8 +2359,8 @@
     },
     {
      "hecho": "108 masternodes activos, 257 en espera y 4 penalizados",
-     "fuente": "RPC público, en cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "RPC público, en cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "Un masternode es un nodo que valida y paga por ello un depósito. 108 activos son los que hoy validan; los 257 en espera sustituyen a otros si fallan, y 4 están penalizados por mal comportamiento. Un grupo de reserva grande facilita sustituir fallos [RAZONADO]."
     },
@@ -2359,8 +2392,8 @@
     },
     {
      "hecho": "No se halló banco ni banco central con fuente primaria (la vinculación de Standard Chartered no está confirmada)",
-     "fuente": "pruebas-bancos.json",
-     "nivel": "P",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "No se halló ningún banco ni banco central con fuente primaria. La vinculación de Standard Chartered no está confirmada: hay menciones, pero no documento oficial."
     },
@@ -2412,7 +2445,8 @@
      "estado": "anunciado",
      "fuente": "EZ Newswire",
      "nivel": "P",
-     "fecha": "2025-10-22"
+     "fecha": "2025-10-22",
+     "url": "https://www.eznewswire.com/newsroom/xdc-ventures-acquires-contour-network-launches-stablecoin-lab-trade-finance"
     },
     {
      "tipo": "Emisores de stablecoins",
@@ -2444,14 +2478,14 @@
    "limites_conocidos": [
     {
      "hecho": "Swift e ISO 20022 solo autodeclarados; finalidad de 6 s en un artículo y 2 s o 2-4 s en otras páginas",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
      "hecho": "Material casi todo de la propia XDC y de webs promocionales",
-     "fuente": "cadenas.json (sesgos)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sesgos) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -2488,15 +2522,15 @@
    "puntos_flacos": [
     {
      "hecho": "Sin clientes en producción con fuente primaria",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14",
      "por_que": "Sin clientes en producción con fuente primaria, no se sabe si el producto se usa de verdad. Nombres asociados no equivalen a uso demostrado."
     },
     {
      "hecho": "Sin documento primario del modelo de token: quant.network/overledger da «no encontrada» y docs.quant.network no resuelve",
-     "fuente": "Lectura en Chrome (cadenas.json)",
-     "nivel": "P",
+     "fuente": "Lectura en Chrome (cadenas.json) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14",
      "por_que": "Sin el documento oficial que explique cómo funciona su token, no se puede comprobar su oferta ni qué derechos da. Las páginas de documentación no resuelven o dan «no encontrada»: un hueco de fuente, no una cifra mala."
     },
@@ -2532,7 +2566,8 @@
      "estado": "plan (1S-2027)",
      "fuente": "Quant",
      "nivel": "P",
-     "fecha": "2026-09-24"
+     "fecha": "2026-09-24",
+     "url": "https://quant.network/news/quant-powers-the-clearing-houses-on-chain-money-initiative-in-the-us/"
     },
     {
      "tipo": "Operadores de nodo",
@@ -2584,8 +2619,8 @@
     },
     {
      "hecho": "60 validadores activos; coeficiente de Nakamoto (1/3) = 7",
-     "fuente": "RPC público, en cadenas-validadores.json",
-     "nivel": "P",
+     "fuente": "RPC público, en cadenas-validadores.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "60 validadores es un reparto moderado; el coeficiente de Nakamoto 7 es el más bajo de las redes con ese dato: bastan 7 operadores para controlar un tercio. Pocos operadores mandan, aunque haya más de 60 [RAZONADO]."
     },
@@ -2625,8 +2660,8 @@
     },
     {
      "hecho": "No se halló banco ni banco central",
-     "fuente": "pruebas-bancos.json",
-     "nivel": "P",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "No se halló ningún banco ni banco central usándola. Sin clientes institucionales visibles, es difícil decir que atienda a finanzas reguladas."
     },
@@ -2668,14 +2703,15 @@
      "ejemplos": "Secretaría del AfCFTA, Tony Blair Institute, WEF (según IOTA)",
      "estado": "implementación en marcha",
      "fuente": "Blog de IOTA",
-     "nivel": "S",
-     "fecha": "2026-05-19"
+     "nivel": "P",
+     "fecha": "2026-05-19",
+     "url": "https://blog.iota.org/first-adapt-implementations"
     },
     {
      "tipo": "Exportadores",
      "ejemplos": "TWIN (flores de Kenia, según agregadores)",
      "estado": "sin verificar",
-     "fuente": "cadenas.json",
+     "fuente": "cadenas.json (sin URL localizada 3-dic)",
      "nivel": "V",
      "fecha": "2026-11-14"
     }
@@ -2691,14 +2727,14 @@
    "limites_conocidos": [
     {
      "hecho": "Integración con ISO 20022, con bancos o con EBSI de la UE: sin resultado",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     },
     {
      "hecho": "Objetivos como «1.500 M de personas en 2035» son promocionales",
-     "fuente": "cadenas.json (sesgos)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sesgos) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -2775,7 +2811,7 @@
     },
     {
      "hecho": "Instituciones que la usan solo con fuente secundaria (UBS AM vía DigiFT, WisdomTree vía OpenTrade)",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2026-11-15",
      "por_que": "UBS AM (vía DigiFT) y WisdomTree (vía OpenTrade) solo aparecen en fuentes secundarias, no en la propia institución. Hasta que lo confirme la fuente primaria, no se puede dar su uso como hecho."
@@ -2785,8 +2821,8 @@
     {
      "fecha": "2026-11-15",
      "hito": "Sin hito con fuente primaria en los últimos 12 meses en el repo; el registro de agente de transferencia (26-sep-2025) y SkyLink (27-ene-2025) quedan fuera de la ventana",
-     "fuente": "cadenas.json (hitos) y búsqueda del 15-nov-2026",
-     "nivel": "P"
+     "fuente": "cadenas.json (hitos) y búsqueda del 15-nov-2026 (sin URL localizada 3-dic)",
+     "nivel": "S"
     }
    ],
    "quien_la_usa": [
@@ -2794,7 +2830,7 @@
      "tipo": "Gestoras (vía intermediarios)",
      "ejemplos": "UBS Asset Management (uMINT vía DigiFT); WisdomTree (vía OpenTrade)",
      "estado": "producción [VERIFICAR]",
-     "fuente": "pruebas-bancos.json",
+     "fuente": "pruebas-bancos.json (sin URL localizada 3-dic)",
      "nivel": "S",
      "fecha": "2025"
     },
@@ -2826,8 +2862,8 @@
     },
     {
      "hecho": "Integración con ISO 20022 e instituciones con fuente primaria: sin dato",
-     "fuente": "cadenas.json (sin_dato)",
-     "nivel": "P",
+     "fuente": "cadenas.json (sin_dato) (sin URL localizada 3-dic)",
+     "nivel": "S",
      "fecha": "2026-11-14"
     }
    ]
@@ -2844,15 +2880,15 @@
      "xrpl": {
       "v": "SÍ",
       "t": "DEX nativo con XRP/RLUSD, XRP/EUR, XRP/USDC…",
-      "f": "profundidad-multidivisa.json",
-      "n": "P",
+      "f": "profundidad-multidivisa.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "stellar": {
       "v": "SÍ",
       "t": "DEX nativo con XLM/USDC, XLM/EURC y USDC/EURC",
-      "f": "profundidad-multidivisa.json",
-      "n": "P",
+      "f": "profundidad-multidivisa.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "hedera": {
@@ -2903,14 +2939,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "NO",
@@ -2929,8 +2965,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
@@ -2992,14 +3028,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -3010,8 +3046,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -3031,7 +3067,8 @@
       "t": "DeepFreeze, Credentials, MPTokens activadas",
       "f": "nodo público",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/server-info-methods/feature"
      },
      "stellar": {
       "v": "SÍ",
@@ -3066,7 +3103,8 @@
       "t": "Por contrato ERC-3643 y cadena T-REX Ledger",
       "f": "polygon.technology/blog",
       "n": "P",
-      "d": "2026-03-18"
+      "d": "2026-03-18",
+      "u": "https://polygon.technology/blog/apex-group-commits-100b-in-tokenized-assets-to-t-rex-ledger-new-rwa-compliance-chain-built-with-polygon-cdk"
      },
      "canton": {
       "v": "sin dato"
@@ -3074,14 +3112,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "SÍ",
@@ -3097,8 +3135,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -3108,7 +3146,8 @@
       "t": "ERC-3643 anunciado; vigilancia OFAC/AML",
       "f": "docs.plume.org",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.plume.org/plume/plume-security/compliance-at-plume.md"
      }
     }
    },
@@ -3120,15 +3159,15 @@
      "xrpl": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "stellar": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "hedera": {
@@ -3142,36 +3181,36 @@
      "ethereum": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "solana": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "bnb": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "avalanche": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "polygon": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "canton": {
@@ -3179,52 +3218,53 @@
       "t": "Tráfico del sincronizador global a precio en USD por MB, pagado en CC",
       "f": "docs.canton.network",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.canton.network/global-synchronizer/deployment/synchronizer-traffic.md"
      },
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "xdc": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "plume": {
       "v": "NO",
       "t": "Comisión en el token nativo, variable o fija en unidades del token",
-      "f": "comparativa-liquidacion.json / cadenas.json",
-      "n": "P",
+      "f": "comparativa-liquidacion.json / cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      }
     }
@@ -3237,8 +3277,8 @@
      "xrpl": {
       "v": "NO",
       "t": "Sin staking nativo; consenso por UNL",
-      "f": "cadenas.json",
-      "n": "P",
+      "f": "cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "stellar": {
@@ -3246,41 +3286,46 @@
       "t": "Inflación terminada en 2019; sin staking",
       "f": "developers.stellar.org",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://developers.stellar.org/docs/learn/fundamentals/lumens.md"
      },
      "hedera": {
       "v": "SÍ",
       "t": "Sin bloqueo ni slashing",
       "f": "docs.hedera.com",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.hedera.com/learn/core-concepts/staking/stake-hbar.md"
      },
      "ethereum": {
       "v": "SÍ",
       "t": "35 % del suministro en staking",
       "f": "ethereum.org",
       "n": "P",
-      "d": "2026-11-12"
+      "d": "2026-11-12",
+      "u": "https://ethereum.org/en/staking/"
      },
      "solana": {
       "v": "SÍ",
       "t": "Tasa según % en stake",
       "f": "docs.anza.xyz",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.anza.xyz/implemented-proposals/staking-rewards"
      },
      "bnb": {
       "v": "SÍ",
       "t": "PoSA; recompensa de comisiones",
       "f": "docs.bnbchain.org",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.bnbchain.org/bnb-smart-chain/staking/overview/"
      },
      "avalanche": {
       "v": "SÍ",
       "t": "Mínimo 2.000 AVAX validar / 25 delegar",
-      "f": "build.avax.network",
-      "n": "P",
+      "f": "build.avax.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "polygon": {
@@ -3288,13 +3333,14 @@
       "t": "POL; emisión 1 % a validadores",
       "f": "docs.polygon.technology",
       "n": "P",
-      "d": "2026-11-15"
+      "d": "2026-11-15",
+      "u": "https://docs.polygon.technology/pos/reference/rewards.md"
      },
      "canton": {
       "v": "PARCIAL",
       "t": "Super Validators con stake de CC en la gobernanza",
-      "f": "docs.canton.network",
-      "n": "P",
+      "f": "docs.canton.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "chainlink": {
@@ -3302,13 +3348,14 @@
       "t": "Staking de LINK respalda oráculos (no es una cadena)",
       "f": "chain.link/economics/staking",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://chain.link/economics/staking"
      },
      "ondo": {
       "v": "NO",
       "t": "Emisor, no cadena",
-      "f": "cadenas.json",
-      "n": "P",
+      "f": "cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "algorand": {
@@ -3316,34 +3363,35 @@
       "t": "Recompensa al proponente desde ene-2025",
       "f": "dev.algorand.co",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://dev.algorand.co/concepts/protocol/staking-rewards/"
      },
      "xdc": {
       "v": "SÍ",
       "t": "Masternodes y delegación",
-      "f": "docs.xdc.network",
-      "n": "P",
+      "f": "docs.xdc.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "quant": {
       "v": "PARCIAL",
       "t": "Operadores de nodo con stake de QNT",
-      "f": "Blockworks",
+      "f": "Blockworks (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-11-14"
      },
      "iota": {
       "v": "SÍ",
       "t": "Staking flexible (DPoS)",
-      "f": "iota.org",
-      "n": "P",
+      "f": "iota.org (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "plume": {
       "v": "SÍ",
       "t": "Staking de PLUME sin APR publicado",
-      "f": "docs.plume.org",
-      "n": "P",
+      "f": "docs.plume.org (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      }
     }
@@ -3358,13 +3406,14 @@
       "t": "Credentials, PermissionedDomains, PermissionedDEX",
       "f": "nodo público",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://xrpl.org/resources/known-amendments"
      },
      "stellar": {
       "v": "PARCIAL",
       "t": "Autorización por emisor",
-      "f": "cadenas.json",
-      "n": "P",
+      "f": "cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "hedera": {
@@ -3372,20 +3421,22 @@
       "t": "Nodos permisionados del Consejo (no KYC de usuarios)",
       "f": "hedera.com/council",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://www.hedera.com/council"
      },
      "ethereum": {
       "v": "PARCIAL",
       "t": "ERC-3643 por contrato",
       "f": "EIP-3643",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://eips.ethereum.org/EIPS/eip-3643"
      },
      "solana": {
       "v": "sin dato",
       "t": "No consta en el repo",
-      "f": "cadenas.json",
-      "n": "P",
+      "f": "cadenas.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "bnb": {
@@ -3393,47 +3444,52 @@
       "t": "Pila de privacidad/cumplimiento como hoja de ruta propia",
       "f": "docs.bnbchain.org",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.bnbchain.org/developer-kit/privacy-at-scale/"
      },
      "avalanche": {
       "v": "SÍ",
       "t": "Cada L1 exige requisitos a validadores (KYC, licencia)",
       "f": "build.avax.network",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://build.avax.network/docs/avalanche-l1s"
      },
      "polygon": {
       "v": "PARCIAL",
       "t": "T-REX Ledger (cadena aparte con CDK)",
       "f": "polygon.technology/blog",
       "n": "P",
-      "d": "2026-03-18"
+      "d": "2026-03-18",
+      "u": "https://polygon.technology/blog/apex-group-commits-100b-in-tokenized-assets-to-t-rex-ledger-new-rwa-compliance-chain-built-with-polygon-cdk"
      },
      "canton": {
       "v": "SÍ",
       "t": "Red con permisos y privacidad entre participantes",
       "f": "cadenas.json (tipo) y DTCC",
       "n": "P",
-      "d": "2026-10-28"
+      "d": "2026-10-28",
+      "u": "https://www.dtcc.com/press-releases/2026/dtcc-tokenization-service-goes-live"
      },
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "PARCIAL",
       "t": "Congelado por defecto para KYC por activo",
       "f": "dev.algorand.co",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://dev.algorand.co/concepts/assets/overview/"
      },
      "xdc": {
       "v": "sin dato"
@@ -3441,8 +3497,8 @@
      "quant": {
       "v": "PARCIAL",
       "t": "Nodos con KYC verificado (afirmación propia)",
-      "f": "quant.network",
-      "n": "P",
+      "f": "quant.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "iota": {
@@ -3451,8 +3507,8 @@
      "plume": {
       "v": "PARCIAL",
       "t": "Vigilancia OFAC/AML; no KYC de usuarios",
-      "f": "docs.plume.org",
-      "n": "P",
+      "f": "docs.plume.org (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      }
     }
@@ -3467,7 +3523,8 @@
       "t": "ConfidentialTransfer en votación, sin activar",
       "f": "nodo público (cadenas-gobernanza.json)",
       "n": "P",
-      "d": "2026-11-15"
+      "d": "2026-11-15",
+      "u": "https://xrpl.org/resources/known-amendments"
      },
      "stellar": {
       "v": "sin dato"
@@ -3486,14 +3543,16 @@
       "t": "Cifrado homomórfico con Zama (hoja de ruta)",
       "f": "docs.bnbchain.org",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.bnbchain.org/developer-kit/privacy-at-scale/"
      },
      "avalanche": {
       "v": "PARCIAL",
       "t": "Una L1 puede mantener datos privados",
       "f": "build.avax.network",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://build.avax.network/docs/avalanche-l1s"
      },
      "polygon": {
       "v": "sin dato"
@@ -3501,21 +3560,21 @@
      "canton": {
       "v": "SÍ",
       "t": "Privacidad entre participantes sobre sincronizador",
-      "f": "cadenas.json y docs.canton.network",
-      "n": "P",
+      "f": "cadenas.json y docs.canton.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -3528,7 +3587,8 @@
       "t": "Fusion con privacidad (afirmación propia)",
       "f": "quant.network/quant-fusion",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://quant.network/quant-fusion/"
      },
      "iota": {
       "v": "sin dato"
@@ -3548,7 +3608,8 @@
       "t": "XRPL EVM Sidechain",
       "f": "Ripple Insights",
       "n": "P",
-      "d": "2025-06-30"
+      "d": "2025-06-30",
+      "u": "https://ripple.com/insights/xrpl-evm-sidechain-mainnet-is-live/"
      },
      "stellar": {
       "v": "sin dato"
@@ -3561,7 +3622,8 @@
       "t": "Capas 2 (p. ej. Base) que publican en Ethereum",
       "f": "J.P. Morgan Kinexys (JPM Coin en Base)",
       "n": "P",
-      "d": "2026-05-11"
+      "d": "2026-05-11",
+      "u": "https://www.jpmorgan.com/kinexys/content-hub/kinexys-powers-finance-public-private-chains"
      },
      "solana": {
       "v": "sin dato"
@@ -3574,33 +3636,35 @@
       "t": "L1 propias (ACP-77) con ICM",
       "f": "build.avax.network",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://build.avax.network/docs/avalanche-l1s"
      },
      "polygon": {
       "v": "SÍ",
       "t": "Polygon CDK + Agglayer",
       "f": "docs.agglayer.dev",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.agglayer.dev/"
      },
      "canton": {
       "v": "PARCIAL",
       "t": "Sincronizadores privados además del global",
-      "f": "docs.canton.network",
-      "n": "P",
+      "f": "docs.canton.network (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-14"
      },
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -3608,15 +3672,15 @@
      "xdc": {
       "v": "PARCIAL",
       "t": "Subredes con XDC Zero",
-      "f": "Docs de XDC",
-      "n": "P",
+      "f": "Docs de XDC (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -3639,7 +3703,8 @@
       "t": "Chainlink en vivo en Stellar (14-oct-2026); no consta como carril CCIP en el repo",
       "f": "Blog de la SDF",
       "n": "P",
-      "d": "2026-10-14"
+      "d": "2026-10-14",
+      "u": "https://stellar.org/blog/foundation-news/chainlink-is-now-live-on-stellar-unleashing-a-new-wave-of-defi-innovation"
      },
      "hedera": {
       "v": "SÍ",
@@ -3697,7 +3762,8 @@
       "t": "Es el proveedor",
       "f": "docs.chain.link",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.chain.link/ccip/directory/mainnet"
      },
      "ondo": {
       "v": "NO",
@@ -3809,8 +3875,8 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
@@ -3839,8 +3905,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
@@ -3935,14 +4001,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "PARCIAL",
@@ -3963,8 +4029,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
@@ -4064,14 +4130,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "NO",
@@ -4092,8 +4158,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
@@ -4165,13 +4231,14 @@
       "t": "Collateral AppChain de DTCC (otro servicio), prevista 4T-2026",
       "f": "DTCC",
       "n": "P",
-      "d": "2026-05-12"
+      "d": "2026-05-12",
+      "u": "https://www.dtcc.com/news/2026/may/12/dtcc-collaborates-with-chainlink-to-advance-24-7-collateral-management"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -4182,8 +4249,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -4201,110 +4268,110 @@
      "xrpl": {
       "v": "PARCIAL",
       "t": "1 piloto de liquidación con fuente primaria de una de las partes, no completado como producción",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "stellar": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "hedera": {
       "v": "PARCIAL",
       "t": "1 prueba (desafío BoE/BIS) sin resultados publicados",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "ethereum": {
       "v": "SÍ",
       "t": "3 liquidaciones realizadas con fuente primaria",
-      "f": "pruebas-bancos.json (conteo)",
-      "n": "P",
+      "f": "pruebas-bancos.json (conteo) (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "solana": {
       "v": "SÍ",
       "t": "2 liquidaciones realizadas con fuente primaria",
-      "f": "pruebas-bancos.json (conteo)",
-      "n": "P",
+      "f": "pruebas-bancos.json (conteo) (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "bnb": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "avalanche": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "polygon": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "canton": {
       "v": "SÍ",
       "t": "2 liquidaciones realizadas con fuente primaria",
-      "f": "pruebas-bancos.json (conteo)",
-      "n": "P",
+      "f": "pruebas-bancos.json (conteo) (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "xdc": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      },
      "plume": {
       "v": "NO",
       "t": "0 liquidaciones con fuente primaria en el recuento",
-      "f": "pruebas-bancos.json",
-      "n": "P",
+      "f": "pruebas-bancos.json (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-11-15"
      }
     }
@@ -4317,49 +4384,49 @@
      "xrpl": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "stellar": {
       "v": "NO",
       "t": "Solo el fideicomiso GXLM en OTCQX",
-      "f": "Dossier ETF del repo",
-      "n": "P",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
+      "n": "S",
       "d": "2026-10-09"
      },
      "hedera": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "ethereum": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "solana": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "bnb": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "avalanche": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
@@ -4372,15 +4439,15 @@
      "chainlink": {
       "v": "SÍ",
       "t": "Hay ETF spot",
-      "f": "Dossier ETF del repo",
+      "f": "Dossier ETF del repo (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2026-10-09"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -4391,8 +4458,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -4430,14 +4497,16 @@
       "t": "ICM solo entre L1 de Avalanche",
       "f": "build.avax.network",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://build.avax.network/docs/cross-chain"
      },
      "polygon": {
       "v": "PARCIAL",
       "t": "Agglayer solo entre cadenas de su ecosistema",
       "f": "docs.agglayer.dev",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://docs.agglayer.dev/"
      },
      "canton": {
       "v": "sin dato"
@@ -4453,8 +4522,8 @@
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -4467,7 +4536,8 @@
       "t": "Dice conectar 74 redes (afirmación propia)",
       "f": "Quant",
       "n": "P",
-      "d": "2026-06-02"
+      "d": "2026-06-02",
+      "u": "https://quant.network/news/a-new-category-of-infrastructure-the-fusion-rollup-is-live-on-mainnet/"
      },
      "iota": {
       "v": "sin dato"
@@ -4487,7 +4557,8 @@
       "t": "Credentials (credenciales verificables) activadas",
       "f": "nodo público",
       "n": "P",
-      "d": "2026-11-14"
+      "d": "2026-11-14",
+      "u": "https://xrpl.org/resources/known-amendments"
      },
      "stellar": {
       "v": "sin dato"
@@ -4516,14 +4587,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "sin dato"
@@ -4533,20 +4604,22 @@
       "t": "Cartas de crédito (Contour), anuncio propio",
       "f": "EZ Newswire",
       "n": "P",
-      "d": "2025-10-22"
+      "d": "2025-10-22",
+      "u": "https://www.eznewswire.com/newsroom/xdc-ventures-acquires-contour-network-launches-stablecoin-lab-trade-finance"
      },
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "SÍ",
       "t": "ADAPT (AfCFTA, TBI, WEF) según IOTA",
       "f": "Blog de IOTA",
-      "n": "S",
-      "d": "2026-05-19"
+      "n": "P",
+      "d": "2026-05-19",
+      "u": "https://blog.iota.org/first-adapt-implementations"
      },
      "plume": {
       "v": "sin dato"
@@ -4588,14 +4661,14 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "algorand": {
       "v": "SÍ",
@@ -4611,8 +4684,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -4657,8 +4730,8 @@
      "chainlink": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "ondo": {
       "v": "SÍ",
@@ -4677,8 +4750,8 @@
      "quant": {
       "v": "NO",
       "t": "no es una cadena",
-      "f": "cadenas.json (tipo)",
-      "n": "P"
+      "f": "cadenas.json (tipo) (sin URL localizada 3-dic)",
+      "n": "S"
      },
      "iota": {
       "v": "sin dato"
@@ -4686,7 +4759,7 @@
      "plume": {
       "v": "PARCIAL",
       "t": "SkyLink distribuye rendimiento de RWA a 16 redes (ene-2025)",
-      "f": "The Defiant",
+      "f": "The Defiant (sin URL localizada 3-dic)",
       "n": "S",
       "d": "2025-01-27"
      }
