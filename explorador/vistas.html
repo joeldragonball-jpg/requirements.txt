@@ -3717,7 +3717,25 @@ function bLeyesPais(fp){
   const nomJ=id=>{const j=R.jurisdicciones.find(x=>x.id===id);return j?j.nombre:id};
   const pidJ=id=>{const j=R.jurisdicciones.find(x=>x.id===id);return j?j.pais_id:''};
   const partido=v=>{const t=(v.quien||'')+' '+(v.texto||'');if(/republican/i.test(v.quien||''))return 'Republicanos';if(/demócrat|Warren|Schumer|Gallego|Waters|Van Hollen|Alsobrooks/i.test(v.quien||''))return 'Demócratas';if(/Trump|Casa Blanca|White House/i.test(v.quien||''))return 'Casa Blanca';if(/\b(SEC|CFTC|OCC|Fed|Tesoro|Treasury|Senado|Cámara|Congreso)\b/.test(v.quien||''))return 'Instituciones';if(/Despeja|canal|YouTube|podcast/i.test(t)||v.nivel==='C')return 'Canales y fuentes tempranas';return 'Otros'};
+  const hace=n=>{const d=new Date(HOYS+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
+  const TT=(D.truth_trump&&D.truth_trump.posts)||[];
   const pais=id=>{const P=L.paises[id]||{},defs=[];
+    /* 3-dic · «Actualidad» primero: lo próximo y lo de los últimos 30 días juntos (dichos, voces, movimientos y, en EE. UU., posts de Trump). Lo pasado sigue en las otras pestañas. */
+    defs.push(['Actualidad',()=>{const w=el('div'),desde=hace(30),kw=LPKW[id],pid=pidJ(id);
+      const prox=(P.calendario||[]).filter(h=>String(h.fecha)>=HOYS.slice(0,String(h.fecha).length)).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+      if(prox.length){w.append(el('h3',null,'Lo próximo'));const u=el('ul','cad-lst');prox.forEach(h=>{const li=el('li');li.append(el('b',null,h.fecha+' · '),document.createTextNode(h.que+' '),chip(h.nivel),document.createTextNode(' '),cxLk(h.url,'fuente ↗'));u.append(li)});w.append(u)}
+      const it=[];
+      (P.dichos||[]).filter(d=>d.fecha>=desde).forEach(d=>it.push({f:d.fecha,t:'Dicho en redes o entrevista',q:d.quien+' ('+(d.canal||'')+')',x:d.texto+' → '+(d.estado||'pendiente').toUpperCase(),n:d.nivel,u:d.url}));
+      ((V&&V.voces)||[]).filter(v=>String(v.cuando||'')>=desde&&String(v.cuando||'').slice(0,10)<=HOYS&&kw&&kw.test((v.quien||'')+' '+(v.texto||''))&&(v.capas||[]).some(x=>LPCAP.includes(x))).forEach(v=>it.push({f:String(v.cuando).slice(0,10),t:'Voz',q:v.quien,x:v.texto||'',n:v.nivel,u:(v.fuente||{}).url}));
+      (D.movimientos||[]).filter(m=>{const p=m.pais_id;return String(m.fecha)>=desde&&String(m.fecha)<=HOYS&&(Array.isArray(p)?p.includes(pid):p===pid)&&LPCAP.includes(m.capa)}).forEach(m=>it.push({f:m.fecha,t:'Movimiento',q:m.actor||'',x:m.texto||'',n:m.nivel,u:m.url}));
+      if(id==='eeuu')TT.filter(p=>p.fecha>=desde&&p.temas.some(t=>t!=='geopolitica')).forEach(p=>it.push({f:p.fecha+' '+p.hora_es,t:'Truth Social (automático)',q:'Donald Trump',x:p.texto+' ['+p.temas.join(', ')+']',n:'D',u:p.url||p.url_archivo}));
+      it.sort((a,b)=>String(b.f).localeCompare(String(a.f)));
+      w.append(el('h3',null,'Últimos 30 días ('+it.length+')'));
+      if(!it.length)w.append(el('p','nota-v','vacío: nada nuevo en los últimos 30 días para '+nomJ(id)+'.'));
+      else{w.append(el('p','nota-v','De lo más reciente a lo más antiguo. Lo anterior está en «Línea del tiempo» y «Quién dijo qué».'));
+        w.append(scrollX(tabla([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>r.x},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40))))}
+      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),cxLista(P.pendientes));
+      return w}]);
     defs.push(['Foco y calendario',()=>{const w=el('div');w.append(el('p',null,P.foco||'vacío'));
       const cal=(P.calendario||[]).slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
       if(cal.length){w.append(el('h3',null,'Calendario político'));const u=el('ul','cad-lst');cal.forEach(h=>{const li=el('li');li.append(el('b',null,h.fecha+(String(h.fecha)<HOYS?' (pasado)':'')+' · '),document.createTextNode(h.que+' '),chip(h.nivel),document.createTextNode(' '+(h.fuente||'')+' '),cxLk(h.url,'fuente ↗'));u.append(li)});w.append(u)}
@@ -3736,7 +3754,10 @@ function bLeyesPais(fp){
     if((P.dichos||[]).length)defs.push(['Redes y dicho → hecho ('+P.dichos.length+')',()=>{const w=el('div');
       w.append(el('p','nota-v','Lo que dicen en redes (Truth Social, X) y en entrevistas, a menudo antes que la prensa. Cada dicho lleva su estado: pendiente, cumplido, no cumplido, cambiado o por confirmar. Un post vale como declaración (D) de quien lo firma, no como hecho: se vigila si luego pasa.'));
       const ds=P.dichos.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
-      w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+(r.hora_es?' · '+r.hora_es:'')},{t:'Quién y dónde',f:r=>r.quien+' · '+(r.canal||'')+' · '+(r.bando||'')},{t:'Qué dijo',f:r=>r.texto},{t:'Nivel',f:r=>r.nivel},{t:'Dicho → hecho',f:r=>(r.estado||'pendiente').toUpperCase()+': '+(r.seguimiento||'')},{t:'Fuente',f:r=>cxLk(r.url,'post ↗')}],ds)));return w}]);
+      w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+(r.hora_es?' · '+r.hora_es:'')},{t:'Quién y dónde',f:r=>r.quien+' · '+(r.canal||'')+' · '+(r.bando||'')},{t:'Qué dijo',f:r=>r.texto},{t:'Nivel',f:r=>r.nivel},{t:'Dicho → hecho',f:r=>(r.estado||'pendiente').toUpperCase()+': '+(r.seguimiento||'')},{t:'Fuente',f:r=>cxLk(r.url,'post ↗')}],ds)));
+      if(id==='eeuu'&&TT.length){w.append(el('h3',null,'Truth Social de Trump, lectura automática sin IA ('+TT.length+')'),el('p','nota-v',(D.truth_trump.aviso||'')+' Fuente: '+(D.truth_trump.fuente||'')+' Actualizado: '+(D.truth_trump._actualizado||'—')+'.'));
+        w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+' · '+r.hora_es},{t:'Temas',f:r=>r.temas.join(', ')+(r.tipo!=='original'?' · '+r.tipo:'')+(r.borrado?' · BORRADO':'')},{t:'Extracto (inglés original)',f:r=>r.texto},{t:'Post',f:r=>cxLk(r.url||r.url_archivo,'abrir ↗')}],TT.slice(0,50))))}
+      return w}]);
     if((P.fuentes_rapidas||[]).length)defs.push(['Fuentes rápidas',()=>{const w=el('div');
       w.append(el('p','nota-v','Dónde sale primero cada cosa en '+nomJ(id)+'. No se saltan bloqueos (403, Cloudflare): si una web oficial bloquea, se lee con Chrome o en un archivo público y se coteja.'));
       const g=el('div','cx-grid');P.fuentes_rapidas.forEach(k=>{const d=el('div','cx-card');const h=el('b');h.append(document.createTextNode(k.canal+' '),chip(k.nivel));d.append(h,el('p',null,k.que),el('small',null,k.como+' '),cxLk(k.url,'abrir ↗'));g.append(d)});w.append(g);return w}]);
