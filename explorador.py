@@ -275,6 +275,11 @@ def _html(conceptos, publico=False):
         datos["radar"] = json.loads((CARPETA / "regulacion.json").read_text(encoding="utf-8"))
     except Exception:
         datos["radar"] = None            # sin el archivo del radar, el mapa funciona igual (sin esa sección)
+    try:                              # 3-dic: resumen OFAC SDN en archivo propio (lo escribe el bot; no choca con regulacion.json)
+        if datos["radar"] is not None:
+            datos["radar"]["ofac_sdn"] = json.loads((CARPETA / "ofac-sdn.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
     try:                              # contraste privado con la tesis: solo existe en tu PC (privado/ no se sube a GitHub)
         if publico:
             raise FileNotFoundError("versión pública: sin privado/")

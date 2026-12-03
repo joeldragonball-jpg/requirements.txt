@@ -2,7 +2,7 @@
 
 Descarga SDN.CSV oficial del Tesoro de EE. UU., lo compara con el estado guardado
 (explorador/ofac-estado.json: solo conteos, hash de IDs e ID máximo; NO la lista) y escribe
-un resumen pequeño en explorador/regulacion.json > ofac_sdn (filtrado: Irán, Rusia, cripto).
+un resumen pequeño en explorador/ofac-sdn.json (Órbita lo muestra como regulacion > ofac_sdn) (filtrado: Irán, Rusia, cripto).
 
 Uso:  python scripts/leer_ofac.py            -> descarga y escribe
       python scripts/leer_ofac.py --seco     -> descarga y muestra, sin escribir nada
@@ -21,7 +21,7 @@ from pathlib import Path
 URL = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV"
 RAIZ = Path(__file__).resolve().parent.parent
 ESTADO = RAIZ / "explorador" / "ofac-estado.json"
-DESTINO = RAIZ / "explorador" / "regulacion.json"
+DESTINO = RAIZ / "explorador" / "ofac-sdn.json"   # 3-dic: archivo propio para que el bot no choque con regulacion.json
 MAX_NUEVOS = 12          # entradas nuevas que se listan por categoría
 RE_CRIPTO = re.compile(r"Digital Currency Address - (XBT|ETH|XRP|USDT)\b")
 
@@ -127,14 +127,7 @@ def main():
         print(json.dumps(resumen, indent=2, ensure_ascii=False))
         return 0
 
-    texto_reg = DESTINO.read_bytes().decode("utf-8")
-    d = json.loads(texto_reg)
-    esperado = json.dumps(d, indent=2, ensure_ascii=False).replace("\n", "\r\n") + "\r\n"
-    if esperado != texto_reg:
-        print("ERROR: regulacion.json no es reserializable idéntico; no se toca.")
-        return 1
-    d["ofac_sdn"] = resumen
-    DESTINO.write_bytes((json.dumps(d, indent=2, ensure_ascii=False).replace("\n", "\r\n") + "\r\n").encode("utf-8"))
+    DESTINO.write_bytes((json.dumps(resumen, indent=2, ensure_ascii=False).replace("\n", "\r\n") + "\r\n").encode("utf-8"))
     ESTADO.write_bytes((json.dumps(nuevo, indent=2, ensure_ascii=False).replace("\n", "\r\n") + "\r\n").encode("utf-8"))
     print(f"OK: {len(ids)} registros; {resumen['por_categoria']}; cripto {monedas}; publicada {publicada}")
     return 0
