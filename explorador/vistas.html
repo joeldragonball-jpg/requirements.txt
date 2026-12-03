@@ -1859,9 +1859,10 @@ function pMatriz(){
   c.append(el('div','leyenda','Certeza: etiqueta verde P (liso) = [P] fuente primaria · ámbar S (rayado) = [S] prensa o agregador · roja V (borde discontinuo) = [VERIFICAR] · punto amarillo = revisado en 30 días · gris = sin research.'));
   if(R.huecos&&R.huecos.length){c.append(el('h3',null,'Huecos conocidos (zonas sin cubrir)'));c.append(tabla([{t:'Zona',f:h=>h.zona},{t:'Nota',f:h=>h.nota}],R.huecos))}
   s.append(c);
+  {const lp=bLeyesPais(fp);if(lp)s.append(lp)}
   if(!fp||fp==='ue'||fp==='es'){const bm=bMica();if(bm)s.append(bm)}
   {const pc=bPaisCorr(fp);if(pc)s.append(pc)}
-  if(!fp||fp==='eeuu'){const le=bLeyEEUU(false);if(le)s.append(le)}  {const bs=bStableJur();if(bs)s.append(bs)}  {const bo=bOfacSdn();if(bo)s.append(bo)}
+  if(fp==='eeuu'&&!(D.leyes_pais&&D.leyes_pais.paises)){const le=bLeyEEUU(false);if(le)s.append(le)}  {const bs=bStableJur();if(bs)s.append(bs)}  {const bo=bOfacSdn();if(bo)s.append(bo)}
 }
 /* Tablet/móvil: el toque emula mousemove pero nunca mouseleave, así que el tooltip se quedaba flotando al cambiar de pestaña. */
 let tocando=false;
@@ -3122,13 +3123,29 @@ const usFu=(t,u)=>{const s=el('span','cad-f');if(t)s.append(document.createTextN
 const usSg=n=>n==null?cxVac():(n>0?'+':'')+num(n,1)+' %';
 const usSeg=s=>s==null?cxVac():(s>=120?num(s/60,1)+' min ('+num(s,0)+' s)':num(s,1)+' s');
 /* Subpestañas de Cadenas: reparte los bloques ya construidos por pCadenas0 en 7 grupos (solo vista; los datos no cambian) */
-const CAD_SUB=[['res','Resumen',['cad-encurso','ap-cruzado','cad-vigilar']],['mat','Matriz y fichas',['cad-matriz','cad-fichas']],
+const CAD_SUB=[['res','Resumen',['cad-encurso','ap-cruzado','cad-vigilar']],['mat','Matriz y fichas',['cad-matriz','cad-fichas']],['emp','Empresas',['cad-empresas']],
   ['tok','Tokenización',['cad-entradas','cad-sec-3','cad-tokenizado','cad-brecha','cad-instituciones']],
   ['pag','Pagos y rendimientos',['cad-encurso2','cad-dex','cad-prestamos','cad-rendimientos','cad-corredores','cad-profundidad','cad-swift']],
   ['int','Interconexión',['cad-relaciones','cad-dtcc','cad-interconexion']],['esc','Escenarios',['cad-escenarios','cad-calculadora']]];
+/* 3-dic · Movimientos de las empresas detrás de cada red (empresas-redes.json + línea del tiempo): licencias por país, adquisiciones, clientes e hitos en orden de fecha. */
+const EMPRX={sdf:/Stellar Development|\bSDF\b/,'digital-asset':/Digital Asset|Canton/,'chainlink-labs':/Chainlink/,'ava-labs':/Ava Labs|Avalanche/,'polygon-labs':/Polygon/,xdc:/XDC/,iota:/IOTA/,quant:/Quant\b|Overledger/};
+function bEmpresasMov(){
+  const J=D.empresas_redes;if(!J||!(J.entidades||[]).length)return null;
+  const c=cxCaja('Movimientos de las empresas: licencias por país, adquisiciones, clientes e hitos','cad-empresas');
+  c.append(el('p','nota-v','Una pestaña por empresa o fundación. Junta lo que hay en sus fichas (licencias, adquisiciones, clientes, hitos) con los movimientos de la línea del tiempo que la nombran, del más reciente al más antiguo. Sirve para ver en qué países gana permisos (dónde podría mover capital y proyectos si un país la frena). Nivel P oficial · S prensa; los movimientos con fecha «2025-2026» o sin día van al final de su año.'));
+  const rx=e=>EMPRX[e.id]||new RegExp('\b'+String(e.nombre||e.id).split(/[ (]/)[0].replace(/[^A-Za-z0-9]/g,'')+'\b');
+  const filas=e=>{const out=[];const add=(tipo,a,k)=>(a||[]).forEach(x=>out.push({f:String(x.fecha||''),tipo,que:[x[k],x.tipo,x.estado].filter(Boolean).join(' · '),niv:x.nivel||'S',url:x.fuente||x.url}));
+    add('Licencia',e.licencias,'regulador');add('Adquisición',e.adquisiciones,'empresa');add('Cliente o socio',e.clientes_institucionales,'quien');add('Hito',e.otros,'hito');add('Hito',e.hitos,'hito');
+    const r=rx(e);(D.movimientos||[]).filter(m=>r.test((m.actor||'')+' '+(m.texto||''))).forEach(m=>out.push({f:m.fecha,tipo:'Línea del tiempo ('+(m.capa||'')+')',que:(m.actor?m.actor+': ':'')+(m.texto||''),niv:m.nivel||'',url:m.url}));
+    return out.sort((a,b)=>b.f.localeCompare(a.f))};
+  const pest=J.entidades.map(e=>{const fs=filas(e);return[(e.nombre||e.id).replace(/ \(.*\)$/,'').replace(/ Inc\.?$| Labs Inc\.?$/,'')+' ('+fs.length+')',()=>{const w=el('div');
+    w.append(el('p','nota-v','Red: '+(e.red||'vacío')+' · Sede: '+(e.sede||'vacío')+' · Jurisdicciones: '+((e.jurisdicciones||[]).join(', ')||'vacío')));
+    if(!fs.length){w.append(cxVac());return w}
+    w.append(scrollX(tabla([{t:'Fecha',f:r=>r.f||'s/f'},{t:'Tipo',f:r=>r.tipo},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>r.niv},{t:'Fuente',f:r=>{const s=el('span');s.append(cxLk(r.url,'abrir ↗'));return s}}],fs)));return w}]});
+  c.append(cxPest(pest));return c}
 function pCadenas(){
   pCadenas0();const S=$('v-cadenas');if(!S||!S.children.length||!$('cad-matriz'))return;
-  {const e1=cajaEnCurso('cad-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica'),e2=cajaEnCurso('cad-encurso2',r=>/XRPL|Stellar/.test(r.red),'En curso en XRPL y Stellar (rendimientos y préstamos)'),e3=cajaEntradas('cad-entradas','Últimas entradas de tokenización');[e1,e2,e3].forEach(x=>{if(x)S.append(x)})}
+  {const e1=cajaEnCurso('cad-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica'),e2=cajaEnCurso('cad-encurso2',r=>/XRPL|Stellar/.test(r.red),'En curso en XRPL y Stellar (rendimientos y préstamos)'),e3=cajaEntradas('cad-entradas','Últimas entradas de tokenización');[e1,e2,e3,bEmpresasMov()].forEach(x=>{if(x)S.append(x)})}
   const kids=[...S.children],cab=kids.find(k=>k.classList.contains('caja')&&!k.id),top=S.querySelector(':scope > .cad-top');
   const nav=S.querySelector(':scope > nav.idx');if(nav)nav.remove();
   const sub={};CAD_SUB.forEach(([k,,ids])=>{const d=el('div','cad-sub');d.dataset.k=k;sub[k]=d;ids.forEach(i=>{const b=document.getElementById(i);if(b)d.append(b)})});
@@ -3687,6 +3704,46 @@ function bLeyEEUU(prox){
     const pr=H.filter(h=>h.estado==='próximo'||h.fecha>=HOYS).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
     if(!pr.length)c.append(el('p','nota-v','Sin plazos próximos: vacío.'));else{const u=el('ul','cad-lst');pr.forEach(h=>u.append(hit(h)));c.append(u)}
     const b=el('button','cad-bt','Ver el estado completo en la Matriz →');b.onclick=()=>{saltar('matriz')};c.append(b)}
+  return c}
+/* 3-dic · Leyes de mercado por país (explorador/leyes-pais.json + regulacion.json + voces.json + datos.json): una pestaña por potencia con calendario, llaves, quién dijo qué, línea del tiempo, estado por tema y escenarios. */
+const LPKW={eeuu:/EE\. ?UU|Estados Unidos|Senado|Congreso|Cámara de Rep|CLARITY|Clarity|GENIUS|\bSEC\b|CFTC|\bOCC\b|Warren|Trump|demócrat|republican|Atkins|Lummis|Tillis|Schumer|Thune|Waters|Gallego|filibuster|shutdown/i,ue:/MiCA|Unión Europea|\bUE\b|euro digital|\bBCE\b|ESMA|Comisión Europea|Lagarde/,cn:/China|PBoC|e-CNY|yuan digital|mBridge|renminbi/i,jp:/Japón|Japan|\bFSA\b|\byen\b/i,sg:/Singapur|Singapore|\bMAS\b|Guardian/,hk:/Hong Kong|HKMA|\bSFC\b/};
+const LPCAP=['reg','stable','cbdc','token','custodia','fondos','deposit'];
+function bLeyesPais(fp){
+  const L=D.leyes_pais;if(!L||!L.paises)return null;
+  const jurs=(L.orden||Object.keys(L.paises)).filter(id=>!fp||fp===id);if(!jurs.length)return null;
+  const c=cxCaja('Leyes de mercado por país: stablecoins, estructura de mercado, CBDC y tokenización','mx-leyes-pais');
+  c.append(el('p','nota-v',L.aviso+' Actualizado: '+(L._actualizado||'vacío')+'.'));
+  const chip=n=>el('span','chip',n||'—');
+  const nomJ=id=>{const j=R.jurisdicciones.find(x=>x.id===id);return j?j.nombre:id};
+  const pidJ=id=>{const j=R.jurisdicciones.find(x=>x.id===id);return j?j.pais_id:''};
+  const partido=v=>{const t=(v.quien||'')+' '+(v.texto||'');if(/republican/i.test(v.quien||''))return 'Republicanos';if(/demócrat|Warren|Schumer|Gallego|Waters|Van Hollen|Alsobrooks/i.test(v.quien||''))return 'Demócratas';if(/Trump|Casa Blanca|White House/i.test(v.quien||''))return 'Casa Blanca';if(/\b(SEC|CFTC|OCC|Fed|Tesoro|Treasury|Senado|Cámara|Congreso)\b/.test(v.quien||''))return 'Instituciones';if(/Despeja|canal|YouTube|podcast/i.test(t)||v.nivel==='C')return 'Canales y fuentes tempranas';return 'Otros'};
+  const pais=id=>{const P=L.paises[id]||{},defs=[];
+    defs.push(['Foco y calendario',()=>{const w=el('div');w.append(el('p',null,P.foco||'vacío'));
+      const cal=(P.calendario||[]).slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+      if(cal.length){w.append(el('h3',null,'Calendario político'));const u=el('ul','cad-lst');cal.forEach(h=>{const li=el('li');li.append(el('b',null,h.fecha+(String(h.fecha)<HOYS?' (pasado)':'')+' · '),document.createTextNode(h.que+' '),chip(h.nivel),document.createTextNode(' '+(h.fuente||'')+' '),cxLk(h.url,'fuente ↗'));u.append(li)});w.append(u)}
+      if((P.llaves||[]).length){w.append(el('h3',null,'Llaves: quién puede bloquear, firmar o saltarse el Congreso'));const g=el('div','cx-grid');P.llaves.forEach(k=>{const d=el('div','cx-card');const h=el('b');h.append(document.createTextNode(k.llave+' '),chip(k.nivel));d.append(h,el('p',null,k.texto));const s=el('small');s.append(document.createTextNode((k.fuente||'')+' '),cxLk(k.url,'fuente ↗'));d.append(s);g.append(d)});w.append(g)}
+      return w}]);
+    if(id==='eeuu'&&D.ley_eeuu)defs.push(['CLARITY, GENIUS y partidos',()=>bLeyEEUU(false)||cxVac()]);
+    defs.push(['Quién dijo qué',()=>{const w=el('div');const kw=LPKW[id];
+      const vs=((V&&V.voces)||[]).filter(v=>kw&&kw.test((v.quien||'')+' '+(v.texto||''))&&(v.capas||[]).some(x=>LPCAP.includes(x))).sort((a,b)=>String(b.cuando||'').localeCompare(String(a.cuando||'')));
+      if(!vs.length){w.append(el('p','nota-v','vacío: ninguna voz de regulación cargada para '+nomJ(id)+'.'));return w}
+      w.append(el('p','nota-v',vs.length+' declaraciones sobre regulación en '+nomJ(id)+', de la más reciente a la más antigua. Agrupadas por bando para ver cómo se dividen. Nivel C = canal o fuente temprana sin confirmar: se contrasta con datos antes de darlo por hecho.'));
+      const grupos={};vs.forEach(v=>{const g=partido(v);(grupos[g]=grupos[g]||[]).push(v)});
+      const ord=['Demócratas','Republicanos','Casa Blanca','Instituciones','Canales y fuentes tempranas','Otros'].filter(g=>grupos[g]);
+      w.append(cxPest([['Todas ('+vs.length+')',()=>lista(vs)],...ord.map(g=>[g+' ('+grupos[g].length+')',()=>lista(grupos[g])])]));
+      function lista(a){const u=el('ul','cad-lst');a.slice(0,60).forEach(v=>{const li=el('li');li.append(el('b',null,(v.cuando||'s/f')+' · '+v.quien+' '),chip(v.nivel),chip(v.conf),el('div',null,v.texto||''));const f=(v.fuente||{}).url;if(f)li.append(cxLk(f,'fuente ↗'));u.append(li)});return u}
+      return w}]);
+    defs.push(['Línea del tiempo',()=>{const pid=pidJ(id);const ms=(D.movimientos||[]).filter(m=>{const p=m.pais_id;const ok=Array.isArray(p)?p.includes(pid):p===pid;return ok&&LPCAP.includes(m.capa)}).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+      if(!ms.length)return el('p','nota-v','vacío: sin movimientos de regulación para '+nomJ(id)+' en la línea del tiempo.');
+      const w=el('div');w.append(el('p','nota-v',ms.length+' movimientos (capas de regulación, stablecoins, CBDC, tokenización, custodia, fondos y depósitos); se muestran los 40 más recientes.'));
+      const u=el('ul','cad-lst');ms.slice(0,40).forEach(m=>{const li=el('li');li.append(el('b',null,m.fecha+' · '+(m.actor||'')+' '),chip(m.estado),chip(m.nivel),el('div',null,m.texto||''),cxLk(m.url,'fuente ↗'));u.append(li)});w.append(u);return w}]);
+    defs.push(['Estado por tema',()=>{const cs=R.celdas.filter(x=>x.jur===id&&x.etapa!=null);if(!cs.length)return el('p','nota-v','vacío');
+      return scrollX(tabla([{t:'Tema',f:r=>(R.temas.find(t=>t.id===r.tema)||{}).nombre||r.tema},{t:'Etapa (0-5)',f:r=>r.etapa+' · '+(R.escala[r.etapa]||'')},{t:'Estado',f:r=>r.estado},{t:'Próximo',f:r=>r.proxima||'—'},{t:'Falta',f:r=>r.falta||'—'}],cs))}]);
+    if(P.escenarios||(P.pendientes||[]).length)defs.push(['Escenarios y pendientes',()=>{const w=el('div');
+      if(P.escenarios){const a1=el('div','alt');a1.append(el('h4',null,'Caso alcista'),el('p',null,P.escenarios.alcista||''));const a2=el('div','alt');a2.append(el('h4',null,'Caso bajista'),el('p',null,P.escenarios.bajista||''));w.append(a1,a2)}
+      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),cxLista(P.pendientes));return w}]);
+    return cxPest(defs)};
+  c.append(jurs.length===1?pais(jurs[0]):cxPest(jurs.map(id=>[nomJ(id),()=>pais(id)])));
   return c}
 /* 3-dic · bloques nuevos: seguimiento por partido (ley-eeuu.json > partidos) y stablecoins por jurisdicción (regulacion.json > stablecoins_jurisdiccion). Todo con textContent; pestañas en vez de listas largas. */
 const cxNivTx=(t,def)=>{const s=String(t||'');return /\[VERIFICAR\]/.test(s)?'V':/\[P\]|\bP\/S\b/.test(s)?'P':(def||'S')};
