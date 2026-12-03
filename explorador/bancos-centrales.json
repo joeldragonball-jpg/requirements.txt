@@ -1,5 +1,5 @@
 {
-  "_actualizado": "2026-12-02",
+  "_actualizado": "2026-12-03",
   "aviso": "Seguimiento de los bancos centrales: quién dirige cada uno y cuándo cambia, qué leyes y normas se han aplicado, qué calendario hay por delante y qué han dicho sobre tokenización, stablecoins y dinero digital. Cada dato lleva fuente, fecha y nivel; lo no contrastado va como [VERIFICAR]. Es información, no recomendación.",
   "como_se_usa": "Lo actualiza la rutina diaria de seguimiento. «Hasta» vacío = mandato sin fecha de fin localizada. Los hechos se separan de las opiniones; las opiniones de un dirigente son suyas, no del banco.",
   "bancos": [
@@ -213,7 +213,64 @@
           "fuente": "Caixin 22-oct-2026; TFTC; Cointelegraph/TradingView (secundarias)",
           "url": "https://www.caixinglobal.com/2026-10-22/pboc-details-yuan-access-as-cross-border-use-grows-102496212.html"
         }
-      ]
+      ],
+      "datos_vivos": [
+        {
+          "dato": "LPR a 1 año",
+          "valor": "3,00",
+          "unidad": "% anual",
+          "fecha": "2026-11-20",
+          "nivel": "D",
+          "fuente": "CFETS/NIFC (chinamoney.com.cn), publicador designado del LPR; no se pudo abrir pbc.gov.cn (redirección 302)",
+          "url": "https://www.chinamoney.com.cn/english/bmklpr/",
+          "nota": "Publicado el 20-nov-2026 9:00 hora de China"
+        },
+        {
+          "dato": "LPR a 5 años o más",
+          "valor": "3,50",
+          "unidad": "% anual",
+          "fecha": "2026-11-20",
+          "nivel": "D",
+          "fuente": "CFETS/NIFC (chinamoney.com.cn)",
+          "url": "https://www.chinamoney.com.cn/english/bmklpr/",
+          "nota": "Si cambió o no respecto al mes anterior: [VERIFICAR] (serie histórica no leída)"
+        },
+        {
+          "dato": "Tipo de referencia de China en BIS (serie diaria)",
+          "valor": "3,00",
+          "unidad": "% anual",
+          "fecha": "2026-12-01",
+          "nivel": "P",
+          "fuente": "BIS Data Portal, WS_CBPOL, D.CN",
+          "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.CN?lastNObservations=1&format=csv",
+          "nota": "Coincide con el LPR a 1 año"
+        },
+        {
+          "dato": "Próximo LPR",
+          "valor": "2026-12-21",
+          "unidad": "fecha",
+          "fecha": "2026-12-03",
+          "nivel": "S",
+          "fuente": "financecalendar.com (ya en «calendario»)",
+          "url": "https://www.financecalendar.com/?p=2495",
+          "nota": "[VERIFICAR] en PBoC"
+        },
+        {
+          "dato": "Yuan: USD/CNY implícito (cruce con el Banco de Rusia)",
+          "valor": "6,680",
+          "unidad": "CNY por 1 USD",
+          "fecha": "2026-12-03",
+          "nivel": "RAZONADO",
+          "fuente": "Cálculo propio con XML_daily del Banco de Rusia",
+          "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp",
+          "nota": "Paridad central oficial del PBoC/CFETS no leída (la página de CFETS dio «Path not found») [VERIFICAR]"
+        }
+      ],
+      "contraste": {
+        "alcista": "Tipos bajos (LPR 3,00 %/3,50 %) y e-CNY remunerado desde 2026-01-01 apuntan a apoyo monetario e internacionalización del yuan [D].",
+        "bajista": "Tipos bajos también reflejan debilidad de demanda interna; y el yuan depende de controles de capital y de la prohibición de stablecoins offshore sin aprobación [D, texto primario no leído].",
+        "nota": "Contraste entre hecho (LPR) y lectura (motivo del nivel) = [RAZONADO]."
+      }
     },
     {
       "id": "snb",
@@ -475,7 +532,53 @@
           "fuente": "MAS (marco) y The Block (letras)",
           "url": "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/guardian-tokenised-collateral-framework"
         }
-      ]
+      ],
+      "datos_vivos": [
+        {
+          "dato": "Política cambiaria (banda S$NEER)",
+          "valor": "Sin cambios: misma pendiente de apreciación, ancho y nivel central",
+          "unidad": "política",
+          "fecha": "2026-10-14",
+          "nivel": "D",
+          "fuente": "MAS, Monetary Policy Statement 14-oct-2026 (resultado leído en resumen de buscador; el texto de MAS no se pudo abrir con curl ni con Chrome)",
+          "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26",
+          "nota": "[VERIFICAR] contra la página oficial. Antes: endurecimiento leve de la pendiente el 27-jul-2026 según el mismo resumen"
+        },
+        {
+          "dato": "Letras MAS tokenizadas (prueba)",
+          "valor": "S$100 M, 4 semanas, emitidas el 6-nov-2026 en la red de pruebas, liquidadas en CBDC mayorista; vencen el 4-dic-2026",
+          "unidad": "M S$ (millones de dólares de Singapur)",
+          "fecha": "2026-11-19",
+          "nivel": "D",
+          "fuente": "The Block y TNGlobal (nota oficial de MAS no legible: página 403/«servicio no disponible» en curl y sin texto en Chrome)",
+          "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-announces-successful-issuance-of-tokenised-mas-bills-on-the-singapore-dollar-test-network",
+          "nota": "Ya en «calendario»"
+        },
+        {
+          "dato": "Guardian Tokenised Collateral Framework",
+          "valor": "publicado; documento de industria, no vinculante",
+          "unidad": "hito",
+          "fecha": "2026-11-19",
+          "nivel": "P",
+          "fuente": "MAS, página de publicación",
+          "url": "https://www.mas.gov.sg/publications/monographs-or-information-paper/2026/guardian-tokenised-collateral-framework",
+          "nota": "Ya en «leyes»"
+        },
+        {
+          "dato": "Tipo de referencia de Singapur en BIS",
+          "valor": "sin serie",
+          "unidad": "—",
+          "fecha": "2026-12-03",
+          "nivel": "VERIFICAR",
+          "fuente": "BIS WS_CBPOL: el filtro D.SG no devolvió datos",
+          "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.SG?lastNObservations=1&format=csv",
+          "nota": "MAS no usa tipo de interés como instrumento: la política es cambiaria"
+        }
+      ],
+      "contraste": {
+        "alcista": "Banda con pendiente de apreciación mantenida y marcos de tokenización (letras, Guardian) con calendario de pruebas en 2027 [D].",
+        "bajista": "Las letras tokenizadas son una prueba en red de pruebas, no producción; el texto del proyecto de ley de stablecoins sigue pendiente [D]."
+      }
     },
     {
       "id": "hkma",
@@ -886,7 +989,101 @@
           "fuente": "TASS vía cryptobriefing/coingape (secundarias)",
           "url": "https://cryptobriefing.com/bank-of-russia-self-custody-wallet-international-payments/"
         }
-      ]
+      ],
+      "datos_vivos": [
+        {
+          "dato": "Tipo clave",
+          "valor": "14,00",
+          "unidad": "% anual",
+          "fecha": "2026-12-03",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, base de datos del tipo clave (actualizada 3-dic-2026)",
+          "url": "https://www.cbr.ru/eng/hd_base/KeyRate/",
+          "nota": "Mantenido el 23-oct-2026 por la Junta; BIS WS_CBPOL (RU) da 14 % el 1-dic como contraste [P]"
+        },
+        {
+          "dato": "Tipo de cambio oficial RUB/USD",
+          "valor": "83,0426",
+          "unidad": "RUB por 1 USD",
+          "fecha": "2026-12-03",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, XML_daily_eng (fijado para el 3-dic-2026)",
+          "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp"
+        },
+        {
+          "dato": "Tipo de cambio oficial RUB/CNY",
+          "valor": "12,4308",
+          "unidad": "RUB por 1 CNY",
+          "fecha": "2026-12-03",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, XML_daily_eng (fijado para el 3-dic-2026)",
+          "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp"
+        },
+        {
+          "dato": "Tipo de cambio oficial RUB/EUR",
+          "valor": "90,5746",
+          "unidad": "RUB por 1 EUR",
+          "fecha": "2026-12-03",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, XML_daily_eng (fijado para el 3-dic-2026)",
+          "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp"
+        },
+        {
+          "dato": "USD/CNY implícito (cruce)",
+          "valor": "6,680",
+          "unidad": "CNY por 1 USD",
+          "fecha": "2026-12-03",
+          "nivel": "RAZONADO",
+          "fuente": "Cálculo propio: 83,0426 / 12,4308 con cifras del Banco de Rusia",
+          "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp",
+          "nota": "No es la paridad central del PBoC (no leída hoy)"
+        },
+        {
+          "dato": "Previsión del Banco de Rusia para 2027",
+          "valor": "tipo clave medio 12,5-13,5 % anual; inflación vuelve al 4,0 % en 2027",
+          "unidad": "% anual",
+          "fecha": "2026-10-23",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, nota de prensa 23-oct-2026",
+          "url": "https://www.cbr.ru/eng/press/pr/?file=23102026_133000key_e.htm",
+          "nota": "Escenario base del propio banco: es previsión suya, no hecho [ESPECULACIÓN] sobre el futuro"
+        },
+        {
+          "dato": "Inflación subyacente estimada",
+          "valor": "5-6",
+          "unidad": "% anualizado",
+          "fecha": "2026-10-23",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, nota de prensa 23-oct-2026",
+          "url": "https://www.cbr.ru/eng/press/pr/?file=23102026_133000key_e.htm",
+          "nota": "Expectativas de inflación «altas» según el banco"
+        },
+        {
+          "dato": "Próxima junta del tipo clave",
+          "valor": "2026-12-18",
+          "unidad": "fecha",
+          "fecha": "2026-12-03",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, calendario (ya recogido en «calendario»)",
+          "url": "https://www.cbr.ru/eng/dkp/cal_mp/",
+          "nota": "En esta pasada la página en inglés solo mostró las juntas de 2027 en adelante; el 18-dic no se pudo re-leer [VERIFICAR]"
+        },
+        {
+          "dato": "Comunicado: reanuda subastas de repo a 1 mes",
+          "valor": "7-dic-2026 y 11-ene-2027; tasa mínima = tipo clave + 10 pb",
+          "unidad": "fechas / puntos básicos",
+          "fecha": "2026-12-02",
+          "nivel": "P",
+          "fuente": "Banco de Rusia, nota de prensa 2-dic-2026 (RSS RssPress)",
+          "url": "https://www.cbr.ru/press/PR/?file=639318226199861438DKP.htm",
+          "nota": "Es una medida de liquidez; leerla como señal sobre tipos o rublo sería [ESPECULACIÓN]"
+        }
+      ],
+      "contraste": {
+        "alcista": "La propia previsión del banco (tipo medio 12,5-13,5 % en 2027 frente al 14,00 % actual) sugiere recortes graduales si la inflación cede [P: previsión del banco; el calendario de recortes es [ESPECULACIÓN]].",
+        "bajista": "Inflación subyacente aún en 5-6 % anualizado y expectativas altas: el banco condiciona cualquier recorte a esa evolución [P].",
+        "pendiente": "Sin contrastar con medios occidentales hoy; lectura de analistas externos [VERIFICAR]."
+      }
     },
     {
       "id": "cbuae",
@@ -934,7 +1131,71 @@
           "cargo": "director general",
           "desde": "2025-07",
           "hasta": "",
-          "nota": "[S] [VERIFICAR] fechas"
+          "nota": "[S] [VERIFICAR] fechas",
+          "trayectoria": {
+            "etapas": [
+              {
+                "desde": "1997",
+                "hasta": "",
+                "cargo": "Ingresa en el Banco de España; luego director general de Economía, Estadística e Investigación",
+                "nivel": "P",
+                "fuente": "BPI, nota biográfica 11-nov-2024",
+                "url": "https://www.bis.org/media-releases/20241111-pablo-hernandez-de-cos-announced-next-bis-general-manager-effective-1-july-2025",
+                "nota": "Fechas del cargo de director general [VERIFICAR]"
+              },
+              {
+                "desde": "2018",
+                "hasta": "2024-06",
+                "cargo": "Gobernador del Banco de España y miembro del Consejo de Gobierno del BCE",
+                "nivel": "P",
+                "fuente": "BPI, nota biográfica 11-nov-2024",
+                "url": "https://www.bis.org/media-releases/20241111-pablo-hernandez-de-cos-announced-next-bis-general-manager-effective-1-july-2025"
+              },
+              {
+                "desde": "2019-01",
+                "hasta": "2024-06",
+                "cargo": "Presidente del Comité de Basilea de Supervisión Bancaria (BPI/BCBS)",
+                "nivel": "P",
+                "fuente": "BPI, nota biográfica 11-nov-2024",
+                "url": "https://www.bis.org/media-releases/20241111-pablo-hernandez-de-cos-announced-next-bis-general-manager-effective-1-july-2025"
+              },
+              {
+                "desde": "2025-07-01",
+                "hasta": "2030-06",
+                "cargo": "Director general del BPI (mandato de 5 años; sucede a Agustín Carstens)",
+                "nivel": "P",
+                "fuente": "BPI, nota de prensa 11-nov-2024 y página de gestión del BPI",
+                "url": "https://www.bis.org/about/organisation/management",
+                "nota": "El fin 2030-06 es cálculo de 5 años desde el 1-jul-2025 [RAZONADO]"
+              },
+              {
+                "desde": "2026-11-26",
+                "hasta": "",
+                "cargo": "Propuesto por el Consejo Europeo como presidente del BCE (audiencia ECON 7-dic; falta decisión formal)",
+                "nivel": "D",
+                "fuente": "Ver «dirigentes» del bloque BCE/Fed; prensa (Ara 26-nov-2026); texto del Consejo Europeo no legible",
+                "url": "https://en.ara.cat/economy/hernandez-cos-will-be-president-of-the-european-central-bank-this-is-how-the-decision-was-cooked-up_1_5923918.html"
+              }
+            ],
+            "declaraciones": [
+              {
+                "fecha": "2026-08-28",
+                "contexto": "Discurso en Jackson Hole como director general del BPI",
+                "nivel": "P",
+                "fuente": "BPI",
+                "url": "https://www.bis.org/speeches/20260828-pushing-monetary-frontier-stablecoins-and-tokenised-deposits",
+                "hechos": "Sostiene que los depósitos tokenizados deben llevar el grueso de los pagos diarios y la liquidación mayorista, con liquidación en dinero de banco central; dice que las stablecoins, en su forma actual, aún no cumplen las propiedades fundamentales del dinero (unicidad al valor nominal, interoperabilidad, integridad financiera); admite que hoy no hay ecosistemas de depósitos tokenizados multibanco ni interjurisdiccionales interoperables; cita Agorá como prueba de viabilidad; advierte de dolarización digital y de la «stablecoinización».",
+                "opiniones": "Que ambos instrumentos puedan coexistir, con las stablecoins en papeles especializados (p. ej. préstamos DeFi) o tratadas como productos de inversión, y que los depósitos tokenizados sean el camino «más prometedor» son juicios suyos; los efectos macro los presenta como modestos según modelos del BPI (Informe Económico Anual 2026, WP 1363)."
+              }
+            ],
+            "lectura": {
+              "razonado": "Su postura pública es favorable a tokenizar el sistema bancario de dos niveles anclado en dinero de banco central y escéptica con stablecoins privadas como medio de pago a escala [RAZONADO a partir del discurso del 28-ago-2026]. No es una postura «pro-cripto» ni «anti-tokenización».",
+              "alcista": "Caso favorable a depósitos tokenizados y reservas tokenizadas (Pontes, Appia, Agorá) si presidiera el BCE, ya que encaja con la línea de Cipollone y Lagarde ya recogida [RAZONADO].",
+              "bajista": "Caso desfavorable a stablecoins de pago en euros y a activos sin ancla de banco central; y sus propias dudas sobre la falta de interoperabilidad de los depósitos tokenizados actuales.",
+              "especulacion": "Cualquier inferencia sobre su conducta como presidente del BCE o su influencia en Pontes/Appia/euro digital es [ESPECULACIÓN]; no hay declaración suya como presidente propuesto [VERIFICAR].",
+              "pendiente": "Posturas suyas sobre tokenización o stablecoins como gobernador del Banco de España (2018-2024): no localizadas en fuente oficial en esta pasada [VERIFICAR] (bde.es no se abrió)."
+            }
+          }
         }
       ],
       "leyes": [],
@@ -983,7 +1244,13 @@
           "cargo": "Presidente propuesto del BCE (pendiente de nombramiento formal)",
           "desde": "2027-02-07",
           "hasta": "2035-02",
-          "nota": "Propuesto por el Consejo Europeo el 26-nov-2026 junto a Boone y Brunnermeier para el Comité Ejecutivo [P]; falta consulta al Parlamento Europeo y al Consejo de Gobierno y decisión formal; fecha de toma de posesión [VERIFICAR]; 8 años no renovables; 2-dic: audiencia en la comisión ECON del Parlamento Europeo prevista el 7-dic y opinión no vinculante del Consejo de Gobierno pendiente [D] (Ara 26-nov y prensa; texto del Consejo Europeo no legible: 403). Ex director general del BPI (cargo desde 2025-07), lo que confirma la parte «ex-BPI» de lo dicho por Joel [J]; lo de «protokenización» solo está respaldado en depósitos tokenizados y reservas frente a stablecoins (discurso 28-ago, [P]); sin declaración suya como presidente propuesto [VERIFICAR]"
+          "nota": "Propuesto por el Consejo Europeo el 26-nov-2026 junto a Boone y Brunnermeier para el Comité Ejecutivo [P]; falta consulta al Parlamento Europeo y al Consejo de Gobierno y decisión formal; fecha de toma de posesión [VERIFICAR]; 8 años no renovables; 2-dic: audiencia en la comisión ECON del Parlamento Europeo prevista el 7-dic y opinión no vinculante del Consejo de Gobierno pendiente [D] (Ara 26-nov y prensa; texto del Consejo Europeo no legible: 403). Director general del BPI desde 2025-07 [P, BPI]: «ex-BPI» solo será cierto cuando deje el cargo para el BCE (corregido 3-dic; la parte BPI de lo dicho por Joel [J] se confirma, el «ex» aún no); lo de «protokenización» solo está respaldado en depósitos tokenizados y reservas frente a stablecoins (discurso 28-ago, [P]); sin declaración suya como presidente propuesto [VERIFICAR]",
+          "trayectoria": {
+            "ver": "Trayectoria completa en el bloque «bis» > dirigentes (BPI → Banco de España → BPI → propuesto BCE)",
+            "resumen": "Banco de España 1997-2024 (gobernador 2018-jun 2024) → director general del BPI desde 2025-07-01 → propuesto presidente del BCE 2026-11-26 [P/D]",
+            "fuente": "BPI",
+            "url": "https://www.bis.org/about/organisation/management"
+          }
         },
         {
           "nombre": "Boris Vujčić",
@@ -1320,7 +1587,43 @@
           "fuente": "Reserva Federal (rueda de prensa); resumen secundario",
           "url": "https://federalreserve.gov/mediacenter/files/FOMCpresconf20261028.pdf"
         }
-      ]
+      ],
+      "datos_vivos": [
+        {
+          "dato": "Fed: rango objetivo de fondos federales",
+          "valor": "3,75-4,00 (3¾ a 4)",
+          "unidad": "% anual",
+          "fecha": "2026-10-28",
+          "nivel": "P",
+          "fuente": "Reserva Federal, comunicado del FOMC 28-oct-2026 (decisión 10-2)",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+          "nota": "Resuelve la duda «3,50-3,75 vs 3,75-4,00»: es 3,75-4,00. «3,50-3,75» era el rango anterior [RAZONADO]; no comprobado el rango previo en esta pasada"
+        },
+        {
+          "dato": "EE. UU.: tipo de referencia en BIS (serie diaria)",
+          "valor": "3,875",
+          "unidad": "% anual",
+          "fecha": "2026-11-30",
+          "nivel": "P",
+          "fuente": "BIS Data Portal, WS_CBPOL, D.US",
+          "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?lastNObservations=1&format=csv",
+          "nota": "Punto medio del rango 3,75-4,00 de la Fed"
+        },
+        {
+          "dato": "Zona euro: tipo de referencia en BIS (serie diaria)",
+          "valor": "2,50",
+          "unidad": "% anual",
+          "fecha": "2026-12-01",
+          "nivel": "P",
+          "fuente": "BIS Data Portal, WS_CBPOL, D.XM",
+          "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.XM?lastNObservations=1&format=csv",
+          "nota": "Coincide con el tipo de la facilidad de depósito del BCE usado en W15 (2,50 %)"
+        }
+      ],
+      "contraste": {
+        "alcista": "Tipos reales más altos en EE. UU. (3,875 %) que en la zona euro (2,50 %): diferencial de 1,375 puntos [RAZONADO: resta de datos BIS].",
+        "bajista": "El FOMC de octubre tuvo 2 votos en contra (10-2) [P], señal de divergencia interna; la dirección futura es [ESPECULACIÓN]."
+      }
     }
   ]
 }

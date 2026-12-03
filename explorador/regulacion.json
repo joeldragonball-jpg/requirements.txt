@@ -6443,6 +6443,159 @@
       "nota": "Cerrados con fuente primaria leída: VARA (libros de Custodia, Préstamo y Endeudamiento, Gestión, Emisión y Reglamento 2023), AE fiscal (MoF: Decisión 100/2024 como comunicado; CARF con fechas), ID fiscal (PMK 50/2025 íntegro en JDIH), IR política monetaria (tabla del cbi.ir). Abiertos: ES ETF (solo criterio CNMV de 2018 y estudios de 2026), AE ETF (marco CMA sin ETF), ID ETF (OJK inaccesible por red), EG ETF y fiscal, ET ETF y fiscal, IR ETF y fiscal [VERIFICAR]."
     }
   ],
+  "stablecoins_jurisdiccion": {
+    "fecha": "2026-12-03",
+    "unidad": "M$ = millones de dólares. Las cifras por moneda no USD son el campo «circulating» de DefiLlama bajo la clave de su moneda; la unidad (local o USD) no está documentada en la respuesta [VERIFICAR]; se leen como orden de magnitud.",
+    "fuente": "DefiLlama stablecoins API (stablecoins.llama.fi/stablecoins?includePrices=true), leída el 3-dic-2026 [D, agregador]; ESMA EMTWP.csv y CASPS.csv [P]; registros HKMA y regulacion.json [P] según cada fila",
+    "total": {
+      "musd_1nov": 295119,
+      "musd_1dic": 279765,
+      "cambio_nov_musd": -15354,
+      "nota": "Dato de DefiLlama leído el 3-dic [D]. Con la lectura del 3-dic la suma de activos es ≈282.950 M (unidades de cada moneda): sigue la caída del mes, no hay rebote."
+    },
+    "por_moneda": [
+      {
+        "moneda": "USD",
+        "musd": 281188,
+        "pct": 99.4,
+        "musd_hace_30d": 294234,
+        "activos": 364,
+        "nota": "Tether 172.935 M$, USDC 68.445 M$ (juntas 85,9 % del total en USD [RAZONADO]); USDe 4.786, USDS 3.820, DAI 3.692, RLUSD 2.851, USDG 2.629, USD1 2.390, PYUSD 2.293 M$"
+      },
+      {
+        "moneda": "EUR",
+        "musd": 807,
+        "musd_hace_30d": 811,
+        "activos": 28,
+        "nota": "EURC (Circle) 493 M, EURCV (SG-Forge) 189 M; la unidad está sin confirmar [VERIFICAR]. Casi todo el euro-stable es emisión bajo MiCA"
+      },
+      {
+        "moneda": "RUB",
+        "musd": 576,
+        "musd_hace_30d": 570,
+        "activos": 2,
+        "nota": "A7A5 574 M, precio no informado por DefiLlama (fuente CoinGecko) [VERIFICAR unidad]; vetado por la UE (19.º paquete) y red A7 designada por EE. UU. el 1-oct-2026 [P, ver fila Rusia]"
+      },
+      {
+        "moneda": "JPY",
+        "musd": 144,
+        "musd_hace_30d": 181,
+        "activos": 6,
+        "nota": "JPYSC 126 M y JPYC 15 M; cayó un 20 % en un mes [VERIFICAR unidad]"
+      },
+      {
+        "moneda": "BRL",
+        "musd": 61,
+        "musd_hace_30d": 36,
+        "activos": 9,
+        "nota": "BRLA 53 M; crece un 69 % en un mes [VERIFICAR unidad]"
+      },
+      {
+        "moneda": "CHF / GBP / SGD / HKD / otras",
+        "musd": null,
+        "nota": "CHF 44 M (ZCHF 40 M, respaldada en cripto), GBP 27 M, SGD 13 M (XSGD), HKD 9 M (HKDAP, cayó de 13 M), CAD 16 M, AUD 11 M, AED 11 M (DDSC) [VERIFICAR unidad]. CNY: sin ninguna stablecoin en renminbi en DefiLlama (la Notice 42 las veta sin aprobación)"
+      }
+    ],
+    "emisores": [
+      {
+        "emisor": "Tether (USDT)",
+        "moneda": "USD",
+        "musd": 172935,
+        "marco": "No figura en el registro MiCA de ESMA [P]; el BCE/ESMA piden a los CASP dejar de servir stablecoins no conformes (8-oct, ver UE). En El Salvador figura como moneda estable admisible (CNAD) [P]; el Banco de Rusia solo prevé admitir USDT a negociación [P]. Cambio 30 d ≈ −3,1 % [D]"
+      },
+      {
+        "emisor": "Circle (USDC, EURC)",
+        "moneda": "USD y EUR",
+        "musd": 68445,
+        "marco": "Circle Internet Financial Europe SAS (Francia) figura como emisor de EMT en ESMA [P]; USDC y EURC cubiertos por MiCA. Cambio 30 d ≈ −4,0 % [D]"
+      },
+      {
+        "emisor": "Paxos (PYUSD, USDG)",
+        "moneda": "USD",
+        "musd": 4922,
+        "marco": "Paxos Issuance Europe Oy (Finlandia) figura como emisor de EMT en ESMA [P]; USDG y PYUSD en la lista de El Salvador [P]"
+      },
+      {
+        "emisor": "Ripple (RLUSD)",
+        "moneda": "USD",
+        "musd": 2851,
+        "marco": "Reconocido en DIFC y ADGM [S, anuncio de Ripple], aprobación JFSA para Japón [P de la empresa]; no consta como EMT en ESMA [RAZONADO por ausencia en el CSV]"
+      },
+      {
+        "emisor": "Emisores EMT de la UE",
+        "moneda": "EUR",
+        "musd": null,
+        "marco": "26 entidades distintas y 51 filas de whitepaper en EMTWP.csv, última actualización de whitepaper 13-nov-2026 [P]: Francia 6 (Circle, SG-Forge, Salvus, Oddo BHF, HEURO, CACEIS), Países Bajos 4, Luxemburgo 3 (Banking Circle...), Malta 2, Lituania 2, y una cada uno CZ, DE (AllUnity), DK, FI, IS (Monerium), LV, PL, PT (Bison Bank), SI. Ningún emisor de ART (ARTZZ.csv vacío). El CSV no indica la moneda de cada token; la asociación EURC–Circle, EURCV–SG-Forge, EURQ–Quantoz, EURR–StablR, EURe–Monerium y EURI–Banking Circle es [RAZONADO] por nombre"
+      },
+      {
+        "emisor": "Anchorpoint y HSBC (HK$)",
+        "moneda": "HKD",
+        "musd": 9,
+        "marco": "Primeras licencias de la HKMA, 10-abr-2026 [P]; HKDAP 8,7 M (−34 % en 30 d) [D, unidad VERIFICAR]; solo instituciones y profesionales [S]"
+      },
+      {
+        "emisor": "A7A5 (A7 / Promsvyazbank)",
+        "moneda": "RUB",
+        "musd": 576,
+        "marco": "Sancionado por UE y EE. UU. [P]; mayor stablecoin no USD ni EUR del mercado [D]"
+      }
+    ],
+    "jurisdicciones": [
+      {
+        "jur": "eeuu",
+        "regimen": "GENIUS Act (ley 18-jul-2025): emisores con licencia federal o estatal, OCC como supervisor federal",
+        "estado": "Norma final de la OCC del 21-oct-2026 efectiva el 18-ene-2027; Tesoro, Fed y FDIC solo en propuesta; comprobación del Federal Register 2-dic: sin normas nuevas [P]",
+        "cifras": "Emisores con sede o licencia en EE. UU. (Circle, Paxos, Ripple, Ethena...) mueven ≈ 99 % del total, que está en dólares [RAZONADO]; Tether (172.935 M$) tiene sede fuera de EE. UU.",
+        "fuente": "occ.gov NR 2026-92; Federal Register"
+      },
+      {
+        "jur": "ue",
+        "regimen": "MiCA (EMT y ART); EMT solo por entidad de crédito o de dinero electrónico",
+        "estado": "En vigor; 26 entidades EMT en ESMA a 2-dic-2026 [P]; sin multi-emisión regulada; plazo de ESMA para dejar de servir tokens no conformes hasta ≈ 8-ene-2027",
+        "cifras": "EUR ≈ 807 M [D, unidad VERIFICAR] frente a 281.188 M en USD: el euro es ≈ 0,3 % del mercado; 415 CASP autorizados",
+        "fuente": "ESMA EMTWP.csv y CASPS.csv"
+      },
+      {
+        "jur": "sg",
+        "regimen": "Payment Services Act; borrador para stablecoins de una moneda (SGD o G10)",
+        "estado": "Consulta cerrada el 16-oct-2026; sin ley final ni fecha [P]. La página de la MAS devolvió «Maintenance» el 3-dic: no se leyó de nuevo",
+        "cifras": "XSGD ≈ 13 M [D, unidad VERIFICAR]",
+        "fuente": "MAS, consulta oct-2026"
+      },
+      {
+        "jur": "hk",
+        "regimen": "Stablecoins Ordinance (Cap. 656), vigente desde el 1-ago-2025",
+        "estado": "Dos licencias (Anchorpoint, HSBC) del 10-abr-2026; página de régimen de la HKMA con revisión del 13-jul-2026 leída el 3-dic; el registro no se reabrió hoy [P]",
+        "cifras": "HKDAP ≈ 8,7 M [D]",
+        "fuente": "hkma.gov.hk"
+      },
+      {
+        "jur": "jp",
+        "regimen": "Ley de pagos: stablecoins de 4.º tipo (instrumento de pago electrónico) desde 2023",
+        "estado": "JPYC y RLUSD (24-jun-2026 en SBI VC Trade) [P de la empresa]",
+        "cifras": "JPY ≈ 144 M [D, unidad VERIFICAR]",
+        "fuente": "JFSA, SBI VC Trade"
+      },
+      {
+        "jur": "ru",
+        "regimen": "Ley 282-ФЗ: «instrumento digital extranjero» como moneda digital; el Banco de Rusia prevé admitir solo USDT",
+        "estado": "Указание 7441-У (11-sep-2026) pendiente de registro; A7A5 sancionado por UE y EE. UU. [P]",
+        "cifras": "A7A5 ≈ 574 M [D, unidad VERIFICAR]",
+        "fuente": "kremlin.ru, Banco de Rusia"
+      },
+      {
+        "jur": "cn",
+        "regimen": "Notice 42: prohíbe emitir stablecoins ligadas al renminbi en el extranjero sin aprobación",
+        "estado": "Sin aprobación conocida; ninguna nota de la PBoC sobre stablecoins del 3 al 20-nov [P]",
+        "cifras": "CNY: 0 activos en DefiLlama (CNH de Tether aparece solo en la lista de El Salvador [P])",
+        "fuente": "PBoC"
+      }
+    ],
+    "caso_alcista": "[RAZONADO] Hay marcos con licencia en EE. UU. (ley), UE (en vigor), HK y Japón, lo que da base legal a la entrada de bancos; el euro y el real crecen (BRL +69 % en 30 d) y la OCC fija fecha (18-ene-2027).",
+    "caso_bajista": "[RAZONADO] El mercado cae (−15.354 M$ en noviembre, −5,2 %), sigue 99,4 % en dólares y concentrado en Tether y Circle (85,9 %); el euro es ≈ 0,3 %; Tether queda fuera de MiCA; hay jurisdicciones sin norma (Singapur, Corea) y la mayor no USD es un token sancionado (A7A5).",
+    "sesgos": "DefiLlama es agregador [S/D] sin auditoría y cambia su clasificación; Circle, Paxos y Ripple son partes interesadas en las normas de GENIUS y MiCA; la prensa de A7A5 mezcla sanciones y cifras no verificadas; el CSV de ESMA no da la moneda del token.",
+    "informe": "informes/research/2026-12-03-stablecoins-jurisdiccion.md"
+  },
   "escala_politica": {
     "sube": "Sube tipos",
     "mantiene": "Mantiene",
