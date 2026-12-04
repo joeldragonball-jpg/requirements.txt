@@ -1,18 +1,18 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-03 21:43 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-04 07:11 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W05 Verificación por lotes · Gemini Evento: Empleo EE. UU. (informe de noviembre)
-**Periódicas (próxima):** W05 12-03 · W06 12-04 · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W08 12-23
+**Hoy (máx. 3):** R00 Apertura del día · W06 Voces y predicciones · W09 Resumen semanal
+**Periódicas (próxima):** W06 12-04⚠ · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10⚠ · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
-## Hoy (jue 2026-12-03): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 26 días
-- Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
+## Hoy (vie 2026-12-04): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 26 días
+- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-11-27 · `research/prompts/W09-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Evento: Empleo EE. UU. (informe de noviembre)** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -22,8 +22,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-11-25 · `research/prompts/W05-*.md`
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · `research/prompts/W06-*.md`
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-11-25 · ATRASADA · `research/prompts/W05-*.md`
+- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
 - W07 · Research de fuentes · ~3 % · 1.ª semana del mes · último 2026-11-25 · `research/prompts/W07-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-11-27 · `research/prompts/W09-*.md`
@@ -149,28 +149,27 @@ Hechas en este periodo: W01, W02, W03, W04
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-03 (0 d) · Lane apoya subir tipos del BCE el 17 de diciembre.
-- [alta] 2026-12-03 (0 d) · Bitcoin se desploma más de un 11 % tras el aviso poscuántico de EE. UU. y las grandes tecnológicas.
-- [media] 2025-06-17 (534 d) · 130 compromisos
-- [media] 2025-06-22 (529 d) · 2,1 %
-- [media] 2025-08-15 (475 d) · La cumbre de Alaska duró cerca de tres horas
-- [media] 2025-08-22 (468 d) · Reacción de mercado el 22-ago-2025
-- [media] 2025-10-30 (399 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
-- [media] 2025-11-22 (376 d) · Contenido de deuda, minerales y clima del texto
-- … y 206 más en el Seguimiento
+- [alta] 2026-12-03 (1 d) · Lane apoya subir tipos del BCE el 17 de diciembre.
+- [alta] 2026-12-03 (1 d) · Bitcoin se desploma más de un 11 % tras el aviso poscuántico de EE. UU. y las grandes tecnológicas.
+- [media] 2025-06-17 (535 d) · 130 compromisos
+- [media] 2025-06-22 (530 d) · 2,1 %
+- [media] 2025-08-15 (476 d) · La cumbre de Alaska duró cerca de tres horas
+- [media] 2025-08-22 (469 d) · Reacción de mercado el 22-ago-2025
+- [media] 2025-10-30 (400 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
+- [media] 2025-11-22 (377 d) · Contenido de deuda, minerales y clima del texto
+- … y 208 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (74) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (30) → W06 · 14 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (30) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (35) → rutina de cada tema (ver explorador/frescura.json) · verdes 58, amarillos 28, rojos 7, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 29, rojos 7, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Votos de noticias, Paneles de datos
+- Votos de noticias, Despertador de la app, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
-- 2026-11-23 · EE. UU.: subasta de notas del Tesoro a 2 años ($69 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
 - 2026-11-24 · EE. UU.: subasta de notas del Tesoro a 5 años ($70 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
 - 2026-11-25 · PCE de octubre y PIB de EE. UU. (2.ª estimación) (medio) → ◐ rutina ejecutada (W01 del 2026-11-30); dato sin marcar como leído
 - 2026-11-25 · EE. UU.: subasta de notas del Tesoro a 7 años ($44 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
