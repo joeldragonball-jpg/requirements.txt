@@ -119,6 +119,10 @@ def main():
     juntos = {p["id"]: p for p in previo.get("posts", [])}
     nuevos = [p for p in utiles if p["id"] not in juntos]
     for p in utiles:
+        viejo = juntos.get(p["id"], {})
+        for k in ("texto_es", "traducido_el"):   # la traducción la añade la sesión programada: no se pierde al releer
+            if viejo.get(k):
+                p[k] = viejo[k]
         juntos[p["id"]] = p   # actualiza «borrado» si cambió
     lista = sorted(juntos.values(), key=lambda p: p["fecha_utc"], reverse=True)[:MAX_GUARDADOS]
     print(f"{len(posts)} posts en el feed, {len(utiles)} con temas del tablero, {len(nuevos)} nuevos.")
@@ -129,6 +133,7 @@ def main():
     salida = {
         "_actualizado": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "fuente": "Archivo público trumpstruth.org (no oficial) de los posts de Donald Trump en Truth Social; cada post enlaza al original.",
+        "traduccion": "texto_es lo añade una sesión programada (traducción al español); el original en inglés se mantiene porque una traducción rápida puede cambiar el matiz.",
         "aviso": "Nivel D: declaración escrita de Trump en su red, no un hecho. Lo que anuncia se vigila en «dicho → hecho» hasta que una ley, una orden o un dato lo confirma. Solo se guardan los posts con temas del tablero; extracto corto, el texto completo está en el enlace.",
         "temas": list(TEMAS),
         "posts": lista,
