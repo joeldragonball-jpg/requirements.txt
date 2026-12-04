@@ -171,3 +171,20 @@ Etiquetas: [P] primaria leída hoy · [S] prensa · [VERIFICAR]. Los puntos del 
 
 **Conteo W05 3-dic:** 8 puntos · 3 cerrados [P] (01 como corrección, 03, 05) · 2 parciales (04, 06) · 3 sin cerrar (02, 07, 08). Acumulado ≈ 71 tratados desde el 27-oct; recuento bruto de hoy: 7.532 líneas con «VERIFICAR» en 1.250 archivos .md de informes/, research/, cerebro/ y explorador/ (incluye normas y plantillas que solo nombran la etiqueta; no comparable con el ≈ 1.655 del prompt, que contaba otro ámbito).
 **Implicación:** no dar el 9-dic ni el 11-dic como fechas de activación de los préstamos del XRPL; el bono a 10 años oficial ya está en el 5 % (5,06 % el 1-dic).
+
+## W05L · 4-dic-2026 (lote de los [VERIFICAR] abiertos el 3 y 4-dic; ninguna tarea vigilada vence antes del 10-dic)
+
+| ID | Afirmación | Origen | Resultado | Fuente y fecha |
+|---|---|---|---|---|
+| W05L-01 | Causa del salto del bono a 10 años del 1-dic (4,93 → 5,06 %) | leyes-pais.json › conexiones | **Confirmado en parte [P]**: ese día el BLS publicó las vacantes de octubre (JOLTS: 7,7 millones, «little changed», +569.000 en un año). La prensa añade un ISM manufacturero por encima de lo esperado y el petróleo +5 % ese día [S]. | bls.gov/news.release/jolts.nr0.htm (1-dic, 10:00 ET) [P]; CNBC 2-dic [S] |
+| W05L-02 | Probabilidad de subida de tipos de la Fed el 9-dic | contexto de bonos | **Sigue sin primaria**: la prensa da entre el 85 y el 98 % para +25 pb [S]; FedWatch no leído hoy | 24/7 Wall St. 27-nov [S] |
+| W05L-03 | Brent «−5,9 % desde el 2-dic» (89,72 $ el 4-dic) | leyes-pais.json › conexiones | **Matizado**: el cierre del 3-dic (92,94 $) coincide con la prensa; el 89,72 $ del 4-dic es una lectura intradía de la serie de la Órbita. La prensa da 92,10 $ por la mañana y el móvil 90,87 $. Causa principal: récord de producción de EE. UU. (14,09 M de barriles al día, sexta semana); los ataques de Irán a petroleros en Ormuz frenan la caída [S] | sharjah24 y The National, 4-dic [S]; serie BZ=F del repo |
+| W05L-04 | Estado de la ley federal que anularía las leyes estatales de IA | leyes-pais.json › pendientes | **Sin cerrar**: la última noticia encontrada es de octubre (borrador de Thune, Cruz y Klobuchar sin texto público; Cantwell en contra). No hay ley aprobada. Nada de diciembre | Tech Times 12-sep; insideprivacy [S] |
+| W05L-05 | Remisión de Huang a la fiscalía por la Comisión de Banca | leyes-pais.json › pendientes | **Sin cerrar**: no hay votación ni carta formal en las fuentes encontradas; banking.senate.gov da 403 | búsqueda web 4-dic [S] |
+| W05L-06 | Algorand: cuentas Falcon nativas en mainnet | cadenas.json › cuantica | **Confirmado [P]**: versión 5.0.0 (16-ago, actualizado el 6-nov) | algorand.co |
+| W05L-07 | Solana: seguridad poscuántica en mainnet el 31-mar-2027 | cadenas.json › cuantica | **Confirmado [P]** (es el objetivo de los desarrolladores, no una entrega) | solana.com, 3-dic |
+| W05L-08 | Hedera: HIP-1424 (SHA-384, aceptada el 27-may) y clave de usuario en 2027 | cadenas.json › cuantica | **Parcial**: la hoja de ruta oficial (10-abr) confirma los pasos, pero no da fecha; la HIP-1424 no aparece en las búsquedas [VERIFICAR] | hedera.com [P]; Genfinity [S] |
+| W05L-09 | ¿Afecta el resultado de Anthropic sobre retículos a Falcon (NTRU)? | cadenas.json › cuantica | **Sin cerrar**: ni Anthropic ni el CIRG hablan de Falcon. Falcon también usa retículos estructurados, así que podría tocarle [RAZONADO, sin fuente] | MIT Technology Review y The Block, 1-dic [S] |
+| W05L-10 | Bitcoin: BIP-360 sigue en borrador | cadenas.json › cuantica | **Confirmado [P]**: estado Draft, sin activación | github.com/bitcoin/bips |
+
+**Conteo W05L 4-dic:** 10 puntos · 5 cerrados (01 en parte, 06, 07, 10 [P]; 03 matizado) · 1 parcial (08) · 4 sin cerrar (02, 04, 05, 09). Acumulado ≈ 81 tratados desde el 27-oct.

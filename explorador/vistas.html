@@ -2993,7 +2993,7 @@ function pCadenas0(){
       const ord=(Q1.redes||[]).slice().sort((x,y)=>String(x.grado).localeCompare(String(y.grado)));
       b.append(scrollX(tabla([{t:'Red y grado',f:r=>{const d=el('div');d.append(el('b',null,r.red),document.createTextNode(' '),gr(r.grado));return d}},{t:'Qué hay hoy',f:r=>r.hoy},{t:'Plan y fecha',f:r=>r.plan},{t:'Algoritmos',f:r=>r.algoritmos},{t:'Lectura',f:r=>r.lectura},{t:'Fuente, fecha y nivel',f:r=>src(r.celda)}],ord)));
       if((Q1.vigilar||[]).length)b.append(lista('Qué vigilar',Q1.vigilar));
-      if(Q1.sesgos)b.append(el('p','nota-v','Sesgos: '+Q1.sesgos));S.append(b)}
+      if(Q1.sesgos)b.append(el('p','nota-v','Sesgos: '+Q1.sesgos));if(Q1.cotejo)b.append(el('p','nota-v','Cotejo: '+Q1.cotejo));S.append(b)}
     const R1=C.rendimiento_redes;
     if(R1){const b=caja('cad-prestamos','Préstamos y bóvedas: XRPL frente a Stellar y Solana',R1.nota);const xv=R1.xrpl||{};
       b.append(kpis([[xv.vault.votos+' de '+xv.vault.total,'SingleAssetVault (XLS-65): votos de validadores; umbral '+xv.vault.umbral],[xv.lending.votos+' de '+xv.lending.total,'LendingProtocol (XLS-66): votos de validadores; umbral '+xv.lending.umbral],['cuenta atrás','mayoría de 14 días: Vault ~9-dic y préstamos ~11-dic; enabled=false el 1-dic-2026']]));

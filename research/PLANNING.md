@@ -1,12 +1,12 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-04 11:41 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-04 11:46 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** W06 Voces y predicciones · Gemini Evento: Empleo EE. UU. (informe de noviembre)
-**Periódicas (próxima):** W06 12-04⚠ · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10⚠ · W08 12-23
+**Periódicas (próxima):** W06 12-04⚠ · W09 12-04 · W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
-**Parciales (70):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
+**Parciales (71):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -22,12 +22,11 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-11-25 · ATRASADA · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
 - W07 · Research de fuentes · ~3 % · 1.ª semana del mes · último 2026-11-25 · `research/prompts/W07-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-11-28 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W09
+Hechas en este periodo: W01, W02, W03, W04, W05, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -115,7 +114,7 @@ Hechas en este periodo: W01, W02, W03, W04, W09
 - C445 ◐ en parte · ISO 20022 y cadenas: vincular cada cadena y corredor con fechas de migración (SW · Opus M · ~~5 % · `Sigue CLAUDE.md (español, sin recomendaciones, fuente y fecha en cada dato, niveles P/D/S/RAZONADO/ESPECULACIÓN/VERIFICAR, sin API de Anthropic, sin commit sin «sube»). Coteja en origen lo sensible (no te fíes del resumen de un agente); 403/CAPTCHA se anota, no se evade; descarta cifras de 2025 etiquetadas como 2026. Lee privado/marco-iso20022.json solo como guía y NO copies su contenido al repo público; todo lo que añadas debe tener fuente oficial (swift.com, federalreserve.gov, ecb.europa.eu, bankofengland.co.uk).`
 - C446 · Cumbres → research automático: cada cita de proximas[] con tarea ligada que se e · Sonnet M · ~~4 % · `Sigue CLAUDE.md (español, sin recomendaciones, fuente y fecha en cada dato, niveles P/D/S/RAZONADO/ESPECULACIÓN/VERIFICAR, sin API de Anthropic, sin commit sin «sube»). Coteja en origen lo sensible (no te fíes del resumen de un agente); 403/CAPTCHA se anota, no se evade; descarta cifras de 2025 etiquetadas como 2026. Diseña el mecanismo mínimo sin inflar el planning: una fila por cumbre con la fecha de ejecución y qué se mira, reutilizando rutinas R00/W existentes. Propón primero y espera mi OK.`
 - C447 ◐ en parte · Refresco grande de Voces: dicho frente a hecho. Para las ~136 voces «dicho, sin  · Sonnet G · ~~8 % · `Sigue CLAUDE.md (español, sin recomendaciones, fuente y fecha en cada dato, niveles P/D/S/RAZONADO/ESPECULACIÓN/VERIFICAR, sin API de Anthropic, sin commit sin «sube»). Para cada voz de explorador/voces.json tipo declaracion o vigilar sin plazo: busca en fuente oficial si lo anunciado se ha aplicado; rellena comprobado_el (fecha de hoy), aplicacion (cumplido/en_plazo/vencido/distinto/sin_plazo) y proxima_cita (reunión, comunicado o votación donde se confirmaría). Edita voces.json con json.dumps indent=2 y CRLF; valida con python scripts/revisar_explorador.py (0 avisos). Coteja en origen; 403/CAPTCHA se anota, no se evade. Un informe en informes/research/.`
-- C448 · Seguridad cuántica por red (Cadenas › Seguridad cuántica): cotejar en fuentes of · Sonnet M · ~~3 % · `Lee cadenas.json > cuantica. Para Algorand, Hedera, Solana, Bitcoin, XDC, Canton, Cardano, Avalanche, BNB y Polygon, busca la fuente oficial (blog, HIP, SIMD, BIP, foro) y sube el nivel a P o corrige. Revisa: anuncio de fin de año de Ripple, CAP de Stellar 2027, FIPS 206 (Falcon) y si el resultado de Anthropic sobre retículos afecta a Falcon. Actualiza grado y fecha, reconstruye y sube.`
+- C448 ◐ en parte · Seguridad cuántica por red (Cadenas › Seguridad cuántica): cotejar en fuentes of · Sonnet M · ~~3 % · `Lee cadenas.json > cuantica. Para Algorand, Hedera, Solana, Bitcoin, XDC, Canton, Cardano, Avalanche, BNB y Polygon, busca la fuente oficial (blog, HIP, SIMD, BIP, foro) y sube el nivel a P o corrige. Revisa: anuncio de fin de año de Ripple, CAP de Stellar 2027, FIPS 206 (Falcon) y si el resultado de Anthropic sobre retículos afecta a Falcon. Actualiza grado y fecha, reconstruye y sube.`
 - C58 ◐ en parte · Centro · Fichas políticas de 12 países (UE: España, Alemania, Francia, Italia, P · Sonnet M · ~3 % · `research/prompts/C58-fichas-politicas-paises.md`
 - C59 ◐ en parte · Centro · Indicadores económicos por país (IPC, paro total y juvenil, PIB, deuda, · Sonnet M · ~3 % · `research/prompts/C59-indicadores-sociales-economicos.md`
 - C68 ◐ en parte · Centro · España · Sueldos de cada cargo político (presidente, ministros, secreta · Sonnet L · ~~6 % · `research/prompts/C68-sueldos-por-persona-politicos.md`

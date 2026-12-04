@@ -7449,47 +7449,47 @@
       {
         "red": "Algorand",
         "grado": "A",
-        "hoy": "Firmas Falcon en las «state proofs» desde 2022. Según PANews, las cuentas nativas Falcon-1024 llegaron a mainnet en 2026.",
-        "plan": "Falcon-512, multifirma y staking poscuánticos a finales de 2026; resiliencia amplia a finales de 2027.",
+        "hoy": "Cuentas nativas Falcon-1024 en mainnet desde la versión 5.0.0 (agosto de 2026): son opcionales, las de Ed25519 siguen funcionando y pagan más comisión porque la firma ocupa más. «State proofs» con Falcon desde 2022.",
+        "plan": "Falcon-512 «antes de fin de año». Siguen sin migrar el VRF y los mensajes de consenso (artículo sobre un VRF poscuántico a principios de 2027). Resiliencia amplia a finales de 2027.",
         "algoritmos": "Falcon (FN-DSA, estándar FIPS 206 todavía en borrador)",
         "celda": {
-          "t": "Resumen de Genfinity (cita a PANews); las fuentes discrepan sobre si las cuentas ya están en producción",
-          "n": "S",
-          "f": "Genfinity",
-          "d": "2026-12-03",
-          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+          "t": "Blog de Algorand (16-ago-2026, actualizado el 6-nov): «post-quantum accounts are now a native part of the Algorand protocol». La propia fundación avisa de que ningún sistema está a prueba de futuro.",
+          "n": "P",
+          "f": "algorand.co (fundación, parte interesada)",
+          "d": "2026-11-06",
+          "u": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you"
         },
-        "lectura": "La más adelantada sobre el papel. Riesgo: depende de Falcon, que aún no está estandarizado, y no se sabe si el resultado de Anthropic le afecta [VERIFICAR]."
+        "lectura": "Confirmada en la fuente oficial: es la única red grande con cuentas poscuánticas nativas para usuarios. Riesgo: depende de Falcon, que aún no está estandarizado, y no se sabe si el resultado de Anthropic sobre retículos le afecta [VERIFICAR]."
       },
       {
         "red": "Hedera",
         "grado": "C",
         "hoy": "Hash SHA-384 y cifrado AES-256, ya considerados poscuánticos (HIP-1424, aceptada el 27-may). Las firmas siguen siendo Ed25519 o ECDSA.",
-        "plan": "Cuatro pasos: intercambio de claves poscuántico entre nodos y luego con clientes; consenso con firma híbrida Ed25519 + FN-DSA; tipo de clave poscuántico para usuarios en 2027 (ML-DSA si Falcon se retrasa). Las claves actuales siguen valiendo.",
+        "plan": "Hoja de ruta oficial: consenso con firma híbrida Ed25519 + FN-DSA y, cuando NIST cierre FIPS 206 (Falcon; Hedera lo espera hacia principios de 2027), un tipo de clave poscuántico para los usuarios. El blog oficial no da fecha; la de 2027 y la HIP-1424 vienen de prensa [S]; la HIP no aparece en las búsquedas del 4-dic [VERIFICAR].",
         "algoritmos": "FN-DSA (Falcon) o ML-DSA",
         "celda": {
-          "t": "Plan de Leemon Baird y del equipo de ingeniería, según Genfinity",
-          "n": "S",
-          "f": "Genfinity",
-          "d": "2026-12-03",
-          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+          "t": "Blog de Hedera (10-abr-2026, Leemon Baird y equipo): «Hedera has a concrete path to full post-quantum operation»",
+          "n": "P",
+          "f": "hedera.com (parte interesada)",
+          "d": "2026-04-10",
+          "u": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/"
         },
         "lectura": "Buena base en hash y cifrado; las firmas de los usuarios llegan en 2027 [RAZONADO]."
       },
       {
         "red": "Solana",
         "grado": "B",
-        "hoy": "Las cuentas normales no son poscuánticas. Hay una bóveda opcional Winternitz (hash). Anza y Firedancer prueban firmas poscuánticas en clústeres de prueba desde octubre.",
-        "plan": "31-mar-2027: claves de recuperación (Falcon-512, ML-DSA-44 o SLH-DSA-128s) en mainnet; si un esquema cae, los fondos pasan a otra clave. Fase «Quantumglow»: votos de validadores con hash a finales de 2027.",
+        "hoy": "Las cuentas normales siguen con Ed25519. Firmas poscuánticas en un clúster de prueba desde octubre (18.500 TPS el 11-oct). El formato de transacción v1 (4.096 bytes) ya está en mainnet desde el 15-sep. Squads probó multifirma poscuántica el 13-oct.",
+        "plan": "31-mar-2027: claves de recuperación prerregistradas con varios esquemas (si uno cae, la red lo deja de aceptar). Las carteras con frase semilla pueden probar la propiedad con Ed25519-PoKoS aunque la curva se rompa. Consenso con hash («Quantumglow») a finales de 2027.",
         "algoritmos": "Falcon-512, ML-DSA-44, SLH-DSA-128s",
         "celda": {
-          "t": "Solana Foundation y desarrolladores, según Genfinity",
-          "n": "S",
-          "f": "Genfinity",
+          "t": "Solana Foundation (3-dic-2026): «Core developers are targeting March 31, 2027 to bring post-quantum asset security to Solana mainnet»",
+          "n": "P",
+          "f": "solana.com (fundación, parte interesada)",
           "d": "2026-12-03",
-          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+          "u": "https://solana.com/news/solana-is-going-post-quantum"
         },
-        "lectura": "La fecha más clara de las grandes. Usa varios algoritmos a la vez, que es lo que piden los criptógrafos [RAZONADO]."
+        "lectura": "Confirmada en la fuente oficial: la fecha más clara de las grandes, con varios algoritmos a la vez y un aviso a exchanges y custodios para que se preparen [RAZONADO]."
       },
       {
         "red": "Ethereum (y sus L2)",
@@ -7513,11 +7513,11 @@
         "plan": "BIP-361 propone retirar por fases las direcciones vulnerables (sus autores admiten que no se puede adoptar aún). 4-dic: Jeremy Rubin propone cuatro opcodes para firmas basadas en hash. Sin fecha ni consenso.",
         "algoritmos": "Basados en hash (SHRINCS, propuestas)",
         "celda": {
-          "t": "Repositorio de BIP y prensa; la cifra de 6,9 M BTC es de un aviso de Coinbase",
-          "n": "S",
-          "f": "Genfinity y Tech Times",
+          "t": "Repositorio oficial de BIP: BIP-360 «Pay-to-Merkle-Root (P2MR)», Consensus (soft fork), estado Draft. Sin implementación en Bitcoin Core ni fecha de activación. La propuesta de Rubin (4-dic) y la cifra de 6,9 M BTC (Coinbase) son de prensa [S].",
+          "n": "P",
+          "f": "github.com/bitcoin/bips",
           "d": "2026-12-04",
-          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+          "u": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
         },
         "lectura": "La red más difícil de coordinar y sin acuerdo sobre las monedas dormidas. Es el mayor riesgo para el sector, por tamaño [RAZONADO]."
       },
@@ -7582,13 +7582,28 @@
         "lectura": "No están en el explorador de Cadenas; sirven para comparar."
       },
       {
-        "red": "Avalanche, BNB Chain y Polygon",
+        "red": "BNB Chain",
+        "grado": "C",
+        "hoy": "Sin firma poscuántica en producción. Informe de investigación (14-may-2026): con ML-DSA-44 en las transacciones y pqSTARK en el consenso, las pruebas pierden un 40-50 % de transacciones por segundo.",
+        "plan": "Solo investigación; la propia BNB Chain dice que no responde a una amenaza inmediata.",
+        "algoritmos": "ML-DSA-44, pqSTARK",
+        "celda": {
+          "t": "Informe de BNB Chain sobre la migración poscuántica de BSC, según prensa (no leído en la web oficial)",
+          "n": "S",
+          "f": "bnbchain.org y CryptoSlate",
+          "d": "2026-05-14",
+          "u": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+        },
+        "lectura": "Muestra el coste real de migrar: firmas más grandes y menos capacidad [RAZONADO]."
+      },
+      {
+        "red": "Avalanche y Polygon",
         "grado": "D",
-        "hoy": "Firmas secp256k1 (ECDSA); no se ha encontrado un plan poscuántico propio.",
+        "hoy": "Firmas secp256k1 (ECDSA). No se ha encontrado un plan poscuántico oficial (búsqueda del 4-dic).",
         "plan": "Sin dato",
         "algoritmos": "—",
         "celda": null,
-        "lectura": "Que no haya plan público no significa que no trabajen en ello; hay que buscarlo [VERIFICAR]."
+        "lectura": "Que no haya plan público no significa que no trabajen en ello [VERIFICAR] en sus foros de gobernanza."
       }
     ],
     "vigilar": [
@@ -7600,6 +7615,7 @@
       "Si el resultado de Anthropic sobre retículos afecta a Falcon (retículos NTRU) [VERIFICAR].",
       "Bancos e infraestructuras (DTCC, SWIFT, BIS): qué exigen en seguridad cuántica a las redes que usan."
     ],
-    "sesgos": "Ripple, la SDF, XDC y el resto de fundaciones son parte interesada al hablar de su propia red. Genfinity es un medio cercano a las comunidades de XRP y Hedera. Las cifras de prensa sin documento propio van como [S]."
+    "sesgos": "Ripple, la SDF, XDC y el resto de fundaciones son parte interesada al hablar de su propia red. Genfinity es un medio cercano a las comunidades de XRP y Hedera. Las cifras de prensa sin documento propio van como [S].",
+    "cotejo": "4-dic (C448): Algorand, Solana, Hedera, Bitcoin y Ethereum cotejados en la fuente oficial (nivel P). Siguen en [S]: Canton, Cardano, BNB Chain, NEAR, Sui y lo que la prensa añade (HIP-1424, 6,9 M BTC)."
   }
 }
