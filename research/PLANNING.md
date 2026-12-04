@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-04 23:29 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-04 23:30 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -149,15 +149,15 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-03 (2 d) · Lane apoya subir tipos del BCE el 17 de diciembre.
-- [alta] 2026-12-03 (2 d) · Bitcoin se desploma más de un 11 % tras el aviso poscuántico de EE. UU. y las grandes tecnológicas.
-- [alta] 2026-12-04 (1 d) · EE. UU. perdió empleo en noviembre, contra lo esperado.
 - [alta] 2026-12-04 (1 d) · Se espera subida de la Fed la próxima semana y dos más en 2027.
 - [media] 2025-06-17 (536 d) · 130 compromisos
 - [media] 2025-06-22 (531 d) · 2,1 %
 - [media] 2025-08-15 (477 d) · La cumbre de Alaska duró cerca de tres horas
 - [media] 2025-08-22 (470 d) · Reacción de mercado el 22-ago-2025
-- … y 210 más en el Seguimiento
+- [media] 2025-10-30 (401 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
+- [media] 2025-11-22 (378 d) · Contenido de deuda, minerales y clima del texto
+- [media] 2025-11-22 (378 d) · hoja de ruta de combustibles fósiles
+- … y 203 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (75) → W03 · Se revisan con la rutina de países
