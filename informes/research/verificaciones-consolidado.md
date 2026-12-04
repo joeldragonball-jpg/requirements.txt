@@ -208,3 +208,22 @@ Etiquetas: [P] primaria leída hoy · [S] prensa · [VERIFICAR]. Los puntos del 
 **Cotejo en origen de lo que trajo el agente (4-dic):** cirg.org/statements/1 (30-nov): no menciona Falcon, recomienda el nivel más alto, híbridos y agilidad ✔. sui.io (actualizado el 3-dic): «native account authentication on Mainnet in Q1 2027» ✔. Corrección: el agente había escrito los datos de Avalanche y Polygon en la fila de BNB Chain; se ha restaurado BNB Chain (sigue en [S]) y el dato está ahora en su fila.
 **GENIUS (4-dic):** API del Federal Register [P]: 0 documentos con «payment stablecoin» publicados desde el 20-nov. Que la FDIC enviara su norma final a la Casa Blanca el 16-nov es prensa [S, VERIFICAR en reginfo.gov].
 **GENIUS en la Casa Blanca (4-dic) [P, reginfo.gov › EO Review]:** «GENIUS Act Requirements for FDIC-Supervised Permitted Payment Stablecoin Issuers» (FDIC, RIN 3064-AG19, Final Rule, recibido el 18-nov-2026) y «Permitted Payment Stablecoin Issuer AML/CFT Program and Sanctions Compliance Program Requirements» (FinCEN, RIN 1506-AB73, Final Rule, 18-nov), ambas «Pending Review». La prensa daba 16-nov para la FDIC; la fecha oficial de recepción es el 18-nov. **Cerrado.** Euro digital 3-dic: la cronología del Consejo no tiene entradas de 2026 (sin acuerdo anunciado) [P, ausencia].
+
+## C449-agente · 4-dic-2026 (UE, Japón, Singapur)
+
+| ID | Afirmación | Resultado | Fuente y fecha |
+|---|---|---|---|
+| C449-UE1 | La Comisión propuso (dic-2025) que ESMA supervise a todos los CASP | ✔ [P] confirmado; también régimen piloto DLT de 6.000 a 100.000 M€ y sin fecha fin | Consejo, nota 11406/26 (3-jul-2026) |
+| C449-UE2 | El Consejo (9-oct-2026) limita ESMA a los CASP «significativos» | ✔ [P] texto de compromiso: «significant CASPs»; DLT: tope 300.000 M€ (ampliable a 500.000 M€) | Consejo 13777/26 (5-oct-2026); tren legislativo del PE (20-nov); comunicado del 9-oct no legible (Cloudflare en ambos navegadores) |
+| C449-UE3 | Mandato del Consejo cerrado | ✔ [P] punto «A» con declaración checa que celebra el límite a los CASP «más significativos» | Consejo 15099/26 ADD 2 (4-nov-2026) |
+| C449-UE4 | Posición del Parlamento y fecha de trílogo | ✘ sin posición: «Awaiting committee decision»; sin trílogo ni fecha. La votación en ECON del 1-dic que citaba la prensa no aparece [VERIFICAR] | OEIL 2025/0383(COD), leído 4-dic-2026 |
+| C449-UE5 | Fin del periodo transitorio de MiCA el 1-jul-2026 | ✔ [P] y ESMA ordena cierre ordenado a los no autorizados | ESMA75-113276571-1710 (23-jun-2026) |
+| C449-JP1 | Japón aprobó el 15-jul-2026 pasar las cripto a la FIEA | ✔ [P] «令和８年７月15日成立» (enviado el 10-abr) | fsa.go.jp, proyectos de la 221.ª Dieta (leído 4-dic) |
+| C449-JP2 | Fecha de entrada en vigor | ◐ [P] como tarde un año después de publicarse, por decreto; penas a no registrados a los 20 días. Fecha exacta [VERIFICAR] | FSA, 法律案要綱, 第3 |
+| C449-JP3 | Impuesto del 20 % y ETF de cripto | ◐ [P] plan fiscal 2026: 20 % separado, 3 años de pérdidas, ETF tras cambiar decreto; todo condicionado a la FIEA. Año de inicio (2027/2028) solo prensa [S] | FSA, resumen del plan fiscal 2026 (dic-2025) |
+| C449-JP4 | Stablecoin de los tres grandes bancos con apoyo de la FSA | ✔ [P] PIP desde 7-nov-2025; 4.º proyecto (comercio exterior) 29-sep-2026. Objetivo de lanzamiento antes de mar-2027 solo [S] | FSA, rueda de prensa 29-sep-2026; Weekly Review 705 |
+| C449-SG1 | Singapur pasa a ley su marco de stablecoins | ✔ [P] consulta 1-sep a 16-oct-2026 (sin intereses, emisión conjunta, reconocimiento de extranjeras) | MAS, nota de prensa 1-sep-2026 |
+| C449-SG2 | Guardian / tokenización | ✔ [P] marco de colateral tokenizado (19-nov); 100 M S$ en letras MAS tokenizadas | MAS, discurso de Chia Der Jiun (19-nov-2026) |
+| C449-SG3 | Malasia y Tailandia se unen a BLOOM (23-oct) | ◐ [S] visto solo en el buscador, nota no leída | mas.gov.sg (oct-2026) |
+
+Sesgos: los resúmenes de bufetes y medios cripto (The Block, CryptoSlate) presentan el 20 % como inminente; la ley fiscal lo condiciona a la entrada en vigor de la FIEA. La ESMA y el BCE defienden más poder para ESMA (parte interesada).
