@@ -2983,6 +2983,17 @@ function pCadenas0(){
       b.append(el('h3',null,'Fuera del explorador: no son cadenas de esta lista'));(D1.otras||[]).forEach(o=>{const d=el('div','cad-h');d.append(el('b',null,o.nombre+' · '+o.estado+' · '+o.fecha+': '));d.append(document.createTextNode(o.celda.t+' '),badge(o.celda.n),document.createTextNode(' '),fuente(o.celda));b.append(d)});
       b.append(el('h3',null,'Marco: carta de la SEC, lanzamiento, hoja de ruta y XRPL'));(D1.marco||[]).forEach(x=>b.append(hecho(x)));
       if((D1.sin_dato||[]).length)b.append(lista('Sin dato todavía',D1.sin_dato));S.append(b)}
+    /* 4-dic · Seguridad cuántica por red (cadenas.json > cuantica): grado A-D, qué hay hoy, plan y fecha, algoritmos y fuente. */
+    const Q1=C.cuantica;
+    if(Q1){const b=caja('cad-cuantica','Seguridad cuántica: lo preparada que está cada red para cambiar de firma',Q1.nota);
+      const es=Q1.escala||{};b.append(el('p','nota-v','Grado: '+Object.keys(es).map(k=>k+' = '+es[k]).join(' · ')+'. Actualizado: '+(Q1._actualizado||'')+'.'));
+      b.append(el('h3',null,'Qué ha pasado esta semana'));(Q1.contexto||[]).forEach(x=>b.append(hecho(x)));
+      const gr=g=>{const s2=el('span','chip '+(g==='A'?'cad-ok':g==='B'?'cad-ya':g==='D'?'cad-no':''));s2.textContent=g;return s2};
+      b.append(el('h3',null,'Red por red (de más a menos preparada)'));
+      const ord=(Q1.redes||[]).slice().sort((x,y)=>String(x.grado).localeCompare(String(y.grado)));
+      b.append(scrollX(tabla([{t:'Red y grado',f:r=>{const d=el('div');d.append(el('b',null,r.red),document.createTextNode(' '),gr(r.grado));return d}},{t:'Qué hay hoy',f:r=>r.hoy},{t:'Plan y fecha',f:r=>r.plan},{t:'Algoritmos',f:r=>r.algoritmos},{t:'Lectura',f:r=>r.lectura},{t:'Fuente, fecha y nivel',f:r=>src(r.celda)}],ord)));
+      if((Q1.vigilar||[]).length)b.append(lista('Qué vigilar',Q1.vigilar));
+      if(Q1.sesgos)b.append(el('p','nota-v','Sesgos: '+Q1.sesgos));S.append(b)}
     const R1=C.rendimiento_redes;
     if(R1){const b=caja('cad-prestamos','Préstamos y bóvedas: XRPL frente a Stellar y Solana',R1.nota);const xv=R1.xrpl||{};
       b.append(kpis([[xv.vault.votos+' de '+xv.vault.total,'SingleAssetVault (XLS-65): votos de validadores; umbral '+xv.vault.umbral],[xv.lending.votos+' de '+xv.lending.total,'LendingProtocol (XLS-66): votos de validadores; umbral '+xv.lending.umbral],['cuenta atrás','mayoría de 14 días: Vault ~9-dic y préstamos ~11-dic; enabled=false el 1-dic-2026']]));
@@ -3126,7 +3137,7 @@ const usSeg=s=>s==null?cxVac():(s>=120?num(s/60,1)+' min ('+num(s,0)+' s)':num(s
 const CAD_SUB=[['res','Resumen',['cad-encurso','ap-cruzado','cad-vigilar']],['mat','Matriz y fichas',['cad-matriz','cad-fichas']],['emp','Empresas',['cad-empresas']],
   ['tok','Tokenización',['cad-entradas','cad-sec-3','cad-tokenizado','cad-brecha','cad-instituciones']],
   ['pag','Pagos y rendimientos',['cad-encurso2','cad-dex','cad-prestamos','cad-rendimientos','cad-corredores','cad-profundidad','cad-swift']],
-  ['int','Interconexión',['cad-relaciones','cad-dtcc','cad-interconexion']],['esc','Escenarios',['cad-escenarios','cad-calculadora']]];
+  ['int','Interconexión',['cad-relaciones','cad-dtcc','cad-interconexion']],['cua','Seguridad cuántica',['cad-cuantica']],['esc','Escenarios',['cad-escenarios','cad-calculadora']]];
 /* 3-dic · Movimientos de las empresas detrás de cada red (empresas-redes.json + línea del tiempo): licencias por país, adquisiciones, clientes e hitos en orden de fecha. */
 const EMPRX={sdf:/Stellar Development|\bSDF\b/,'digital-asset':/Digital Asset|Canton/,'chainlink-labs':/Chainlink/,'ava-labs':/Ava Labs|Avalanche/,'polygon-labs':/Polygon/,xdc:/XDC/,iota:/IOTA/,quant:/Quant\b|Overledger/};
 function bEmpresasMov(){

@@ -7375,5 +7375,231 @@
     "u": "https://stablecoins.llama.fi/stablecoinchains",
     "d": "2026-11-27",
     "n": "D"
+  },
+  "cuantica": {
+    "_actualizado": "2026-12-04",
+    "nota": "Qué pasa si un ordenador cuántico (o un atajo matemático encontrado con IA) rompe las firmas de hoy: secp256k1 (bitcoin, Ethereum, XRPL) y Ed25519 (XRPL, Stellar, Solana, Hedera). Nadie ha roto nada todavía. Lo que mide esta tabla es lo preparada que está cada red para cambiar de firma sin perder fondos, que es lo que mirará un banco o un custodio antes de usarla.",
+    "escala": {
+      "A": "Firma poscuántica ya en producción para cuentas de usuarios",
+      "B": "En red de pruebas o con fecha de producción anunciada",
+      "C": "Plan publicado sin fecha cerrada o solo en una parte de la red",
+      "D": "Sin plan público encontrado"
+    },
+    "contexto": [
+      {
+        "t": "2-dic: CISA, NSA y ONCD dicen que varias empresas de IA han comunicado descubrimientos que afectan a algunos sistemas criptográficos en uso, pero que no son una amenaza inmediata y generalizada. La NSA pide a los sistemas de seguridad nacional acelerar «de inmediato» el paso a criptografía poscuántica (CNSA 2.0).",
+        "n": "P",
+        "f": "CISA, comunicado conjunto",
+        "d": "2026-12-02",
+        "u": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+      },
+      {
+        "t": "30-nov: Anthropic publica cuatro artículos teóricos sobre retículos. Uno describe un algoritmo cuántico contra la matemática de ML-KEM y ML-DSA (dos estándares poscuánticos del NIST), pero solo funciona con claves mucho más grandes que las que se usan. Un grupo de 21 criptógrafos lo llama «galáctico» (más de 2^1000 operaciones contra ML-DSA-44). No afecta a secp256k1 ni a Ed25519.",
+        "n": "S",
+        "f": "Genfinity, citando a Fortune, Crypto Briefing y Scott Aaronson",
+        "d": "2026-12-03",
+        "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+      },
+      {
+        "t": "Grandes tecnológicas (Amazon, Apple, Google, Microsoft, OpenAI, Anthropic, Cloudflare, Oracle) apoyan el llamamiento. Cloudflare adelanta de 2029 a 2027 su objetivo de ser totalmente poscuántica.",
+        "n": "S",
+        "f": "Al Jazeera",
+        "d": "2026-12-03",
+        "u": "https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning"
+      },
+      {
+        "t": "Lectura: el riesgo cambió de forma más que de fecha. La IA encuentra matemáticas nuevas en semanas, así que las redes que admiten varios algoritmos de firma y cambian la clave sin cambiar la dirección parten con ventaja.",
+        "n": "R",
+        "f": "Elaboración propia con las fuentes de esta tabla",
+        "d": "2026-12-04",
+        "u": null
+      }
+    ],
+    "redes": [
+      {
+        "red": "XRP Ledger",
+        "grado": "B",
+        "hoy": "Cuentas con rotación de claves nativa: se cambia la clave sin cambiar la dirección. Firmas poscuánticas (ML-DSA) funcionando en una red de pruebas (AlphaNet).",
+        "plan": "Ripple adelanta a 2027 lo que tenía para 2028 (enmienda de firma poscuántica). Plan de contingencia «Q-Day» con claves de un solo uso y pruebas de conocimiento cero para recuperar cuentas. Detalles «a final de año».",
+        "algoritmos": "ML-DSA en pruebas; estudia SLH-DSA (basado en hash), firmas híbridas y curvas P-384",
+        "celda": {
+          "t": "Garlinghouse (X, 4-dic 00:57 hora de España): «2028 is no longer soon enough. This is a top priority for 2027». Hoja de ruta de Ripple del 20-abr-2026.",
+          "n": "D",
+          "f": "X @bgarlinghouse y ripple.com",
+          "d": "2026-12-04",
+          "u": "https://x.com/bgarlinghouse/status/2128639787938492692"
+        },
+        "lectura": "A favor: rotación de claves nativa, que la mayoría no tiene. En contra: todavía no hay enmienda votada, y quien lo anuncia es la empresa interesada (Ripple) [RAZONADO]."
+      },
+      {
+        "red": "Stellar",
+        "grado": "B",
+        "hoy": "Desde el Protocolo 30 «Bell» (mainnet, 23-nov-2026), los contratos de Soroban verifican firmas ML-DSA: las cuentas de contrato ya pueden usar autorización poscuántica. Las cuentas clásicas siguen con Ed25519.",
+        "plan": "2027: propuesta (CAP) para añadir firmantes poscuánticos a las cuentas clásicas sin cambiar la dirección. Retirada de Ed25519 sin fecha. Problema abierto: cuentas dormidas.",
+        "algoritmos": "ML-DSA-44 y ML-DSA-65",
+        "celda": {
+          "t": "Plan de preparación cuántica de la SDF (9-jun-2026) y guía del Protocolo 30",
+          "n": "P",
+          "f": "stellar.org (fundación, parte interesada)",
+          "d": "2026-06-09",
+          "u": "https://stellar.org/blog/foundation-news/introducing-the-quantum-preparedness-plan"
+        },
+        "lectura": "Ya hay algo en producción, aunque solo para contratos. La dirección separada de la clave facilita migrar [RAZONADO]."
+      },
+      {
+        "red": "Algorand",
+        "grado": "A",
+        "hoy": "Firmas Falcon en las «state proofs» desde 2022. Según PANews, las cuentas nativas Falcon-1024 llegaron a mainnet en 2026.",
+        "plan": "Falcon-512, multifirma y staking poscuánticos a finales de 2026; resiliencia amplia a finales de 2027.",
+        "algoritmos": "Falcon (FN-DSA, estándar FIPS 206 todavía en borrador)",
+        "celda": {
+          "t": "Resumen de Genfinity (cita a PANews); las fuentes discrepan sobre si las cuentas ya están en producción",
+          "n": "S",
+          "f": "Genfinity",
+          "d": "2026-12-03",
+          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+        },
+        "lectura": "La más adelantada sobre el papel. Riesgo: depende de Falcon, que aún no está estandarizado, y no se sabe si el resultado de Anthropic le afecta [VERIFICAR]."
+      },
+      {
+        "red": "Hedera",
+        "grado": "C",
+        "hoy": "Hash SHA-384 y cifrado AES-256, ya considerados poscuánticos (HIP-1424, aceptada el 27-may). Las firmas siguen siendo Ed25519 o ECDSA.",
+        "plan": "Cuatro pasos: intercambio de claves poscuántico entre nodos y luego con clientes; consenso con firma híbrida Ed25519 + FN-DSA; tipo de clave poscuántico para usuarios en 2027 (ML-DSA si Falcon se retrasa). Las claves actuales siguen valiendo.",
+        "algoritmos": "FN-DSA (Falcon) o ML-DSA",
+        "celda": {
+          "t": "Plan de Leemon Baird y del equipo de ingeniería, según Genfinity",
+          "n": "S",
+          "f": "Genfinity",
+          "d": "2026-12-03",
+          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+        },
+        "lectura": "Buena base en hash y cifrado; las firmas de los usuarios llegan en 2027 [RAZONADO]."
+      },
+      {
+        "red": "Solana",
+        "grado": "B",
+        "hoy": "Las cuentas normales no son poscuánticas. Hay una bóveda opcional Winternitz (hash). Anza y Firedancer prueban firmas poscuánticas en clústeres de prueba desde octubre.",
+        "plan": "31-mar-2027: claves de recuperación (Falcon-512, ML-DSA-44 o SLH-DSA-128s) en mainnet; si un esquema cae, los fondos pasan a otra clave. Fase «Quantumglow»: votos de validadores con hash a finales de 2027.",
+        "algoritmos": "Falcon-512, ML-DSA-44, SLH-DSA-128s",
+        "celda": {
+          "t": "Solana Foundation y desarrolladores, según Genfinity",
+          "n": "S",
+          "f": "Genfinity",
+          "d": "2026-12-03",
+          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+        },
+        "lectura": "La fecha más clara de las grandes. Usa varios algoritmos a la vez, que es lo que piden los criptógrafos [RAZONADO]."
+      },
+      {
+        "red": "Ethereum (y sus L2)",
+        "grado": "C",
+        "hoy": "Sin firma poscuántica nativa en las cuentas de mainnet.",
+        "plan": "EIP-8141 (abstracción de cuentas: cada cuenta podrá cambiar de firma) prevista para la actualización Hegotá; infraestructura poscuántica completa hacia 2029 («Lean Ethereum»). Firmas basadas en hash a largo plazo.",
+        "algoritmos": "Basados en hash (preferidos), otros en estudio",
+        "celda": {
+          "t": "Hoja de ruta de ethereum.org y de Vitalik Buterin (feb y jul-2026)",
+          "n": "P",
+          "f": "ethereum.org",
+          "d": "2026-12-04",
+          "u": "https://ethereum.org/roadmap/security/quantum-resistance/"
+        },
+        "lectura": "El plan es serio, pero el horizonte es 2029 y la red es muy grande: coordinar lleva más tiempo [RAZONADO]."
+      },
+      {
+        "red": "Bitcoin",
+        "grado": "C",
+        "hoy": "BIP-360 (P2MR) es un borrador desde el 11-feb-2026: un tipo de salida nuevo, sin firma poscuántica todavía. Unos 6,9 millones de BTC están en carteras con la clave pública ya visible.",
+        "plan": "BIP-361 propone retirar por fases las direcciones vulnerables (sus autores admiten que no se puede adoptar aún). 4-dic: Jeremy Rubin propone cuatro opcodes para firmas basadas en hash. Sin fecha ni consenso.",
+        "algoritmos": "Basados en hash (SHRINCS, propuestas)",
+        "celda": {
+          "t": "Repositorio de BIP y prensa; la cifra de 6,9 M BTC es de un aviso de Coinbase",
+          "n": "S",
+          "f": "Genfinity y Tech Times",
+          "d": "2026-12-04",
+          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+        },
+        "lectura": "La red más difícil de coordinar y sin acuerdo sobre las monedas dormidas. Es el mayor riesgo para el sector, por tamaño [RAZONADO]."
+      },
+      {
+        "red": "XDC Network",
+        "grado": "C",
+        "hoy": "Las direcciones (Keccak-256) y las raíces de estado ya son de hash; la firma ECDSA está expuesta. Prototipo en el código de desarrollo.",
+        "plan": "«Post Quantum Initiative» (mar-2026) con migración en cuatro fases; red poscuántica en 2030.",
+        "algoritmos": "Sin cerrar",
+        "celda": {
+          "t": "Página de investigación de XDC (parte interesada)",
+          "n": "S",
+          "f": "xdc.network",
+          "d": "2026-12-04",
+          "u": "https://xdc.network/quantum-research"
+        },
+        "lectura": "Solo plan, y la fuente es el propio proyecto [VERIFICAR]."
+      },
+      {
+        "red": "Canton Network",
+        "grado": "C",
+        "hoy": "Sin firma poscuántica en producción; tiene una API criptográfica ampliable.",
+        "plan": "Añadir ML-DSA a los servicios del núcleo (validadores). Detalles previstos para el 2S-2026, sin confirmar.",
+        "algoritmos": "ML-DSA",
+        "celda": {
+          "t": "Foro de Canton (comunidad, no hoja de ruta oficial)",
+          "n": "S",
+          "f": "forum.canton.network",
+          "d": "2026",
+          "u": "https://forum.canton.network/t/architecture-showcase-securing-canton-with-ml-dsa-and-rust-tees-aethernet/8508/5"
+        },
+        "lectura": "Importa por los bancos que lo usan (DTCC, Goldman); falta una hoja de ruta oficial [VERIFICAR]."
+      },
+      {
+        "red": "Cardano",
+        "grado": "C",
+        "hoy": "Sin firma poscuántica en producción.",
+        "plan": "Hoskinson describe una cadena de pruebas aparte, certificados Mithril y firmas alineadas con FIPS 203-206; sin fecha.",
+        "algoritmos": "Estándares del NIST",
+        "celda": {
+          "t": "Declaraciones de Charles Hoskinson recogidas en prensa",
+          "n": "S",
+          "f": "altcoinbuzz.io",
+          "d": "2026",
+          "u": "https://www.altcoinbuzz.io/cryptocurrency-news/cardano-prepares-for-a-quantum-future/"
+        },
+        "lectura": "Solo plan [VERIFICAR]."
+      },
+      {
+        "red": "NEAR y Sui (referencia)",
+        "grado": "A",
+        "hoy": "NEAR: cuentas ML-DSA opcionales en mainnet; el consenso, en el 2S-2027. Sui: ML-DSA-65 para cuentas y SLH-DSA para bóvedas, opcionales, con objetivo en el 1T-2027.",
+        "plan": "Ver «hoy».",
+        "algoritmos": "ML-DSA, SLH-DSA",
+        "celda": {
+          "t": "Genfinity (cita a FinanceFeeds)",
+          "n": "S",
+          "f": "Genfinity",
+          "d": "2026-12-03",
+          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+        },
+        "lectura": "No están en el explorador de Cadenas; sirven para comparar."
+      },
+      {
+        "red": "Avalanche, BNB Chain y Polygon",
+        "grado": "D",
+        "hoy": "Firmas secp256k1 (ECDSA); no se ha encontrado un plan poscuántico propio.",
+        "plan": "Sin dato",
+        "algoritmos": "—",
+        "celda": null,
+        "lectura": "Que no haya plan público no significa que no trabajen en ello; hay que buscarlo [VERIFICAR]."
+      }
+    ],
+    "vigilar": [
+      "Ripple: qué anuncia «a final de año» y cuándo se propone la enmienda poscuántica del XRPL (votación de validadores).",
+      "Stellar: texto de la CAP de 2027 para cuentas clásicas.",
+      "Solana: si llega a mainnet el 31-mar-2027.",
+      "NIST: publicación final de FIPS 206 (Falcon), clave para Algorand, Hedera y Solana.",
+      "Bitcoin: si BIP-360 sale del borrador y qué se acuerda con las monedas dormidas.",
+      "Si el resultado de Anthropic sobre retículos afecta a Falcon (retículos NTRU) [VERIFICAR].",
+      "Bancos e infraestructuras (DTCC, SWIFT, BIS): qué exigen en seguridad cuántica a las redes que usan."
+    ],
+    "sesgos": "Ripple, la SDF, XDC y el resto de fundaciones son parte interesada al hablar de su propia red. Genfinity es un medio cercano a las comunidades de XRP y Hedera. Las cifras de prensa sin documento propio van como [S]."
   }
 }
