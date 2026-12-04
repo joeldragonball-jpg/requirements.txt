@@ -227,3 +227,4 @@ Etiquetas: [P] primaria leída hoy · [S] prensa · [VERIFICAR]. Los puntos del 
 | C449-SG3 | Malasia y Tailandia se unen a BLOOM (23-oct) | ◐ [S] visto solo en el buscador, nota no leída | mas.gov.sg (oct-2026) |
 
 Sesgos: los resúmenes de bufetes y medios cripto (The Block, CryptoSlate) presentan el 20 % como inminente; la ley fiscal lo condiciona a la entrada en vigor de la FIEA. La ESMA y el BCE defienden más poder para ESMA (parte interesada).
+**Empleo de EE. UU., noviembre (4-dic) [P, bls.gov/news.release/empsit.nr0.htm]:** −6.000 empleos; paro del 4,0 %; salario por hora +0,2 % en el mes y +3,0 % en un año; septiembre revisado de +60.000 a +3.000 y octubre de +165.000 a +144.000. FedWatch a las 07:20 CT (antes del dato): 87,8 % de +0,25 y 12,2 % de +0,50. La reacción posterior queda por leer.
