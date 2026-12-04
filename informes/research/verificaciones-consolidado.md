@@ -232,3 +232,6 @@ Sesgos: los resúmenes de bufetes y medios cripto (The Block, CryptoSlate) prese
 ## Reacción tras el empleo (4-dic, noche)
 - FedWatch [P]: 96,6 % (+0,25) / 3,4 % (+0,50); el 3-dic 92,5/7,5; a las 14:20 87,8/12,2. Marca de CME «Data as of 4 dic. 05:01:48 CT» [VERIFICAR la hora].
 - Bono a 10 años: 5,016 % (−6 pb), CNBC/Tradeweb [S] 17:05 ET; Tesoro [P] 3-dic 5,08 %; curva del 4-dic sin publicar.
+
+## Vídeo Despeja La X (5-dic)
+- Autor de la frase del canal localizado: Gottheimer y Horsford (D) en la Crypto Summit de Punchbowl, 1-dic; cotejado en punchbowl.news. Dicho del canal pasa a «matizado»; 3 voces nuevas nivel V (Gottheimer, Horsford, Barr).

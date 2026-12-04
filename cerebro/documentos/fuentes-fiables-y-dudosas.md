@@ -202,3 +202,5 @@ actualizado: 2026-10-07
 - Si una fuente primaria da 403 por script (SEC web/atom, FMI DataMapper), se cita como [S] hasta abrirla en navegador; no se salta el anti-bots.
 
 - Un 403 del Senado (senate.gov) no equivale a ausencia de votos: la prensa [S] sin noticia de moción de cierre no prueba que no exista; dejar la fila abierta (W06, 27-nov).
+- 2026-12-03 (W05K): para el estado de enmiendas del XRPL, la fuente fiable es el objeto Amendments del libro mayor (ledger_entry en un nodo público, con PreviousTxnLgrSeq para fechar el cambio); los recuentos de votos de la prensa difieren entre sí (34 o 35 validadores) y se quedan viejos en días.
+- La declaración ONCD/NSA/CISA del 2-dic (nsa.gov, curl 403 → navegador) habla de IA «frontera», no de cuántica ni de Bitcoin: leer la primaria antes de aceptar el titular de la prensa cripto (W06, 4-dic).

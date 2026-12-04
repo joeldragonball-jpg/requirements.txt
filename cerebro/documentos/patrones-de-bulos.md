@@ -178,3 +178,4 @@ actualizado: 2026-10-07
 - «La banca privada sueca recomienda esto» (Despeja La X, 20-nov): autoridad ajena sin nombrar banco, asesora ni fondos; la cartera es de renta variable sin cripto y el vídeo salta a los ETF de XRP/XLM; noticias de oct-2025 y oct-2026 presentadas como actuales (V01, 22-nov).
 
 - Un banco que pide «reglas de banco» para cripto y un escéptico que defiende a las stablecoins: ambos tienen incentivo propio; separar lo que dicen de lo que acierten (W06, 27-nov).
+- «Alarma cuántica tumba a Bitcoin» (3-dic): titular que mezcla un texto oficial sobre IA con una caída que otros atribuyen al dólar; la causa es interpretación [ESPECULACIÓN] (W06, 4-dic).

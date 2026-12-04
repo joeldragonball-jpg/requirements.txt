@@ -146,3 +146,4 @@ actualizado: 2026-10-07
 - Old Glory Bank: XRP es un añadido posterior sin fecha (primera fase Ethereum, Polygon y PulseChain); no es catalizador a corto plazo.
 - XRPL lending (LendingProtocol/SingleAssetVault): enabled=false el 16-nov; vigilar el 80 % durante dos semanas.
 - Fechas duras para vigilar: nuevo voto de cierre de la Clarity (antes del 3-ene-2027), 13F del 4T (≈15-feb-2027) y piloto del euro digital (2S-2027).
+- 2026-12-03 (W05K): SingleAssetVault, LendingProtocol y LendingProtocolV1_1 perdieron la mayoría el 1-dic-2026 16:51 UTC (ledger 108697601, tfLostMajority) y el 3-dic ninguna enmienda tenía mayoría: las fechas de activación «9-dic/11-dic» publicadas por la prensa eran condicionales y ya no valen. Lección: una fecha de activación del XRPL solo es firme cuando la enmienda está enabled; hasta entonces, [ESPECULACIÓN].
