@@ -1,5 +1,5 @@
 {
-  "_actualizado": "2026-12-03",
+  "_actualizado": "2026-12-05",
   "aviso": "Lo que se está votando, aprobando o aplicando ahora y toca blockchain, rendimientos, stablecoins y tokenización. Cada fila dice qué paso falta y cuándo; cuándo se confirma lo lleva la rutina diaria (W21/W20). Hechos con fuente y nivel; las fechas de activación son ventanas, no promesas [VERIFICAR el día].",
   "en_curso": [
     {
@@ -7,30 +7,45 @@
       "red": "XRPL",
       "ambito": "Rendimientos / bóvedas",
       "titulo": "SingleAssetVault (XLS-65): bóvedas de un solo activo",
-      "estado": "Mayoría perdida el 1-dic: cuenta atrás cancelada",
+      "estado": "Sin mayoría; corrección publicada en xrpld 3.5.0 (4-dic), falta volver a votar",
       "hito": "",
-      "hito_txt": "Sin fecha: la cuenta atrás de 14 días solo empieza de nuevo cuando vuelva a haber ≥28 de 35 votos; la activación del 9-dic ya no procede",
-      "dato": "Mayoría desde el 25-nov hasta el 1-dic (~16:51 UTC); el 2-dic xrpscan da 13 de 35 votos [S]; el libro mayor validado ya no registra mayoría [P]",
-      "fuente": "Libro mayor validado del XRPL (ledger 108.697.600 con mayoría y 108.697.601 sin ella; nodo s1.ripple.com, leído el 2-dic-2026) y api.xrpscan.com/api/v1/amendments",
-      "url": "https://livenet.xrpl.org/amendments",
+      "hito_txt": "Sin fecha: retrasada. xrpld 3.5.0 (4-dic) trae arreglos de bóvedas dentro de fixCleanup3_5_0; para activarse hace falta que los validadores actualicen, recuperar ≥28 de 35 votos y esperar 14 días (como pronto, finales de diciembre o enero) [RAZONADO]",
+      "dato": "Sin mayoría en el ledger validado 108.769.167 (5-dic, s1.ripple.com, método feature) [P]; xrpscan: 10 de 35 votos (umbral 28) el 5-dic [S]. xrpld 3.5.0 (4-dic): cobra la comisión de transferencia en retiros de bóveda a terceros, rechaza VaultClawback de titulares inexistentes e importes fuera de rango [P, notas de versión]",
+      "fuente": "Ledger validado del XRPL (s1.ripple.com, 5-dic-2026); xrpl.org/blog «Introducing XRP Ledger version 3.5.0» (4-dic-2026); api.xrpscan.com/api/v1/amendments",
+      "url": "https://xrpl.org/blog/2026/xrpld-3.5.0",
       "nivel": "P",
-      "comprobado": "2026-12-02",
-      "nota": "Motivo según prensa (cryptonews, crypto.news, Coingape) citando a XRPL Operations: la verificación formal final halló problemas en el código de préstamos; Vault se retiró para votarse junto con la versión corregida. Sin fondos en riesgo (no estaba activada). El comunicado oficial no se localizó en xrpl.org/blog (última entrada 24-nov) [VERIFICAR]."
+      "comprobado": "2026-12-05",
+      "nota": "Motivo según prensa (cryptonews, crypto.news, Coingape) citando a XRPL Operations: la verificación formal final halló problemas en el código de préstamos; Vault se retiró para votarse junto con la versión corregida. Sin fondos en riesgo (no estaba activada). El comunicado oficial no se localizó en xrpl.org/blog (última entrada 24-nov) [VERIFICAR]. [5-dic] El blog oficial de 3.5.0 no dice que la corrección sea el motivo de la retirada ni da fecha de nueva votación; la enmienda correctora se llama fixCleanup3_5_0 (no fixCleanup3_2_0 como se anotó el 2-dic). Apoyos a fixCleanup3_5_0 el 5-dic: 2 de 35 [S, xrpscan], normal recién publicada."
     },
     {
       "id": "xrpl-lending",
       "red": "XRPL",
       "ambito": "Rendimientos / préstamos",
       "titulo": "LendingProtocol (XLS-66) y V1_1: préstamos nativos a plazo fijo",
-      "estado": "Mayoría perdida el 1-dic: cuenta atrás cancelada",
+      "estado": "Sin mayoría; corrección publicada en xrpld 3.5.0 (4-dic), falta volver a votar",
       "hito": "",
-      "hito_txt": "Sin fecha: la activación del 11-dic ya no procede; tras corregir y verificar, habría que recuperar ≥28 votos y esperar 14 días",
-      "dato": "Mayoría desde el 27-nov hasta el 1-dic (~16:51 UTC); el 2-dic xrpscan da 13 de 35 votos [S]; sin mayoría en el libro mayor [P]",
-      "fuente": "Libro mayor validado del XRPL (ledger 108.697.601, 1-dic-2026, s1.ripple.com) y api.xrpscan.com/api/v1/amendments",
+      "hito_txt": "Sin fecha: retrasada. xrpld 3.5.0 (4-dic) corrige préstamos (LoanBrokerDelete, impago, LoanSet) dentro de fixCleanup3_5_0 y registra en el código una LendingProtocolV1_2; hay que recuperar ≥28 votos y esperar 14 días [RAZONADO]",
+      "dato": "Sin mayoría en el ledger 108.769.167 (5-dic) [P]; xrpscan: LendingProtocol 10 de 35 y V1_1 10 de 35 [S]. xrpld 3.5.0: exige autorización del activo en LoanBrokerDelete, exime CanTransfer en impago y borrado del broker, rechaza cargos de amortización anticipada ≥100 % e importes fuera de rango [P]; añade dominios con permisos y credenciales al protocolo de préstamos y registra featureLendingProtocolV1_2 (PR #8185) [P, GitHub]",
+      "fuente": "Ledger validado del XRPL (s1.ripple.com, 5-dic-2026); notas de xrpld 3.5.0 (xrpl.org/blog y GitHub XRPLF/rippled, 4-dic-2026); api.xrpscan.com/api/v1/amendments",
+      "url": "https://github.com/XRPLF/rippled/releases/tag/3.5.0",
+      "nivel": "P",
+      "comprobado": "2026-12-05",
+      "nota": "Causa según prensa: problemas hallados en la verificación formal del código de préstamos [S, comunicado oficial sin leer]. Los recuentos de votos de la prensa discrepan (28 y 25; 19 de 35). Hasta que se active no hay TVL ni volumen: sin dato, no cero medido. [5-dic] El blog de 3.5.0 anuncia una sola enmienda nueva (fixCleanup3_5_0); la V1_2 figura en la lista de cambios de GitHub pero no en el blog ni en el nodo s1 [VERIFICAR si es votable]."
+    },
+    {
+      "id": "xrpl-confidential",
+      "red": "XRPL",
+      "ambito": "Tokenización / privacidad",
+      "titulo": "ConfidentialTransfer (XLS-96): saldos confidenciales en MPT",
+      "estado": "En votación, sin mayoría",
+      "hito": "",
+      "hito_txt": "Sin fecha: necesita ≥28 de 35 votos durante 14 días seguidos; xrpld 3.5.0 (4-dic) añade rotación de claves y actualizaciones para esta enmienda",
+      "dato": "21 de 35 votos (umbral 28) el 5-dic [S, xrpscan]; enabled=false y sin mayoría en el ledger 108.769.167 [P]. Es la enmienda pendiente con más apoyo",
+      "fuente": "api.xrpscan.com/api/v1/amendments y ledger validado (s1.ripple.com), leídos el 5-dic-2026",
       "url": "https://livenet.xrpl.org/amendments",
       "nivel": "P",
-      "comprobado": "2026-12-02",
-      "nota": "Causa según prensa: problemas hallados en la verificación formal del código de préstamos [S, comunicado oficial sin leer]. Los recuentos de votos de la prensa discrepan (28 y 25; 19 de 35). Hasta que se active no hay TVL ni volumen: sin dato, no cero medido."
+      "comprobado": "2026-12-05",
+      "nota": "Introducida en 3.3.0. Qué emisores la usarían: sin dato [VERIFICAR]. Llegar a mayoría no es activación; la cuenta atrás se reinicia si pierde apoyo (como Vault/Lending el 1-dic)."
     },
     {
       "id": "stellar-p30",
@@ -39,12 +54,12 @@
       "titulo": "Protocolo 30 de Stellar",
       "estado": "Aplicado",
       "hito": "2026-12-01",
-      "hito_txt": "Ya en producción (leído el 1-dic-2026)",
-      "dato": "current_protocol_version 30, stellar-core 30.0.0 (ledger 65.767.967)",
+      "hito_txt": "Ya en producción (confirmado de nuevo el 5-dic-2026)",
+      "dato": "current_protocol_version 30, stellar-core 30.0.0 (ledger 65.828.111, leído el 5-dic-2026); sin versión nueva de stellar-core en GitHub desde la v30.0.0 (16-oct)",
       "fuente": "Horizon de Stellar (horizon.stellar.org)",
       "url": "https://horizon.stellar.org/",
       "nivel": "P",
-      "comprobado": "2026-12-01",
+      "comprobado": "2026-12-05",
       "nota": "Qué cambia en la práctica para pagos y rendimientos: [VERIFICAR] en las notas de versión del protocolo."
     },
     {
@@ -59,8 +74,8 @@
       "fuente": "Ley Pública 119-27 sec. 20 (GovInfo); Federal Register 2026-21706 (OCC, 23-oct-2026)",
       "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21706/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the",
       "nivel": "P",
-      "comprobado": "2026-12-03",
-      "nota": "Corrige la ficha anterior: el 30-nov cerraron los comentarios de la Fed y del comité de certificaciones estatales, no de la regla de emisión del Tesoro [P]. Próximas fechas: 18-ene-2027 vigencia; 19-ene-2027 cierre FinCEN. Bajista [RAZONADO]: plazo corto, normas aún sin cerrar y emisores con solicitudes pendientes; la OCC admite exenciones de hasta 12 meses a quien tenga solicitud en trámite. Alcista [RAZONADO]: reglas claras para bancos y emisores con licencia; pago de intereses prohibido al emisor. Para stablecoins en XRPL y Stellar el efecto depende de quién emita y de dónde se ofrezcan [ESPECULACIÓN]. Informe: informes/research/2026-12-03-genius-reglas.md"
+      "comprobado": "2026-12-05",
+      "nota": "Corrige la ficha anterior: el 30-nov cerraron los comentarios de la Fed y del comité de certificaciones estatales, no de la regla de emisión del Tesoro [P]. Próximas fechas: 18-ene-2027 vigencia; 19-ene-2027 cierre FinCEN. Bajista [RAZONADO]: plazo corto, normas aún sin cerrar y emisores con solicitudes pendientes; la OCC admite exenciones de hasta 12 meses a quien tenga solicitud en trámite. Alcista [RAZONADO]: reglas claras para bancos y emisores con licencia; pago de intereses prohibido al emisor. Para stablecoins en XRPL y Stellar el efecto depende de quién emita y de dónde se ofrezcan [ESPECULACIÓN]. Informe: informes/research/2026-12-03-genius-reglas.md [5-dic] Sin norma final nueva de Fed, FDIC, NCUA ni Tesoro en búsqueda (prensa y bufetes) [D, Federal Register no releído]."
     },
     {
       "id": "clarity",
@@ -70,27 +85,27 @@
       "estado": "Estancada",
       "hito": "2027-01-03",
       "hito_txt": "El 119.º Congreso acaba en enero de 2027 sin sustituto presentado",
-      "dato": "Cloture rechazada el 15-sep-2026 (50-49 según CNBC; otras fuentes 49-50 [VERIFICAR])",
+      "dato": "Cloture rechazada el 15-sep-2026 (49-50 según American Banker; 50-49 según CNBC [VERIFICAR en senate.gov]); Tillis votó no para poder pedir reconsideración; sin acción nueva localizada hasta el 5-dic",
       "fuente": "CNBC (15-sep-2026) y Orrick (oct-2026)",
       "url": "https://www.orrick.com/Insights/2026/10/The-CLARITY-Act-Stalls-in-the-Senate-Whats-Next-for-Digital-Asset-Regulation",
       "nivel": "D",
-      "comprobado": "2026-12-01",
-      "nota": "Sin cambio desde septiembre."
+      "comprobado": "2026-12-05",
+      "nota": "Sin cambio desde septiembre. Si no se vota antes del 3-ene-2027, decae y habría que presentarla de nuevo en el 120.º Congreso [RAZONADO]."
     },
     {
       "id": "euro-digital",
       "red": "UE",
       "ambito": "CBDC",
       "titulo": "Euro digital: trílogo del reglamento",
-      "estado": "En negociación",
-      "hito": "2026-12-03",
-      "hito_txt": "Rondas en diciembre sin fecha oficial confirmada (3 y 16-dic solo en prensa [S, VERIFICAR]); objetivo político: cerrar antes de fin de año",
+      "estado": "En negociación; resultado de la ronda del 3-dic sin publicar",
+      "hito": "2026-12-16",
+      "hito_txt": "Ronda del 3-dic: sin lectura publicada de acuerdo ni de fracaso [VERIFICAR]; siguiente ronda propuesta el 16-dic (Agence Europe y Bit2Me [S]); objetivo: acuerdo político antes de fin de año",
       "dato": "Sin acuerdo en la ronda del 18-19 nov; piloto desde 2S-2027; posible primera emisión en 2029",
       "fuente": "BCE, discurso de Cipollone (5-nov-2026); fechas de trílogo en medios [S]",
       "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261105~6495a0df6f.en.html",
       "nivel": "S",
-      "comprobado": "2026-12-01",
-      "nota": "Fechas de las rondas sin fuente oficial legible (Consilium, Legislative Train y Observatorio revisados el 1-dic); si se retrasa, pasaría a la presidencia lituana [D]."
+      "comprobado": "2026-12-05",
+      "nota": "Fechas de las rondas sin fuente oficial legible (Consilium, Legislative Train y Observatorio revisados el 1-dic); si se retrasa, pasaría a la presidencia lituana [D]. [5-dic] Prensa del 3-dic atribuye a Lagarde que el acuerdo está cerca [S, discurso no leído]. Un artículo de TechTimes (3-dic) dice que el BCE abandona la meta de 2029; tiene incoherencias de fechas [VERIFICAR, no usado]."
     },
     {
       "id": "bce-presidencia",
@@ -98,13 +113,13 @@
       "ambito": "Bancos centrales",
       "titulo": "Presidencia del BCE: Hernández de Cos propuesto para suceder a Lagarde",
       "estado": "Falta el nombramiento formal",
-      "hito": "2026-12-17",
-      "hito_txt": "Lagarde deja el cargo el 7-feb-2027; faltan consulta al Parlamento y al Consejo de Gobierno y decisión formal, sin fechas publicadas [P]",
+      "hito": "",
+      "hito_txt": "Sin fecha publicada para la audiencia en el Parlamento ni para la opinión del Consejo de Gobierno [VERIFICAR]; Lagarde deja el cargo el 7-feb-2027; su última comparecencia en ECON fue el 30-nov",
       "dato": "Propuesto (nominado) por el Consejo Europeo el 26-nov-2026 [P, presidencia irlandesa]; falta consulta al Parlamento y al Consejo de Gobierno, y nombramiento formal",
       "fuente": "France 24 y CNBC (26-nov-2026)",
       "url": "https://www.france24.com/en/europe/20261126-spanish-economist-de-cos-succeed-lagarde-head-ecb",
       "nivel": "D",
-      "comprobado": "2026-12-01",
+      "comprobado": "2026-12-05",
       "nota": "Comunicado del Consejo Europeo (26-nov, 23:50) leído en Chrome por un agente [P]: «put forward»."
     },
     {
@@ -114,31 +129,49 @@
       "titulo": "ETF spot de XRP y de XLM",
       "estado": "XRP: en marcha; XLM: ninguno",
       "hito": "",
-      "hito_txt": "Sin fecha: XLM sin ETF spot localizado",
+      "hito_txt": "Sin fecha: XLM sin ETF spot en EE. UU.; existen ETF de futuros (STLR y STLU, Cboe, 1-abr-2026) y un ETP físico en Europa (WisdomTree XLMW)",
       "dato": "Bitwise y 21Shares figuran en la web del emisor; WisdomTree retirado en EDGAR; sin ETF spot de XLM",
       "fuente": "Webs de emisores y EDGAR (lectura del 1-dic-2026)",
       "url": "https://www.sec.gov/edgar/search/",
       "nivel": "D",
-      "comprobado": "2026-12-01",
-      "nota": "Flujos diarios en la pestaña Fondos y bolsa."
+      "comprobado": "2026-12-05",
+      "nota": "Flujos diarios en la pestaña Fondos y bolsa. [5-dic] Ninguna solicitud de ETF spot de XLM localizada en búsqueda; EDGAR no releído [VERIFICAR]."
     },
     {
       "id": "sec-iac",
       "red": "EE. UU.",
       "ambito": "Regulación",
       "titulo": "Comité Asesor de Inversores de la SEC: panel sobre acciones tokenizadas y exención de innovación",
-      "estado": "Convocado",
+      "estado": "Celebrado el 3-dic",
       "hito": "2026-12-03",
-      "hito_txt": "3-dic, 10:00-11:30 (hora local de EE. UU.)",
-      "dato": "Agenda oficial leída el 1-dic; el comité asesora, no vota normas",
-      "fuente": "SEC, agenda del Investor Advisory Committee 3-dic-2026",
-      "url": "https://www.sec.gov/about/advisory-committees/investor-advisory-committee/iac120326-agenda",
+      "hito_txt": "Celebrado el 3-dic; resultado de las votaciones de recomendaciones sin publicar (las actas tardan meses)",
+      "dato": "Atkins (declaración pregrabada, 3-dic): la Exención de Innovación es «un primer paso», no el destino final; pide al personal estudiar «en los próximos meses» una norma con comentarios públicos para negociar valores tokenizados a más escala [P]",
+      "fuente": "SEC, declaración de apertura de Paul S. Atkins en el Investor Advisory Committee (3-dic-2026)",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-opening-remarks-investor-advisory-committee-meeting-120326",
       "nivel": "P",
-      "comprobado": "2026-12-01",
-      "nota": ""
+      "comprobado": "2026-12-05",
+      "nota": "Declaración de intención, no norma propuesta [P]. Uyeda también habló (sin leer). Parte interesada: la SEC defiende su propia exención."
     }
   ],
   "entradas": [
+    {
+      "fecha": "2026-12-04",
+      "red": "XRPL",
+      "titulo": "xrpld 3.5.0: arreglos de bóvedas y préstamos en fixCleanup3_5_0, sin fecha para volver a votar Vault y Lending",
+      "texto": "La versión 3.5.0 del servidor (4-dic, 22:22 UTC) añade una enmienda nueva, fixCleanup3_5_0, que entre otros arreglos corrige retiros de bóveda a terceros, borrado de brokers de préstamo, impagos e importes fuera de rango. Retira fixAMMv1_1 y marca XChainBridge como obsoleta. Pide a los operadores actualizar «lo antes posible». No anuncia nueva votación de Vault ni Lending; el 5-dic siguen sin mayoría (10 de 35 votos según xrpscan [S]).",
+      "fuente": "xrpl.org/blog (4-dic-2026) y GitHub XRPLF/rippled; ledger validado leído el 5-dic-2026",
+      "url": "https://xrpl.org/blog/2026/xrpld-3.5.0",
+      "nivel": "P"
+    },
+    {
+      "fecha": "2026-12-03",
+      "red": "EE. UU.",
+      "titulo": "Atkins: la Exención de Innovación para acciones tokenizadas es solo un primer paso; norma con comentarios «en los próximos meses»",
+      "texto": "En la última reunión del año del comité asesor de inversores, el presidente de la SEC dijo que el personal debe estudiar una norma con consulta pública para integrar la negociación en cadena de más tipos de valores. Es intención, no propuesta publicada. El resultado de las votaciones del comité no está publicado.",
+      "fuente": "SEC, declaración de Paul S. Atkins (3-dic-2026)",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/atkins-opening-remarks-investor-advisory-committee-meeting-120326",
+      "nivel": "P"
+    },
     {
       "fecha": "2026-12-01",
       "red": "XRPL",
