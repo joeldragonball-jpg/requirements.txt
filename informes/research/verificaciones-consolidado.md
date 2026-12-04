@@ -188,3 +188,22 @@ Etiquetas: [P] primaria leída hoy · [S] prensa · [VERIFICAR]. Los puntos del 
 | W05L-10 | Bitcoin: BIP-360 sigue en borrador | cadenas.json › cuantica | **Confirmado [P]**: estado Draft, sin activación | github.com/bitcoin/bips |
 
 **Conteo W05L 4-dic:** 10 puntos · 5 cerrados (01 en parte, 06, 07, 10 [P]; 03 matizado) · 1 parcial (08) · 4 sin cerrar (02, 04, 05, 09). Acumulado ≈ 81 tratados desde el 27-oct.
+
+## W05L-agente · 4-dic-2026 (C448)
+
+| ID | Afirmación | Resultado | Fuente y fecha |
+|---|---|---|---|
+| C448-A1 | Canton añadirá ML-DSA (antes solo foro de la comunidad) | **Confirmado [P]**: Digital Asset dice que ML-DSA ya está en Canton tras un indicador experimental y que implantará PQC en 6-12 meses; sin fechas cerradas. Parte interesada | forum.canton.network, hilo «DA Position on Post-Quantum Cryptography», 26-ago y 1/3-dic-2026 |
+| C448-A2 | Cardano: firmas poscuánticas alineadas con NIST, sin fecha | **Confirmado [P] como investigación**: programa Cardano Vision 2026 de IOR; CIP-0197, CIP-0206 y CIP de KES con ML-DSA-44 siguen abiertas. La «cadena de pruebas aparte» de Hoskinson sigue en [S] | iog.io, 19-jun-2026; github.com/cardano-foundation/CIPs (PR #1242, #1300, #1341) |
+| C448-A3 | NEAR: cuentas ML-DSA en mainnet | **Confirmado [P]**: nearcore 2.13.0 estabiliza ML-DSA-65 como tercer esquema de firma; NEP-645 fusionada el 21-jul. Fecha exacta de activación (20-jul) solo en prensa [S] | github.com/near/nearcore, release 2.13.0, 9-jul-2026 |
+| C448-A4 | Sui: ML-DSA-65 y SLH-DSA, objetivo 1T-2027 | **Confirmado [P] y corregido el grado**: ML-DSA-65 en testnet; mainnet en el 1T-2027, bóvedas en el 1S-2027. Baja de A a B | sui.io, «Making Sui Quantum Ready», actualizado 3-dic-2026 |
+| C448-A5 | XDC: Post Quantum Initiative y red poscuántica en 2030 | **Confirmado [P]**: migración híbrida en 4 fases, consenso hacia 2030. La página se contradice sobre la coautoría de ITFA/ICC [VERIFICAR] | xdc.network/labs/quantum-research, revisado 22-oct-2026 |
+| C448-A6 | Hedera: HIP-1424 (SHA-384), aceptada el 27-may | **Confirmado [P]**: estado Approved, aceptada por Hedera el 2026-05-27; trata del hash de bloques y estado. El AES-256 no figura en la HIP [VERIFICAR] | github.com/hiero-ledger/hiero-improvement-proposals, HIP-1424 (actualizada 8-ago-2026) |
+| C448-A7 | Avalanche y Polygon sin plan poscuántico oficial | **Confirmado [P]**: ninguna ACP ni PIP sobre el tema; en Avalanche solo una idea de la comunidad en el foro | github.com/avalanche-foundation/ACPs y 0xPolygon/Polygon-Improvement-Proposals, 4-dic-2026 |
+| C448-A8 | ¿Afecta el resultado de Anthropic sobre retículos a Falcon/FN-DSA? | **Sin cerrar**: el CIRG (Boneh, Peikert, Micciancio, Lyubashevsky y otros) dice que el ataque no compromete hoy ML-KEM ni ML-DSA y no menciona Falcon. El ataque mejora al crecer el grado n, y Falcon sube de nivel aumentando n [RAZONADO]. Ninguna fuente oficial sobre Falcon [VERIFICAR] | cirg.org/statements/1, 30-nov-2026 |
+
+**Conteo C448-agente 4-dic:** 8 puntos · 7 cerrados [P] (1 con corrección de grado: Sui) · 1 sin cerrar (Falcon). Sigue en [S]: BNB Chain.
+
+**Cierre W05L-02 (4-dic, sesión principal):** probabilidad de subida de la Fed el 9-dic leída en origen. CME FedWatch [P] (datos del 4-dic, 06:05 CT): 0 % sin cambio, 87,5 % de +0,25 y 12,5 % de +0,50 (3-dic: 92,5/7,5; 27-nov: 1,6/98,4/0; 4-nov: 17,3/82,7). Las cifras de la prensa (85-98 %) cuadran; lo nuevo es la parte que espera medio punto. **Cerrado.**
+**Cotejo en origen de lo que trajo el agente (4-dic):** cirg.org/statements/1 (30-nov): no menciona Falcon, recomienda el nivel más alto, híbridos y agilidad ✔. sui.io (actualizado el 3-dic): «native account authentication on Mainnet in Q1 2027» ✔. Corrección: el agente había escrito los datos de Avalanche y Polygon en la fila de BNB Chain; se ha restaurado BNB Chain (sigue en [S]) y el dato está ahora en su fila.
+**GENIUS (4-dic):** API del Federal Register [P]: 0 documentos con «payment stablecoin» publicados desde el 20-nov. Que la FDIC enviara su norma final a la Casa Blanca el 16-nov es prensa [S, VERIFICAR en reginfo.gov].

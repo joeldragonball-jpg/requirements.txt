@@ -7459,22 +7459,22 @@
           "d": "2026-11-06",
           "u": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you"
         },
-        "lectura": "Confirmada en la fuente oficial: es la única red grande con cuentas poscuánticas nativas para usuarios. Riesgo: depende de Falcon, que aún no está estandarizado, y no se sabe si el resultado de Anthropic sobre retículos le afecta [VERIFICAR]."
+        "lectura": "Confirmada en la fuente oficial: es la única red grande con cuentas poscuánticas nativas para usuarios. Riesgo: depende de Falcon, aún sin estandarizar. El CIRG (30-nov) solo evalúa ML-KEM y ML-DSA y no menciona Falcon; Falcon usa retículos NTRU y gana seguridad subiendo el grado n (512 → 1024), que es justo la variable donde el ataque de Anthropic mejora asintóticamente, así que no se puede descartar que le afecte [RAZONADO] [VERIFICAR]."
       },
       {
         "red": "Hedera",
         "grado": "C",
-        "hoy": "Hash SHA-384 y cifrado AES-256, ya considerados poscuánticos (HIP-1424, aceptada el 27-may). Las firmas siguen siendo Ed25519 o ECDSA.",
-        "plan": "Hoja de ruta oficial: consenso con firma híbrida Ed25519 + FN-DSA y, cuando NIST cierre FIPS 206 (Falcon; Hedera lo espera hacia principios de 2027), un tipo de clave poscuántico para los usuarios. El blog oficial no da fecha; la de 2027 y la HIP-1424 vienen de prensa [S]; la HIP no aparece en las búsquedas del 4-dic [VERIFICAR].",
+        "hoy": "Hash SHA-384 en los árboles de Merkle de bloques y estado (HIP-1424, aprobada; Hedera la aceptó el 27-may-2026): el hash de la red ya es poscuántico. Las firmas siguen siendo Ed25519 o ECDSA.",
+        "plan": "Hoja de ruta oficial (10-abr): consenso con firma híbrida Ed25519 + FN-DSA y, cuando NIST cierre FIPS 206 (Falcon), un tipo de clave poscuántico para los usuarios. El blog no da fecha; la de «principios de 2027» viene de prensa [S]. Lo del cifrado AES-256 no está en la HIP-1424 [VERIFICAR].",
         "algoritmos": "FN-DSA (Falcon) o ML-DSA",
         "celda": {
-          "t": "Blog de Hedera (10-abr-2026, Leemon Baird y equipo): «Hedera has a concrete path to full post-quantum operation»",
+          "t": "HIP-1424 «Block and State Merkle Tree Hashing Scheme» (estado Approved, hedera-acceptance-decision: Accepted, 2026-05-27): «SHA-384 was chosen to ensure the network hashing would be post quantum». Hoja de ruta de firmas: blog de Hedera del 10-abr-2026.",
           "n": "P",
-          "f": "hedera.com (parte interesada)",
-          "d": "2026-04-10",
-          "u": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/"
+          "f": "github.com/hiero-ledger (Hiero/Hedera, parte interesada)",
+          "d": "2026-05-27",
+          "u": "https://github.com/hiero-ledger/hiero-improvement-proposals/blob/main/HIP/hip-1424.md"
         },
-        "lectura": "Buena base en hash y cifrado; las firmas de los usuarios llegan en 2027 [RAZONADO]."
+        "lectura": "La HIP-1424 existe y está aprobada: confirma la base de hash. Las firmas de los usuarios dependen de que FIPS 206 (Falcon) salga, y Falcon queda en duda tras el resultado de Anthropic [RAZONADO]."
       },
       {
         "red": "Solana",
@@ -7524,62 +7524,77 @@
       {
         "red": "XDC Network",
         "grado": "C",
-        "hoy": "Las direcciones (Keccak-256) y las raíces de estado ya son de hash; la firma ECDSA está expuesta. Prototipo en el código de desarrollo.",
-        "plan": "«Post Quantum Initiative» (mar-2026) con migración en cuatro fases; red poscuántica en 2030.",
-        "algoritmos": "Sin cerrar",
+        "hoy": "Firmas secp256k1 (ECDSA) expuestas; las direcciones (Keccak-256) y las raíces de estado son de hash y se consideran seguras. La «fase 0» figura como activa; el prototipo en código no se ha comprobado [VERIFICAR].",
+        "plan": "Migración híbrida en cuatro fases (ECDSA y firma poscuántica a la vez; la clásica se retira con 18 meses de aviso). Primero TLS poscuántico; consenso poscuántico hacia 2030. Estándar XDSS-PQ para documentos de comercio (ML-DSA + Falcon).",
+        "algoritmos": "ML-DSA, Falcon, SLH-DSA (gobernanza), ML-KEM (TLS)",
         "celda": {
-          "t": "Página de investigación de XDC (parte interesada)",
-          "n": "S",
-          "f": "xdc.network",
-          "d": "2026-12-04",
-          "u": "https://xdc.network/quantum-research"
+          "t": "XDC Innovation Labs, «Quantum threats to XDC: a research reference» (análisis de jun-2026, revisado el 22-oct-2026): «consensus migration targeted for 2030». La propia página avisa de que fechas y previsiones son estimaciones.",
+          "n": "P",
+          "f": "xdc.network (parte interesada)",
+          "d": "2026-10-22",
+          "u": "https://xdc.network/labs/quantum-research/"
         },
-        "lectura": "Solo plan, y la fuente es el propio proyecto [VERIFICAR]."
+        "lectura": "Plan detallado pero solo plan, escrito por el propio proyecto con tono comercial («strategic moat»). Se contradice: dice que XDSS-PQ es «co-authored» con ITFA e ICC y, más arriba, que esa coautoría «is not established» [VERIFICAR]."
       },
       {
         "red": "Canton Network",
         "grado": "C",
-        "hoy": "Sin firma poscuántica en producción; tiene una API criptográfica ampliable.",
-        "plan": "Añadir ML-DSA a los servicios del núcleo (validadores). Detalles previstos para el 2S-2026, sin confirmar.",
-        "algoritmos": "ML-DSA",
+        "hoy": "ML-DSA disponible en Canton detrás de un indicador experimental (no activado por defecto). Varios socios ya prueban ML-DSA. Criptografía «enchufable» para añadir esquemas.",
+        "plan": "Implantar firma y cifrado poscuánticos en 6-12 meses desde ago-2026; luego soporte en carteras, MPC, exchanges y SDK, y por último migrar las partes. Se estudian modos híbridos (ML-DSA + ECDSA). Sin fechas cerradas.",
+        "algoritmos": "ML-DSA (experimental); híbridos en estudio",
         "celda": {
-          "t": "Foro de Canton (comunidad, no hoja de ruta oficial)",
-          "n": "S",
-          "f": "forum.canton.network",
-          "d": "2026",
-          "u": "https://forum.canton.network/t/architecture-showcase-securing-canton-with-ml-dsa-and-rust-tees-aethernet/8508/5"
+          "t": "Digital Asset en el foro oficial de Canton (actualización del 26-ago-2026): «Canton intends to implement PQC algorithms over the next 6-12 months, with ML-DSA based signing currently available in Canton behind an experimental flag». 1-dic: cita la nota del CIRG sobre Anthropic.",
+          "n": "P",
+          "f": "forum.canton.network (empleado de Digital Asset, parte interesada)",
+          "d": "2026-08-26",
+          "u": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877"
         },
-        "lectura": "Importa por los bancos que lo usan (DTCC, Goldman); falta una hoja de ruta oficial [VERIFICAR]."
+        "lectura": "Ya hay posición oficial de Digital Asset, aunque en un foro y no en una hoja de ruta con fechas. Pesa por los bancos que lo usan. El 1-dic DA lee el resultado de Anthropic como que afecta a ML-DSA y ML-KEM, mientras el CIRG dice que hoy no los compromete [RAZONADO]."
       },
       {
         "red": "Cardano",
         "grado": "C",
-        "hoy": "Sin firma poscuántica en producción.",
-        "plan": "Hoskinson describe una cadena de pruebas aparte, certificados Mithril y firmas alineadas con FIPS 203-206; sin fecha.",
-        "algoritmos": "Estándares del NIST",
+        "hoy": "Sin firma poscuántica en producción. Investigación de Input Output (programa Cardano Vision 2026) y varias propuestas abiertas en el repositorio oficial de CIP.",
+        "plan": "IOR: sustituir firmas y firmas evolutivas (KES) de Ouroboros, un VRF poscuántico, prototipo y estrategia de migración publicada. Propuestas abiertas: CIP-0197 (firmas ZK poscuánticas para carteras HD), CIP-0206 (verificar ML-DSA y SLH-DSA en Plutus) y una CIP de hoja KES con ML-DSA-44 (28-nov). Sin fechas.",
+        "algoritmos": "ML-DSA, SLH-DSA, Falcon en estudio (KES)",
         "celda": {
-          "t": "Declaraciones de Charles Hoskinson recogidas en prensa",
-          "n": "S",
-          "f": "altcoinbuzz.io",
-          "d": "2026",
-          "u": "https://www.altcoinbuzz.io/cryptocurrency-news/cardano-prepares-for-a-quantum-future/"
+          "t": "Input Output, «Cardano Vision 2026» (19-jun-2026): «a published migration strategy in the form of a SIP». PR abiertos en cardano-foundation/CIPs: #1242 (CIP-0197), #1300 (CIP-0206), #1341.",
+          "n": "P",
+          "f": "iog.io y github.com/cardano-foundation (partes interesadas)",
+          "d": "2026-06-19",
+          "u": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano"
         },
-        "lectura": "Solo plan [VERIFICAR]."
+        "lectura": "Confirmado como programa de investigación, no como entrega: las CIP siguen abiertas y no hay hard fork fijado. Lo de la cadena de pruebas aparte con Mithril es de declaraciones de Hoskinson en prensa [S]."
       },
       {
-        "red": "NEAR y Sui (referencia)",
+        "red": "NEAR (referencia)",
         "grado": "A",
-        "hoy": "NEAR: cuentas ML-DSA opcionales en mainnet; el consenso, en el 2S-2027. Sui: ML-DSA-65 para cuentas y SLH-DSA para bóvedas, opcionales, con objetivo en el 1T-2027.",
-        "plan": "Ver «hoy».",
-        "algoritmos": "ML-DSA, SLH-DSA",
+        "hoy": "Desde la versión 2.13 de nearcore (julio de 2026), ML-DSA-65 es un tercer tipo de firma y de clave de acceso, junto a Ed25519 y secp256k1. Es opcional y la cuenta conserva su dirección. Los validadores siguen con criptografía clásica.",
+        "plan": "Consenso poscuántico hacia finales de 2027 según prensa [S].",
+        "algoritmos": "ML-DSA-65",
         "celda": {
-          "t": "Genfinity (cita a FinanceFeeds)",
-          "n": "S",
-          "f": "Genfinity",
-          "d": "2026-12-03",
-          "u": "https://genfinity.io/2026/12/03/ai-quantum-threat-which-blockchains-are-post-quantum-ready/"
+          "t": "Notas de la versión 2.13.0 de nearcore (9-jul-2026): «Stabilized the FIPS 204 ML-DSA-65 post-quantum signature scheme as a third transaction-signature and access-key scheme». NEP-645 fusionada el 21-jul.",
+          "n": "P",
+          "f": "github.com/near (parte interesada)",
+          "d": "2026-07-09",
+          "u": "https://github.com/near/nearcore/releases/tag/2.13.0"
         },
-        "lectura": "No están en el explorador de Cadenas; sirven para comparar."
+        "lectura": "Confirmado en fuente oficial: cuentas poscuánticas opcionales en mainnet. La activación en mainnet (20-jul según prensa) depende de la votación de validadores [VERIFICAR]. No está en el explorador de Cadenas; sirve para comparar."
+      },
+      {
+        "red": "Sui (referencia)",
+        "grado": "B",
+        "hoy": "Cuentas ML-DSA-65 nativas disponibles en testnet. Los alias de dirección, ya activos, permiten cambiar la clave sin mover fondos.",
+        "plan": "Autenticación nativa ML-DSA-65 en mainnet en el 1T-2027 y bóvedas con SLH-DSA en contratos Move en el 1S-2027; «timelines remain open while independent review continues».",
+        "algoritmos": "ML-DSA-65, SLH-DSA-SHA2-128s (descarta Falcon)",
+        "celda": {
+          "t": "Sui Foundation, «Making Sui Quantum Ready» (6-ago, actualizado el 3-dic-2026): «Native ML-DSA-65 accounts are available now on Testnet, native account authentication on Mainnet in Q1 2027». Mysten Labs (18-ago) elige el nivel 3 en parte por el ataque de Anthropic a HAWK.",
+          "n": "P",
+          "f": "sui.io (fundación y Mysten Labs, partes interesadas)",
+          "d": "2026-12-03",
+          "u": "https://www.sui.io/blog/making-sui-quantum-ready"
+        },
+        "lectura": "Antes figuraba como «A» junto a NEAR; en realidad aún no está en mainnet, así que baja a B. Descarta Falcon por estar sin estandarizar y ser difícil de implementar bien. No está en el explorador; sirve para comparar."
       },
       {
         "red": "BNB Chain",
@@ -7599,11 +7614,17 @@
       {
         "red": "Avalanche y Polygon",
         "grado": "D",
-        "hoy": "Firmas secp256k1 (ECDSA). No se ha encontrado un plan poscuántico oficial (búsqueda del 4-dic).",
-        "plan": "Sin dato",
+        "hoy": "Firmas secp256k1 (ECDSA). En los repositorios oficiales de propuestas (ACP de Avalanche y PIP de Polygon) no hay ninguna sobre firmas poscuánticas (consulta del 4-dic).",
+        "plan": "Sin plan oficial. Avalanche: solo una idea de la comunidad en el foro («AIP-QR-001») y, según prensa, Ava Labs estudia una «criptografía de reserva» (oct-2026) [S].",
         "algoritmos": "—",
-        "celda": null,
-        "lectura": "Que no haya plan público no significa que no trabajen en ello [VERIFICAR] en sus foros de gobernanza."
+        "celda": {
+          "t": "Búsqueda de «quantum» en avalanche-foundation/ACPs y 0xPolygon/Polygon-Improvement-Proposals: sin resultados (4-dic-2026). El PR #278 que cita la idea del foro es un cambio del README, cerrado.",
+          "n": "P",
+          "f": "github.com/avalanche-foundation y github.com/0xPolygon",
+          "d": "2026-12-04",
+          "u": "https://github.com/avalanche-foundation/ACPs"
+        },
+        "lectura": "Comprobado que no hay propuesta formal; puede haber trabajo interno no publicado [VERIFICAR]. Polygon tiene pruebas STARK (basadas en hash), pero eso no cubre las firmas de los usuarios [RAZONADO]."
       }
     ],
     "vigilar": [
@@ -7616,6 +7637,6 @@
       "Bancos e infraestructuras (DTCC, SWIFT, BIS): qué exigen en seguridad cuántica a las redes que usan."
     ],
     "sesgos": "Ripple, la SDF, XDC y el resto de fundaciones son parte interesada al hablar de su propia red. Genfinity es un medio cercano a las comunidades de XRP y Hedera. Las cifras de prensa sin documento propio van como [S].",
-    "cotejo": "4-dic (C448): Algorand, Solana, Hedera, Bitcoin y Ethereum cotejados en la fuente oficial (nivel P). Siguen en [S]: Canton, Cardano, BNB Chain, NEAR, Sui y lo que la prensa añade (HIP-1424, 6,9 M BTC)."
+    "cotejo": "4-dic (C448): Algorand, Solana, Hedera, Bitcoin y Ethereum cotejados en la fuente oficial (nivel P). Siguen en [S]: Canton, Cardano, BNB Chain, NEAR, Sui y lo que la prensa añade (HIP-1424, 6,9 M BTC). 4-dic (agente): pasan a P Canton (foro oficial de Digital Asset: ML-DSA experimental, plan a 6-12 meses), Cardano (IOG y CIP abiertas), XDC (xdc.network/labs), Hedera (HIP-1424 existe y está aprobada; el AES-256 no figura en ella) y Avalanche/Polygon (sin propuesta en sus repositorios ACP/PIP). NEAR y Sui se separan: NEAR sigue en A (ML-DSA-65 en nearcore 2.13); Sui baja a B (testnet; mainnet en el 1T-2027). CIRG (cirg.org, 30-nov; Boneh, Peikert, Micciancio, Lyubashevsky y otros): el ataque no compromete hoy ML-KEM ni ML-DSA y recomienda seguir migrando, usar el nivel más alto, híbridos y agilidad; no dice nada de Falcon/FN-DSA [VERIFICAR]. Sigue en S: BNB Chain."
   }
 }
