@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-04 13:34 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-04 21:40 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -151,13 +151,13 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W09
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-12-03 (1 d) · Lane apoya subir tipos del BCE el 17 de diciembre.
 - [alta] 2026-12-03 (1 d) · Bitcoin se desploma más de un 11 % tras el aviso poscuántico de EE. UU. y las grandes tecnológicas.
+- [alta] 2026-12-04 (0 d) · EE. UU. perdió empleo en noviembre, contra lo esperado.
+- [alta] 2026-12-04 (0 d) · Se espera subida de la Fed la próxima semana y dos más en 2027.
 - [media] 2025-06-17 (535 d) · 130 compromisos
 - [media] 2025-06-22 (530 d) · 2,1 %
 - [media] 2025-08-15 (476 d) · La cumbre de Alaska duró cerca de tres horas
 - [media] 2025-08-22 (469 d) · Reacción de mercado el 22-ago-2025
-- [media] 2025-10-30 (400 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
-- [media] 2025-11-22 (377 d) · Contenido de deuda, minerales y clima del texto
-- … y 209 más en el Seguimiento
+- … y 210 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (74) → W03 · Se revisan con la rutina de países
@@ -167,7 +167,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W09
 - 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Votos de noticias, Escrow de Ripple
+- Vigilancia on-chain, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-24 · EE. UU.: subasta de notas del Tesoro a 5 años ($70 mil M) (medio) → ◐ rutina ejecutada (W02 del 2026-12-01); dato sin marcar como leído
