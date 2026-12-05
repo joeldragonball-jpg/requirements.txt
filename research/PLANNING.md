@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-05 07:08 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-05 09:15 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W10 Energía y geopolítica · W07 Research de fuentes · Gemini Energía y geopolítica
+**Hoy (máx. 3):** Gemini Energía y geopolítica
 **Periódicas (próxima):** W07 12-05 · W10 12-05 · W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11⚠ · W09 12-11 · W08 12-23
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (72):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
@@ -23,10 +23,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
-- W07 · Research de fuentes · ~3 % · 1.ª semana del mes · último 2026-11-25 · `research/prompts/W07-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-11-28 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W05, W09
+Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -177,7 +175,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W09
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
 - 2026-11-27 · España: IPC adelantado de noviembre (INE) (medio) → ✓ revisado (hecho)
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ⏳ SIN research: decidir (EV)
-- 2026-11-29 · OPEP+: reunión mensual (fecha según prensa) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-11-29 · OPEP+: reunión mensual (fecha según prensa) (medio) → ◐ rutina ejecutada (W10 del 2026-12-05); dato sin marcar como leído
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ⏳ SIN research: decidir (EV)
 - 2026-12-02 · Reunión del RBI (India) (medio) → ⏳ SIN research: decidir (EV)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → ⏳ SIN research: decidir (EV)

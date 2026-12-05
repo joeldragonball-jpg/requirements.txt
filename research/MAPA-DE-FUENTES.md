@@ -1,4 +1,4 @@
-# Mapa de fuentes (actualizado 25-nov-2026, W07)
+# Mapa de fuentes (actualizado 5-dic-2026, W07)
 
 Estado: ✅ se lee con curl/urllib · 🌐 solo navegador integrado · ⛔ 403 anti-bots (no se salta; fuente secundaria [S]) · ❌ enlace roto.
 Probado el 2-nov (208 URLs de voces, regulación y calendario, 12 en paralelo, sin saltar anti-bots): 161 OK, 3 EUR-Lex con 202, 34 con 403, 3 con 429 (límite de ritmo), 1 con 505, 1 sin respuesta, 1 roto (arreglado). Las URL de YouTube no se probaron. Antes (25-oct): 96 URLs, 74 OK.
@@ -54,3 +54,6 @@ Regla: nunca saltar anti-bots; si no hay API ni navegador, la cifra queda [VERIF
 Arsenal OSINT (tráfico marítimo, frente de Ucrania, vuelos, satélite, sanciones, on-chain, energía, bulos): ver `research/OSINT-ARSENAL.md` (25-nov).
 Lectura por script confirmada el 25-nov: IMF PortWatch (API ArcGIS), DeepState (`/api/history/last`), OpenSky, OFAC SDN; ISW, XRPSCAN y EUvsDisinfo dan 403.
 Regla: OSINT = pista, no prueba; contrastar con ≥2 fuentes independientes y marcar [S].
+
+Reprobado el 5-dic (W07, 566 URLs con `scripts/comprobar_enlaces.py`, salida a carpeta temporal): 473 OK, 82 con 403 (sec.gov 17, theblock 11, rba 6, bankofcanada 3 nuevo), 2 con 404, 1 con 410, 1 con 406, 1 con 500, 6 sin respuesta. **0 404 nuevos.** Reparados en `voces.json`: Al Jazeera (Thune, faltaba «us-» en el slug) y The Star (IOSCO, slug con «039»). Pendiente: cryptonews.net 33670942 (410, borrada; 4 voces la citan → buscar fuente equivalente).
+Probado el 5-dic: **IEA OMR (página del producto) ✅ ahora con curl** (el 25-nov daba 403; trae «Next release»); EIA STEO ✅; BCE RSS (blog y notas de prensa) ✅; SNB cubo CSV ✅; FMI SDMX ✅; opec.org ⛔ 403; UKMTO `/recent-incidents` 🌐 (200 pero la lista se carga con JS: «0 reports» al script); FRED `fredgraph.csv` sin respuesta otra vez (2.ª vez seguida: tratar como 🌐/caído para scripts); Bundesbank `api.statistiken.bundesbank.de` 404 con la ruta antigua `BBK01/SU0202` (revisar la clave de serie).
