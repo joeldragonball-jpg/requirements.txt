@@ -203,7 +203,8 @@ table.cad-cm{min-width:1240px;border-spacing:3px}table.cad-cm.cad-sm{min-width:1
 .cxc-calc{display:block;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px;line-height:1.5;background:var(--panel);border:1px solid var(--lin);border-radius:6px;padding:5px 9px;margin:5px 0;overflow-wrap:anywhere}
 .cxc-mon{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:3px 0}.cxc-mon b{font-weight:700}
 .cxc-fu{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:3px 0;font-size:var(--fs-xs);line-height:1.4}.cxc-fu a{color:var(--ac)}
-.cxc details.mas>summary{cursor:pointer;color:var(--ac);font-size:var(--fs-xs);padding:4px 0}.cxc details.mas{border-top:1px solid var(--lin);padding-top:4px}
+.cxc detailstd .sub{color:var(--mut,#9aa7b5);font-size:var(--fs-xs);margin-top:2px}
+.mas>summary{cursor:pointer;color:var(--ac);font-size:var(--fs-xs);padding:4px 0}.cxc details.mas{border-top:1px solid var(--lin);padding-top:4px}
 @media (max-width:600px){.cxc-f{grid-template-columns:minmax(0,1fr);gap:2px}.cxc-f>dd{margin-bottom:8px}.cxc{padding:10px 11px}}
 /* C298-C301 · matriz con panel de celda, vista móvil, capas aparte y «Uso y seguridad» */
 .cad-pan{position:sticky;bottom:0;z-index:3;margin-top:10px;background:var(--panel);border:1px solid var(--ac);border-radius:10px;padding:10px 14px;box-shadow:0 -6px 18px rgba(0,0,0,.45)}.cad-pan[hidden]{display:none}
@@ -966,7 +967,8 @@ function cajaEnCurso(id,filtro,titulo){
   const l=ENC.en_curso.filter(filtro).slice().sort((a,b)=>(a.hito||'9999')<(b.hito||'9999')?-1:1);if(!l.length)return null;
   const c=el('div','caja');c.id=id;c.append(el('h2',null,titulo),el('p','nota-v',ENC.aviso||''));
   const dias=f=>f&&/^\d{4}-\d{2}-\d{2}$/.test(f)?Math.round((new Date(f+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5):null;
-  c.append(scrollX(tabla([{t:'Red',f:r=>r.red},{t:'Qué',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Cuándo',f:r=>{const n=dias(r.hito);return (n==null?'':(n<0?'hace '+(-n)+' d · ':n===0?'hoy · ':'en '+n+' d · '))+(r.hito_txt||r.hito||'')}},{t:'Dato leído',f:r=>r.dato+(r.nota?' · '+r.nota:'')},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente y comprobado',f:r=>{const sp=el('span');const a=el('a',null,r.fuente||'abrir');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';sp.append(a,document.createTextNode(' · '+(r.comprobado||'')));return sp}}],l)));
+  const recorte=(tx,lim)=>{tx=tx||'';if(tx.length<=lim+30)return el('div',null,tx);let i=tx.lastIndexOf(' ',lim);if(i<40)i=lim;const w=el('div',null,tx.slice(0,i).trim()+'…');const d=el('details','mas');d.append(el('summary',null,'Ver completo'),el('div',null,tx));w.append(d);return w};
+  c.append(scrollX(tabla([{t:'Qué',f:r=>{const s=el('div');const t=el('div',null,'');t.append(el('b',null,r.red+' · '),document.createTextNode(r.titulo));s.append(t);if(r.estado)s.append(el('div','sub',r.estado));return s}},{t:'Cuándo',f:r=>{const n=dias(r.hito);return recorte((n==null?'':(n<0?'hace '+(-n)+' d · ':n===0?'hoy · ':'en '+n+' d · '))+(r.hito_txt||r.hito||''),45)}},{t:'Dato leído',f:r=>recorte(r.dato+(r.nota?' · '+r.nota:''),110)},{t:'Fuente y nivel',f:r=>{const sp=el('div');const a=el('a',null,r.fuente||'abrir');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';sp.append(a);sp.append(el('div','sub',(NV[r.nivel]?NV[r.nivel][0]:(r.nivel||''))+(r.comprobado?' · comprobado '+r.comprobado:'')));return sp}}],l)));
   return c}
 function cajaEntradas(id,titulo){
   if(!ENC||!(ENC.entradas||[]).length)return null;
