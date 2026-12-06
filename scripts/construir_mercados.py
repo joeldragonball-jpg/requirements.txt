@@ -59,6 +59,26 @@ def desde_serie(s):
             "desde_max": pct(max(vals), v), "max_fecha": datos[vals.index(max(vals))][0]}
 
 
+def correlacion(a, b, n=30):
+    """Correlación de Pearson de las variaciones diarias de dos series [(fecha, valor)], solo en fechas comunes y las últimas n."""
+    A, B = dict(a), dict(b)
+    fechas = sorted(set(A) & set(B))
+    cambios = []
+    for i in range(1, len(fechas)):
+        x0, x1, y0, y1 = A[fechas[i - 1]], A[fechas[i]], B[fechas[i - 1]], B[fechas[i]]
+        if x0 and y0:
+            cambios.append((x1 / x0 - 1, y1 / y0 - 1))
+    cambios = cambios[-n:]
+    if len(cambios) < 15:
+        return None, len(cambios)
+    mx = sum(c[0] for c in cambios) / len(cambios)
+    my = sum(c[1] for c in cambios) / len(cambios)
+    sxy = sum((c[0] - mx) * (c[1] - my) for c in cambios)
+    sxx = sum((c[0] - mx) ** 2 for c in cambios)
+    syy = sum((c[1] - my) ** 2 for c in cambios)
+    return (round(sxy / (sxx * syy) ** 0.5, 2) if sxx and syy else None), len(cambios)
+
+
 def main():
     H = cargar("precios_historico.json")
     V = cargar("precios_vivos.json")
@@ -79,6 +99,17 @@ def main():
                       "futuro_continuo": bool(s.get("futuro_continuo"))})
 
     serie("Índices", "^IXIC")
+    # segunda fuente oficial del Nasdaq (scripts/leer_nasdaq_oficial.py)
+    NQ = {x["simbolo"]: x for x in cargar("nasdaq-oficial.json").get("indices", [])}
+    if filas and "COMP" in NQ:
+        q = NQ["COMP"]
+        filas[-1]["segunda_fuente"] = {"fuente": "Nasdaq (cierre oficial, nivel P)", "valor": q["valor"], "dif_pct": pct(q["valor"], filas[-1]["valor"]) if q["fecha"] == filas[-1]["fecha"] else None,
+                                       "aviso": q["fecha"] != filas[-1]["fecha"] or abs(pct(q["valor"], filas[-1]["valor"]) or 0) > 0.1}
+    if "NDX" in NQ:
+        q = NQ["NDX"]
+        filas.append({"bloque": "Índices", "nombre": "Nasdaq-100 (cierre oficial)", "valor": q["valor"], "unidad": "puntos", "fecha": q["fecha"], "hora_utc": None, "hora_madrid": None,
+                      "tipo": "cierre", "momento": "cierre oficial de la sesión de EE. UU. (" + str(q.get("estado_mercado")) + ")", "v1": q["cambio_pct"], "v30": None, "desde_max": None,
+                      "fuente": "Nasdaq (api.nasdaq.com)", "nivel": "P", "url": "https://www.nasdaq.com/market-activity/index/ndx", "segunda_fuente": None})
     serie("Índices", "^GSPC")
     for ix in (cargar("bolsas.json").get("indices") or []):
         if ix.get("grupo") != "Riesgo" and ix.get("simbolo") in ("^STOXX50E", "^IBEX", "^N225", "^GDAXI"):
@@ -88,6 +119,19 @@ def main():
                           "url": "https://finance.yahoo.com/", "segunda_fuente": None})
     serie("Volatilidad", "^VIX")
     serie("Bonos", "^TNX", "Bono a 10 años EE. UU. (rentabilidad)")
+    us = next((x for x in (P.get("bonos") or {}).get("paises", []) if x.get("id") == "USA"), None)
+    if us:
+        pl, pv = us.get("plazos", {}), us.get("prev", {})
+        for k, nom in (("3M", "3 meses"), ("2A", "2 años"), ("5A", "5 años"), ("10A", "10 años"), ("30A", "30 años")):
+            if pl.get(k) is not None:
+                filas.append({"bloque": "Bonos", "nombre": f"Curva del Tesoro de EE. UU. · {nom} (rentabilidad)", "valor": pl[k], "unidad": "%", "fecha": us.get("fecha"), "hora_utc": None, "hora_madrid": None,
+                              "tipo": "cierre", "momento": "curva diaria a vencimiento constante (se publica tras el cierre)", "v1": round((pl[k] - pv[k]) * 100) if pv.get(k) is not None else None,
+                              "v1_unidad": "pb", "v30": None, "desde_max": None, "fuente": "Tesoro de EE. UU. (curva diaria)", "nivel": "P", "url": us.get("url"), "segunda_fuente": None})
+        if pl.get("10A") is not None and pl.get("2A") is not None:
+            sp = round((pl["10A"] - pl["2A"]) * 100)
+            filas.append({"bloque": "Bonos", "nombre": "Pendiente de la curva: 10 años menos 2 años", "valor": sp, "unidad": "puntos básicos", "fecha": us.get("fecha"), "hora_utc": None, "hora_madrid": None,
+                          "tipo": "cierre", "momento": "calculado de la curva del Tesoro", "v1": None, "v30": None, "desde_max": None, "fuente": "Tesoro de EE. UU. (calculado)", "nivel": "P", "url": us.get("url"),
+                          "segunda_fuente": None, "nota": "Positiva = curva con pendiente normal; negativa = invertida."})
     serie("Dólar y divisas", "DX-Y.NYB")
     for d in (P.get("divisas") or {}).get("divisas", []):
         filas.append({"bloque": "Dólar y divisas", "nombre": "1 € en " + d["nombre"].lower(), "valor": d["valor"], "unidad": d["codigo"], "fecha": d["fecha"],
@@ -127,6 +171,16 @@ def main():
                       "fecha": "2026-11-30", "hora_utc": None, "hora_madrid": None, "tipo": "dato puntual", "momento": "fin de mes", "v1": None, "v30": None, "desde_max": None,
                       "fuente": srf.get("fuente"), "nivel": srf.get("nivel", "S"), "url": srf.get("url"), "segunda_fuente": None,
                       "nota": "Ver Bancos centrales › Líneas swap y facilidades de liquidez."})
+    # Correlaciones de 30 sesiones (dato calculado, no causa): cripto frente a bono a 10 años y dólar
+    def pares(sid):
+        s = S.get(sid)
+        return [(f, v) for f, v in s["datos"] if v is not None] if s else []
+    for ca, cb, nom in (("BTC-USD", "^TNX", "Bitcoin y rentabilidad del bono a 10 años EE. UU."), ("BTC-USD", "DX-Y.NYB", "Bitcoin y dólar (DXY)"), ("BTC-USD", "^IXIC", "Bitcoin y Nasdaq Composite"), ("XRP-USD", "BTC-USD", "XRP y Bitcoin")):
+        r, n = correlacion(pares(ca), pares(cb))
+        if r is not None:
+            filas.append({"bloque": "Correlaciones (30 sesiones)", "nombre": nom, "valor": r, "unidad": "coeficiente (-1 a 1)", "fecha": (pares(ca) or [[""]])[-1][0], "hora_utc": None, "hora_madrid": None,
+                          "tipo": "calculado", "momento": f"variaciones diarias de {n} fechas comunes", "v1": None, "v30": None, "desde_max": None, "fuente": "Calculado de Yahoo Finance", "nivel": "S", "url": "https://finance.yahoo.com/",
+                          "segunda_fuente": None, "nota": "Correlación NO es causa; cambia mucho de un mes a otro y con 30 datos tiene margen de error grande [D]. No sirve para predecir."})
     bloques = []
     for f in filas:
         if f["bloque"] not in bloques:

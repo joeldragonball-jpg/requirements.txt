@@ -62,6 +62,11 @@ jobs:
         continue-on-error: true
         run: python scripts/leer_bolsas.py
 
+      # Mercados hoy (6-dic, C222): une precios, bolsas, divisas y curva del Tesoro en explorador/mercados.json. Sin IA, sin claves y sin red.
+      - name: Construir Mercados hoy
+        continue-on-error: true
+        run: python scripts/construir_mercados.py
+
       # Versión móvil (docs/movil): resume los datos públicos y el petróleo en docs/movil/data.json. Sin IA y sin claves.
       - name: Traer la rama de noticias (solo lectura)
         run: git fetch origin datos:refs/remotes/origin/datos --depth=1
@@ -199,7 +204,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add explorador/truth-trump.json explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md
+          git add explorador/truth-trump.json explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/mercados.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Paneles de datos: actualización automática (sin IA)"
           git checkout -- .   # descarta restos generados que no se guardan (evita «unstaged changes» al hacer pull --rebase)

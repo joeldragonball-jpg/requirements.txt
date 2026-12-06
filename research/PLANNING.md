@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-06 21:46 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-06 21:56 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -163,7 +163,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 58, amarillos 28, rojos 8, grises 0. Rojos: bancos-eba, espana-empleados,
-- 🟡 Radar regulatorio: Celdas sin dato (29) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
+- 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-01; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema

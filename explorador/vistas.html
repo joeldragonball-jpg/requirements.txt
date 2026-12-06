@@ -2361,7 +2361,7 @@ function nMercados(){
       {t:'Dato',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.nombre));if(r.tipo_divisa)s.append(el('small',null,'tipo: '+r.tipo_divisa));if(r.futuro_continuo)s.append(el('small',null,'futuro continuo: puede haber saltos por cambio de contrato'));if(r.nota)s.append(el('small',null,r.nota));return s}},
       {t:'Valor',n:1,f:r=>fm(r.valor)+' '+(r.unidad||'')},
       {t:'Momento',f:r=>{const s=el('span','seg-v');s.append(document.createTextNode((r.fecha||'—')+(r.hora_madrid?' · '+r.hora_utc+' · '+r.hora_madrid:'')));s.append(el('small',null,r.tipo+' · '+(r.momento||'')));return s}},
-      {t:'1 día',n:1,f:r=>r.v1==null?'—':calor(r.v1,5,2)},{t:'30 sesiones',n:1,f:r=>r.v30==null?'—':calor(r.v30,30,1)},
+      {t:'1 día',n:1,f:r=>r.v1==null?'—':(r.v1_unidad==='pb'?num(r.v1,0)+' pb':calor(r.v1,5,2))},{t:'30 sesiones',n:1,f:r=>r.v30==null?'—':(r.v30_unidad==='pb'?num(r.v30,0)+' pb':calor(r.v30,30,1))},
       {t:'Desde el máx. de la serie',n:1,f:r=>r.desde_max==null?'—':cambio(r.desde_max,'%',1)},
       {t:'Fuente · nivel',f:r=>{const s=el('span');s.append(nivelBadge(r.nivel),document.createTextNode(' '+(r.fuente||'')+' '));if(r.url)s.append(lk(r.url));if(r.segunda_fuente){const q=r.segunda_fuente;s.append(el('small',null,'2.ª fuente: '+q.fuente+' '+fm(q.valor)+' (dif. '+q.dif_pct+' %)'+(q.aviso?' ⚠':'')))}if(r.cierre_0000_utc)s.append(el('small',null,'Cierre 00:00 UTC del '+r.cierre_0000_utc.fecha+': '+fm(r.cierre_0000_utc.valor)));return s}}],filas)))}
   const e=el('p','nota-v');e.append(document.createTextNode('Lectura (no dato): '));const a=el('span','pill','Noticias →');a.onclick=()=>ir('noticias');const c=el('span','pill','Voces →');c.onclick=()=>ir('voces');const k=el('span','pill','Calendario (FOMC, BCE, datos) →');k.onclick=()=>ir('calendario');e.append(a,document.createTextNode(' '),c,document.createTextNode(' '),k);w.append(e);
@@ -3735,6 +3735,7 @@ function bPaisCorr(fp){
     {t:'CBDC',f:p=>etapaCel(p.cbdc,'cbdc',p)},
     {t:'Stablecoins privadas',f:p=>etapaCel(p.stablecoins_privadas,'stablecoins',p,p.stablecoins_privadas&&SC[p.stablecoins_privadas.clase])},
     {t:'Corredores de pago',f:p=>{if(!(p.corredores||[]).length)return cxVac();const w=el('div');p.corredores.forEach(x=>{const d=el('div','cad-h');d.append(el('b',null,x.nombre+': '),document.createTextNode(x.estado||'vacío'));w.append(d)});return w}},
+    {t:'Sanciones OFAC (SDN)',f:p=>{const O=R&&R.ofac_sdn,k={IR:'iran',RU:'rusia'}[p.pais_id];if(!O||!k||!(O.por_categoria||{})[k])return cxVac();const w=el('div','cad-h');w.append(el('b',null,num(O.por_categoria[k],0)+' registros'),document.createTextNode(' en programas de '+(k==='iran'?'Irán':'Rusia')+' (leído '+O.fecha_lectura+', '),cxNiv('P'),document.createTextNode('). Cuenta por programa, no por residencia: incluye personas y empresas de terceros países. Sin corredores de pago propios en este mapa: el cerco de sanciones es parte del porqué [lectura, VERIFICAR].'));return w}},
     {t:'Redes con proyecto oficial',f:p=>{if(!(p.redes_cripto_oficiales||[]).length)return cxVac();const w=el('div');p.redes_cripto_oficiales.forEach(x=>{const d=el('div','cad-h');d.append(cxNiv(/VERIFICAR/.test(x)?'V':'S'),document.createTextNode(' '+x));w.append(d)});return w}}
   ],filas)));
   const nf=J.paises.filter(p=>p.fuera_de_regulacion_json).length;
