@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-06 15:02 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-06 19:22 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -115,11 +115,6 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 - C448 ◐ en parte · Seguridad cuántica por red (Cadenas › Seguridad cuántica): cotejar en fuentes of · Sonnet M · ~~3 % · `Lee cadenas.json > cuantica. Para Algorand, Hedera, Solana, Bitcoin, XDC, Canton, Cardano, Avalanche, BNB y Polygon, busca la fuente oficial (blog, HIP, SIMD, BIP, foro) y sube el nivel a P o corrige. Revisa: anuncio de fin de año de Ripple, CAP de Stellar 2027, FIPS 206 (Falcon) y si el resultado de Anthropic sobre retículos afecta a Falcon. Actualiza grado y fecha, reconstruye y sube.`
 - C449 ◐ en parte · Huecos de la auditoría de contenido de la Órbita (4-dic): cerrar citas vencidas, · Sonnet M · ~~3 % · `Lee informes/research/2026-12-04-auditoria-contenido-orbita.md. Por orden: (1) citas vencidas sin resultado: trílogo del euro digital 3-dic, Comité Asesor del Inversor de la SEC 3-dic, comentarios del Tesoro 30-nov, cumbres.json > proximas pasadas; (2) GENIUS por agencia: ¿norma final de la FDIC en reginfo.gov?; (3) UE: supervisión de CASP por ESMA (propuesta de la Comisión y posición del Consejo y del Parlamento) en leyes-pais.json > ue; (4) Japón (reforma de la FIEA de 15-jul-2026) y Singapur. Fuente oficial antes de escribir; actualiza filas existentes, no crees capas.`
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
-- C451 · Revisar a mano los 6 git stash pendientes (dos autostash de rutinas con cambios  · Sonnet S · ~~1 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (hallazgo de los stash). git stash list: 6 entradas (29-oct a 5-dic). stash@{0} (W22, 5-dic) ya está en main (Gottheimer, Horsford, Barr). stash@{1} (R00 cierre, 1-dic) tiene 46 campos de voces (nota_verificacion, comprobado_el, plazo, aplicacion) que no están en main: compara cada uno con el valor actual y recupera solo lo que sea más nuevo o falte, respetando el formato de voces.json (indent=2, CRLF, sin salto final). Los 4 restantes (WIP 12-nov, 13-nov, 19-nov y autostash 29-oct): git stash show --stat y decide igual. No borres ningún stash sin OK de Joel. Cierre: revisar_explorador.py, construir_orbita/movil/seguimiento.`
-- C452 · Capa IA dentro de lo que ya hay: AI Act de la UE (calendario de aplicación), EE. · Sonnet M · ~~3 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (Conexiones). Hoy «AI Act» sale 1 vez en todo explorador/ y la IA no tiene celda en la Matriz. Sin crear capa nueva: añade la IA como tema en la Matriz país × tema y en leyes-pais.json (ue, eeuu, cn) con calendario oficial: Reglamento (UE) 2024/1689 en eur-lex.europa.eu (fechas de aplicación por capítulos y cambios del ómnibus digital si los hay), órdenes ejecutivas de EE. UU. y normas de la CAC china; uso de IA en bancos y mercados (BIS, FSB, BCE, Fed, ESMA) con fuente primaria; enlaza con Cadenas › Seguridad cuántica (CISA 2-dic). Periodicidad trimestral (W17). Cada dato con fuente, fecha y nivel; nada de opinión como hecho.`
-- C453 · Bancos centrales: la Fed como ficha propia (hoy va junto al BCE) y líneas swap d · Sonnet M · ~~2 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md. En bancos-centrales.json la Fed comparte entrada con el BCE («bce-eurosistema-y-fed»): sepárala con el mismo esquema (dirigentes, leyes, calendario, postura_tokenizacion) sin perder datos. Añade a la ficha de la Fed y del BCE las líneas swap: saldo semanal de «central bank liquidity swaps» del H.4.1 (federalreserve.gov/releases/h41, legible por script) y los acuerdos bilaterales del PBoC (pbc.gov.cn, quizá Chrome). Hoy «línea swap» no aparece en ningún JSON. Si se automatiza, script sin IA en paneles.yml. Cierre: revisar_explorador.py, construir_orbita/movil/seguimiento.`
-- C454 · Refuerzo de verificación tras la muestra de 25 datos: 2 errores de atribución, 3 · Sonnet S · ~~1 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (Verificación). Corrige: (1) cadenas.json > cadenas[3].matriz.interop: la nota de Swift (30-mar-2026) solo dice que el MVP usa una arquitectura compatible con EVM sobre Hyperledger Besu; «estándar de facto (Avalanche, Polygon, L2)» no está en esa fuente: baja a R o busca fuente propia. (2) cumbres.json > cumbres[1].seguimiento[0] (COP31): el informe ENB del 18-nov no habla de «cover decision»: busca el día correcto o márcalo [VERIFICAR]. (3) URL de portada sin artículo: frbservices.org (Fedwire ISO 20022, cadenas.json contexto_iso[10]), consilium.europa.eu (bancos-centrales calendario BCE), theblock.co (en-curso RedCoin): pon la URL exacta. (4) Farside es agregador: nivel S, no P (cumbres[12].seguimiento[6]). (5) wisevoter.com usa ilustraciones de IA: sustituir por RWA.xyz o la fuente del emisor. (6) brecha_rwa.lectura_actual caducó el 5-dic: renuévala con explorador/tokenizado.json (leído el 6-dic) y asígnale rutina (W16). (7) Añade a revisar_explorador.py un aviso para URL que sean solo dominio (sin ruta).`
-- C455 · Voces: sesgo como campo, fecha de alta en todas, cerrar citas pasadas y Voces pa · Sonnet M · ~~2 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (Voces). Datos del 6-dic: 423 voces; 0 con campo de sesgo (solo texto libre en 70); 419 sin «anadido» (el orden «lo último analizado» depende de él); 93 sin «comprobado_el»; 27 vídeos sin URL; 95 sin «tipo»; 57 de 423 (13 %) vienen de un solo canal (Despeja La X + Análisis V01). Haz: campo sesgo {tipo: promoción|parte interesada|canal|institucional|ninguno, nota} rellenado por regla (emisor, canal, cargo) y revisado a mano en los dudosos; «anadido» = fecha del primer commit que trae la voz (git log -S"vNNN"); cierra v360 y v362 (próxima cita 3 y 4-dic ya pasada). En vistas.html: paginar Voces (hoy ~100.000 px de alto en tablet) y agrupar los 8 desplegables en una fila de pestañas o un panel plegado. Valida en el navegador (config orbita, 8797) en tablet vertical y horizontal.`
 - C58 ◐ en parte · Centro · Fichas políticas de 12 países (UE: España, Alemania, Francia, Italia, P · Sonnet M · ~3 % · `research/prompts/C58-fichas-politicas-paises.md`
 - C59 ◐ en parte · Centro · Indicadores económicos por país (IPC, paro total y juvenil, PIB, deuda, · Sonnet M · ~3 % · `research/prompts/C59-indicadores-sociales-economicos.md`
 - C68 ◐ en parte · Centro · España · Sueldos de cada cargo político (presidente, ministros, secreta · Sonnet L · ~~6 % · `research/prompts/C68-sueldos-por-persona-politicos.md`
@@ -153,27 +148,27 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-04 (2 d) · Se espera subida de la Fed la próxima semana y dos más en 2027.
-- [alta] 2026-12-04 (2 d) · Explosión de petrolero cerca del Estrecho de Ormuz.
 - [media] 2025-06-17 (537 d) · 130 compromisos
 - [media] 2025-06-22 (532 d) · 2,1 %
 - [media] 2025-08-15 (478 d) · La cumbre de Alaska duró cerca de tres horas
 - [media] 2025-08-22 (471 d) · Reacción de mercado el 22-ago-2025
 - [media] 2025-10-30 (402 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
 - [media] 2025-11-22 (379 d) · Contenido de deuda, minerales y clima del texto
-- … y 203 más en el Seguimiento
+- [media] 2025-11-22 (379 d) · hoja de ruta de combustibles fósiles
+- [media] 2026-01-20 (320 d) · Discurso de Carney sobre la «ruptura» del orden mundial
+- … y 201 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (75) → W03 · Se revisan con la rutina de países
-- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · EEUU/custodia; IN/politica
+- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (3) → W03 · EEUU/custodia; IN/politica; UE/ia
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 28, rojos 8, grises 0. Rojos: bancos-eba, espana-empleados,
-- 🟡 Radar regulatorio: Celdas sin dato (12) → W03 · Más huecos: IR 2, AR 2, SV 2, AE 1, BRICS 1
+- 🟡 Radar regulatorio: Celdas sin dato (29) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-01; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Verificación mensual
+- Votos de noticias, Verificación mensual
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-26 · Corea: próxima reunión del Banco de Corea sobre el tipo base (hoy 3,00 (medio) → ✓ revisado (hecho)

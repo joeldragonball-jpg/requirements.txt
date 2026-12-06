@@ -2224,7 +2224,8 @@ function pVoces0(){
   const enHilo=vHilo?new Set((HI.find(h=>h.id===vHilo)||{}).voz||[]):null;
   const sa=el('select');sa.append(Object.assign(el('option',null,'Toda aplicación (dicho frente a hecho)'),{value:''}));for(const k in APL){const o=el('option',null,APL[k][0]);o.value=k;sa.append(o)}sa.value=vApl;sa.onchange=()=>{vApl=sa.value;pVoces()};
   const so=el('select');[['analizado','Orden: lo último analizado primero (por vídeo)'],['dicho','Orden: por fecha en que se dijo']].forEach(([k,n])=>{const o=el('option',null,n);o.value=k;so.append(o)});so.value=vOrden;so.onchange=()=>{vOrden=so.value;pVoces()};
-  f.append(so,st,sn,sc,sa,sk);if(HI.length)f.append(sh);f.append(q);c.append(f);
+  f.append(so,st,q);c.append(f);
+  {const mas=document.createElement('details');mas.className='voz-mas';const sm=el('summary',null,'Más filtros (nivel, confirmación, aplicación, capa, hilo)'+((vNivel||vConf||vApl||vCapa||vHilo)?' · activos':''));mas.append(sm);const fb=el('div','barra');fb.style.margin='6px 0';fb.append(sn,sc,sa,sk);if(HI.length)fb.append(sh);mas.append(fb);if(vNivel||vConf||vApl||vCapa||vHilo)mas.open=true;c.append(mas)}
   c.append(el('div','nota-v','Dos preguntas distintas: (1) ¿consta que lo dijo? («Confirmada» = lo dicho está en la fuente) y (2) ¿se ha aplicado lo anunciado? (insignia «Aplicación»). Una declaración puede estar confirmada como dicha y seguir sin aplicar: hasta que se cumpla no es un hecho. Un cargo oficial (jefe de Estado, banco central, regulador) da más peso a que lo dijo, no a que se cumpla.'));
   const l=V.voces.filter(v=>(!enHilo||enHilo.has(v.id))&&(!vTipo||tipoDe(v)===vTipo)&&(!vNivel||v.nivel===vNivel)&&(!vConf||v.conf===vConf)&&(!vCapa||(v.capas||[]).includes(vCapa))&&(!vApl||aplicacion(v)===vApl)&&(!vBusca||(v.quien+' '+v.texto).toLowerCase().includes(vBusca.toLowerCase())));
   const cnt={};for(const v of l)cnt[v.conf]=(cnt[v.conf]||0)+1;
@@ -2234,7 +2235,11 @@ function pVoces0(){
   const ls=el('div','lista');
   const ord=vOrden==='dicho'?l.sort((a,b)=>a.cuando<b.cuando?1:-1):l.sort((a,b)=>entradaVoz(b).localeCompare(entradaVoz(a))||grupoVoz(b).localeCompare(grupoVoz(a))||(a.cuando<b.cuando?1:-1));
   const nGr={};for(const v of ord)nGr[grupoVoz(v)]=(nGr[grupoVoz(v)]||0)+1;let grAnt=null,nG=0;
-  for(const v of ord){
+  const VPG=40,sig=[vTipo,vNivel,vConf,vCapa,vApl,vBusca,vHilo,vOrden].join('|');if(sig!==window._vSig){window._vSig=sig;window._vPag=0}
+  const nPag=Math.max(1,Math.ceil(ord.length/VPG));window._vPag=Math.min(window._vPag||0,nPag-1);
+  const pager=()=>{const p=el('div','barra');p.style.margin='6px 0';const a=el('button',null,'← Anteriores'),z=el('button',null,'Siguientes →');a.type=z.type='button';a.disabled=window._vPag<=0;z.disabled=window._vPag>=nPag-1;a.onclick=()=>{window._vPag--;pVoces()};z.onclick=()=>{window._vPag++;pVoces();const s=$('v-voces');if(s)s.scrollIntoView({block:'start'})};p.append(a,el('span','nota-v',' Página '+(window._vPag+1)+' de '+nPag+' · '+(window._vPag*VPG+1)+'–'+Math.min(ord.length,(window._vPag+1)*VPG)+' de '+ord.length+' '),z);return p};
+  if(nPag>1)c.append(pager());
+  for(const v of ord.slice(window._vPag*VPG,(window._vPag+1)*VPG)){
     if(vOrden!=='dicho'&&grupoVoz(v)!==grAnt){grAnt=grupoVoz(v);nG++;const g=el('div','voz-grupo'+(nG===1?' voz-ultimo':''));const n=nGr[grAnt];
       if(v.video&&v.video.url){g.append(el('span','voz-gfecha','Vídeo del '+fVoz(v.video.fecha)),document.createTextNode(' · '+(v.video.canal||'vídeo')+(v.video.titulo?' · «'+v.video.titulo+'»':'')+' · '+n+(n===1?' voz':' voces')+' '));const a=el('a',null,'ver vídeo ↗');a.href=v.video.url;a.target='_blank';a.rel='noopener noreferrer';g.append(a)}
       else g.append(el('span','voz-gfecha','Añadidas el '+fVoz(entradaVoz(v))),document.createTextNode(' · '+n+(n===1?' voz':' voces')+' sin vídeo'));
@@ -2243,6 +2248,7 @@ function pVoces0(){
     const h=el('div');const bn=el('span','badge',V.niveles[v.nivel][0]),cn=V.niveles[v.nivel][1];bn.style.color=cn;bn.style.borderColor=cn;bn.style.background=cn+'24';const cf=V.confirmaciones[v.conf],bc=el('span','badge',cf?cf[0]:v.conf);if(cf){bc.style.color=cf[1];bc.style.borderColor=cf[1];bc.style.background=cf[1]+'24'}it.style.borderLeft='4px solid '+cn;const tp=TP[tipoDe(v)];const bt=el('span','badge',tp?tp[0]:tipoDe(v));if(tp){bt.style.color=tp[1];bt.style.borderColor=tp[1];bt.style.background=tp[1]+'24'}h.append(bt,bn,bc,el('b',null,v.quien));
     const fz=el('div','voz-fechas');fz.append(el('span','voz-dicho','Dicho el '+fVoz(v.cuando)));if(v.video&&v.video.fecha){fz.append(document.createTextNode(' · comentado en el vídeo del '+fVoz(v.video.fecha)+(v.video.min?' (min '+v.video.min+')':'')+' '));if(v.video.url){const mm=/^(\d+):(\d\d)$/.exec(v.video.min||'');const a=el('a',null,'↗');a.href=v.video.url+(mm?'?t='+(+mm[1]*60+ +mm[2]):'');a.target='_blank';a.rel='noopener noreferrer';fz.append(a)}}else if(v.anadido)fz.append(document.createTextNode(' · añadido el '+fVoz(v.anadido)));
     it.append(h,fz,el('div',null,v.texto));
+    if(v.sesgo){const SG={institucional:'Institución oficial',parte_interesada:'Parte interesada',canal:'Canal de opinión',partidista:'Cargo político',analista:'Analista o medio',propio:'Análisis propio',promocion:'Promoción',revisar:'Sin clasificar'};const sg=el('div','plazo-v');const bb=el('span','badge','Sesgo: '+(SG[v.sesgo.tipo]||v.sesgo.tipo));bb.title=v.sesgo.nota||'';sg.append(bb,document.createTextNode(' '+(v.sesgo.nota||'')));it.append(sg)}
     const m=el('small');
     const partes=[];if(v.usos&&v.usos.length)partes.push('Usos: '+v.usos.join(', '));if(v.redes&&v.redes.length)partes.push('Redes: '+v.redes.join(', '));
     const hv=hiloVoz(v.id);if(hv.length)partes.push('Hilo: '+hv.map(h=>h.tema).join(', '));
@@ -2264,7 +2270,7 @@ function pVoces0(){
     {const en=el('div');for(const cid of (v.capas||[]).slice(0,3))if(D.capas.some(c=>c.id===cid))en.append(enlace('Capa '+capaNom(cid)+' en la línea de tiempo',()=>irTiempoCapa(cid)));if(en.children.length)it.append(en)}
     if(v.fuente&&v.fuente.url){const a=el('a',null,' · '+(v.fuente.n||'fuente'));a.href=v.fuente.url;a.target='_blank';it.append(a)}
     ls.append(it)}
-  c.append(ls);s.append(c);
+  c.append(ls);if(nPag>1)c.append(pager());s.append(c);
 }
 /* 29-nov · «Pistas» (antes en Cadenas > Voces y pistas) vive ahora en Voces como sub-pestaña; todo abierto, sin desplegables. Datos: explorador/cadenas-pistas.json */
 let vSub='voces';
