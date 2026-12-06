@@ -62,3 +62,8 @@ Resuelto por navegador: D04 China (ChinaBond, navegador integrado, 29-oct).
 
 ## 2-dic-2026 (auditoría de bloqueos con Chrome)
 - Resultado y prioridades en `research/BLOQUEOS-PRIORIDAD.md`. Funcionan con Chrome: opec.org (`/press-releases.html` y enlaces READ MORE con JS), g20.org/events, aft.gouv.fr (TEC 10 en la portada /en), cftc.gov, sec.gov, livenet.xrpl.org. No funcionan: congress.gov (Cloudflare) y consilium.europa.eu (verificación de navegador).
+
+## 6-dic-2026 (auditoría global: script frente a navegador integrado)
+- **Se leen en el navegador integrado de la app (no hace falta Chrome)** aunque den 403 a script: consilium.europa.eu (hoy SÍ abrió; el 2-dic falló en Chrome), rba.gov.au, cisa.gov, enb.iisd.org, swift.com, theblock.co. Leer con `javascript_tool` y `document.body.innerText`.
+- **Se leen por script (200, sin navegador):** api.nasdaq.com (histórico del Nasdaq Composite en JSON), api.coingecko.com (market_chart/range), farside.co.uk (tabla de flujos de ETF en HTML), federalreserve.gov (calendario FOMC y H.4.1), xrpl.org/blog, esma.europa.eu (PDF; extraer con `pdftotext`), data.consilium.europa.eu (PDF), api.fiscaldata.treasury.gov, data-api.ecb.europa.eu, stats.bis.org/api/v2, api.imf.org (SDMX), home.treasury.gov (XML de curvas), api.alternative.me, stablecoins.llama.fi, csrc.nist.gov, eur-lex.europa.eu.
+- **No se pudo hoy:** fred.stlouisfed.org (el script se queda sin respuesta en 30 s y el navegador integrado no navegó: pendiente probar en Chrome); stooq.com (verificación de navegador con prueba de trabajo en JS: NO evadir; usar api.nasdaq.com o Yahoo en su lugar).
