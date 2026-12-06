@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-06 07:10 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-06 10:08 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -167,17 +167,17 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-01; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- ninguno
+- Votos de noticias, Verificación mensual
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-26 · Corea: próxima reunión del Banco de Corea sobre el tipo base (hoy 3,00 (medio) → ✓ revisado (hecho)
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
 - 2026-11-27 · España: IPC adelantado de noviembre (INE) (medio) → ✓ revisado (hecho)
-- 2026-11-29 · España: elecciones generales anticipadas (alto) → ⏳ SIN research: decidir (EV)
+- 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
 - 2026-11-29 · OPEP+: reunión mensual (fecha según prensa) (medio) → ◐ rutina ejecutada (W10 del 2026-12-05); dato sin marcar como leído
-- 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-02 · Reunión del RBI (India) (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → ⏳ SIN research: decidir (EV)
+- 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
+- 2026-12-02 · Reunión del RBI (India) (medio) → ✓ revisado (hecho)
+- 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → ✓ revisado (hecho)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
