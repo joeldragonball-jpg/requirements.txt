@@ -119,6 +119,17 @@ def main():
     return filas
 
 
+def _aviso_lectura(f):
+    """6-dic (auditoría): el semáforo juzga por la fecha del DATO; si el archivo no trae fecha de lectura o se leyó hace >14 d, se avisa aparte
+    (un dato reciente no prueba que alguien lo haya vuelto a leer en la fuente)."""
+    if f[2] not in ("verde", "amarillo"):
+        return {}
+    if not f[6]:
+        return {"aviso_lectura": "sin fecha de lectura"}
+    d = (HOY - f[6]).days
+    return {"aviso_lectura": f"leído hace {d} d"} if d > 14 else {}
+
+
 def escribir_json(filas=None):
     """Escribe explorador/frescura.json (lo lee construir_seguimiento.py). Solo fechas de dato y semáforo; sin IA."""
     filas = filas if filas is not None else main()
@@ -127,7 +138,7 @@ def escribir_json(filas=None):
         if len(f) < 6:
             items.append({"archivo": f[0], "fecha_dato": None, "dias": None, "semaforo": "error", "origen": None})
         else:
-            items.append({"archivo": f[0], "fecha_dato": f[1].isoformat() if f[1] else None, "dias": f[3], "semaforo": f[2], "origen": f[4], "fecha_lectura": f[6].isoformat() if f[6] else None,
+            items.append({"archivo": f[0], "fecha_dato": f[1].isoformat() if f[1] else None, "dias": f[3], "semaforo": f[2], "origen": f[4], "fecha_lectura": f[6].isoformat() if f[6] else None, **_aviso_lectura(f),
                           **({"periodico": PERIODICOS[f[0]]} if f[0] in PERIODICOS and f[2] in ("rojo", "amarillo") else {})})
     cuenta = {k: sum(1 for i in items if i["semaforo"] == k) for k in ("verde", "amarillo", "rojo", "gris", "error")}
     out = {"nivel": "P", "generado": HOY.isoformat(), "fuente": "scripts/frescura_explorador.py (fecha del DATO de cada explorador/*.json: periodo/fecha más reciente no futura; si no hay, la de lectura; un cierre anual/trimestral reciente se juzga por la lectura; sin IA)",

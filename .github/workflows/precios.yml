@@ -1,4 +1,4 @@
-name: Precios casi en vivo
+name: Precios (varias veces al día)
 
 # Sin IA y sin claves propias (C142): baja CoinGecko, DefiLlama, alternative.me y Yahoo Finance cada hora y guarda
 # precios/precios_vivos.json en la rama «datos» (la misma de las noticias; así no llena «main» de commits).
@@ -6,7 +6,7 @@ name: Precios casi en vivo
 
 on:
   schedule:
-    - cron: "7 * * * *"       # cada hora, al minuto 7 (evita la hora en punto, cuando GitHub va más cargado)
+    - cron: "41 * * * *"      # varias veces al día (GitHub retrasa o salta crons; antes :07, 6-dic auditoría: solo 2-3 ejecuciones/día). No es «casi en vivo»
   workflow_dispatch:          # botón "Run workflow"
 
 permissions:

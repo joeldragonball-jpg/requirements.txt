@@ -2346,8 +2346,28 @@ function nAltas(){
   w.append(el('p','nota-v','Altas recientes en el S&P 500 según la «fecha de alta» de la lista pública de componentes (Wikipedia, nivel S). La fuente abierta no recoge de forma fiable quién ha salido ni los cambios del MSCI o del Nasdaq-100: queda pendiente [VERIFICAR] con el comunicado de S&P Dow Jones Indices.'));
   w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de alta',f:r=>r.fecha_alta}],A)));
   return w}
+/* 6-dic · Mercados (C222): datos de explorador/mercados.json (scripts/construir_mercados.py, sin IA). Dato frente a lectura: aquí solo el dato. */
+function nMercados(){
+  const M=D.mercados,w=el('div');
+  const lk=u=>{const a=el('a',null,'abrir ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+  if(!M||!(M.filas||[]).length){w.append(el('p','nota-v','Sin datos: ejecuta scripts/construir_mercados.py'));return w}
+  w.append(el('p','nota-v',M.aviso));
+  const ox=el('p','nota-v','Leído '+(M.leido||'')+'. «Cierre» = último cierre de su sesión; «intradía» = precio en vivo en el momento de la lectura. Las horas se dan en UTC y en Madrid; si el dato no guarda la hora, se dice.');w.append(ox);
+  const fm=(x,d)=>x==null?'—':num(x,d==null?(Math.abs(x)<10?3:Math.abs(x)<1000?2:0):d);
+  for(const bl of M.bloques){
+    const filas=M.filas.filter(f=>f.bloque===bl);
+    w.append(el('h3',null,bl));
+    w.append(scrollX(tabla([
+      {t:'Dato',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.nombre));if(r.tipo_divisa)s.append(el('small',null,'tipo: '+r.tipo_divisa));if(r.futuro_continuo)s.append(el('small',null,'futuro continuo: puede haber saltos por cambio de contrato'));if(r.nota)s.append(el('small',null,r.nota));return s}},
+      {t:'Valor',n:1,f:r=>fm(r.valor)+' '+(r.unidad||'')},
+      {t:'Momento',f:r=>{const s=el('span','seg-v');s.append(document.createTextNode((r.fecha||'—')+(r.hora_madrid?' · '+r.hora_utc+' · '+r.hora_madrid:'')));s.append(el('small',null,r.tipo+' · '+(r.momento||'')));return s}},
+      {t:'1 día',n:1,f:r=>r.v1==null?'—':calor(r.v1,5,2)},{t:'30 sesiones',n:1,f:r=>r.v30==null?'—':calor(r.v30,30,1)},
+      {t:'Desde el máx. de la serie',n:1,f:r=>r.desde_max==null?'—':cambio(r.desde_max,'%',1)},
+      {t:'Fuente · nivel',f:r=>{const s=el('span');s.append(nivelBadge(r.nivel),document.createTextNode(' '+(r.fuente||'')+' '));if(r.url)s.append(lk(r.url));if(r.segunda_fuente){const q=r.segunda_fuente;s.append(el('small',null,'2.ª fuente: '+q.fuente+' '+fm(q.valor)+' (dif. '+q.dif_pct+' %)'+(q.aviso?' ⚠':'')))}if(r.cierre_0000_utc)s.append(el('small',null,'Cierre 00:00 UTC del '+r.cierre_0000_utc.fecha+': '+fm(r.cierre_0000_utc.valor)));return s}}],filas)))}
+  const e=el('p','nota-v');e.append(document.createTextNode('Lectura (no dato): '));const a=el('span','pill','Noticias →');a.onclick=()=>ir('noticias');const c=el('span','pill','Voces →');c.onclick=()=>ir('voces');const k=el('span','pill','Calendario (FOMC, BCE, datos) →');k.onclick=()=>ir('calendario');e.append(a,document.createTextNode(' '),c,document.createTextNode(' '),k);w.append(e);
+  return w}
 /* ---------- 22-nov · Fondos y bolsa: pestaña propia con los datos de ETF, 13F, bolsas, cripto y seguimiento que antes estaban dentro de Capas › Tokenización y fondos ---------- */
-let fbSub='etf';
+let fbSub='mercados';
 function pFondos(){
   const s=$('v-fondos');s.textContent='';
   const cap=D.capas.find(c=>c.id==='fondos');
@@ -2355,6 +2375,7 @@ function pFondos(){
   const B=D.bolsas;
   const pb=B?{nivel:'S',t:'Yahoo Finance, Renaissance Capital y Wikipedia · leído '+(B.leido||'')}:null;
   const sec=[];
+  if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercados',nom:'Mercados hoy',fn:nMercados,pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit:'Mercados: índices, bonos, divisas, materias primas, cripto y estrés de liquidez (dato, hora y fuente)'});
   const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
   pn('etf','Fondos cripto (ETF)',/^Fondos cripto/);pn('tenedores','Quién los tiene (13F)',/^Quién tiene/);
   if(B&&(B.indices||[]).length)sec.push({id:'indices',nom:'Índices y rentabilidades',fn:nBolsas,pie:pb,tit:'Índices del mundo: rentabilidad a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'});

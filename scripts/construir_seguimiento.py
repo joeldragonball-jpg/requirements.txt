@@ -278,7 +278,32 @@ def ultimo_w(ident):
     """Fecha del último informe de la rutina (archivos informes/research/AAAA-MM-DD-Wxx-*.md)."""
     patrones = [f"*-{ident}-*.md"] + EQUIV.get(ident, [])        # también cuenta lo hecho antes de que existiera la rutina
     fechas = [f.name[:10] for pat in patrones for f in (RAIZ / "informes" / "research").glob(pat) if re.match(r"\d{4}-\d{2}-\d{2}", f.name)]
+    f_git = _fechas_commit_rutina().get(ident)      # 6-dic: la rutina pudo acabar bien y subir con otro nombre de informe
+    if f_git:
+        fechas.append(f_git)
     return max(fechas) if fechas else None
+
+
+_FECHAS_COMMIT = None
+
+
+def _fechas_commit_rutina():
+    """Última fecha de commit cuyo asunto empieza por «Rutina Wxx» (o «Wxx ·»): evita marcar ATRASADA una rutina que sí terminó."""
+    global _FECHAS_COMMIT
+    if _FECHAS_COMMIT is None:
+        _FECHAS_COMMIT = {}
+        try:
+            import subprocess
+            sal = subprocess.run(["git", "log", "-400", "--format=%cs|%s"], cwd=str(RAIZ), capture_output=True, text=True, encoding="utf-8", timeout=30).stdout
+            for ln in sal.splitlines():
+                fch, _, asunto = ln.partition("|")
+                if not re.match(r"\s*Rutina\s", asunto):
+                    continue
+                for w in re.findall(r"W\d\d", asunto.split("(")[0]):
+                    _FECHAS_COMMIT.setdefault(w, fch)
+        except Exception:
+            pass
+    return _FECHAS_COMMIT
 
 
 def evento_leido(ident, desde, titulo, fecha):
@@ -298,6 +323,26 @@ def evento_leido(ident, desde, titulo, fecha):
             except Exception:
                 continue
     return False
+
+
+def plazos_voces():
+    """6-dic (auditoría): dicho -> hecho. Cuenta los plazos de voces.json por estado y calcula el retraso medio (días) solo con
+    plazos que traen fecha completa (prometido AAAA-MM-DD) y plazo.fecha_hecho. Con pocos casos es solo orientativo [D]."""
+    try:
+        V = json.loads((RAIZ / "explorador" / "voces.json").read_text(encoding="utf-8"))["voces"]
+    except Exception:
+        return None
+    P = [v["plazo"] for v in V if v.get("plazo")]
+    cnt = {}
+    for p in P:
+        cnt[p.get("estado")] = cnt.get(p.get("estado"), 0) + 1
+    ret = []
+    for p in P:
+        pr, fh = p.get("prometido") or "", p.get("fecha_hecho") or ""
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", pr) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", fh):
+            ret.append((date.fromisoformat(fh) - date.fromisoformat(pr)).days)
+    return {"total": len(P), "por_estado": cnt, "con_fecha_hecho": len(ret), "retraso_medio_dias": (round(sum(ret) / len(ret), 1) if ret else None),
+            "nota": "Orientativo: pocos casos cerrados [D]."}
 
 
 def rutinas():
@@ -704,7 +749,7 @@ def construir(bots_estado=False):
                                      "pendientes": sum(1 for t in contables if t["origen"] == o and pend(t))} for o in ("R", "T", "D")}},
         "pendientes": pendientes, "todo": todo,
         "plazos": [e for e in eventos if e["impacto"] in ("alto", "medio") and not e["aprox"]][:8],
-        "predicciones": predicciones(), "auditorias": auditorias(),
+        "predicciones": predicciones(), "plazos_voces": plazos_voces(), "auditorias": auditorias(),
         "bots": bots() if bots_estado else [],
         "cuota": {"total": round(sum(c["pct"] for c in cuota), 1), "tareas": sorted(cuota, key=lambda c: -c["pct"])[:8], "n": len(cuota)},
         "informes": informes_recientes(), "frescura": frescura(), "eventos": eventos_calendario(), "gemini": gemini(),

@@ -1,12 +1,12 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-06 20:52 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-06 21:39 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
-**Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11⚠ · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
+**Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
-**Parciales (72):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
+**Parciales (73):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -22,9 +22,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
+Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -55,7 +54,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 - C217 · Órbita: comparador de países como vista (2-4 países, mismo periodo) · Opus L · ~~3 % · ``
 - C218 · Órbita: comparador de capas lado a lado · Sonnet M · ~~2 % · ``
 - C221 ◐ en parte · Órbita: glosario flotante y definición en cada cifra · Sonnet M · ~~1 % · ``
-- C222 · Órbita: pestaña Mercado con divisas por tipo, hora real por dato y segunda fuent · Sonnet M · ~~3 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Mercados). Sección «Mercados» dentro de Fondos y bolsa (no capa nueva): índices, VIX, bono a 10 años, DXY, oro, Brent, BTC/ETH/XRP/XLM, flujos de ETF (Farside, ya legible por script), miedo y codicia (api.alternative.me) y stablecoins (stablecoins.llama.fi). Dato y lectura separados; cada cifra con fuente, hora (UTC y Madrid) y si es cierre oficial o intradía. Base: scripts/estudio_caidas.py (sin IA, sobre explorador/precios_historico.json) y api.nasdaq.com para el cierre oficial del índice. Cierre diario fijo a las 00:00 UTC para cripto (no la hora variable de R00). Enlazar cada caída ≥ umbral con noticias del día, voces de los 7 días previos y calendario (FOMC, BCE). Script en paneles.yml, sin IA. Valida en el navegador (8797) en tablet.`
+- C222 ◐ en parte · Órbita: pestaña Mercado con divisas por tipo, hora real por dato y segunda fuent · Sonnet M · ~~3 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Mercados). Sección «Mercados» dentro de Fondos y bolsa (no capa nueva): índices, VIX, bono a 10 años, DXY, oro, Brent, BTC/ETH/XRP/XLM, flujos de ETF (Farside, ya legible por script), miedo y codicia (api.alternative.me) y stablecoins (stablecoins.llama.fi). Dato y lectura separados; cada cifra con fuente, hora (UTC y Madrid) y si es cierre oficial o intradía. Base: scripts/estudio_caidas.py (sin IA, sobre explorador/precios_historico.json) y api.nasdaq.com para el cierre oficial del índice. Cierre diario fijo a las 00:00 UTC para cripto (no la hora variable de R00). Enlazar cada caída ≥ umbral con noticias del día, voces de los 7 días previos y calendario (FOMC, BCE). Script en paneles.yml, sin IA. Valida en el navegador (8797) en tablet.`
 - C223 · Órbita: rendimiento con muchos datos (carga por pestaña, listas virtualizadas) · Opus L · ~~3 % · ``
 - C225 ◐ en parte · Research de noticias más fuerte: grandes potencias y España, conflictos y guerra · Sonnet L · ~~5 % · ``
 - C229 ◐ en parte · Órbita · España: pack macro (IPC desglosado, EPA, afiliación, salarios/SMI y Eur · Sonnet L · ~~4 % · ``
@@ -163,7 +162,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07, W09, W10
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (3) → W03 · EEUU/custodia; IN/politica; UE/ia
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 28, rojos 8, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 58, amarillos 28, rojos 8, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (29) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-01; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
