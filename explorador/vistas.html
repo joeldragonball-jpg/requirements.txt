@@ -2347,6 +2347,62 @@ function nAltas(){
   w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de alta',f:r=>r.fecha_alta}],A)));
   return w}
 /* 6-dic · Mercados (C222): datos de explorador/mercados.json (scripts/construir_mercados.py, sin IA). Dato frente a lectura: aquí solo el dato. */
+/* 7-dic · ETF cripto comparados: BTC, ETH, XRP y SOL (explorador/etf-comparativa.json; scripts/construir_etf_comparativa.py, sin IA). Dato y lectura separados. Todo texto con textContent. */
+function nEtfComp(){
+  const E=D.etf_comparativa,w=el('div');if(!E||!E.activos){w.append(el('p','nota-v','Sin datos de ETF comparados: vacío.'));return w}
+  const NS='http://www.w3.org/2000/svg',sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
+  const fd=f=>f?f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4):'—',R=E.resumen||{},K=Object.keys(E.activos);
+  const mm=(v,d=1)=>v==null?el('span','igual','—'):cambio(v,'M$',d);
+  w.append(el('p','nota-v','HECHOS (dato): millones de dólares que entran o salen cada día de los ETF de EE. UU. de contado. Última sesión leída: '+fd(E.ultimo_dia)+' · leído '+(E.leido||'')+'. '+(E.unidad||'')));
+  w.append(el('h3',null,'Resumen por activo'));
+  w.append(scrollX(tabla([
+    {t:'ETF de…',f:r=>r.nombre},
+    {t:'Último día',n:1,f:r=>mm(r.flujo_1d)},
+    {t:'2 sesiones',n:1,f:r=>mm(r.flujo_2d)},
+    {t:'5 sesiones',n:1,f:r=>mm(r.flujo_5s,0)},
+    {t:'5 ses. en % del patrimonio',n:1,f:r=>r.pct_activos_5s==null?'—':calor(r.pct_activos_5s,4,2)},
+    {t:'20 sesiones',n:1,f:r=>mm(r.flujo_20s,0)},
+    {t:'Patrimonio (M$)',n:1,f:r=>r.activos==null?'—':num(r.activos,0)},
+    {t:'Días con entrada / con salida (5 ses.)',n:1,f:r=>r.dias_con_entrada_5s+' / '+r.dias_con_salida_5s}
+  ],K.map(k=>R[k]).filter(Boolean))));
+  w.append(el('p','nota-v','«% del patrimonio» compara fondos de tamaños muy distintos: BTC mueve cientos de M$ pero tiene decenas de miles; XRP mueve pocos M$ sobre unos 900 M$.'));
+  /* gráficos pequeños: barras = flujo diario de cada activo; línea naranja = precio al cierre */
+  w.append(el('h3',null,'Flujo diario (barras) y precio (línea) de cada activo'));
+  const MV=window.innerWidth<600,g=el('div');g.style.cssText='display:grid;grid-template-columns:'+(MV?'1fr':'1fr 1fr')+';gap:10px';
+  for(const k of K){const a=E.activos[k],s=a.serie;if(!s.length)continue;
+    const W=520,H=170,L=46,Rr=46,T=22,B=22,n=s.length,bw=Math.max(2,(W-L-Rr)/n-2);
+    const mx=Math.max(1e-9,...s.map(x=>Math.abs(x.flujo||0))),Y=v=>T+(H-T-B)/2-v/mx*(H-T-B)/2;
+    const pr=s.filter(x=>x.precio),pMin=Math.min(...pr.map(x=>x.precio)),pMax=Math.max(...pr.map(x=>x.precio)),Yp=v=>T+(1-(v-pMin)/(pMax-pMin||1))*(H-T-B),X=i=>L+(i+.5)*(W-L-Rr)/n;
+    const c=el('div','cx-card'),sg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Flujo diario del ETF de '+a.nombre+' frente a su precio'});sg.style.cssText='background:#0b1020;border-radius:8px;height:auto;display:block';
+    sg.append(sv('text',{x:L,y:14,fill:'#d6dbe8','font-size':12,'font-weight':'bold'},'ETF de '+a.nombre+' · barras: flujo diario (M$) · línea: precio'),sv('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:'#2a3350'}),
+      sv('text',{x:L-4,y:T+4,fill:'#8a93a8','font-size':10,'text-anchor':'end'},'+'+num(mx,mx<10?1:0)),sv('text',{x:L-4,y:H-B+2,fill:'#8a93a8','font-size':10,'text-anchor':'end'},'−'+num(mx,mx<10?1:0)),
+      sv('text',{x:W-Rr+4,y:Yp(pMax)+4,fill:'#f0b45a','font-size':10},'$'+num(pMax,pMax<10?2:0)),sv('text',{x:W-Rr+4,y:Yp(pMin)+4,fill:'#f0b45a','font-size':10},'$'+num(pMin,pMin<10?2:0)),
+      sv('text',{x:L,y:H-6,fill:'#8a93a8','font-size':10},fd(s[0].f)),sv('text',{x:W-Rr,y:H-6,fill:'#8a93a8','font-size':10,'text-anchor':'end'},fd(s[n-1].f)));
+    s.forEach((x,i)=>{const v=x.flujo||0,y=Y(v),h=Math.max(1,Math.abs(y-Y(0)));const r=sv('rect',{x:X(i)-bw/2,y:v>=0?y:Y(0),width:bw,height:h,fill:v>=0?'#2fcf85':'#e0605a','fill-opacity':.85});r.append(sv('title',{},fd(x.f)+': '+num(v,1)+' M$'+(x.var_precio!=null?' · precio '+(x.var_precio>0?'+':'')+num(x.var_precio,1)+' %':'')));sg.append(r)});
+    sg.append(sv('polyline',{points:s.map((x,i)=>x.precio?X(i).toFixed(1)+','+Yp(x.precio).toFixed(1):null).filter(Boolean).join(' '),fill:'none',stroke:'#f0b45a','stroke-width':1.8}));
+    c.append(sg);g.append(c)}
+  w.append(g);
+  /* días de caída */
+  const C=E.caidas||[],S=E.caidas_stats||{};
+  w.append(el('h3',null,'Qué hicieron los fondos en los días de caída (BTC '+num(E.umbral_caida_pct,0)+' % o más entre dos cierres)'));
+  w.append(scrollX(tabla([{t:'Fecha',f:r=>fd(r.f)},{t:'Precio de BTC',n:1,f:r=>calor(r.btc_var,10,1)},
+    ...K.map(k=>({t:'ETF '+E.activos[k].nombre+' (M$)',n:1,f:r=>mm(r[k],1)}))],C.slice().reverse())));
+  const fr=k=>{const q=S[k];return q?E.activos[k].nombre+': entradas '+q.dias_con_entrada+', sin flujo '+q.dias_sin_flujo+', salidas '+q.dias_con_salida+', suma '+(q.suma_M$>0?'+':'')+num(q.suma_M$,1)+' M$':''};
+  w.append(el('p','nota-v','HECHOS en esos '+C.length+' días: '+K.map(fr).filter(Boolean).join(' · ')+'.'));
+  const l=el('p','nota-v');l.append(el('b',null,'Lectura [ESPECULACIÓN]: '),document.createTextNode('si en los días de caída los fondos de BTC y ETH salen mientras el de XRP no sale o entra algo, podría ser que parte de los compradores de XRP aguanta o compra la caída, o que su base de tenedores es distinta (más minorista, más lenta). El dato NO prueba que sea «dinero inteligente»: los ETF no dicen quién compra, y XRP mueve cifras muy pequeñas (±5 M$) donde un solo fondo cambia el signo del día. Caso bajista: pocos datos, sin base para generalizar. Caso alcista: el patrón se repite en varias caídas, no solo en una.'));w.append(l);
+  /* segunda fuente XRP */
+  const X=E.segunda_fuente_xrp;
+  if(X&&X.dias){
+    w.append(el('h3',null,'XRP: segunda fuente (monedas en los fondos y flujo por emisor)'));
+    w.append(scrollX(tabla([{t:'Fecha',f:r=>fd(r.fecha)},{t:'XRP en los fondos (M de XRP)',n:1,f:r=>num(r.monedas_M,1)},{t:'Flujo según xrp-insights (M$)',n:1,f:r=>mm(r.flujo_M$,2)},{t:'Flujo según SoSoValue (M$)',n:1,f:r=>mm(r.soso_flujo_M$,2)},{t:'Diferencia',n:1,f:r=>mm(r.dif_M$,2)}],X.dias.slice().reverse())));
+    if((X.por_emisor_ultimo_dia||[]).length)w.append(el('p','nota-v','Por emisor el '+fd(X.ultimo_dia)+': '+X.por_emisor_ultimo_dia.map(e=>e.ticker+' ('+e.emisor+') '+(e.flujo_M$==null?'sin dato':(e.flujo_M$>0?'+':'')+num(e.flujo_M$,2)+' M$')+(e.estado==='excluded'?' [excluido]':'')).join(' · ')+'.'));
+    const q=el('p','nota-v');q.append(nivelBadge(X.nivel),document.createTextNode(' '+X.fuente+'. '+X.aviso));w.append(q)}
+  else if(X&&X.fallo)w.append(el('p','nota-v','Segunda fuente de XRP no disponible hoy: '+X.fallo));
+  const av=el('ul');(E.avisos||[]).forEach(t=>av.append(el('li',null,t)));w.append(el('h3',null,'Avisos y límites'),av);
+  const lk=(u,t)=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+  const o=el('p','nota-v');o.append(document.createTextNode('Dónde mirarlo tú: '),lk('https://sosovalue.com/es/assets/etf/us-crypto-spot','SoSoValue (todos los ETF)'),document.createTextNode(' · '),lk('https://farside.co.uk/btc/','Farside (BTC, ETH)'),document.createTextNode(' · '),lk('https://xrp-insights.com/xrp-radar','XRP Radar de xrp-insights (dónde están los XRP)'),document.createTextNode(' · '),lk('https://xrpscan.com/','XRPScan (explorador del XRPL)'));w.append(o);
+  return w}
+
 function nMercados(){
   const M=D.mercados,w=el('div');
   const lk=u=>{const a=el('a',null,'abrir ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
@@ -2376,6 +2432,7 @@ function pFondos(){
   const pb=B?{nivel:'S',t:'Yahoo Finance, Renaissance Capital y Wikipedia · leído '+(B.leido||'')}:null;
   const sec=[];
   if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercados',nom:'Mercados hoy',fn:nMercados,pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit:'Mercados: índices, bonos, divisas, materias primas, cripto y estrés de liquidez (dato, hora y fuente)'});
+  if(D.etf_comparativa&&D.etf_comparativa.activos)sec.push({id:'etfcomp',nom:'ETF: flujos comparados',fn:nEtfComp,pie:{nivel:'S',t:'SoSoValue (ETF de BTC, ETH, XRP y SOL de EE. UU.), Yahoo Finance y xrp-insights.com · leído '+(D.etf_comparativa.leido||'')},tit:'ETF de BTC, ETH, XRP y SOL: quién entra y quién sale, sobre todo en los días de caída'});
   const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
   pn('etf','Fondos cripto (ETF)',/^Fondos cripto/);pn('tenedores','Quién los tiene (13F)',/^Quién tiene/);
   if(B&&(B.indices||[]).length)sec.push({id:'indices',nom:'Índices y rentabilidades',fn:nBolsas,pie:pb,tit:'Índices del mundo: rentabilidad a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'});

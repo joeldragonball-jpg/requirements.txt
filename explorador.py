@@ -348,6 +348,10 @@ def _html(conceptos, publico=False):
         datos["etf_historial"] = {k: sorted(v, key=lambda x: x["f"]) for k, v in _h.items()}
     except Exception:
         datos["etf_historial"] = None
+    try:                          # 7-dic: ETF de BTC, ETH, XRP y SOL comparados (scripts/construir_etf_comparativa.py, nivel S)
+        datos["etf_comparativa"] = json.loads((CARPETA / "etf-comparativa.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["etf_comparativa"] = None
     try:                          # 22-nov C375: flujo neto diario de los ETF de XRP (explorador/etf-flujos-diarios.csv, SoSoValue, nivel S)
         _meta, _filas = {}, []
         for _l in (CARPETA / "etf-flujos-diarios.csv").read_text(encoding="utf-8").splitlines():

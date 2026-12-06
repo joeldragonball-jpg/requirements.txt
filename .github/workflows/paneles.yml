@@ -62,10 +62,15 @@ jobs:
         continue-on-error: true
         run: python scripts/leer_bolsas.py
 
-      # Mercados hoy (6-dic, C222): une precios, bolsas, divisas y curva del Tesoro en explorador/mercados.json. Sin IA, sin claves y sin red.
+      # Mercados hoy (6-dic, C222): une precios, bolsas, divisas y curva del Tesoro en explorador/mercados.json explorador/etf-comparativa.json. Sin IA, sin claves y sin red.
       - name: Construir Mercados hoy
         continue-on-error: true
         run: python scripts/construir_mercados.py
+
+      # ETF de BTC, ETH, XRP y SOL comparados: precios + segunda fuente de XRP (xrp-insights.com/data). El CSV de SoSoValue lo actualiza la rutina W25 en Chrome.
+      - name: Construir ETF comparados
+        continue-on-error: true
+        run: python scripts/construir_etf_comparativa.py
 
       # Versión móvil (docs/movil): resume los datos públicos y el petróleo en docs/movil/data.json. Sin IA y sin claves.
       - name: Traer la rama de noticias (solo lectura)
