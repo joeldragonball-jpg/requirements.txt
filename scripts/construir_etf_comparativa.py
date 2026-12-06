@@ -145,6 +145,20 @@ def main():
         v = [c[k] for c in caidas if c.get(k) is not None]
         stats[k] = {"dias": len(v), "dias_con_entrada": sum(1 for x in v if x > 0), "dias_sin_flujo": sum(1 for x in v if x == 0), "dias_con_salida": sum(1 for x in v if x < 0), "suma_M$": round(sum(v), 2) if v else None}
 
+    # El gráfico «flujo diario de los ETF de XRP frente al precio» lee explorador/etf-flujos-diarios.csv: se le AÑADEN las sesiones nuevas
+    # (solo fechas posteriores a la última; no se reescribe nada de lo anterior).
+    try:
+        fp = EXP / "etf-flujos-diarios.csv"
+        txt = fp.read_text(encoding="utf-8")
+        ult = max(l.split(",")[0] for l in txt.splitlines() if l and not l.startswith("#"))
+        nuevas = ["%s,%s,%s" % (x["f"], ("%g" % x["flujo"]), ("%g" % x["activos"])) for x in activos["xrp"]["serie"]
+                  if x["f"] > ult and x["flujo"] is not None and x["activos"] is not None]
+        if nuevas:
+            sep = "" if txt.endswith(chr(10)) else chr(10)
+            fp.write_text(txt + sep + chr(10).join(nuevas) + chr(10), encoding="utf-8", newline="")
+            print("etf-flujos-diarios.csv: +%d sesiones (%s)" % (len(nuevas), ", ".join(n.split(",")[0] for n in nuevas)))
+    except Exception as e:  # noqa: BLE001
+        print("aviso: no se pudo sincronizar etf-flujos-diarios.csv:", type(e).__name__)
     d0 = sorted(f for f in fechas)[-1] if fechas else None
     out = {
         "leido": meta.get("leido"), "ultimo_dia": d0, "fuente": meta.get("fuente"), "nivel": meta.get("nivel"),

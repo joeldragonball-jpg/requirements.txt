@@ -2647,6 +2647,24 @@ function nEtf13(){
     if(E.no_encontrados)w.append(el('p','nota-v','No encontrados: '+E.no_encontrados))}
   w.append(el('p','nota-v','Fuente: 13f.info (agregador [S]) contrastado con 13F-HR en sec.gov [P] para los declarantes citados; valores en miles de dólares como el 13F. No es recomendación ni orden de operar.'));
   return w}
+/* 7-dic · «Fondos de un vistazo»: la tabla corta que sustituye a la de 15 columnas (esa queda en el desplegable «Detalle completo»). Importes en millones, con barra. */
+function etfResumen(E,u){
+  const w=el('div'),O=['XRP','XLM','SOL','BTC'],NA={XRP:'XRP',XLM:'Stellar (XLM)',SOL:'Solana',BTC:'Bitcoin'};
+  const F=(E.etfs||[]).map(r=>({r,q:u(r)||{}})).sort((a,b)=>(O.indexOf(a.r.activo)-O.indexOf(b.r.activo))||((b.q.aum_usd||0)-(a.q.aum_usd||0)));
+  const mx=Math.max(1,...F.filter(x=>x.r.activo!=='BTC').map(x=>(x.q.aum_usd||0)/1e6));
+  w.append(el('h3',null,'Los fondos de un vistazo (activos netos y comisión)'));
+  w.append(el('p','nota-v','Millones de dólares (M$) según el último dato de cada fondo. Las barras de BTC no se dibujan porque son decenas de miles de M$ y aplastarían a los demás; su cifra va en el número.'));
+  w.append(scrollX(tabla([
+    {t:'Fondo',f:x=>{const s=el('span','seg-v');s.append(el('b',null,x.r.ticker),el('small',null,(NA[x.r.activo]||x.r.activo)+' · '+String(x.r.emisor||'').replace(/ \(.*\)/,'')));return s}},
+    {t:'Activos netos',n:1,f:x=>{const m=x.q.aum_usd==null?null:x.q.aum_usd/1e6;if(m==null)return 'sin dato';const s=el('span');if(x.r.activo!=='BTC')s.append(barra(m/mx*110,'#5aa9e6'),document.createTextNode(' '));s.append(document.createTextNode(num(m,m<100?1:0)+' M$'));return s}},
+    {t:'Monedas que tiene',n:1,f:x=>x.q.tenencia_monedas==null?'sin dato':num(x.q.tenencia_monedas/1e6,2)+' M'},
+    {t:'Comisión anual',n:1,f:x=>x.r.comision_pct==null?'sin dato':num(x.r.comision_pct,2)+' %'},
+    {t:'Lanzado',f:x=>x.r.lanzamiento?String(x.r.lanzamiento).slice(0,10):'sin dato'},
+    {t:'Dato de',f:x=>vc(x.q.fecha)}
+  ],F)));
+  w.append(el('p','nota-v','Fuente: webs de los emisores y 10-Q [P]; el emisor es parte interesada. «sin dato» = el emisor no lo publica o aún no se ha leído. Flujo diario de los ETF de XRP: el gráfico de arriba (SoSoValue [S]).'));
+  return w}
+
 function nEtf(){
   const E=D.etf_flujos,w=el('div'),sd=t=>String(t==null?'':t).replace(/null/g,'sin dato'),u=x=>{const h=(x.historial||[]);return h[h.length-1]};
   w.append(scrollX(tabla([{t:'Fondo',f:r=>r.ticker+' · '+r.nombre+(r.ticker==='GXLM'?' (fideicomiso OTC, no ETF en bolsa)':'')},{t:'Activo',f:r=>r.activo},{t:'Emisor',f:r=>r.emisor},{t:'Dato de',f:r=>vc((u(r)||{}).fecha)},{t:'Acciones',n:1,f:r=>nvc((u(r)||{}).acciones,0)},{t:'NAV ($)',n:1,f:r=>nvc((u(r)||{}).nav,2)},{t:'Tenencia (monedas)',n:1,f:r=>nvc((u(r)||{}).tenencia_monedas,0)},{t:'Activos netos (M$) y fecha',n:1,f:r=>{const q=u(r)||{};return q.aum_usd==null?'sin dato':nvc(q.aum_usd/1e6,1)+' M$ · '+vc(q.fecha)}},{t:'Comisión anual (%)',n:1,f:r=>r.comision_pct==null?'sin dato':nvc(r.comision_pct,2)+' %'},{t:'Custodio',f:r=>r.custodio||'sin dato'},{t:'Lanzamiento',f:r=>r.lanzamiento?vc(r.lanzamiento):'sin dato'},{t:'AUM ($)',n:1,f:r=>nvc((u(r)||{}).aum_usd,0)},{t:'Flujo diario ($)',n:1,f:r=>r.flujo_usd==null?'vacío':nvc(r.flujo_usd,0)},{t:'Nivel',f:r=>nivelBadge(String(((u(r)||{}).nivel)||'V')[0])},{t:'Web del emisor',f:r=>r.web?lkx(r.web,'emisor ↗'):'vacío'}],E.etfs||[])));
@@ -2660,10 +2678,14 @@ function nEtf(){
   w.append(...etfNuevos(E,sd,u));
   w.append(el('p','nota-v',sd(E.metodo)+' '+sd(E.nota_nivel)));
   const bn=E.bloques_no_hechos||{};if(Object.keys(bn).length)w.append(el('p','nota-v','Pendiente: '+Object.entries(bn).map(([k,v])=>k.replace(/_/g,' ')+': '+sd(v&&typeof v==='object'?[v.t,v.n].filter(Boolean).join(' '):v)).join(' · ')));
-  {const x=etfPrecioAcc(E);if(x)w.append(x)}
-  w.append(...etf13f(E),...etfContraste(E));return w}
+  /* 7-dic: orden nuevo = 1) gráfico de flujos frente al precio, 2) tabla corta, 3) precio frente a participaciones y series, 4) detalle completo plegado, 5) 13F y contrastes */
+  const out=el('div');{const g1=etfFlujoDiario();if(g1)out.append(g1)}
+  out.append(etfResumen(E,u));
+  {const x=etfPrecioAcc(E,true);if(x)out.append(x)}
+  const dt=el('details');dt.append(el('summary',null,'Detalle completo por fondo: las 15 columnas, comisiones y custodio, inicio de cotización, método y pendientes'));dt.append(w);out.append(dt);
+  out.append(...etf13f(E),...etfContraste(E));return out}
 /* C361 (21-nov): precio (NAV) frente a acciones en circulación de los ETF de XRP, del cierre del 30-sep al último dato leído. Hechos de las webs de emisores y 10-Q; la lectura es razonada. */
-function etfPrecioAcc(E){
+function etfPrecioAcc(E,sinG){
   const fila=r=>{const h=(r.historial||[]).filter(x=>x.fecha),a=h[0];if(!a)return null;
     const ult=k=>{for(let i=h.length-1;i>0;i--)if(h[i][k]!=null)return h[i];return null};
     const n=ult('nav'),c=ult('acciones');
@@ -2675,7 +2697,7 @@ function etfPrecioAcc(E){
   const mx=Math.max(10,...F.flatMap(f=>[Math.abs(f.dn||0),Math.abs(f.da||0)]));
   const bar=(v,col)=>{if(v==null)return document.createTextNode('sin dato');const s=el('span');const b=barra(Math.abs(v)/mx*120,col);s.append(b,document.createTextNode(' '+(v>0?'+':'')+num(v,1)+' %'));return s};
   w.append(scrollX(tabla([{t:'ETF',f:f=>f.t+' · '+f.nom},{t:'Precio (NAV) [P]',f:f=>f.dn==null?'sin dato':bar(f.dn,'var(--bad,#c0504d)')},{t:'Hasta',f:f=>f.fn||'—'},{t:'Participaciones [P]',f:f=>f.da==null?'sin dato':bar(f.da,'var(--ok,#4f9d69)')},{t:'Hasta ',f:f=>f.fa||'—'},{t:'De → a (millones)',n:1,f:f=>f.a1==null?'—':num(f.a0/1e6,2)+' → '+num(f.a1/1e6,2)}],F)));
-  {const g1=etfFlujoDiario();if(g1)w.append(g1)}
+  if(!sinG){const g1=etfFlujoDiario();if(g1)w.append(g1)}
   {const g0=etfPrecioMonedas();if(g0)w.append(g0)}
   {const g=etfSerieGraf(['XRP','TOXR','XRPZ','XRPC','GXRP']);if(g)w.append(g)}
   const nn=F.filter(f=>f.dn!=null),na=F.filter(f=>f.da!=null),sube=na.filter(f=>f.da>1).map(f=>f.t),baja=na.filter(f=>f.da<-1).map(f=>f.t);
