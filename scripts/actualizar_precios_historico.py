@@ -29,6 +29,7 @@ ACTIVOS = {
     "ETH-USD": ("Ethereum", "cripto", "$", False),
     "XRP-USD": ("XRP", "cripto", "$", False),
     "XLM-USD": ("Stellar (XLM)", "cripto", "$", False),
+    "SOL-USD": ("Solana", "cripto", "$", False),
     "USDT-USD": ("Tether (USDT)", "stable", "$", False),
     "USDC-USD": ("USD Coin (USDC)", "stable", "$", False),
     "RLUSD-USD": ("Ripple USD (RLUSD)", "stable", "$", False),     # opcional: si Yahoo no la tiene, queda en «fallos»

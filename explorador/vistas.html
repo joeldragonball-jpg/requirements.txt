@@ -528,6 +528,8 @@ function spark(arr,w=90,h=22,col='#5aa9e6'){
 function barra(p,col){const b=el('span','barrita');b.style.width=Math.max(2,Math.min(100,p))+'px';if(col)b.style.background=col;return b}
 function pbar(v){const s=el('span','pb'),i=el('i');i.style.width=Math.min(100,Math.max(0,v))+'%';s.append(i,el('b',null,v.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %'));return s}
 /* C134 · con más de 6 columnas, la columna «Nota» pasa al tooltip de la fila (marca ⓘ) y los textos de más de 120 caracteres se recortan (entero al pasar el ratón) */
+/* tabla con las primeras n filas a la vista y el resto plegado (para listas largas) */
+function tablaCorta(cols,filas,n,txt){const w=el('div');w.append(scrollX(tabla(cols,filas.slice(0,n))));if(filas.length>n+3){const dt=el('details','mas');dt.append(el('summary',null,'Ver las otras '+(filas.length-n)+' filas'+(txt?' ('+txt+')':'')),scrollX(tabla(cols,filas.slice(n))));w.append(dt)}else if(filas.length>n){w.textContent='';w.append(scrollX(tabla(cols,filas)))}return w}
 function tabla(cols,filas){
   const t=el('table');const h=el('tr');const ancha=cols.length>6;
   const tips=ancha?cols.filter(c=>c.t==='Nota'):[],vis=cols.filter(c=>!tips.includes(c));
@@ -538,7 +540,7 @@ function tabla(cols,filas){
   for(const f of filas){const r=el('tr');
     for(const c of vis){const td=el('td',c.n?'n':'');const v=c.f?c.f(f):f[c.k];
       if(v instanceof Node){td.append(v);if(um.has(c)&&/^[-+]?[\d.,]+$/.test(v.textContent.trim()))v.append(document.createTextNode(' '+um.get(c)))}else{let tx=v==null?'—':String(v);if(um.has(c)&&/^[-+]?[\d.,]+$/.test(tx.trim()))tx+=' '+um.get(c);
-        if(ancha&&tx.length>120){td.textContent=tx.slice(0,tx.lastIndexOf(' ',100)>60?tx.lastIndexOf(' ',100):100)+'…';td.title=tx;td.classList.add('recorta')}else td.textContent=tx}
+        const lim=ancha?140:260;if(tx.length>lim+60){const cut=tx.lastIndexOf(' ',lim)>60?tx.lastIndexOf(' ',lim):lim;td.append(document.createTextNode(tx.slice(0,cut)+'…'));const dt=el('details','mas');dt.append(el('summary',null,'Ver completo'),el('div',null,tx));td.append(dt)}else td.textContent=tx}
       r.append(td)}
     if(tips.length){const nt=tips.map(c=>{const v=c.f?c.f(f):f[c.k];return v instanceof Node?v.textContent:v}).filter(x=>x&&String(x).trim()).join(' · ');
       if(nt){r.title=nt;r.firstChild.append(el('span','ntip','ⓘ'))}}
@@ -2172,13 +2174,13 @@ function pCumbres(){
         const filas=Object.keys(sem).sort().slice(-12).map(kk=>{const a=sem[kk];return{kk,n:a.length,t:med(a.map(r=>r.total)),p:med(a.map(r=>r.petroleros))}});
         host.append(scrollX(tabla([{t:'Semana desde (lunes)',f:r=>r.kk},{t:'Días con dato',n:1,f:r=>String(r.n)},{t:'Buques/día (media)',n:1,f:r=>num(r.t,1)},{t:'Petroleros/día (media)',n:1,f:r=>num(r.p,1)},{t:'Frente a ene-feb 2026',n:1,f:r=>mr?cambio((r.t/mr-1)*100,'%',0):'s/d'}],filas)));
         host.append(el('p','nota-v',O.aviso+' Fuente '+O.nivel+': '+O.fuente+'. Leído '+O.leido+'.'))}}
-    if((k.seguimiento||[]).length)host.append(el('h3',null,'Qué ha pasado después (seguimiento)'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Novedad',f:r=>r.texto},{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>{const sp=el('span');sp.append(r.url?lk(r.fuente||'abrir',r.url):document.createTextNode(r.fuente||''));return sp}}],k.seguimiento)));
+    if((k.seguimiento||[]).length)host.append(el('h3',null,'Qué ha pasado después (seguimiento)'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Novedad',f:r=>r.texto},{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>{const sp=el('span');sp.append(r.url?lk(r.fuente||'abrir',r.url):document.createTextNode(r.fuente||''));return sp}}],k.seguimiento.slice().sort((a,b)=>(b.fecha||'')<(a.fecha||'')?-1:(b.fecha||'')>(a.fecha||'')?1:0),10,'más antiguas'));
     host.append(lista('Sesgos de las fuentes',k.sesgos),lista('Contexto',k.contexto),lista('Pendiente de verificar [VERIFICAR]',k.pendientes));
     if((k.fuentes||[]).length)host.append(el('h3',null,'Fuentes'),scrollX(tabla([{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>r.nombre},{t:'Nota',f:r=>r.nota},{t:'Enlace',f:r=>{const sp=el('span');sp.append(lk('abrir',r.url));return sp}}],k.fuentes)))}
   const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel');arr.forEach(k=>{const b=el('button',null,k.fecha+' · '+k.titulo.split(' (')[0]);b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl)};
   filaC('Próximas cumbres (de la más cercana a la más lejana)',futC);filaC('Ya celebradas (de la más reciente a la más antigua)',pasC);
   c.append(sel,host);
-  if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Hora de España (y local)',f:r=>r.hora_es||'—'},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>r.fuente}],CUM.proximas)))}
+  if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),(()=>{const hy=new Date().toISOString().slice(0,10),a=CUM.proximas.slice().sort((x,y)=>(x.fecha||'')<(y.fecha||'')?-1:1),fu=a.filter(x=>(x.fecha||'')>=hy),pa=a.filter(x=>(x.fecha||'')<hy).reverse();return tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Hora de España (y local)',f:r=>r.hora_es||'—'},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>r.fuente}],fu.concat(pa),Math.min(Math.max(fu.length,8),14),'más lejanas y ya pasadas')})())}
   c.append(el('p','nota-v',CUM.como_se_usa));
   s.append(c);pinta()}
 /* 1-dic · Bancos centrales: dirigentes y relevos, leyes aplicadas, calendario y postura sobre tokenización (explorador/bancos-centrales.json). Todo texto con textContent. */
@@ -2200,8 +2202,8 @@ function pBancos(){
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
     if((b.dirigentes||[]).length)host.append(el('h3',null,'Dirigentes y mandatos'),scrollX(tabla([{t:'Nombre',f:r=>r.nombre},{t:'Cargo',f:r=>r.cargo},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Nota',f:r=>r.nota||''}],b.dirigentes)));
-    if((b.leyes||[]).length)host.append(el('h3',null,'Leyes y normas aplicadas o en trámite'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Norma',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.leyes)));
-    if((b.calendario||[]).length)host.append(el('h3',null,'Calendario futuro'),scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.calendario)));
+    if((b.leyes||[]).length)host.append(el('h3',null,'Leyes y normas aplicadas o en trámite'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Norma',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.leyes,10));
+    if((b.calendario||[]).length)host.append(el('h3',null,'Calendario futuro'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.calendario,10));
     if((b.postura_tokenizacion||[]).length){host.append(el('h3',null,'Postura sobre tokenización, stablecoins y dinero digital (quién lo dijo y cuándo)'));
       for(const d of b.postura_tokenizacion){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel),el('b',null,' '+d.quien+' · '+(d.cuando||'')));it.append(hd,el('div',null,d.texto||''));if(d.url){const m=el('small','nota-v');m.append(lk(d.url));it.append(m)}host.append(it)}}
     if((b.notas||[]).length){const u=el('ul');b.notas.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
@@ -2371,8 +2373,8 @@ function nEtfComp(){
   /* gráficos pequeños: barras = flujo diario de cada activo; línea naranja = precio al cierre */
   w.append(el('h3',null,'Flujo diario (barras) y precio (línea) de cada activo'));
   const MV=window.innerWidth<600,g=el('div');g.style.cssText='display:grid;grid-template-columns:'+(MV?'1fr':'1fr 1fr')+';gap:10px';
-  for(const k of K){const a=E.activos[k],s=a.serie;if(!s.length)continue;
-    const W=520,H=170,L=46,Rr=46,T=22,B=22,n=s.length,bw=Math.max(2,(W-L-Rr)/n-2);
+  const dib=N=>{g.textContent='';for(const k of K){const a=E.activos[k],s=a.serie.slice(-N);if(!s.length)continue;
+    const W=520,H=170,L=46,Rr=46,T=22,B=22,n=s.length,bw=Math.max(.8,Math.min(8,(W-L-Rr)/n*.78));
     const mx=Math.max(1e-9,...s.map(x=>Math.abs(x.flujo||0))),Y=v=>T+(H-T-B)/2-v/mx*(H-T-B)/2;
     const pr=s.filter(x=>x.precio),pMin=Math.min(...pr.map(x=>x.precio)),pMax=Math.max(...pr.map(x=>x.precio)),Yp=v=>T+(1-(v-pMin)/(pMax-pMin||1))*(H-T-B),X=i=>L+(i+.5)*(W-L-Rr)/n;
     const c=el('div','cx-card'),sg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Flujo diario del ETF de '+a.nombre+' frente a su precio'});sg.style.cssText='background:#0b1020;border-radius:8px;height:auto;display:block';
@@ -2382,13 +2384,15 @@ function nEtfComp(){
       sv('text',{x:L,y:H-6,fill:'#8a93a8','font-size':10},fd(s[0].f)),sv('text',{x:W-Rr,y:H-6,fill:'#8a93a8','font-size':10,'text-anchor':'end'},fd(s[n-1].f)));
     s.forEach((x,i)=>{const v=x.flujo||0,y=Y(v),h=Math.max(1,Math.abs(y-Y(0)));const r=sv('rect',{x:X(i)-bw/2,y:v>=0?y:Y(0),width:bw,height:h,fill:v>=0?'#2fcf85':'#e0605a','fill-opacity':.85});r.append(sv('title',{},fd(x.f)+': '+num(v,1)+' M$'+(x.var_precio!=null?' · precio '+(x.var_precio>0?'+':'')+num(x.var_precio,1)+' %':'')));sg.append(r)});
     sg.append(sv('polyline',{points:s.map((x,i)=>x.precio?X(i).toFixed(1)+','+Yp(x.precio).toFixed(1):null).filter(Boolean).join(' '),fill:'none',stroke:'#f0b45a','stroke-width':1.8}));
-    c.append(sg);g.append(c)}
-  w.append(g);
+    c.append(sg);g.append(c)}};
+  const rg=el('p','nota-v');rg.append(document.createTextNode('Periodo: '));const nt=(E.activos[K[0]].serie||[]).length;[[40,'40 sesiones (~2 meses)'],[130,'6 meses'],[nt,'Todo el historial ('+nt+' sesiones)']].forEach(([N,t],i)=>{const pl=el('span','pill'+(i===2?' on':''),t);pl.style.marginRight='6px';pl.onclick=()=>{rg.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));pl.classList.add('on');dib(N)};rg.append(pl)});
+  w.append(rg);dib(nt);w.append(g);
   /* días de caída */
   const C=E.caidas||[],S=E.caidas_stats||{};
   w.append(el('h3',null,'Qué hicieron los fondos en los días de caída (BTC '+num(E.umbral_caida_pct,0)+' % o más entre dos cierres)'));
-  w.append(scrollX(tabla([{t:'Fecha',f:r=>fd(r.f)},{t:'Precio de BTC',n:1,f:r=>calor(r.btc_var,10,1)},
-    ...K.map(k=>({t:'ETF '+E.activos[k].nombre+' (M$)',n:1,f:r=>mm(r[k],1)}))],C.slice().reverse())));
+  {const cols=[{t:'Fecha',f:r=>fd(r.f)},{t:'Precio de BTC',n:1,f:r=>calor(r.btc_var,10,1)},
+    ...K.map(k=>({t:'ETF '+E.activos[k].nombre+' (M$)',n:1,f:r=>mm(r[k],1)}))],cr=C.slice().reverse();
+   w.append(scrollX(tabla(cols,cr.slice(0,12))));if(cr.length>12){const dt=el('details','mas');dt.append(el('summary',null,'Ver los otros '+(cr.length-12)+' días de caída más antiguos'),scrollX(tabla(cols,cr.slice(12))));w.append(dt)}}
   const fr=k=>{const q=S[k];return q?E.activos[k].nombre+': entradas '+q.dias_con_entrada+', sin flujo '+q.dias_sin_flujo+', salidas '+q.dias_con_salida+', suma '+(q.suma_M$>0?'+':'')+num(q.suma_M$,1)+' M$':''};
   w.append(el('p','nota-v','HECHOS en esos '+C.length+' días: '+K.map(fr).filter(Boolean).join(' · ')+'.'));
   const l=el('p','nota-v');l.append(el('b',null,'Lectura [ESPECULACIÓN]: '),document.createTextNode('si en los días de caída los fondos de BTC y ETH salen mientras el de XRP no sale o entra algo, podría ser que parte de los compradores de XRP aguanta o compra la caída, o que su base de tenedores es distinta (más minorista, más lenta). El dato NO prueba que sea «dinero inteligente»: los ETF no dicen quién compra, y XRP mueve cifras muy pequeñas (±5 M$) donde un solo fondo cambia el signo del día. Caso bajista: pocos datos, sin base para generalizar. Caso alcista: el patrón se repite en varias caídas, no solo en una.'));w.append(l);
@@ -3873,7 +3877,7 @@ function bLeyesPais(fp){
       w.append(el('h3',null,'Últimos 30 días ('+it.length+')'));
       if(!it.length)w.append(el('p','nota-v','vacío: nada nuevo en los últimos 30 días para '+nomJ(id)+'.'));
       else{w.append(el('p','nota-v','De lo más reciente a lo más antiguo. Lo anterior está en «Línea del tiempo» y «Quién dijo qué».'));
-        w.append(scrollX(tabla([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>r.x},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40))))}
+        w.append(tablaCorta([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>r.x},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40),10,'más antiguas'))}
       if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),cxLista(P.pendientes));
       return w}]);
     defs.push(['Foco y calendario',()=>{const w=el('div');w.append(el('p',null,P.foco||'vacío'));
