@@ -923,7 +923,10 @@ function nOrmuz(){
   w.append(kpis([[o.ultimo.total+' buques',o.ultimo.fecha+': último día ('+o.ultimo.petroleros+' petroleros)'],[num(o.media_7d,1)+' buques/día','Media de los últimos 7 días']]));
   const mx=Math.max(...o.mensual.map(x=>x.total));const b=el('div','bars');b.style.margin='6px 0 22px';
   for(const x of o.mensual){const d=el('div');d.style.height=Math.max(3,x.total/mx*100)+'%';d.title=x.mes+': '+num(x.total,1)+' buques/día de media ('+num(x.petroleros,1)+' petroleros)';d.append(el('small',null,x.mes.slice(5)));b.append(d)}
-  w.append(b,el('div','nota-v','Buques por día (media mensual); pasa el ratón por cada barra.'));return w}
+  w.append(b,el('div','nota-v','Buques por día (media mensual); pasa el ratón por cada barra.'));
+  const BR=(D.reservas_oficiales||{}).brent;
+  if(BR&&(BR.series||[]).length){const u=BR.series[BR.series.length-1],ant=BR.series[Math.max(0,BR.series.length-22)];const p=el('p','nota-v');p.append(document.createTextNode('Brent '+u.fecha+': '+num(u.usd_barril,2)+' $/barril ('+ant.fecha+': '+num(ant.usd_barril,2)+' $/barril). '+BR.nombre+'. '));const f=el('a',null,'fuente ↗');f.href=BR.fuente;f.target='_blank';f.rel='noopener noreferrer';p.append(f);w.append(p)}
+  return w}
 function nDefensa(){return tabla([{t:'País',f:r=>r.pais},{t:'Año',f:r=>r.anio},{t:'Gasto en defensa (% del PIB)',n:1,f:r=>num(r.valor,2)+' %'},{t:'',f:r=>barra(r.valor*6)},{t:'Hace 10 años',n:1,f:r=>num(r.hace_10,2)+' %'},{t:'Cambio',n:1,f:r=>cambio(r.valor-r.hace_10,'puntos',2)}],P.defensa.paises)}
 function nCalif(){
   const g=x=>{const s=el('span');s.textContent=x||'—';return s};
@@ -2202,6 +2205,8 @@ function pBancos(){
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
+    const RU=(D.reservas_oficiales||{}).rublo;
+    if(b.id==='cbr'&&RU){const p=el('p','nota-v');p.append(document.createTextNode(RU.nombre+', '+RU.fecha+': '+Object.entries(RU.rublos_por).map(([m,v])=>'1 '+m+' = '+num(v,2)+' RUB').join(' · ')+'. '),lk(RU.fuente));host.append(p)}
     if((b.dirigentes||[]).length)host.append(el('h3',null,'Dirigentes y mandatos'),scrollX(tabla([{t:'Nombre',f:r=>r.nombre},{t:'Cargo',f:r=>r.cargo},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Nota',f:r=>r.nota||''}],b.dirigentes)));
     if((b.leyes||[]).length)host.append(el('h3',null,'Leyes y normas aplicadas o en trámite'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Norma',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.leyes,10));
     if((b.calendario||[]).length)host.append(el('h3',null,'Calendario futuro'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.calendario,10));
@@ -3561,6 +3566,8 @@ function cxSwift(){
   if((I.hechos||[]).length){const w=el('div');const p=el('p','nota-v');p.append(cxNiv(I.nivel),cxLk(I.fuente,' fuente ↗'));w.append(p,cxLista(I.hechos));c.append(cxDet('ISO 20022 en Swift ('+I.hechos.length+' hechos)',w))}
   const CM=J.cuota_monedas||{};
   if((CM.series||[]).length){c.append(el('h3',null,'Cuota de monedas en pagos de Swift (yuan)'),el('p','nota-v',CM.nota||''),scrollX(tabla([{t:'Mes',f:r=>r.mes},{t:'Cuota del RMB',n:1,f:r=>r.rmb_cuota_pct==null?cxVac():num(r.rmb_cuota_pct,2)+' %'},{t:'Puesto',n:1,f:r=>r.rango==null?cxVac():'n.º '+r.rango},{t:'Detalle',f:r=>r.detalle||'vacío'},{t:'Nivel y fuente',f:r=>{const s=el('span');s.append(cxNiv(r.nivel),cxLk(r.fuente,' fuente ↗'));return s}}],CM.series)),el('p','cx-aviso',CM.aviso_consistencia||''))}
+  const RC=(D.reservas_oficiales||{}).cofer;
+  if(RC&&(RC.series||[]).length){const ms=['Dólar','Euro','Yen','Libra','Yuan','Dólar canadiense','Dólar australiano','Franco suizo'];c.append(el('h3',null,'Reservas oficiales por moneda (no son pagos)'),el('p','nota-v',RC.nombre+'. Cada celda es el % del total de reservas en divisas con moneda identificada.'),scrollX(tabla([{t:'Trimestre',f:r=>r.trimestre},...ms.map(m=>({t:m,n:1,f:r=>r[m]==null?cxVac():num(r[m],2)+' %'}))],[...RC.series].reverse())));const p=el('p','nota-v');p.append(cxNiv(RC.nivel),cxLk(RC.fuente,' fuente ↗'));c.append(p)}
   const H=J.hipotesis;
   if(H){const hb=el('div','cx-hip');hb.append(el('h3',null,'Hipótesis de trabajo: hechos a favor y en contra'),cxEsp());
     hb.append(el('p','cx-aviso',(H.aviso||'')+' Esta sección no concluye cuál de las dos ideas es cierta.'));
