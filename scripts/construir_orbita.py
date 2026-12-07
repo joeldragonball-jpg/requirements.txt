@@ -78,7 +78,14 @@ def main():
     import huellas_privado
     if huellas_privado.buscar(html):
         sys.exit("La página pública contiene texto de la tesis privada (privado/): no se escribe.")
-    html = html.replace("<head>", "<head>" + CABECERA, 1)
+    import hashlib
+    build = hashlib.sha1(html.encode("utf-8")).hexdigest()[:10]
+    # Autoactualización (tablet instalada como app): si hay una versión nueva publicada, recarga sola una vez. Sin claves ni datos privados.
+    auto = ('<meta name="orbita-build" content="%s"><script>(function(){var B="%s";function c(){fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})'
+            '.then(function(r){return r.text()}).then(function(h){var m=h.match(/name="orbita-build" content="([0-9a-f]+)"/);'
+            'if(m&&m[1]!==B&&!sessionStorage.getItem("orbita-rec-"+m[1])){sessionStorage.setItem("orbita-rec-"+m[1],"1");location.reload()}}).catch(function(){})}'
+            'c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()});setInterval(c,600000)})()</script>') % (build, build)
+    html = html.replace("<head>", "<head>" + auto + CABECERA, 1)
     SALIDA.mkdir(parents=True, exist_ok=True)
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
     (SALIDA / "manifest.webmanifest").write_text(
