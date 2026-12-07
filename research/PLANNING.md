@@ -1,12 +1,12 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 13:14 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 14:28 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
-**Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11⚠ · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
+**Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
-**Parciales (73):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
+**Parciales (74):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -22,11 +22,11 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W02 · Deuda y subastas · ~2 % · cada martes · último 2026-12-01 · `research/prompts/W02-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-02 · `research/prompts/W03-*.md`
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · `research/prompts/W05-*.md`
+- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-04 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-04 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-05 · `research/prompts/W10-*.md`
 Hechas en este periodo: W01, W04, W07
@@ -120,6 +120,7 @@ Hechas en este periodo: W01, W04, W07
 - C448 ◐ en parte · Seguridad cuántica por red (Cadenas › Seguridad cuántica): cotejar en fuentes of · Sonnet M · ~~3 % · `Lee cadenas.json > cuantica. Para Algorand, Hedera, Solana, Bitcoin, XDC, Canton, Cardano, Avalanche, BNB y Polygon, busca la fuente oficial (blog, HIP, SIMD, BIP, foro) y sube el nivel a P o corrige. Revisa: anuncio de fin de año de Ripple, CAP de Stellar 2027, FIPS 206 (Falcon) y si el resultado de Anthropic sobre retículos afecta a Falcon. Actualiza grado y fecha, reconstruye y sube.`
 - C449 ◐ en parte · Huecos de la auditoría de contenido de la Órbita (4-dic): cerrar citas vencidas, · Sonnet M · ~~3 % · `Lee informes/research/2026-12-04-auditoria-contenido-orbita.md. Por orden: (1) citas vencidas sin resultado: trílogo del euro digital 3-dic, Comité Asesor del Inversor de la SEC 3-dic, comentarios del Tesoro 30-nov, cumbres.json > proximas pasadas; (2) GENIUS por agencia: ¿norma final de la FDIC en reginfo.gov?; (3) UE: supervisión de CASP por ESMA (propuesta de la Comisión y posición del Consejo y del Parlamento) en leyes-pais.json > ue; (4) Japón (reforma de la FIEA de 15-jul-2026) y Singapur. Fuente oficial antes de escribir; actualiza filas existentes, no crees capas.`
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
+- C459 ◐ en parte · Hitos medibles de XRP Ledger y Stellar en Cadenas · Sonnet S · ~~1 % · `Revisa explorador/hitos-redes.json: estado y fuente de cada hito, sin recomendaciones; lo no leído queda [VERIFICAR].`
 - C58 ◐ en parte · Centro · Fichas políticas de 12 países (UE: España, Alemania, Francia, Italia, P · Sonnet M · ~3 % · `research/prompts/C58-fichas-politicas-paises.md`
 - C59 ◐ en parte · Centro · Indicadores económicos por país (IPC, paro total y juvenil, PIB, deuda, · Sonnet M · ~3 % · `research/prompts/C59-indicadores-sociales-economicos.md`
 - C68 ◐ en parte · Centro · España · Sueldos de cada cargo político (presidente, ministros, secreta · Sonnet L · ~~6 % · `research/prompts/C68-sueldos-por-persona-politicos.md`
@@ -164,14 +165,14 @@ Hechas en este periodo: W01, W04, W07
 - … y 212 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (75) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (73) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (39) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 30, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (39) → rutina de cada tema (ver explorador/frescura.json) · verdes 59, amarillos 30, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Despertador de la app, Verificación mensual, Paneles de datos
+- Despertador de la app, Verificación mensual
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
