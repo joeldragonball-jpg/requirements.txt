@@ -3626,7 +3626,20 @@ function cxHitos(){
   const v=x=>x==null||!isFinite(x)?cxVac():num(x,1)+' M$';
   c.append(el('h3',null,'Uso de la red: partida frente a hoy'),scrollX(tabla([{t:'Red',f:r=>r.nom},{t:'Medida',f:r=>r.m},{t:'Partida ('+(P0.fecha||'')+')',n:1,f:r=>r.pct!=null?'':v(r.a)},{t:'Última lectura',n:1,f:r=>r.pct!=null?num(r.pct,0)+' %':v(r.h)}],filas)),el('p','nota-v','Cifras de agregadores [S]; un salto puede deberse a un solo emisor.'));
   return c}
-function cadExtras(S){[cxHitos(),cxCorredores(),cxProfundidad(),cxSwift(),icBloque(),escBloque(),cxCalc()].forEach(b=>{if(b)S.append(b)})}
+function cxVigilante(){
+  const J=D.vigilante_paginas;if(!J||!(J.paginas||[]).length)return null;
+  const c=cxCaja('Páginas oficiales vigiladas: qué ha cambiado','cad-vigilante');
+  c.append(el('p','nota-v','Última revisión: '+(J.leido||'vacío')+'. Cada día se mira si en estas páginas aparece o desaparece alguna mención de una red. Un cambio es una pista para leer la página, no un hecho confirmado.'));
+  const limpia=s=>String(s).split(String.fromCharCode(92)).join(' ').replace(/(class|href|alt|src|loading|width|height)="[^"]*"?/g,' ').replace(/<[^>]*>?/g,' ').replace(/"\s*>/g,' ').replace(/\s+/g,' ').trim().slice(0,140);
+  const lista=a=>{const u=el('ul');(a||[]).slice(0,4).forEach(x=>{const t=limpia(x);if(t)u.append(el('li',null,t))});if(!u.children.length)return document.createTextNode('nada');return u};
+  const url=id=>(J.paginas.find(p=>p.id===id)||{}).url;
+  const C=J.cambios_recientes||[];
+  if(C.length)c.append(scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Página',f:r=>{const s=el('span');s.append(document.createTextNode(r.nombre+' '),cxLk(url(r.id),'abrir ↗'));return s}},{t:'Aparece',f:r=>lista(r.anadidos)},{t:'Desaparece',f:r=>lista(r.quitados)}],C)));
+  else c.append(el('p',null,'Sin cambios desde la primera lectura.'));
+  const dt=el('details','cad-mas');
+  dt.append(el('summary',null,'Las '+J.paginas.length+' páginas vigiladas y su estado · desplegar'),scrollX(tabla([{t:'Página',f:r=>{const s=el('span');s.append(document.createTextNode(r.nombre+' '),cxLk(r.url,'abrir ↗'));return s}},{t:'Estado',f:r=>r.estado==='ok'?'Leída':(r.estado==='bloqueada'?'Bloqueada ('+r.http+'): no se vigila':'Error ('+r.http+')')},{t:'Última lectura',f:r=>r.ultima_lectura_ok||'nunca'},{t:'Último cambio',f:r=>r.ultimo_cambio||'ninguno'}],J.paginas)));
+  c.append(dt);return c}
+function cadExtras(S){[cxHitos(),cxVigilante(),cxCorredores(),cxProfundidad(),cxSwift(),icBloque(),escBloque(),cxCalc()].forEach(b=>{if(b)S.append(b)})}
 /* ---------- C319 · «Qué aporta cada red» (explorador/aporta-redes.json) e «Interconexión entre redes» (explorador/interconexion.json). Todo el texto es visible o se abre al tocar; null se pinta «vacío». No concluye qué red gana ni si la hipótesis es cierta. ---------- */
 const apTx=x=>x==null||x===''?cxVac():cxTx(x);
 const apLinkOrTx=s=>{if(s==null||s==='')return cxVac();if(/^https?:\/\/\S+$/.test(String(s))){const a=el('a',null,String(s).replace(/^https?:\/\//,'').slice(0,60));a.href=s;a.target='_blank';a.rel='noopener';return a}return document.createTextNode(String(s))};
