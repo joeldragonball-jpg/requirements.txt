@@ -478,7 +478,7 @@ details.mas>summary{cursor:pointer}
 .fc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--lin);border-left:4px solid var(--lin);border-radius:8px;padding:9px 12px;font-size:var(--fs-s);line-height:1.5;min-width:0}
 .fc-abre{cursor:pointer}.fc-abre:hover{border-color:var(--ac)}
 .fc.pr7{border-left-color:#ffb454}.fc.pr31{border-left-color:var(--ac)}.fc.pasada{opacity:.75}
-.fc-t{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
+.fc-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
 .fc>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}.fc-pie{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;color:var(--tx2);font-size:var(--fs-xs)}
 .fc-et{display:flex;gap:3px}.fc-et i{flex:1;height:6px;border-radius:3px;background:var(--nul)}.fc-et i.on{background:var(--ac)}
 .esc-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--gap);margin:8px 0}.esc-2>.alt{margin:0;border:1px solid var(--lin);border-top:4px solid;border-radius:8px;padding:8px 14px;line-height:1.6}.esc-2>.esc-al{border-top-color:var(--sube)}.esc-2>.esc-ba{border-top-color:var(--baja)}
@@ -491,6 +491,15 @@ details.mas>summary{cursor:pointer}
 .cad-sel.cum-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;align-items:stretch}
 .cum-sel>button{text-align:left;margin:0}.cum-sel>button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fc,.cx-card{background-color:#1b2538}.fc.fc-abre:hover{background-color:#212d44}
+/* 7-dic (3) · fichas compactas */
+.fc-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.fc{padding:6px 10px;gap:2px;line-height:1.4}.fc .prox-f{margin-bottom:0}
+.fc-pie{padding-top:2px}.fc-pie>details.mas{margin-left:auto}.fc-pie>details.mas>summary{color:var(--ac)}
+.fc-fu{margin-top:8px;color:var(--tx2);font-size:var(--fs-s)}
+.c2-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:260px}
+.c2>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}
+.cx-det{white-space:normal}.cx-det ul{padding-left:18px;margin:6px 0}.cx-compacta .prox-f b{font-size:var(--fs-s)}
+tr:has(.c2)>td:first-child{white-space:nowrap}
 </style></head><body>
 <div class="barra">
 <span class="gb"><input id="gbus" type="search" placeholder="Buscar en todo o ir a una pestaña…" autocomplete="off" aria-label="Buscar en toda la Órbita"><div id="gres" hidden></div></span>
@@ -3992,7 +4001,7 @@ function bLeyesPais(fp){
       w.append(el('h3',null,'Últimos 30 días ('+it.length+')'));
       if(!it.length)w.append(el('p','nota-v','vacío: nada nuevo en los últimos 30 días para '+nomJ(id)+'.'));
       else{w.append(el('p','nota-v','De lo más reciente a lo más antiguo. Lo anterior está en «Línea del tiempo» y «Quién dijo qué».'));
-        w.append(tablaCorta([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>r.x},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40),10,'más antiguas'))}
+        w.append(tablaCorta([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>corto2(r.x)},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40),10,'más antiguas'))}
       if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),fichas(P.pendientes.map((x,i)=>({cab:[el('b',null,'Pendiente '+(i+1))],texto:x}))));
       return w}]);
     defs.push(['Foco y calendario',()=>{const w=el('div');w.append(el('p',null,P.foco||'vacío'));
@@ -4000,7 +4009,7 @@ function bLeyesPais(fp){
       if(cal.length){const fut=cal.filter(h=>String(h.fecha)>=HOYS.slice(0,String(h.fecha).length)),pas=cal.filter(h=>!fut.includes(h)).reverse();
         if(fut.length)w.append(el('h3',null,'Calendario político: lo que viene ('+fut.length+')'),proxTarjetas(fut));
         if(pas.length)w.append(cxPest([['Ocultar lo ya pasado',()=>el('div')],['Ver lo ya pasado ('+pas.length+')',()=>proxTarjetas(pas)]]))}
-      if((P.llaves||[]).length){w.append(el('h3',null,'Llaves: quién puede bloquear, firmar o saltarse el Congreso'),fichas(P.llaves.map(k=>({cab:[el('b',null,k.llave),chip(k.nivel)],texto:k.texto,pie:[el('small',null,k.fuente||''),cxLk(k.url,'fuente ↗')]}))))}
+      if((P.llaves||[]).length){w.append(el('h3',null,'Llaves: quién puede bloquear, firmar o saltarse el Congreso'),fichas(P.llaves.map(k=>({cab:[el('b',null,k.llave),chip(k.nivel)],texto:k.texto,extra:k.fuente,pie:[cxLk(k.url,'fuente ↗')]}))))}
       return w}]);
     if(id==='eeuu'&&D.ley_eeuu)defs.push(['CLARITY, GENIUS y partidos',()=>bLeyEEUU(false)||cxVac()]);
     defs.push(['Quién dijo qué',()=>{const w=el('div');const kw=LPKW[id];
@@ -4034,7 +4043,13 @@ function bLeyesPais(fp){
     return cxPest(defs)};
   /* 4-dic · «Conexiones»: une hechos de mercados, bonos, petróleo, IA y leyes con etiquetas de «puede repercutir en». No mezcla apartados: solo los relaciona. */
   if(!fp&&(L.conexiones||[]).length){c.append(el('h3',null,'Conexiones de la semana: qué se mueve y por qué'),el('p','nota-v','Cada ficha junta hechos con fuente y una lectura etiquetada ([RAZONADO], [ESPECULACIÓN], [VERIFICAR]). «Puede repercutir en» dice a qué más puede afectar; no es una predicción.'));
-    const g=el('div','cx-grid cx-conex');L.conexiones.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(k=>{const d=el('div','cx-card');d.append(el('b',null,k.fecha+' · '+k.titulo));const t=el('div');t.append(document.createTextNode('Puede repercutir en: '));(k.repercute||[]).forEach(r=>t.append(chip(r),document.createTextNode(' ')));d.append(t,cxLista(k.hechos||[]),el('p',null,'Lectura: '+(k.lectura||'')));const s=el('small');(k.fuentes||[]).forEach(f=>{s.append(cxLk(f.url,f.txt+' ↗'),document.createTextNode(' · '))});d.append(s);g.append(d)});c.append(g)}
+    const g=el('div','fc-g cx-compacta');L.conexiones.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(k=>{
+      const d=el('div','fc fc-abre'),cab=el('div','prox-f');cab.append(el('b',null,k.titulo),el('span',null,k.fecha));
+      const det=el('details','mas'),sm=el('summary',null,'Ver completo'),dv=el('div','cx-det'),rep=el('div');rep.append(document.createTextNode('Puede repercutir en: '));(k.repercute||[]).forEach(r=>rep.append(chip(r),document.createTextNode(' ')));
+      const s=el('small');(k.fuentes||[]).forEach(f=>{s.append(cxLk(f.url,f.txt+' ↗'),document.createTextNode(' · '))});
+      dv.append(el('b',null,k.titulo),rep,cxLista(k.hechos||[]),el('p',null,'Lectura: '+(k.lectura||'')),s);det.append(sm,dv);
+      const pie=el('div','fc-pie');pie.append(el('span',null,(k.hechos||[]).length+' hechos'),det);
+      d.append(cab,el('div','fc-t',k.lectura||''),pie);d.addEventListener('click',e=>{if(!e.target.closest('a,summary,button'))sm.click()});g.append(d)});c.append(g)}
   c.append(jurs.length===1?pais(jurs[0]):cxPest(jurs.map(id=>[nomJ(id),()=>pais(id)])));
   return c}
 /* 3-dic · bloques nuevos: seguimiento por partido (ley-eeuu.json > partidos) y stablecoins por jurisdicción (regulacion.json > stablecoins_jurisdiccion). Todo con textContent; pestañas en vez de listas largas. */
@@ -4735,11 +4750,14 @@ function equilibrar(){
 function ficha(o){
   const c=el('div','fc'+(o.cls?' '+o.cls:'')),cab=el('div','prox-f');(o.cab||[]).forEach(x=>{if(x)cab.append(x)});c.append(cab);
   const tx=String(o.texto||'—');c.append(el('div','fc-t',tx));
-  let sm=null;if(tx.length>(o.lim||190)){const d=el('details','mas');sm=el('summary',null,'Ver completo');d.append(sm,el('div',null,tx));c.append(d)}
-  const pie=el('div','fc-pie');(o.pie||[]).forEach(x=>{if(x)pie.append(x,document.createTextNode(' '))});if(pie.childNodes.length)c.append(pie);
+  const pie=el('div','fc-pie');(o.pie||[]).forEach(x=>{if(x)pie.append(x,document.createTextNode(' '))});
+  let sm=null;if(tx.length>(o.lim||120)||o.extra){const d=el('details','mas');sm=el('summary',null,'Ver completo');const dv=el('div',null,tx);if(o.extra)dv.append(el('div','fc-fu','Fuente: '+o.extra));d.append(sm,dv);pie.append(d)}
+  if(pie.childNodes.length)c.append(pie);
   if(sm){c.classList.add('fc-abre');c.addEventListener('click',e=>{if(!e.target.closest('a,summary,button'))sm.click()})}
   return c}
 const fichas=lista=>{const g=el('div','fc-g');lista.forEach(o=>g.append(ficha(o)));return g};
+function corto2(x){const tx=String(x||'—'),s=el('div','c2');s.append(el('div','c2-t',tx));
+  if(tx.length>150){const d=el('details','mas');d.append(el('summary',null,'Ver completo'),el('div',null,tx));s.append(d)}return s}
 const chipF=n=>el('span','chip',n||'—');
 /* 7-dic · fechas en fichas: día legible, cuánto falta y color por cercanía */
 function proxTarjetas(lista){
@@ -4748,13 +4766,13 @@ function proxTarjetas(lista){
     return{cls:antes?'pasada':n==null?'':n<=7?'pr7':n<=31?'pr31':'',
       cab:[el('b',null,dia==null?f:new Date(dia).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})),
            antes?el('span',null,'ya pasado'):n==null?null:el('span',null,n===0?'hoy':n===1?'mañana':'en '+n+' días')],
-      texto:h.que,pie:[chipF(h.nivel),h.fuente?el('small',null,h.fuente):null,cxLk(h.url,'fuente ↗')]}}))}
+      texto:h.que,extra:h.fuente,pie:[chipF(h.nivel),cxLk(h.url,'fuente ↗')]}}))}
 /* 7-dic · estado por tema: una ficha por tema con la etapa 0-5 dibujada */
 function temaFichas(cs,temas,escala){
   const g=el('div','fc-g');cs.forEach(r=>{
     const barra=el('div','fc-et');for(let i=1;i<=5;i++)barra.append(el('i',i<=r.etapa?'on':''));barra.title='Etapa '+r.etapa+' de 5';
     const txt=[r.estado,r.proxima?'Próximo: '+r.proxima:'',r.falta?'Falta: '+r.falta:''].filter(Boolean).join('\n');
-    const f=ficha({cab:[el('b',null,(temas.find(t=>t.id===r.tema)||{}).nombre||r.tema),el('span',null,'etapa '+r.etapa+' · '+(escala[r.etapa]||''))],texto:txt,lim:170});
+    const f=ficha({cab:[el('b',null,(temas.find(t=>t.id===r.tema)||{}).nombre||r.tema),el('span',null,'etapa '+r.etapa+' · '+(escala[r.etapa]||''))],texto:txt,lim:100});
     f.insertBefore(barra,f.children[1]);g.append(f)});
   return g}
 </script></body></html>
