@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-05 03:06 UTC",
+  "generado_utc": "2026-12-07 13:10 UTC",
   "nivel": "S",
-  "ventana": "2025-12-05 a 2026-12-05",
+  "ventana": "2025-12-07 a 2026-12-07",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1391,
-  "incidentes_sin_red_mapeada": 154,
+  "total_incidentes_en_fuente": 1395,
+  "incidentes_sin_red_mapeada": 157,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -145,10 +145,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 103,
+        "n": 104,
         "importe_usd": 260848606.17000002,
-        "ultimo": "2026-12-04",
+        "ultimo": "2026-12-05",
         "casos": [
+          {
+            "fecha": "2026-12-05",
+            "nombre": "TokenWorks",
+            "importe_usd": null,
+            "tecnica": "Arbitrary External Call",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-04",
             "nombre": "PEAKDEFI",
@@ -231,14 +239,6 @@
             "nombre": "Edel",
             "importe_usd": 300000,
             "tecnica": "Unknown",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-10",
-            "nombre": "Curve Finance (CowSwapBurner)",
-            "importe_usd": 38206,
-            "tecnica": "Signature Verification Flaw",
             "recuperado_usd": null,
             "otras_redes": []
           }
