@@ -2374,19 +2374,45 @@ function nEtfComp(){
   /* gráficos pequeños: barras = flujo diario de cada activo; línea naranja = precio al cierre */
   w.append(el('h3',null,'Flujo diario (barras) y precio (línea) de cada activo'));
   const MV=window.innerWidth<600,g=el('div');g.style.cssText='display:grid;grid-template-columns:'+(MV?'1fr':'1fr 1fr')+';gap:10px';
-  const dib=N=>{g.textContent='';for(const k of K){const a=E.activos[k],s=a.serie.slice(-N);if(!s.length)continue;
-    const W=520,H=170,L=46,Rr=46,T=22,B=22,n=s.length,bw=Math.max(.8,Math.min(8,(W-L-Rr)/n*.78));
+  const nt=(E.activos[K[0]].serie||[]).length,PER=[[40,'2 meses (40 sesiones)'],[130,'6 meses'],[nt,'Todo el historial ('+nt+' sesiones)']];let curN=nt;
+  /* etfGraf: barras = flujo diario; línea naranja = precio. big=true → versión grande con rejilla, fechas legibles y cursor con datos */
+  const etfGraf=(a,s,big)=>{const n=s.length,W=big?(MV?640:1100):520,H=big?(MV?420:520):170,L=big?62:46,Rr=big?76:46,T=big?38:22,B=big?44:22,fs=big?(MV?14:12):10,bw=Math.max(.8,Math.min(big?16:8,(W-L-Rr)/n*.78));
     const mx=Math.max(1e-9,...s.map(x=>Math.abs(x.flujo||0))),Y=v=>T+(H-T-B)/2-v/mx*(H-T-B)/2;
     const pr=s.filter(x=>x.precio),pMin=Math.min(...pr.map(x=>x.precio)),pMax=Math.max(...pr.map(x=>x.precio)),Yp=v=>T+(1-(v-pMin)/(pMax-pMin||1))*(H-T-B),X=i=>L+(i+.5)*(W-L-Rr)/n;
-    const c=el('div','cx-card'),sg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Flujo diario del ETF de '+a.nombre+' frente a su precio'});sg.style.cssText='background:#0b1020;border-radius:8px;height:auto;display:block';
-    sg.append(sv('text',{x:L,y:14,fill:'#d6dbe8','font-size':12,'font-weight':'bold'},'ETF de '+a.nombre+' · barras: flujo diario (M$) · línea: precio'),sv('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:'#2a3350'}),
-      sv('text',{x:L-4,y:T+4,fill:'#8a93a8','font-size':10,'text-anchor':'end'},'+'+num(mx,mx<10?1:0)),sv('text',{x:L-4,y:H-B+2,fill:'#8a93a8','font-size':10,'text-anchor':'end'},'−'+num(mx,mx<10?1:0)),
-      sv('text',{x:W-Rr+4,y:Yp(pMax)+4,fill:'#f0b45a','font-size':10},'$'+num(pMax,pMax<10?2:0)),sv('text',{x:W-Rr+4,y:Yp(pMin)+4,fill:'#f0b45a','font-size':10},'$'+num(pMin,pMin<10?2:0)),
-      sv('text',{x:L,y:H-6,fill:'#8a93a8','font-size':10},fd(s[0].f)),sv('text',{x:W-Rr,y:H-6,fill:'#8a93a8','font-size':10,'text-anchor':'end'},fd(s[n-1].f)));
-    s.forEach((x,i)=>{const v=x.flujo||0,y=Y(v),h=Math.max(1,Math.abs(y-Y(0)));const r=sv('rect',{x:X(i)-bw/2,y:v>=0?y:Y(0),width:bw,height:h,fill:v>=0?'#2fcf85':'#e0605a','fill-opacity':.85});r.append(sv('title',{},fd(x.f)+': '+num(v,1)+' M$'+(x.var_precio!=null?' · precio '+(x.var_precio>0?'+':'')+num(x.var_precio,1)+' %':'')));sg.append(r)});
-    sg.append(sv('polyline',{points:s.map((x,i)=>x.precio?X(i).toFixed(1)+','+Yp(x.precio).toFixed(1):null).filter(Boolean).join(' '),fill:'none',stroke:'#f0b45a','stroke-width':1.8}));
-    c.append(sg);g.append(c)}};
-  const rg=el('p','nota-v');rg.append(document.createTextNode('Periodo: '));const nt=(E.activos[K[0]].serie||[]).length;[[40,'40 sesiones (~2 meses)'],[130,'6 meses'],[nt,'Todo el historial ('+nt+' sesiones)']].forEach(([N,t],i)=>{const pl=el('span','pill'+(i===2?' on':''),t);pl.style.marginRight='6px';pl.onclick=()=>{rg.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));pl.classList.add('on');dib(N)};rg.append(pl)});
+    const sg=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Flujo diario del ETF de '+a.nombre+' frente a su precio'});sg.style.cssText='background:#0b1020;border-radius:8px;height:auto;display:block'+(big?';touch-action:none':'');
+    sg.append(sv('text',{x:L,y:big?20:14,fill:'#d6dbe8','font-size':big?fs+2:12,'font-weight':'bold'},'ETF de '+a.nombre+' · barras: flujo diario (M$) · línea: precio'));
+    if(big)for(const f of [-1,-.5,.5,1])sg.append(sv('line',{x1:L,x2:W-Rr,y1:Y(f*mx),y2:Y(f*mx),stroke:'#1a2240','stroke-dasharray':'3 4'}));
+    sg.append(sv('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:'#2a3350'}),
+      sv('text',{x:L-4,y:T+4,fill:'#8a93a8','font-size':fs,'text-anchor':'end'},'+'+num(mx,mx<10?1:0)),sv('text',{x:L-4,y:H-B+2,fill:'#8a93a8','font-size':fs,'text-anchor':'end'},'−'+num(mx,mx<10?1:0)),
+      sv('text',{x:W-Rr+4,y:Yp(pMax)+4,fill:'#f0b45a','font-size':fs},'$'+num(pMax,pMax<10?2:0)),sv('text',{x:W-Rr+4,y:Yp(pMin)+4,fill:'#f0b45a','font-size':fs},'$'+num(pMin,pMin<10?2:0)));
+    if(big){const st=Math.max(1,Math.ceil(n/(MV?6:13)));for(let i=0;i<n;i+=st){sg.append(sv('line',{x1:X(i),x2:X(i),y1:H-B,y2:H-B+4,stroke:'#5a647f'}),sv('text',{x:X(i),y:H-B+18,fill:'#aab2c5','font-size':fs,'text-anchor':'middle'},fd(s[i].f)))}}
+    else sg.append(sv('text',{x:L,y:H-6,fill:'#8a93a8','font-size':fs},fd(s[0].f)),sv('text',{x:W-Rr,y:H-6,fill:'#8a93a8','font-size':fs,'text-anchor':'end'},fd(s[n-1].f)));
+    s.forEach((x,i)=>{const v=x.flujo||0,y=Y(v),h=Math.max(1,Math.abs(y-Y(0)));const r=sv('rect',{x:X(i)-bw/2,y:v>=0?y:Y(0),width:bw,height:h,fill:v>=0?'#2fcf85':'#e0605a','fill-opacity':.85});if(!big)r.append(sv('title',{},fd(x.f)+': '+num(v,1)+' M$'+(x.var_precio!=null?' · precio '+(x.var_precio>0?'+':'')+num(x.var_precio,1)+' %':'')));sg.append(r)});
+    sg.append(sv('polyline',{points:s.map((x,i)=>x.precio?X(i).toFixed(1)+','+Yp(x.precio).toFixed(1):null).filter(Boolean).join(' '),fill:'none',stroke:'#f0b45a','stroke-width':big?2.2:1.8,'stroke-linejoin':'round'}));
+    if(big){const cur=sv('line',{y1:T,y2:H-B,stroke:'#8fb4ff','stroke-width':1,visibility:'hidden'}),tp=sv('g',{visibility:'hidden'}),bg=sv('rect',{rx:6,fill:'#141b33',stroke:'#3a4670',width:190,height:78}),tx=[0,1,2,3].map(j=>sv('text',{x:10,y:19+j*17,fill:j?'#d6dbe8':'#fff','font-size':12,'font-weight':j?'normal':'bold'},''));tp.append(bg,...tx);sg.append(cur,tp);
+      const mover=e=>{const q=sg.getBoundingClientRect(),c=e.touches?e.touches[0]:e,xv=(c.clientX-q.left)/q.width*W;let i=Math.round((xv-L)/((W-L-Rr)/n)-.5);i=Math.max(0,Math.min(n-1,i));const x=s[i];
+        cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');
+        tx[0].textContent=fd(x.f);tx[1].textContent='Flujo: '+(x.flujo>0?'+':'')+(x.flujo==null?'sin dato':num(x.flujo,1)+' M$');tx[2].textContent='Precio: '+(x.precio?'$'+num(x.precio,x.precio<10?3:0):'sin dato');tx[3].textContent=x.var_precio!=null?'Variación del precio: '+(x.var_precio>0?'+':'')+num(x.var_precio,1)+' %':'';
+        const px=X(i)+12+190>W?X(i)-12-190:X(i)+12;tp.setAttribute('transform','translate('+px+','+(T+6)+')');tp.setAttribute('visibility','visible')};
+      sg.addEventListener('mousemove',mover);sg.addEventListener('touchstart',mover,{passive:true});sg.addEventListener('touchmove',mover,{passive:true});sg.addEventListener('mouseleave',()=>{cur.setAttribute('visibility','hidden');tp.setAttribute('visibility','hidden')});sg.style.cursor='crosshair'}
+    return sg};
+  /* ventana ampliada: pestañas de activo, periodo, Esc / fondo / ✕ para cerrar */
+  const grande=k0=>{let k=k0,N=curN;const ov=el('div'),pn=el('div'),cab=el('div'),cont=el('div');
+    ov.style.cssText='position:fixed;inset:0;background:rgba(4,7,16,.88);z-index:9999;display:flex;align-items:center;justify-content:center;padding:'+(MV?'8px':'18px');
+    pn.style.cssText='background:var(--bg);border:1px solid var(--lin);border-radius:12px;padding:'+(MV?'10px':'16px 18px')+';width:100%;max-width:1240px;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)';
+    cab.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px';
+    const cerrar=()=>{ov.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')cerrar()};document.addEventListener('keydown',esc);ov.onclick=e=>{if(e.target===ov)cerrar()};
+    const pa=[],pp=[];
+    const pinta=()=>{pa.forEach(([kk,x])=>x.classList.toggle('on',kk===k));pp.forEach(([nn,x])=>x.classList.toggle('on',nn===N));cont.textContent='';const a=E.activos[k],s=a.serie.slice(-N);if(s.length)cont.append(etfGraf(a,s,true))};
+    for(const kk of K){const x=el('span','pill',E.activos[kk].nombre);x.onclick=()=>{k=kk;pinta()};pa.push([kk,x]);cab.append(x)}
+    const sp=el('span',null,'');sp.style.cssText='flex:1 1 20px';cab.append(sp);
+    for(const [nn,tt] of PER){const x=el('span','pill',tt);x.onclick=()=>{N=nn;curN=nn;pinta();dib(curN)};pp.push([nn,x]);cab.append(x)}
+    const xb=el('span','pill','✕ Cerrar');xb.onclick=cerrar;cab.append(xb);
+    pn.append(cab,cont,el('p','nota-v','Pasa el cursor (o el dedo) por el gráfico para ver fecha, flujo y precio de cada sesión. Esc o clic fuera para cerrar. Barras verdes = entrada neta; rojas = salida neta.'));ov.append(pn);document.body.append(ov);pinta()};
+  const dib=N=>{g.textContent='';for(const k of K){const a=E.activos[k],s=a.serie.slice(-N);if(!s.length)continue;
+    const c=el('div','cx-card');c.style.cursor='zoom-in';c.title='Pulsa para ampliar';c.tabIndex=0;c.onclick=()=>grande(k);c.onkeydown=e=>{if(e.key==='Enter')grande(k)};c.append(etfGraf(a,s,false));g.append(c)}};
+  const rg=el('p','nota-v');rg.append(document.createTextNode('Periodo: '));PER.forEach(([N,t],i)=>{const pl=el('span','pill'+(i===2?' on':''),t);pl.style.marginRight='6px';pl.onclick=()=>{rg.querySelectorAll('.pill').forEach(x=>x.classList.remove('on'));pl.classList.add('on');curN=N;dib(N)};rg.append(pl)});
+  rg.append(document.createTextNode(' · Pulsa un gráfico para verlo grande.'));
   w.append(rg);dib(nt);w.append(g);
   /* días de caída */
   const C=E.caidas||[],S=E.caidas_stats||{};
