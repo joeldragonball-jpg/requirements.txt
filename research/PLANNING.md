@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 14:51 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 18:41 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -151,7 +151,15 @@ Hechas en este periodo: W01, W04, W07
 - Auditoría mensual W08: última semana del mes (miércoles)
 
 ## Verificaciones abiertas ([VERIFICAR]; las cierra W05 o W08)
-- ninguna anotada
+- [VERIFICAR] Texto literal de la **sección 404** de CLARITY en congress.gov (hoy solo [S]). → W05
+- [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, Solvexia) y cierre de BC Payments Australi
+- [VERIFICAR] Fecha de Palisade: 3-nov frente a ~4-nov-2025 (unificar con ripple.com). → W05
+- [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov). → W05
+- [VERIFICAR] MEI 2026 leído en el propio BOE (hoy [S]). → W05
+- [VERIFICAR] Vigencia 2026 de la escala del ahorro (art. 66 LIRPF) y texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE. → W05
+- [VERIFICAR] Consulta DGT V0648-24 leída en petete; fiscalidad de tokens LP de AMM.
+- [VERIFICAR] El «Treasury al 5,34 %» del resumen W43 (casi seguro el 30 años, 5,33 %) y la cifra de Bloomberg sobre flujos de crudo frente a PortWatch.
+- [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [media] 2025-06-17 (538 d) · 130 compromisos
@@ -162,7 +170,7 @@ Hechas en este periodo: W01, W04, W07
 - [media] 2025-11-22 (380 d) · Contenido de deuda, minerales y clima del texto
 - [media] 2025-11-22 (380 d) · hoja de ruta de combustibles fósiles
 - [media] 2026-01-20 (321 d) · Discurso de Carney sobre la «ruptura» del orden mundial
-- … y 198 más en el Seguimiento
+- … y 207 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (73) → W03 · Se revisan con la rutina de países
@@ -172,7 +180,7 @@ Hechas en este periodo: W01, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Despertador de la app
+- Votos de noticias, Aviso de eventos, Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
