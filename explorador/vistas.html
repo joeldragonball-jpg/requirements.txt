@@ -464,6 +464,21 @@ i.ap-ce{width:24px;height:22px;cursor:default;flex:none}
 .voz-fechas{font-size:var(--fs-sm,14px);color:var(--tx2,#b8c2d6);margin:4px 0}
 .voz-dicho{font-weight:700;color:#ffd27a}
 .voz-fechas a{color:#7cc4ff;text-decoration:none}
+/* 7-dic · auditoría estética: bloques largos abajo y a todo el ancho, «Ver completo» flotante, fechas próximas en tarjetas y tablas más legibles */
+.eq-largo{grid-column:1/-1!important;order:9;flex-basis:100%!important}
+.eq-col{display:block!important;column-width:440px;column-gap:28px}
+.eq-col>h3,.eq-col>h4,.eq-col>b:first-child{column-span:all;display:block;margin-bottom:6px}
+.eq-col li,.eq-col p{break-inside:avoid}
+table:not(.mat):not(.cad-mat) tr:nth-child(even)>td{background-color:rgba(159,176,207,.06)}
+table:not(.mat):not(.cad-mat) tr:hover>td{background-color:rgba(90,169,230,.13)}
+details.mas>summary{cursor:pointer}
+.pop-v{position:fixed;z-index:999;box-sizing:border-box;width:min(640px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#1b2540;color:var(--tx);border:1px solid var(--ac);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.6);padding:12px 16px;font-size:var(--fs);line-height:1.55;white-space:pre-line;text-align:left}
+.cx-grid.cx-conex{grid-template-columns:minmax(0,1fr)}.cx-conex>.cx-card{column-width:420px;column-gap:28px;padding:10px 14px}.cx-conex>.cx-card>b:first-child{column-span:all;display:block;font-size:var(--fs);margin-bottom:6px}.cx-conex li,.cx-conex p{break-inside:avoid-column}
+.prox-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:var(--gap);margin:8px 0 14px}
+.prox-c{background:var(--panel);border:1px solid var(--lin);border-left:4px solid var(--lin);border-radius:8px;padding:8px 12px;font-size:var(--fs-s);line-height:1.5;min-width:0}
+.prox-c.pr7{border-left-color:#ffb454}.prox-c.pr31{border-left-color:var(--ac)}
+.prox-f{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:4px}
+.prox-f b{font-size:var(--fs);color:var(--tx)}.prox-f span{color:var(--tx2);font-size:var(--fs-xs)}.prox-c.pr7 .prox-f span{color:#ffb454;font-weight:700}
 </style></head><body>
 <div class="barra">
 <span class="gb"><input id="gbus" type="search" placeholder="Buscar en todo o ir a una pestaña…" autocomplete="off" aria-label="Buscar en toda la Órbita"><div id="gres" hidden></div></span>
@@ -2603,7 +2618,7 @@ const nota13T=()=>el('p','nota-v','CÓMO LEER 2T Y 3T: son los trimestres del a�
 const estrecha=t=>{t.style.width='auto';t.style.minWidth='0';return t};
 function gestoraDe(n){const G=D.gestoras_13f;if(!G)return null;const s=String(n||'').toLowerCase();return (G.gestoras||[]).find(g=>(g.alias||[]).some(a=>s.includes(a)))||null}
 function gestoraPosiciones(g){const E=D.etf_13f,out=[];if(!E)return out;
-  E.etfs.filter(x=>x.activo==='XRP').forEach(x=>{const t=(x.tenedores_principales||[]).find(r=>(g.alias||[]).some(a=>String(r.tenedor).toLowerCase().includes(a)));if(t)out.push({fondo:x.ticker+' · '+x.nombre,v3:t.valor_miles_usd,a3:t.acciones_3T,a2:t.acciones_2T,v:t.var_acciones_pct,nuevo:t.nuevo_vs_2T})});
+  E.etfs.forEach(x=>{const t=(x.tenedores_principales||[]).find(r=>(g.alias||[]).some(a=>String(r.tenedor).toLowerCase().includes(a)));if(t)out.push({fondo:x.ticker+' · '+x.nombre,v3:t.valor_miles_usd,a3:t.acciones_3T,a2:t.acciones_2T,v:t.var_acciones_pct,nuevo:t.nuevo_vs_2T})});
   return out}
 function gestoraAbrir(g){
   let dl=document.getElementById('gestora-dlg');
@@ -2614,9 +2629,9 @@ function gestoraAbrir(g){
   const tp=el('p','nota-v');tp.append(el('b',null,'Tipo: '),document.createTextNode(g.tipo+(g.cik?' · CIK '+g.cik:'')));dl.append(tp);
   if((G.tipos||{})[g.tipo])dl.append(el('p','nota-v',G.tipos[g.tipo]));
   dl.append(el('h4',null,'Qué hace'),el('p',null,g.que_hace));
-  dl.append(el('h4',null,'Qué papel puede tener en los ETF de XRP'),el('p',null,g.papel_etf));
+  dl.append(el('h4',null,g.auto?'Lectura en los datos':'Qué papel puede tener en los ETF de XRP'),el('p',null,g.papel_etf));
   const ps=gestoraPosiciones(g);
-  if(ps.length){dl.append(el('h4',null,'Lo que declara en ETF de XRP a '+vc((D.etf_13f||{}).periodo)+' (tabla de tenedores principales)'));
+  if(ps.length){dl.append(el('h4',null,'Lo que declara en ETF cripto a '+vc((D.etf_13f||{}).periodo)+' (tabla de tenedores principales)'));
     dl.append(scrollX(tabla([{t:'Fondo',f:r=>r.fondo+(r.nuevo?' (nuevo)':'')},{t:'Valor (M$)',n:1,f:r=>r.v3==null?'—':num(r.v3/1000,1)},{t:'Acciones 3T',n:1,f:r=>r.a3==null?'—':miles(num(r.a3,0))},{t:'Acciones 2T',n:1,f:r=>r.a2==null?'—':miles(num(r.a2,0))},{t:'Var. acciones',n:1,f:r=>r.v==null?'—':(r.v>0?'+':'')+num(r.v,1)+' %'}],ps)));
     const tot=ps.reduce((s,r)=>s+(r.v3||0),0);dl.append(el('p','nota-v','Suma de los fondos listados: '+num(tot/1000,1)+' M$. Solo cuenta los fondos en que figura entre los principales tenedores.'))}
   if((g.hechos||[]).length){dl.append(el('h4',null,'Historial y hechos'));const ul=el('ul','cad-lst');
@@ -2629,9 +2644,18 @@ function gestoraAbrir(g){
        dl.append(el('p','nota-v','Valor = acciones × precio de cierre del trimestre. El 13F es una foto trimestral: no dice cuándo compró ni si cubre la posición con otros productos.'))}}}
   dl.append(el('p','nota-v','Qué es el CIK: el número de registro de la entidad en la SEC (como su DNI en EDGAR). Qué es un 13F: el informe trimestral que deben presentar las gestoras de EE. UU. con más de 100 M$ en acciones; solo muestra posiciones largas en acciones, sin cortos.'));
   if(g.cik){const p=el('p','nota-v');p.append(document.createTextNode('13F-HR de esta gestora en EDGAR: '),lkx('https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK='+g.cik+'&type=13F-HR','sec.gov ↗'));dl.append(p)}
+  {const p=el('p','nota-v');p.append(document.createTextNode('Buscar más: '),lkx('https://13f.info/search?q='+encodeURIComponent(g.nombre),'13f.info ↗'),document.createTextNode(' · '),lkx('https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&type=13F-HR&company='+encodeURIComponent(g.nombre),'EDGAR por nombre ↗'));dl.append(p)}
   dl.append(el('p','nota-v',G.aviso||''));
   dl.showModal()}
-function gestoraLink(n){const g=gestoraDe(n);if(!g)return document.createTextNode(String(n==null?'':n));
+function gestoraAuto(n){const E=D.etf_13f;if(!E||!n)return null;
+  const base=String(n).toLowerCase().replace(/( & company| & co| inc| llc| lp| ltd)[.]?$/,'').trim();
+  let tipo='';E.etfs.forEach(x=>(x.tenedores_principales||[]).forEach(r=>{if(!tipo&&String(r.tenedor).toLowerCase().includes(base))tipo=r.tipo||''}));
+  const so=(E.fondos_soberanos_y_publicos||[]).find(s=>String(s.entidad).toLowerCase().includes(base));
+  const g={nombre:String(n),alias:[base],auto:true,tipo:tipo||(so&&so.tipo)||'sin clasificar',cik:so&&so.cik,
+    que_hace:'Ficha automática: todavía no hay descripción redactada de esta entidad. Debajo está lo que consta en los datos 13F del tablero.',
+    papel_etf:(so&&so.lectura)||'Sin lectura redactada [VERIFICAR].'};
+  return gestoraPosiciones(g).length||so?g:null}
+function gestoraLink(n){const g=gestoraDe(n)||gestoraAuto(n);if(!g)return document.createTextNode(String(n==null?'':n));
   const b=el('button',null,n);b.type='button';b.title='Ver ficha: qué es, qué hace y su historial';b.style.cssText='background:none;border:0;border-bottom:1px dotted currentColor;color:#8fd0ff;cursor:pointer;font:inherit;padding:0;text-align:left';b.addEventListener('click',()=>gestoraAbrir(g));return b}
 /* Totales de los 7 ETF de XRP juntos + glosario (TOXR, CIK, 13F) */
 function xrpTotales(E){
@@ -3944,7 +3968,7 @@ function bLeyesPais(fp){
     /* 3-dic · «Actualidad» primero: lo próximo y lo de los últimos 30 días juntos (dichos, voces, movimientos y, en EE. UU., posts de Trump). Lo pasado sigue en las otras pestañas. */
     defs.push(['Actualidad',()=>{const w=el('div'),desde=hace(30),kw=LPKW[id],pid=pidJ(id);
       const prox=(P.calendario||[]).filter(h=>String(h.fecha)>=HOYS.slice(0,String(h.fecha).length)).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
-      if(prox.length){w.append(el('h3',null,'Lo próximo'));const u=el('ul','cad-lst');prox.forEach(h=>{const li=el('li');li.append(el('b',null,h.fecha+' · '),document.createTextNode(h.que+' '),chip(h.nivel),document.createTextNode(' '),cxLk(h.url,'fuente ↗'));u.append(li)});w.append(u)}
+      if(prox.length){w.append(el('h3',null,'Lo próximo'),proxTarjetas(prox))}
       const it=[];
       (P.dichos||[]).filter(d=>d.fecha>=desde).forEach(d=>it.push({f:d.fecha,t:'Dicho en redes o entrevista',q:d.quien+' ('+(d.canal||'')+')',x:d.texto+' → '+(d.estado||'pendiente').toUpperCase(),n:d.nivel,u:d.url}));
       ((V&&V.voces)||[]).filter(v=>String(v.cuando||'')>=desde&&String(v.cuando||'').slice(0,10)<=HOYS&&kw&&kw.test((v.quien||'')+' '+(v.texto||''))&&(v.capas||[]).some(x=>LPCAP.includes(x))).forEach(v=>it.push({f:String(v.cuando).slice(0,10),t:'Voz',q:v.quien,x:v.texto||'',n:v.nivel,u:(v.fuente||{}).url}));
@@ -3994,7 +4018,7 @@ function bLeyesPais(fp){
     return cxPest(defs)};
   /* 4-dic · «Conexiones»: une hechos de mercados, bonos, petróleo, IA y leyes con etiquetas de «puede repercutir en». No mezcla apartados: solo los relaciona. */
   if(!fp&&(L.conexiones||[]).length){c.append(el('h3',null,'Conexiones de la semana: qué se mueve y por qué'),el('p','nota-v','Cada ficha junta hechos con fuente y una lectura etiquetada ([RAZONADO], [ESPECULACIÓN], [VERIFICAR]). «Puede repercutir en» dice a qué más puede afectar; no es una predicción.'));
-    const g=el('div','cx-grid');L.conexiones.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(k=>{const d=el('div','cx-card');d.append(el('b',null,k.fecha+' · '+k.titulo));const t=el('div');t.append(document.createTextNode('Puede repercutir en: '));(k.repercute||[]).forEach(r=>t.append(chip(r),document.createTextNode(' ')));d.append(t,cxLista(k.hechos||[]),el('p',null,'Lectura: '+(k.lectura||'')));const s=el('small');(k.fuentes||[]).forEach(f=>{s.append(cxLk(f.url,f.txt+' ↗'),document.createTextNode(' · '))});d.append(s);g.append(d)});c.append(g)}
+    const g=el('div','cx-grid cx-conex');L.conexiones.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).forEach(k=>{const d=el('div','cx-card');d.append(el('b',null,k.fecha+' · '+k.titulo));const t=el('div');t.append(document.createTextNode('Puede repercutir en: '));(k.repercute||[]).forEach(r=>t.append(chip(r),document.createTextNode(' ')));d.append(t,cxLista(k.hechos||[]),el('p',null,'Lectura: '+(k.lectura||'')));const s=el('small');(k.fuentes||[]).forEach(f=>{s.append(cxLk(f.url,f.txt+' ↗'),document.createTextNode(' · '))});d.append(s);g.append(d)});c.append(g)}
   c.append(jurs.length===1?pais(jurs[0]):cxPest(jurs.map(id=>[nomJ(id),()=>pais(id)])));
   return c}
 /* 3-dic · bloques nuevos: seguimiento por partido (ley-eeuu.json > partidos) y stablecoins por jurisdicción (regulacion.json > stablecoins_jurisdiccion). Todo con textContent; pestañas en vez de listas largas. */
@@ -4658,4 +4682,45 @@ let nc0=ncols(),tRz;addEventListener('resize',()=>{clearTimeout(tRz);tRz=setTime
 (function(){const ab=n=>{if(n.nodeType!==1)return;if(n.matches('details:not(.mas):not(.cerrado-por-defecto)')&&!n.dataset.auto){n.open=true;n.dataset.auto='1'}n.querySelectorAll('details:not(.mas):not(.cerrado-por-defecto):not([data-auto])').forEach(d=>{d.open=true;d.dataset.auto='1'})};
 new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(ab))).observe(document.body,{childList:true,subtree:true});ab(document.body)})();
 cargar();
+/* 7-dic · Si un bloque de una rejilla es mucho más alto que los demás, va abajo, a todo el ancho y en columnas: así no quedan huecos al lado. */
+function equilibrar(){
+  document.querySelectorAll('.ap-cols,.cx-grid,.cols2,.ic-cobg').forEach(c=>{
+    if(!c.offsetParent)return;
+    const k=[...c.children].filter(x=>x.offsetParent),clave=c.clientWidth+':'+k.length;if(c.dataset.eq===clave&&k.some(x=>x.classList.contains('eq-largo')))return;if(c.dataset.eq!==clave)k.forEach(x=>{x.classList.remove('eq-largo','eq-col');x.style.gridColumn=''});c.dataset.eq=clave;if(k.length<2||c.clientWidth<900)return;
+    const hs=k.map(x=>x.offsetHeight).sort((a,b)=>a-b),m=hs.length>2?(hs[(hs.length-1)>>1]+hs[hs.length>>1])/2:hs[0];
+    const largos=k.filter(x=>x.offsetHeight>420&&x.offsetHeight>1.6*m);if(!largos.length)return;
+    const cols=getComputedStyle(c).gridTemplateColumns.split(' ').length,resto=k.filter(x=>!largos.includes(x));
+    const ancho=x=>{if(!x.querySelector('table,svg,canvas,input'))x.classList.add('eq-col')};
+    largos.forEach(x=>{x.classList.add('eq-largo');ancho(x)});
+    const sobra=resto.length%cols;if(sobra&&cols>1){const u=resto[resto.length-1];u.style.gridColumn='span '+(cols-sobra+1);if(sobra===1)ancho(u)}
+  });
+}
+{let t=null;const pedir=()=>{clearTimeout(t);t=setTimeout(equilibrar,120)};
+ new MutationObserver(pedir).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class','open','style']});
+ document.addEventListener('toggle',pedir,true);window.addEventListener('resize',pedir);pedir()}
+/* 7-dic · «Ver completo» (details.mas) se abre flotando encima: al pasar el ratón, o fijo al hacer clic. Se cierra con Escape, clic fuera o al mover la página. */
+{let pop=null,fija=false,espera=null;
+ const resumen=e=>{const s=e.target.closest&&e.target.closest('details.mas>summary');return s&&!s.parentElement.querySelector('button,input,select,details,table,svg,canvas')?s:null};
+ const cerrar=()=>{clearTimeout(espera);if(pop)pop.remove();pop=null;fija=false};
+ const abrir=(s,pin)=>{cerrar();pop=el('div','pop-v');pop._de=s;fija=pin;[...s.parentElement.childNodes].forEach(n=>{if(n!==s)pop.append(n.cloneNode(true))});
+   (s.closest('dialog[open]')||document.body).append(pop);
+   const r=s.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+   pop.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+   pop.style.top=(r.bottom+6+h<innerHeight-12?r.bottom+6:Math.max(12,r.top-h-6))+'px';
+   pop.addEventListener('mouseenter',()=>clearTimeout(espera));pop.addEventListener('mouseleave',()=>{if(!fija)espera=setTimeout(cerrar,250)})};
+ document.addEventListener('click',e=>{const s=resumen(e);if(s){e.preventDefault();if(pop&&pop._de===s&&fija)cerrar();else abrir(s,true)}else if(pop&&!pop.contains(e.target))cerrar()},true);
+ if(matchMedia('(hover:hover)').matches){
+   document.addEventListener('mouseover',e=>{const s=resumen(e);if(s&&!fija){clearTimeout(espera);espera=setTimeout(()=>abrir(s,false),350)}});
+   document.addEventListener('mouseout',e=>{if(resumen(e)&&!fija){clearTimeout(espera);espera=setTimeout(cerrar,250)}})}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+ window.addEventListener('scroll',()=>{if(pop)cerrar()},{passive:true})}
+/* 7-dic · fechas próximas en tarjetas: día legible, cuánto falta y color por cercanía */
+function proxTarjetas(lista){
+  const g=el('div','prox-g'),hoy=Date.parse(String(HOYS).slice(0,10));
+  lista.forEach(h=>{const f=String(h.fecha),dia=f.length>=10?Date.parse(f.slice(0,10)):null,n=dia==null?null:Math.round((dia-hoy)/864e5);
+    const c=el('div','prox-c'+(n==null?'':n<=7?' pr7':n<=31?' pr31':'')),cab=el('div','prox-f');
+    cab.append(el('b',null,dia==null?f:new Date(dia).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})));
+    if(n!=null)cab.append(el('span',null,n<=0?'hoy':n===1?'mañana':'en '+n+' días'));
+    c.append(cab,document.createTextNode(h.que+' '),el('span','chip',h.nivel||'—'),document.createTextNode(' '),cxLk(h.url,'fuente ↗'));g.append(c)});
+  return g}
 </script></body></html>

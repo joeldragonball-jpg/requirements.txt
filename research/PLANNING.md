@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 18:45 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 19:01 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
 **Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
-**Parciales (76):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
+**Parciales (77):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -121,6 +121,7 @@ Hechas en este periodo: W01, W04, W07
 - C449 ◐ en parte · Huecos de la auditoría de contenido de la Órbita (4-dic): cerrar citas vencidas, · Sonnet M · ~~3 % · `Lee informes/research/2026-12-04-auditoria-contenido-orbita.md. Por orden: (1) citas vencidas sin resultado: trílogo del euro digital 3-dic, Comité Asesor del Inversor de la SEC 3-dic, comentarios del Tesoro 30-nov, cumbres.json > proximas pasadas; (2) GENIUS por agencia: ¿norma final de la FDIC en reginfo.gov?; (3) UE: supervisión de CASP por ESMA (propuesta de la Comisión y posición del Consejo y del Parlamento) en leyes-pais.json > ue; (4) Japón (reforma de la FIEA de 15-jul-2026) y Singapur. Fuente oficial antes de escribir; actualiza filas existentes, no crees capas.`
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
 - C459 ◐ en parte · Hitos medibles de XRP Ledger y Stellar en Cadenas · Sonnet S · ~~1 % · `Revisa explorador/hitos-redes.json: estado y fuente de cada hito, sin recomendaciones; lo no leído queda [VERIFICAR].`
+- C461 ◐ en parte · Estética de la Órbita: bloques largos abajo, «Ver completo» flotante, fechas en  · Sonnet M · ~~3 % · `Sigue CLAUDE.md. Continúa la auditoría estética de explorador/vistas.html (tema oscuro): Noticias, Línea de tiempo, Países, España y tablet; fichas redactadas con fuente para los tenedores 13F con ficha automática. Sin commit sin «sube».`
 - C58 ◐ en parte · Centro · Fichas políticas de 12 países (UE: España, Alemania, Francia, Italia, P · Sonnet M · ~3 % · `research/prompts/C58-fichas-politicas-paises.md`
 - C59 ◐ en parte · Centro · Indicadores económicos por país (IPC, paro total y juvenil, PIB, deuda, · Sonnet M · ~3 % · `research/prompts/C59-indicadores-sociales-economicos.md`
 - C68 ◐ en parte · Centro · España · Sueldos de cada cargo político (presidente, ministros, secreta · Sonnet L · ~~6 % · `research/prompts/C68-sueldos-por-persona-politicos.md`
@@ -180,7 +181,7 @@ Hechas en este periodo: W01, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Votos de noticias, Aviso de eventos, Despertador de la app
+- Noticias con IA, Votos de noticias, Aviso de eventos, Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)

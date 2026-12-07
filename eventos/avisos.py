@@ -3,6 +3,7 @@
 - Si no hay nada que avisar, no envía nada. Sin TELEGRAM_TOKEN imprime el mensaje (modo prueba)."""
 import html
 import os
+import re
 import sys
 import tomllib
 from datetime import date, datetime, timedelta
@@ -57,6 +58,25 @@ def mensaje(hoy, evs, forzar_semana=False):
     return "\n\n".join(partes) + "\n\n<i>Información del calendario oficial, no una recomendación de compra o venta.</i>"
 
 
+LIMITE = 4000                       # Telegram rechaza (error 400) los mensajes de más de 4096 caracteres
+
+
+def trocear(texto, limite=LIMITE):
+    """Parte el mensaje por líneas completas; cada línea cierra sus propias etiquetas HTML."""
+    trozos, actual = [], ""
+    for ln in texto.split("\n"):
+        if len(ln) > limite:           # línea suelta enorme: sin etiquetas y recortada, para no romper el HTML
+            ln = html.escape(html.unescape(re.sub(r"<[^>]+>", "", ln))[: limite // 2]) + "…"
+        if actual and len(actual) + 1 + len(ln) > limite:
+            trozos.append(actual.strip("\n"))
+            actual = ln
+        else:
+            actual = f"{actual}\n{ln}" if actual else ln
+    if actual.strip():
+        trozos.append(actual.strip("\n"))
+    return trozos
+
+
 def enviar(texto):
     token = os.environ.get("TELEGRAM_TOKEN", "").strip()
     chat = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -64,9 +84,11 @@ def enviar(texto):
         print(texto)
         return
     import requests
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
-                      data={"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": "true"})
-    r.raise_for_status()
+    for trozo in trocear(texto):
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=20,
+                          data={"chat_id": chat, "text": trozo, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+        if not r.ok:                    # sin imprimir la URL (lleva el token)
+            sys.exit(f"Telegram respondió {r.status_code}.")
 
 
 if __name__ == "__main__":
