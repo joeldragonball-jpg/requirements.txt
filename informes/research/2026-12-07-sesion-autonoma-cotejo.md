@@ -26,3 +26,9 @@ Niveles: [P] primaria leída · [S] prensa · [VERIFICAR] sin contrastar. Sin re
 - Euro digital: la prensa más reciente sitúa la siguiente ronda el 9-dic, antes se hablaba del 16 [S] [VERIFICAR].
 - 14 titulares contrastados (eventos/verificados.json) y calendario del 7 al 28-dic cotejado, con 8 citas nuevas.
 - 18 trayectorias de dirigentes de bancos centrales con biografías oficiales (leídas por agente).
+
+## Tercera tanda (última hora)
+- [P] AIE (13-nov), DAC8 (dictamen motivado a España, INFR(2026)0060), Bank Rate 4,00 % (Banco de Inglaterra) y Basilea (aplaza al 1T-2027) leídos en la web oficial.
+- [P] XRPL en vivo (ledger 108.830.940): préstamos y bóvedas siguen sin activar (leído por agente).
+- [S] De Cos en ECON: euro digital crítico y ritmo gradual de tipos; resultado de la votación [VERIFICAR].
+- Sin cifra publicada de pagos con XRP como puente; sin dictamen oficial sobre Falcon.
