@@ -474,11 +474,23 @@ table:not(.mat):not(.cad-mat) tr:hover>td{background-color:rgba(90,169,230,.13)}
 details.mas>summary{cursor:pointer}
 .pop-v{position:fixed;z-index:999;box-sizing:border-box;width:min(640px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#1b2540;color:var(--tx);border:1px solid var(--ac);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.6);padding:12px 16px;font-size:var(--fs);line-height:1.55;white-space:pre-line;text-align:left}
 .cx-grid.cx-conex{grid-template-columns:minmax(0,1fr)}.cx-conex>.cx-card{column-width:420px;column-gap:28px;padding:10px 14px}.cx-conex>.cx-card>b:first-child{column-span:all;display:block;font-size:var(--fs);margin-bottom:6px}.cx-conex li,.cx-conex p{break-inside:avoid-column}
-.prox-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:var(--gap);margin:8px 0 14px}
-.prox-c{background:var(--panel);border:1px solid var(--lin);border-left:4px solid var(--lin);border-radius:8px;padding:8px 12px;font-size:var(--fs-s);line-height:1.5;min-width:0}
-.prox-c.pr7{border-left-color:#ffb454}.prox-c.pr31{border-left-color:var(--ac)}
+.fc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--gap);margin:8px 0 14px}
+.fc{display:flex;flex-direction:column;gap:4px;background:var(--panel);border:1px solid var(--lin);border-left:4px solid var(--lin);border-radius:8px;padding:9px 12px;font-size:var(--fs-s);line-height:1.5;min-width:0}
+.fc-abre{cursor:pointer}.fc-abre:hover{border-color:var(--ac)}
+.fc.pr7{border-left-color:#ffb454}.fc.pr31{border-left-color:var(--ac)}.fc.pasada{opacity:.75}
+.fc-t{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;overflow-wrap:anywhere}
+.fc>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}.fc-pie{margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;color:var(--tx2);font-size:var(--fs-xs)}
+.fc-et{display:flex;gap:3px}.fc-et i{flex:1;height:6px;border-radius:3px;background:var(--nul)}.fc-et i.on{background:var(--ac)}
+.esc-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--gap);margin:8px 0}.esc-2>.alt{margin:0;border:1px solid var(--lin);border-top:4px solid;border-radius:8px;padding:8px 14px;line-height:1.6}.esc-2>.esc-al{border-top-color:var(--sube)}.esc-2>.esc-ba{border-top-color:var(--baja)}
 .prox-f{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;margin-bottom:4px}
-.prox-f b{font-size:var(--fs);color:var(--tx)}.prox-f span{color:var(--tx2);font-size:var(--fs-xs)}.prox-c.pr7 .prox-f span{color:#ffb454;font-weight:700}
+.prox-f b{font-size:var(--fs);color:var(--tx)}.prox-f span{color:var(--tx2);font-size:var(--fs-xs)}.fc.pr7 .prox-f span{color:#ffb454;font-weight:700}
+/* 7-dic (2) · calendario con tarjetas iguales, cumbres en rejilla y ficha algo más clara que su panel */
+.mes{align-items:stretch}.mes>.ev{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mes>.ev .ev-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.mes>.ev>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}.mes>.ev.ev-abre{cursor:pointer}.mes>.ev>.nota-v{margin-top:auto}.mes>.ev>button{align-self:flex-start}
+.cad-sel.cum-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;align-items:stretch}
+.cum-sel>button{text-align:left;margin:0}.cum-sel>button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc,.cx-card{background-color:#1b2538}.fc.fc-abre:hover{background-color:#212d44}
 </style></head><body>
 <div class="barra">
 <span class="gb"><input id="gbus" type="search" placeholder="Buscar en todo o ir a una pestaña…" autocomplete="off" aria-label="Buscar en toda la Órbita"><div id="gres" hidden></div></span>
@@ -1808,7 +1820,9 @@ function evCard(e){
   const d=el('div','ev '+(e.impacto||'bajo'));d.style.setProperty('--c',t.color);
   const h=el('div');h.append(el('span','imp '+(e.impacto||'bajo'),e.impacto==='alto'?'★ ALTO':e.impacto==='medio'?'MEDIO':'BAJO'),el('b',null,(e.ini===e.fin?e.ini:e.ini+' → '+e.fin)+' · '+e.titulo+(e.aprox?' (fecha aproximada)':'')));
   const m=el('div','nota-v');m.append(el('span','tema',t.nombre),document.createTextNode(' · '+capaNom(e.capa)+' · fuente: '+e.fuente));
-  d.append(h,el('div',null,e.detalle),m);
+  d.append(h,el('div','ev-t',e.detalle));
+  if(String(e.detalle||'').length>150){const mas=el('details','mas'),sm=el('summary',null,'Ver completo');mas.append(sm,el('div',null,e.detalle));d.append(mas);d.classList.add('ev-abre');d.addEventListener('click',x=>{if(!x.target.closest('a,summary,button'))sm.click()})}
+  d.append(m);
   d.append(enlace('Ver capa '+capaNom(e.capa)+' en la línea de tiempo',()=>irTiempoCapa(e.capa),'Hechos ya registrados de esa capa'));return d}
 function pCalendario(){
   const s=$('v-calendario');s.textContent='';
@@ -2196,7 +2210,7 @@ function pCumbres(){
     if((k.seguimiento||[]).length)host.append(el('h3',null,'Qué ha pasado después (seguimiento)'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Novedad',f:r=>r.texto},{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>{const sp=el('span');sp.append(r.url?lk(r.fuente||'abrir',r.url):document.createTextNode(r.fuente||''));return sp}}],k.seguimiento.slice().sort((a,b)=>(b.fecha||'')<(a.fecha||'')?-1:(b.fecha||'')>(a.fecha||'')?1:0),10,'más antiguas'));
     host.append(lista('Sesgos de las fuentes',k.sesgos),lista('Contexto',k.contexto),lista('Pendiente de verificar [VERIFICAR]',k.pendientes));
     if((k.fuentes||[]).length)host.append(el('h3',null,'Fuentes'),scrollX(tabla([{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>r.nombre},{t:'Nota',f:r=>r.nota},{t:'Enlace',f:r=>{const sp=el('span');sp.append(lk('abrir',r.url));return sp}}],k.fuentes)))}
-  const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel');arr.forEach(k=>{const b=el('button',null,k.fecha+' · '+k.titulo.split(' (')[0]);b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl)};
+  const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel cum-sel');arr.forEach(k=>{const tx=k.fecha+' · '+k.titulo.split(' (')[0],b=el('button');b.append(el('span',null,tx));b.title=tx;b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl)};
   filaC('Próximas cumbres (de la más cercana a la más lejana)',futC);filaC('Ya celebradas (de la más reciente a la más antigua)',pasC);
   c.append(sel,host);
   if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),(()=>{const hy=new Date().toISOString().slice(0,10),a=CUM.proximas.slice().sort((x,y)=>(x.fecha||'')<(y.fecha||'')?-1:1),fu=a.filter(x=>(x.fecha||'')>=hy),pa=a.filter(x=>(x.fecha||'')<hy).reverse();return tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Hora de España (y local)',f:r=>r.hora_es||'—'},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>r.fuente}],fu.concat(pa),Math.min(Math.max(fu.length,8),14),'más lejanas y ya pasadas')})())}
@@ -3979,12 +3993,14 @@ function bLeyesPais(fp){
       if(!it.length)w.append(el('p','nota-v','vacío: nada nuevo en los últimos 30 días para '+nomJ(id)+'.'));
       else{w.append(el('p','nota-v','De lo más reciente a lo más antiguo. Lo anterior está en «Línea del tiempo» y «Quién dijo qué».'));
         w.append(tablaCorta([{t:'Fecha',f:r=>r.f},{t:'Tipo',f:r=>r.t},{t:'Quién',f:r=>r.q},{t:'Qué',f:r=>r.x},{t:'Nivel',f:r=>r.n||'—'},{t:'Fuente',f:r=>cxLk(r.u,'abrir ↗')}],it.slice(0,40),10,'más antiguas'))}
-      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),cxLista(P.pendientes));
+      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),fichas(P.pendientes.map((x,i)=>({cab:[el('b',null,'Pendiente '+(i+1))],texto:x}))));
       return w}]);
     defs.push(['Foco y calendario',()=>{const w=el('div');w.append(el('p',null,P.foco||'vacío'));
       const cal=(P.calendario||[]).slice().sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
-      if(cal.length){w.append(el('h3',null,'Calendario político'));const u=el('ul','cad-lst');cal.forEach(h=>{const li=el('li');li.append(el('b',null,h.fecha+(String(h.fecha)<HOYS?' (pasado)':'')+' · '),document.createTextNode(h.que+' '),chip(h.nivel),document.createTextNode(' '+(h.fuente||'')+' '),cxLk(h.url,'fuente ↗'));u.append(li)});w.append(u)}
-      if((P.llaves||[]).length){w.append(el('h3',null,'Llaves: quién puede bloquear, firmar o saltarse el Congreso'));const g=el('div','cx-grid');P.llaves.forEach(k=>{const d=el('div','cx-card');const h=el('b');h.append(document.createTextNode(k.llave+' '),chip(k.nivel));d.append(h,el('p',null,k.texto));const s=el('small');s.append(document.createTextNode((k.fuente||'')+' '),cxLk(k.url,'fuente ↗'));d.append(s);g.append(d)});w.append(g)}
+      if(cal.length){const fut=cal.filter(h=>String(h.fecha)>=HOYS.slice(0,String(h.fecha).length)),pas=cal.filter(h=>!fut.includes(h)).reverse();
+        if(fut.length)w.append(el('h3',null,'Calendario político: lo que viene ('+fut.length+')'),proxTarjetas(fut));
+        if(pas.length)w.append(cxPest([['Ocultar lo ya pasado',()=>el('div')],['Ver lo ya pasado ('+pas.length+')',()=>proxTarjetas(pas)]]))}
+      if((P.llaves||[]).length){w.append(el('h3',null,'Llaves: quién puede bloquear, firmar o saltarse el Congreso'),fichas(P.llaves.map(k=>({cab:[el('b',null,k.llave),chip(k.nivel)],texto:k.texto,pie:[el('small',null,k.fuente||''),cxLk(k.url,'fuente ↗')]}))))}
       return w}]);
     if(id==='eeuu'&&D.ley_eeuu)defs.push(['CLARITY, GENIUS y partidos',()=>bLeyEEUU(false)||cxVac()]);
     defs.push(['Quién dijo qué',()=>{const w=el('div');const kw=LPKW[id];
@@ -3994,7 +4010,7 @@ function bLeyesPais(fp){
       const grupos={};vs.forEach(v=>{const g=partido(v);(grupos[g]=grupos[g]||[]).push(v)});
       const ord=['Demócratas','Republicanos','Casa Blanca','Instituciones','Canales y fuentes tempranas','Otros'].filter(g=>grupos[g]);
       w.append(cxPest([['Todas ('+vs.length+')',()=>lista(vs)],...ord.map(g=>[g+' ('+grupos[g].length+')',()=>lista(grupos[g])])]));
-      function lista(a){const u=el('ul','cad-lst');a.slice(0,60).forEach(v=>{const li=el('li');li.append(el('b',null,(v.cuando||'s/f')+' · '+v.quien+' '),chip(v.nivel),chip(v.conf),el('div',null,v.texto||''));const f=(v.fuente||{}).url;if(f)li.append(cxLk(f,'fuente ↗'));u.append(li)});return u}
+      function lista(a){return fichas(a.slice(0,60).map(v=>({cab:[el('b',null,v.quien),el('span',null,v.cuando||'s/f')],texto:v.texto,pie:[chip(v.nivel),chip(v.conf),cxLk((v.fuente||{}).url,'fuente ↗')]})))}
       return w}]);
     if((P.dichos||[]).length)defs.push(['Redes y dicho → hecho ('+P.dichos.length+')',()=>{const w=el('div');
       w.append(el('p','nota-v','Lo que dicen en redes (Truth Social, X) y en entrevistas, a menudo antes que la prensa. Cada dicho lleva su estado: pendiente, cumplido, no cumplido, cambiado o por confirmar. Un post vale como declaración (D) de quien lo firma, no como hecho: se vigila si luego pasa.'));
@@ -4009,12 +4025,12 @@ function bLeyesPais(fp){
     defs.push(['Línea del tiempo',()=>{const pid=pidJ(id);const ms=(D.movimientos||[]).filter(m=>{const p=m.pais_id;const ok=Array.isArray(p)?p.includes(pid):p===pid;return ok&&LPCAP.includes(m.capa)}).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
       if(!ms.length)return el('p','nota-v','vacío: sin movimientos de regulación para '+nomJ(id)+' en la línea del tiempo.');
       const w=el('div');w.append(el('p','nota-v',ms.length+' movimientos (capas de regulación, stablecoins, CBDC, tokenización, custodia, fondos y depósitos); se muestran los 40 más recientes.'));
-      const u=el('ul','cad-lst');ms.slice(0,40).forEach(m=>{const li=el('li');li.append(el('b',null,m.fecha+' · '+(m.actor||'')+' '),chip(m.estado),chip(m.nivel),el('div',null,m.texto||''),cxLk(m.url,'fuente ↗'));u.append(li)});w.append(u);return w}]);
+      w.append(fichas(ms.slice(0,40).map(m=>({cab:[el('b',null,m.fecha),el('span',null,m.actor||'')],texto:m.texto,pie:[chip(m.estado),chip(m.nivel),cxLk(m.url,'fuente ↗')]}))));return w}]);
     defs.push(['Estado por tema',()=>{const cs=R.celdas.filter(x=>x.jur===id&&x.etapa!=null);if(!cs.length)return el('p','nota-v','vacío');
-      return scrollX(tabla([{t:'Tema',f:r=>(R.temas.find(t=>t.id===r.tema)||{}).nombre||r.tema},{t:'Etapa (0-5)',f:r=>r.etapa+' · '+(R.escala[r.etapa]||'')},{t:'Estado',f:r=>r.estado},{t:'Próximo',f:r=>r.proxima||'—'},{t:'Falta',f:r=>r.falta||'—'}],cs))}]);
+      return temaFichas(cs,R.temas,R.escala)}]);
     if(P.escenarios||(P.pendientes||[]).length)defs.push(['Escenarios y pendientes',()=>{const w=el('div');
-      if(P.escenarios){const a1=el('div','alt');a1.append(el('h4',null,'Caso alcista'),el('p',null,P.escenarios.alcista||''));const a2=el('div','alt');a2.append(el('h4',null,'Caso bajista'),el('p',null,P.escenarios.bajista||''));w.append(a1,a2)}
-      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),cxLista(P.pendientes));return w}]);
+      if(P.escenarios){const g=el('div','esc-2'),a1=el('div','alt esc-al'),a2=el('div','alt esc-ba');a1.append(el('h4',null,'▲ Caso alcista'),el('p',null,P.escenarios.alcista||''));a2.append(el('h4',null,'▼ Caso bajista'),el('p',null,P.escenarios.bajista||''));g.append(a1,a2);w.append(g)}
+      if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),fichas(P.pendientes.map((x,i)=>({cab:[el('b',null,'Pendiente '+(i+1))],texto:x}))));return w}]);
     return cxPest(defs)};
   /* 4-dic · «Conexiones»: une hechos de mercados, bonos, petróleo, IA y leyes con etiquetas de «puede repercutir en». No mezcla apartados: solo los relaciona. */
   if(!fp&&(L.conexiones||[]).length){c.append(el('h3',null,'Conexiones de la semana: qué se mueve y por qué'),el('p','nota-v','Cada ficha junta hechos con fuente y una lectura etiquetada ([RAZONADO], [ESPECULACIÓN], [VERIFICAR]). «Puede repercutir en» dice a qué más puede afectar; no es una predicción.'));
@@ -4712,15 +4728,33 @@ function equilibrar(){
  if(matchMedia('(hover:hover)').matches){
    document.addEventListener('mouseover',e=>{const s=resumen(e);if(s&&!fija){clearTimeout(espera);espera=setTimeout(()=>abrir(s,false),350)}});
    document.addEventListener('mouseout',e=>{if(resumen(e)&&!fija){clearTimeout(espera);espera=setTimeout(cerrar,250)}})}
+ document.addEventListener('focusin',e=>{const s=resumen(e);if(s&&!fija&&s.matches(':focus-visible'))abrir(s,false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
  window.addEventListener('scroll',()=>{if(pop)cerrar()},{passive:true})}
-/* 7-dic · fechas próximas en tarjetas: día legible, cuánto falta y color por cercanía */
+/* 7-dic · Fichas de la misma altura: el texto se corta a 5 líneas y «Ver completo» (o un clic en la ficha) lo levanta encima. */
+function ficha(o){
+  const c=el('div','fc'+(o.cls?' '+o.cls:'')),cab=el('div','prox-f');(o.cab||[]).forEach(x=>{if(x)cab.append(x)});c.append(cab);
+  const tx=String(o.texto||'—');c.append(el('div','fc-t',tx));
+  let sm=null;if(tx.length>(o.lim||190)){const d=el('details','mas');sm=el('summary',null,'Ver completo');d.append(sm,el('div',null,tx));c.append(d)}
+  const pie=el('div','fc-pie');(o.pie||[]).forEach(x=>{if(x)pie.append(x,document.createTextNode(' '))});if(pie.childNodes.length)c.append(pie);
+  if(sm){c.classList.add('fc-abre');c.addEventListener('click',e=>{if(!e.target.closest('a,summary,button'))sm.click()})}
+  return c}
+const fichas=lista=>{const g=el('div','fc-g');lista.forEach(o=>g.append(ficha(o)));return g};
+const chipF=n=>el('span','chip',n||'—');
+/* 7-dic · fechas en fichas: día legible, cuánto falta y color por cercanía */
 function proxTarjetas(lista){
-  const g=el('div','prox-g'),hoy=Date.parse(String(HOYS).slice(0,10));
-  lista.forEach(h=>{const f=String(h.fecha),dia=f.length>=10?Date.parse(f.slice(0,10)):null,n=dia==null?null:Math.round((dia-hoy)/864e5);
-    const c=el('div','prox-c'+(n==null?'':n<=7?' pr7':n<=31?' pr31':'')),cab=el('div','prox-f');
-    cab.append(el('b',null,dia==null?f:new Date(dia).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})));
-    if(n!=null)cab.append(el('span',null,n<=0?'hoy':n===1?'mañana':'en '+n+' días'));
-    c.append(cab,document.createTextNode(h.que+' '),el('span','chip',h.nivel||'—'),document.createTextNode(' '),cxLk(h.url,'fuente ↗'));g.append(c)});
+  const hoy=Date.parse(String(HOYS).slice(0,10));
+  return fichas(lista.map(h=>{const f=String(h.fecha),dia=f.length>=10?Date.parse(f.slice(0,10)):null,n=dia==null?null:Math.round((dia-hoy)/864e5),antes=f<String(HOYS).slice(0,f.length);
+    return{cls:antes?'pasada':n==null?'':n<=7?'pr7':n<=31?'pr31':'',
+      cab:[el('b',null,dia==null?f:new Date(dia).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})),
+           antes?el('span',null,'ya pasado'):n==null?null:el('span',null,n===0?'hoy':n===1?'mañana':'en '+n+' días')],
+      texto:h.que,pie:[chipF(h.nivel),h.fuente?el('small',null,h.fuente):null,cxLk(h.url,'fuente ↗')]}}))}
+/* 7-dic · estado por tema: una ficha por tema con la etapa 0-5 dibujada */
+function temaFichas(cs,temas,escala){
+  const g=el('div','fc-g');cs.forEach(r=>{
+    const barra=el('div','fc-et');for(let i=1;i<=5;i++)barra.append(el('i',i<=r.etapa?'on':''));barra.title='Etapa '+r.etapa+' de 5';
+    const txt=[r.estado,r.proxima?'Próximo: '+r.proxima:'',r.falta?'Falta: '+r.falta:''].filter(Boolean).join('\n');
+    const f=ficha({cab:[el('b',null,(temas.find(t=>t.id===r.tema)||{}).nombre||r.tema),el('span',null,'etapa '+r.etapa+' · '+(escala[r.etapa]||''))],texto:txt,lim:170});
+    f.insertBefore(barra,f.children[1]);g.append(f)});
   return g}
 </script></body></html>

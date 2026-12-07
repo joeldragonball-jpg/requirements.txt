@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 19:01 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 19:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -181,7 +181,7 @@ Hechas en este periodo: W01, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Noticias con IA, Votos de noticias, Aviso de eventos, Despertador de la app
+- Votos de noticias, Aviso de eventos, Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)

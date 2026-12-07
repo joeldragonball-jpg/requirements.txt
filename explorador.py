@@ -237,7 +237,7 @@ def _calendario(hoy_iso, version_codigo=""):
         tema, capa = _tema_y_capa(str(e.get("titulo", "")), str(e.get("detalle", "")))
         dominio = urlsplit(str(e.get("fuente", ""))).netloc.replace("www.", "")
         out.append({"ini": ini.isoformat(), "fin": fin.isoformat(), "titulo": str(e.get("titulo", ""))[:150],
-                    "detalle": _limpiar(str(e.get("detalle", "")))[:230], "impacto": str(e.get("impacto", "bajo")),
+                    "detalle": _limpiar(str(e.get("detalle", "")))[:1500], "impacto": str(e.get("impacto", "bajo")),
                     "aprox": bool(e.get("aproximado")), "fuente": dominio, "tema": tema, "capa": capa})
     return sorted(out, key=lambda x: x["ini"])
 
