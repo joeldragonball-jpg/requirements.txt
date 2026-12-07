@@ -204,6 +204,7 @@ table.cad-cm{min-width:1240px;border-spacing:3px}table.cad-cm.cad-sm{min-width:1
 .cxc-mon{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:3px 0}.cxc-mon b{font-weight:700}
 .cxc-fu{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:3px 0;font-size:var(--fs-xs);line-height:1.4}.cxc-fu a{color:var(--ac)}
 .cxc detailstd .sub{color:var(--mut,#9aa7b5);font-size:var(--fs-xs);margin-top:2px}
+#mx-pais-corr td,#mx-pais-corr th{padding:3px 6px;font-size:13px;line-height:1.3;vertical-align:top}#mx-pais-corr .cad-h{margin:1px 0}#mx-pais-corr details.mas{margin-top:2px;padding-top:2px}#mx-pais-corr td>div>*{margin-top:1px;margin-bottom:1px}
 .mas>summary{cursor:pointer;color:var(--ac);font-size:var(--fs-xs);padding:4px 0}.cxc details.mas{border-top:1px solid var(--lin);padding-top:4px}
 @media (max-width:600px){.cxc-f{grid-template-columns:minmax(0,1fr);gap:2px}.cxc-f>dd{margin-bottom:8px}.cxc{padding:10px 11px}}
 /* C298-C301 · matriz con panel de celda, vista móvil, capas aparte y «Uso y seguridad» */
@@ -744,7 +745,7 @@ function nCbdc(){
   const ul=el('ul');for(const x of c.respuesta)ul.append(el('li',null,x));w.append(ul);
   const filt=el('div','pills');let tipo='';
   const cont=el('div');
-  const pinta=()=>{cont.textContent='';cont.append(tabla([{t:'País / proyecto',f:f=>f.proyecto},{t:'Tipo',f:f=>f.tipo},{t:'Tecnología',f:f=>f.tecnologia},{t:'Quién participa',f:f=>f.participa},{t:'Estado',f:f=>f.estado},{t:'Fuente',f:f=>f.fuente},{t:'Nivel',f:f=>nivelBadge(f.nivel)}],c.filas.filter(f=>{const k=f.tipo.split(/[ +(/]/)[0];return !tipo||(tipo==='otros'?!(k in c.tipos):k===tipo)})))};
+  const pinta=()=>{cont.textContent='';cont.append(tablaCorta([{t:'País / proyecto',f:f=>f.proyecto},{t:'Tipo',f:f=>f.tipo},{t:'Tecnología',f:f=>f.tecnologia},{t:'Quién participa',f:f=>f.participa},{t:'Estado',f:f=>f.estado},{t:'Fuente',f:f=>f.fuente},{t:'Nivel',f:f=>nivelBadge(f.nivel)}],c.filas.filter(f=>{const k=f.tipo.split(/[ +(/]/)[0];return !tipo||(tipo==='otros'?!(k in c.tipos):k===tipo)}),10,'resto de proyectos'))};
   for(const [k,nom] of [['','Todos']].concat(Object.entries(c.tipos).map(([k,v])=>[k,k+' · '+v]),[['otros','Otros: exploratorio, infraestructura de pagos, marco legal']])){const b=el('span','pill'+(k===tipo?' on':''),nom);b.onclick=()=>{tipo=k;[...filt.children].forEach(x=>x.classList.toggle('on',x===b));pinta()};filt.append(b)}
   w.append(filt,cont);pinta();
   w.append(el('h3',null,'Pendiente de verificar'));const l=el('ul');for(const x of c.pendiente)l.append(el('li',null,x));w.append(l);
@@ -2668,6 +2669,18 @@ function etfResumen(E,u){
     {t:'Lanzado',f:x=>x.r.lanzamiento?String(x.r.lanzamiento).slice(0,10):'sin dato'},
     {t:'Dato de',f:x=>vc(x.q.fecha)}
   ],F)));
+  w.append(el('h3',null,'Comisiones, custodio, exención e inicio de cotización'));
+  const rc=(t,n)=>{t=String(t==null?'':t).replace(/\s+/g,' ').trim();if(!t)return 'sin dato';if(t.length<=n+20)return t;const d=el('details','mas');d.append(el('summary',null,t.slice(0,t.lastIndexOf(' ',n)>20?t.lastIndexOf(' ',n):n)+'…'),el('div',null,t));return d};
+  const f10=s=>{s=String(s==null?'':s);const m=s.match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:(s?rc(s,30):'sin dato')};
+  w.append(scrollX(tabla([
+    {t:'Fondo',f:x=>x.r.ticker},
+    {t:'Comisión anual',n:1,f:x=>x.r.comision_pct==null?'sin dato':num(x.r.comision_pct,2)+' %'},
+    {t:'Exención',f:x=>{const e=x.r.exencion_vigente;if(!e)return 'sin dato';const s=String(e);const ok=/^s[ií]/i.test(s);const sp=el('span','chip',ok?'Sí':/^(no|ning)/i.test(s)?'No':'Ver');sp.style.borderLeft='4px solid '+(ok?'#3fb68b':'#8a93a8');const w2=el('span');w2.append(sp);if(s.length>3)w2.append(el('small',null,' '+s.slice(0,90)));return w2}},
+    {t:'Custodio',f:x=>rc(x.r.custodio,50)},
+    {t:'Inicio de cotización',f:x=>f10(x.r.inicio_cotizacion||x.r.lanzamiento)},
+    {t:'Documento',f:x=>{const s=el('span');if(x.r.fuente_prospecto&&/^https?:/.test(x.r.fuente_prospecto)){s.append(lkx(x.r.fuente_prospecto,'abrir ↗'))}else s.append(document.createTextNode('sin enlace'));if(x.r.fecha_prospecto&&x.r.fecha_prospecto!=='None')s.append(el('small',null,' '+String(x.r.fecha_prospecto).slice(0,10)));return s}}
+  ],F)));
+  w.append(el('p','nota-v','Comisión = la tarifa anual que cobra el emisor; una «exención» es un descuento temporal del propio emisor (puede acabar). El texto completo de cada nota de comisión sigue en «Detalle completo por fondo». Fuente: prospectos y 10-Q en sec.gov y webs de los emisores [P, parte interesada].'));
   w.append(el('p','nota-v','Fuente: webs de los emisores y 10-Q [P]; el emisor es parte interesada. «sin dato» = el emisor no lo publica o aún no se ha leído. Flujo diario de los ETF de XRP: el gráfico de arriba (SoSoValue [S]).'));
   return w}
 
@@ -3815,14 +3828,17 @@ function bPaisCorr(fp){
   const etapaCel=(blk,tema,p,etq)=>{if(!blk||blk.etapa==null)return cxVac();const w=el('div');const cl=celda(p,tema);const ch=el('span','chip');ch.style.borderLeft='4px solid '+COL[blk.etapa];ch.append(document.createTextNode('Etapa '+blk.etapa+(R.escala[blk.etapa]?' · '+R.escala[blk.etapa]:'')+(etq?' · '+etq:'')));w.append(ch);if(cl)w.append(cxNiv(cl.fuente));if(cl&&cl.revisado)w.append(el('span','nota-v',' revisado '+cl.revisado));if(blk.resumen)w.append(cxDet('Ver resumen',el('p','nota-v',blk.resumen)));return w};
   const filas=J.paises.filter(p=>!fp||p.jur===fp);
   if(!filas.length){c.append(el('p','nota-v','Sin fila para este país en este bloque: vacío.'));return c}
-  c.append(scrollX(tabla([
+  const tieneD=p=>(p.cbdc&&p.cbdc.etapa!=null)||(p.stablecoins_privadas&&p.stablecoins_privadas.etapa!=null)||(p.corredores||[]).length||(p.redes_cripto_oficiales||[]).length||(R&&R.ofac_sdn&&{IR:1,RU:1}[p.pais_id]);
+  const conD=fp?filas:filas.filter(tieneD),sinD=fp?[]:filas.filter(p=>!tieneD(p));
+  c.append(tablaCorta([
     {t:'País',f:p=>p.nombre},
     {t:'CBDC',f:p=>etapaCel(p.cbdc,'cbdc',p)},
     {t:'Stablecoins privadas',f:p=>etapaCel(p.stablecoins_privadas,'stablecoins',p,p.stablecoins_privadas&&SC[p.stablecoins_privadas.clase])},
     {t:'Corredores de pago',f:p=>{if(!(p.corredores||[]).length)return cxVac();const w=el('div');p.corredores.forEach(x=>{const d=el('div','cad-h');d.append(el('b',null,x.nombre+': '),document.createTextNode(x.estado||'vacío'));w.append(d)});return w}},
-    {t:'Sanciones OFAC (SDN)',f:p=>{const O=R&&R.ofac_sdn,k={IR:'iran',RU:'rusia'}[p.pais_id];if(!O||!k||!(O.por_categoria||{})[k])return cxVac();const w=el('div','cad-h');w.append(el('b',null,num(O.por_categoria[k],0)+' registros'),document.createTextNode(' en programas de '+(k==='iran'?'Irán':'Rusia')+' (leído '+O.fecha_lectura+', '),cxNiv('P'),document.createTextNode('). Cuenta por programa, no por residencia: incluye personas y empresas de terceros países. Sin corredores de pago propios en este mapa: el cerco de sanciones es parte del porqué [lectura, VERIFICAR].'));return w}},
+    {t:'Sanciones OFAC (SDN)',f:p=>{const O=R&&R.ofac_sdn,k={IR:'iran',RU:'rusia'}[p.pais_id];if(!O||!k||!(O.por_categoria||{})[k])return cxVac();const w=el('div','cad-h');w.append(el('b',null,num(O.por_categoria[k],0)+' registros'),document.createTextNode(' en programas de '+(k==='iran'?'Irán':'Rusia')+' (leído '+O.fecha_lectura+', '),cxNiv('P'),document.createTextNode(')'));const dt=el('details','mas');dt.append(el('summary',null,'Cómo leerlo'),el('div',null,'Cuenta por programa, no por residencia: incluye personas y empresas de terceros países. Sin corredores de pago propios en este mapa: el cerco de sanciones es parte del porqué [lectura, VERIFICAR].'));w.append(dt);return w}},
     {t:'Redes con proyecto oficial',f:p=>{if(!(p.redes_cripto_oficiales||[]).length)return cxVac();const w=el('div');p.redes_cripto_oficiales.forEach(x=>{const d=el('div','cad-h');d.append(cxNiv(/VERIFICAR/.test(x)?'V':'S'),document.createTextNode(' '+x));w.append(d)});return w}}
-  ],filas)));
+  ],conD,12,'resto de países'));
+  if(sinD.length){const dt=el('details','mas');dt.append(el('summary',null,'Sin dato en este bloque ('+sinD.length+' países): '+sinD.map(p=>p.nombre).join(', ')));c.append(dt)}
   const nf=J.paises.filter(p=>p.fuera_de_regulacion_json).length;
   c.append(el('p','nota-v','Niveles: en CBDC y stablecoins, el de la celda de la Matriz (P fuente primaria, S prensa o agregador, V por verificar). Corredores: de corredores-liquidez.json. Redes con proyecto oficial: de cbdc-blockchains.json (leído el 29-oct-2026; S, o V si lleva [VERIFICAR]). «vacío» = sin dato. '+nf+' países de esta lista no tienen fila en la Matriz.'));
   return c}
