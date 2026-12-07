@@ -1,7 +1,7 @@
 {
- "_actualizado": "2026-11-22",
+ "_actualizado": "2026-12-07",
  "nivel": "S",
- "aviso": "Fichas de quienes declaran ETF de XRP en el 13F. Sirven para entender QUÉ tipo de entidad es cada una y por qué puede tener ETF de XRP; no dicen qué hará después ni son recomendación. Los datos de posiciones salen de etf-13f.json y etf-flujos.json (13F-HR en EDGAR [P] y 13f.info [S]); los hechos de cada ficha llevan su fuente, fecha y nivel. «Qué hace» es descripción general, sin fuente abierta propia en esta sesión: se marca [VERIFICAR] cuando es dato concreto.",
+ "aviso": "Fichas de quienes declaran ETF cripto en el 13F (primero los de XRP). Sirven para entender QUÉ tipo de entidad es cada una y por qué puede tener ETF cripto; no dicen qué hará después ni son recomendación. Los datos de posiciones salen de etf-13f.json y etf-flujos.json (13F-HR en EDGAR [P] y 13f.info [S]); los hechos de cada ficha llevan su fuente, fecha y nivel. «Qué hace» es descripción general, sin fuente abierta propia en esta sesión: se marca [VERIFICAR] cuando es dato concreto.",
  "tipos": {
   "creador de mercado / trading": "Firma que cotiza precios de compra y venta de ETF para que siempre haya liquidez. Si además es participante autorizado (AP), crea y rescata acciones del ETF con el emisor. Sus acciones suelen ser inventario o cobertura de otras operaciones, no una apuesta por XRP: un aumento de su posición no es «compra institucional» en sentido estricto.",
   "hedge fund": "Gestora que invierte el dinero de sus fondos con libertad de estrategia. Puede tener el ETF como parte de un arbitraje (largo en un sitio y corto en otro) que el 13F no enseña, porque no recoge posiciones cortas.",
@@ -621,6 +621,211 @@
    ],
    "cautelas": [
     "Descripción de nivel S (fuente abierta no oficial); no hay CIK cargado aún [VERIFICAR]."
+   ]
+  },
+  {
+   "id": "wells",
+   "nombre": "Wells Fargo",
+   "alias": [
+    "wells fargo"
+   ],
+   "tipo": "banco",
+   "que_hace": "Gran banco de EE. UU. con banca comercial y de patrimonio (corretaje para clientes).",
+   "papel_etf": "Es el mayor declarante de IBIT de los que recoge el tablero en el 3T-2026. El 13F suma lo del banco y lo de sus clientes y coberturas: no permite saber qué parte es apuesta propia [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 49.577.094 acciones de IBIT (2.347 M$), un 103,2 % más que en el 2T. También 22.002.120 de ETHA (443 M$, +125,1 %).",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    },
+    {
+     "d": "2026-11-16",
+     "t": "Según Galaxy Research, cerca del 85 % de su IBIT está anotado en sus dos negocios de corretaje (dinero de clientes). Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://crypto.news/wells-fargo-blackrock-bitcoin-etf-holdings-q3/",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "brevan",
+   "nombre": "Brevan Howard Capital Management",
+   "alias": [
+    "brevan howard"
+   ],
+   "tipo": "hedge fund",
+   "que_hace": "Gestora de fondos de cobertura centrada en estrategias macro; tiene una división de activos digitales.",
+   "papel_etf": "Posición grande en IBIT que puede formar parte de arbitrajes con opciones o futuros que el 13F no deja ver [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 22.405.494 acciones de IBIT (1.061 M$), un 211 % más que en el 2T.",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    },
+    {
+     "d": "2026-02-18",
+     "t": "Bloomberg contó que en el 4T-2025 redujo su IBIT un 86 % y amplió posiciones en opciones. Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://www.bloomberg.com/news/articles/2026-02-18/brevan-howard-cuts-ibit-etf-holdings-86-expands-options-position",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "morganstanley",
+   "nombre": "Morgan Stanley",
+   "alias": [
+    "morgan stanley"
+   ],
+   "tipo": "banco de inversión (propia y clientes)",
+   "que_hace": "Banco de inversión y gran gestor de patrimonio de EE. UU.; también emite productos cotizados propios.",
+   "papel_etf": "Es a la vez comprador de ETF ajenos (para clientes) y emisor de los suyos: tiene interés comercial en que sus clientes usen cripto. El 13F suma lo del banco y lo de sus clientes y coberturas: no permite saber qué parte es apuesta propia [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 19.516.853 acciones de IBIT (924 M$, +18,4 %) y posiciones en ETF de Solana (BSOL 44 M$, GSOL 7 M$, FSOL 4 M$).",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    },
+    {
+     "d": "2026-01-06",
+     "t": "Presentó a la SEC registros para sus propios productos de bitcoin y de Solana. Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://www.theblock.co/post/384516/shocker-morgan-stanleys-in-house-bitcoin-solana-etf-signal-deeper-institutional-commitment-to-crypto",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "blackrock",
+   "nombre": "BlackRock",
+   "alias": [
+    "blackrock"
+   ],
+   "tipo": "gestora",
+   "que_hace": "La mayor gestora del mundo por patrimonio; es la emisora del propio IBIT.",
+   "papel_etf": "Que aparezca como tenedora de su propio ETF suele deberse a otros fondos de la casa que lo llevan dentro [RAZONADO]. Conflicto de interés claro: cobra comisión por IBIT.",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 16.872.282 acciones de IBIT (799 M$), un 12,2 % más que en el 2T.",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "mubadala",
+   "nombre": "Mubadala Investment Co",
+   "alias": [
+    "mubadala"
+   ],
+   "tipo": "fondo soberano",
+   "que_hace": "Fondo soberano de Abu Dabi (Emiratos Árabes Unidos).",
+   "papel_etf": "Dinero de un Estado: es de las posiciones que más se citan como adopción institucional. En el 3T no compró ni vendió.",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 14.721.917 acciones de IBIT (697 M$), sin cambio de acciones frente al 2T; ≈3,4 % de su cartera 13F.",
+     "f": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001704268&type=13F-HR",
+     "n": "P"
+    },
+    {
+     "d": "2026-02-17",
+     "t": "Según The Block, los fondos de Abu Dabi sumaban más de 1.000 M$ en IBIT al cierre de 2025. Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://www.theblock.co/news/markets/2026-02-17-abu-dhabi-held-over-1-billion-of-blackrocks-bitcoin-etf-at-end-of-last-year-390218",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "bofa",
+   "nombre": "Bank of America",
+   "alias": [
+    "bank of america"
+   ],
+   "tipo": "banco",
+   "que_hace": "Uno de los mayores bancos de EE. UU.; incluye Merrill (asesoramiento de patrimonio).",
+   "papel_etf": "El 13F suma lo del banco y lo de sus clientes y coberturas: no permite saber qué parte es apuesta propia [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 14.479.277 acciones de IBIT (685 M$), un 740,9 % más que en el 2T. Un salto así puede venir de clientes o de coberturas, no solo de convicción [RAZONADO].",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "jpmorgan",
+   "nombre": "JPMorgan Chase",
+   "alias": [
+    "jpmorgan",
+    "jp morgan"
+   ],
+   "tipo": "banco de inversión (propia y clientes)",
+   "que_hace": "El mayor banco de EE. UU. por activos; actúa también como participante en la creación de ETF.",
+   "papel_etf": "El 13F suma lo del banco y lo de sus clientes y coberturas: no permite saber qué parte es apuesta propia [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "13F: 11.408.930 acciones de IBIT (540 M$), un 9,6 % más que en el 2T.",
+     "f": "https://13f.info/cusip/46438F101",
+     "n": "S"
+    },
+    {
+     "d": "2026-11-13",
+     "t": "The Block recoge además un 36 % más de acciones de Strategy en el mismo trimestre. Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://theblock.co/news/business/2026-11-13-jpmorgan-reports-36-rise-in-strategy-share-holdings-and-540-million-in-blackrocks-bitcoin-etf-439671",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
+   ]
+  },
+  {
+   "id": "horizon",
+   "nombre": "Horizon Kinetics Asset Management",
+   "alias": [
+    "horizon kinetics"
+   ],
+   "tipo": "gestora",
+   "que_hace": "Gestora de Nueva York dirigida por Murray Stahl, que lleva años favorable a bitcoin.",
+   "papel_etf": "Tenencia de largo plazo en productos de Grayscale. Es parte interesada en que bitcoin suba [RAZONADO].",
+   "hechos": [
+    {
+     "d": "2026-09-30",
+     "t": "Datos del tablero: 19.433.007 acciones del Grayscale Bitcoin Mini Trust (718 M$) y 4.273.456 de GBTC (276 M$).",
+     "f": "https://13f.info/cusip/389930207",
+     "n": "S"
+    },
+    {
+     "d": "2026-06-30",
+     "t": "Un agregador da cifras de GBTC distintas (12,1 millones de acciones al 2T) y reducciones desde 2025: contrastar en EDGAR antes de usarlas. Visto en el buscador el 7-dic-2026; página no abierta.",
+     "f": "https://www.holdingsintel.com/filers/0001056823/history/389637109",
+     "n": "S [VERIFICAR]"
+    }
+   ],
+   "cautelas": [
+    "No declara ETF de XRP en los datos del tablero (3T-2026). El 13F no enseña posiciones cortas ni derivados en su totalidad."
    ]
   }
  ]
