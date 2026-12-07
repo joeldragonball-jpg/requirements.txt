@@ -1,5 +1,5 @@
 {
- "leido": "2026-12-01",
+ "leido": "2026-12-07",
  "nivel": "S",
  "respuesta": [
   "Sí hay CBDC mayoristas y dinero de banco central usado sobre registros distribuidos, pero en redes permisionadas operadas por bancos centrales o consorcios.",
@@ -220,6 +220,60 @@
    "estado": "No se añade cifra nueva: la fila existente (wCBDC, BLOOM, letras MAS tokenizadas) ya cita fuente oficial MAS [P]. Ubin+ y Guardian sin lectura directa en esta pasada [VERIFICAR]; mas.gov.sg no ofrece RSS limpio (auditoría 2-dic). Alcista: marco regulatorio claro y pilotos de producción. Bajista: mercado pequeño y dependencia de adopción internacional [RAZONADO]",
    "fuente": "MAS (ver fila existente); no verificado en 2-dic",
    "nivel": "S"
+  },
+  {
+   "proyecto": "Swift: libro mayor compartido (depósitos tokenizados)",
+   "tipo": "b",
+   "tecnologia": "Capa de orquestación sobre registros de cada banco; Swift no nombra la cadena (la prensa discrepa: Linea de Consensys o Besu); mensajes ISO 20022",
+   "participa": "17 bancos en 6 continentes (ANZ, BNP Paribas, BNY, Citi, DBS, FAB, HSBC, Itaú, Lloyds, MUFG, OCBC, Standard Chartered, UBS, UOB, Wells Fargo…); +40 instituciones en el diseño",
+   "estado": "Listo para uso inicial 9-jul-2026; pruebas reales de depósitos tokenizados en sept-2026 (Citi USD; DBS/OCBC/UOB en SGD el 10-sep) [S, prensa]. Los depósitos siguen emitidos en el registro de cada banco. Sin comunicado Swift contrastado que nombre XRPL, Stellar ni Hedera.",
+   "fuente": "Swift (nota 9-jul-2026; 403 al leerla); CoinDesk 9-jul-2026; Ledger Insights",
+   "nivel": "S"
+  },
+  {
+   "proyecto": "DTCC: servicio de tokenización (multi-chain)",
+   "tipo": "d",
+   "tecnologia": "Canton (estándar CIP-56) y red privada Besu (ERC-20) en producción; Stellar prevista en el 1.er semestre de 2027 (comunicado DTCC-SDF 27-may-2026) [P]; Solana en el 2.º semestre de 2027 (prensa, sin comunicado leído) [S]",
+   "participa": "Valores custodiados en DTC (Russell 1000, ETF de índices principales, letras y bonos del Tesoro de EE. UU.)",
+   "estado": "Servicio lanzado el 28-oct-2026 bajo carta de no acción de la SEC (dic-2025). DTCC dice «integrar múltiples redes L1 y L2» pero el comunicado de Stellar no da lista de redes; XRPL, Hedera y Ethereum no figuran en lo leído [VERIFICAR en el hub de DTCC].",
+   "fuente": "https://www.dtcc.com/news/2026/may/27/tokenization-service-to-connect-with-stellar-public-blockchain-as-dtc-advances-multi-chain-strategy (leído 7-dic-2026)",
+   "nivel": "P"
+  },
+  {
+   "proyecto": "Agorá: detalle de la prueba con valor real (jul-2026)",
+   "tipo": "b+d",
+   "tecnologia": "Plataforma compartida programable; mensajes ISO 20022 (pacs.008, pacs.009, camt.053); operador SIX, proveedor tecnológico Kaleido; no se nombra ninguna cadena pública",
+   "participa": "Bancos centrales nombrados en la prueba: Inglaterra, Francia (por el Eurosistema), Japón, Corea, Suiza. 22 entidades: Basler KB, BNP Paribas, BNY, CaixaBank, Citi, Deutsche Bank, Eurex Clearing, Hana, JPMorgan, KB Kookmin, Lloyds, Mizuho, MUFG, NatWest, NongHyup, PostFinance, Shinhan, Standard Chartered, SMBC, TD, UBS, Woori",
+   "estado": "28 instituciones (la página lista 27), 17 escenarios, 30 operaciones, CHF 9.000-125.000 cada una, ~CHF 800.000 en total, ~80 s de media, 6 divisas (CHF, EUR, GBP, JPY, KRW, USD), ~250 personas. Sin integrar con RTGS. Banxico y Fed de Nueva York no constan en la tabla de la prueba [VERIFICAR]. Se informa de que SBI Holdings (socio de Ripple) participa [S].",
+   "fuente": "https://www.bis.org/project/agora (leído 7-dic-2026, página actualizada 27-may-2026 pero describe jul-2026)",
+   "nivel": "P"
+  },
+  {
+   "proyecto": "BLOOM (Singapur) ampliado a Malasia y Tailandia",
+   "tipo": "b+c",
+   "tecnologia": "Pagos transfronterizos con stablecoins y depósitos tokenizados; sin activo de liquidación común designado",
+   "participa": "MAS, Bank Negara Malaysia y Banco de Tailandia (miembros de política, 23-oct-2026); Ripple, Visa, Mastercard, World Bank, Airwallex, Maybank, Nium, ShopeePay; antes Circle, Coinbase, JPMorgan, DBS, OCBC, Standard Chartered, Stripe, UOB",
+   "estado": "Ripple prueba RLUSD en financiación comercial dentro de BLOOM (sobre XRPL según prensa) [S]; estar en BLOOM no implica que RLUSD o USDC estén aprobados para uso interno en Malasia o Tailandia. Sin calendario público de liquidación real.",
+   "fuente": "The Block 23-oct-2026; KuCoin/FinanceFeeds; primaria MAS/BNM/BoT sin leer",
+   "nivel": "S"
+  },
+  {
+   "proyecto": "BIS: prueba de verificación de datos oficiales en XRP Ledger",
+   "tipo": "no es pago",
+   "tecnologia": "Huellas criptográficas de estadísticas oficiales ancladas en XRPL (DevNet, entorno de pruebas); documento de trabajo del BIS del 2-sep-2026",
+   "participa": "Investigadores del BIS",
+   "estado": "Prueba de concepto de datos, no de pagos ni de dinero; la prensa dice que no equivale a adopción por bancos centrales [S]. En 22-abr-2026 Ripple entró en un grupo de trabajo del CPMI (BIS) [S].",
+   "fuente": "Prensa (CoinGape, KuCoin, Crypto Economy); primaria BIS sin leer",
+   "nivel": "S"
+  },
+  {
+   "proyecto": "Ripple: registros de valores y fondos en XRPL (Brasil e Irlanda)",
+   "tipo": "otro (registro, no dinero)",
+   "tecnologia": "XRPL como capa paralela de registro; el registro oficial sigue en los sistemas existentes",
+   "participa": "CSD BR (depositario de Brasil, fondos de BTG Pactual); Aviva Investors (clase tokenizada de fondo monetario irlandés, en vivo 29-jul-2026)",
+   "estado": "Cifras discrepantes entre fuentes (Aviva: 86-116 M según la fuente); no se confirmó qué supervisor aprobó cada caso [VERIFICAR].",
+   "fuente": "KuCoin, CoinCodex, Markets Media, Bitcoin.com (secundarias)",
+   "nivel": "S"
   }
  ],
  "pendiente": [
@@ -228,7 +282,13 @@
   "Drex y Dirham digital en 2026",
   "e-HKD",
   "India e₹",
-  "Pruebas de bancos centrales en Ethereum, Solana u otras redes públicas"
+  "Pruebas de bancos centrales en Ethereum, Solana u otras redes públicas",
+  "Swift: nota oficial (403); cadena real del libro mayor",
+  "DTCC: lista oficial de redes en su hub; Solana 2S-2027 sin comunicado leído",
+  "Agorá: ¿Banxico y Fed de NY en la prueba?; SBI Holdings",
+  "BLOOM: notas primarias de MAS, BNM y Banco de Tailandia; papel real de XRPL y RLUSD",
+  "BIS-XRPL: documento de trabajo original",
+  "CSD BR y Aviva: fuentes primarias (Ripple, emisor, supervisor)"
  ],
  "informe": "informes/research/2026-10-29-C51-cbdc-en-blockchains.md"
 }
