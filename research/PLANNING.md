@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 14:28 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 14:38 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -154,15 +154,15 @@ Hechas en este periodo: W01, W04, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-05 (2 d) · Incidentes en cinco buques en el Estrecho de Ormuz.
-- [alta] 2026-12-05 (2 d) · Cuatro petroleros alcanzados por explosiones en el fondeadero de Fujairah (EAU).
-- [alta] 2026-12-06 (1 d) · Trump exige a la Fed un recorte «gigante» ante la subida esperada.
-- [alta] 2026-12-06 (1 d) · El Brent supera los 117 $ y el sector energético del S&P 500 marca récord.
 - [media] 2025-06-17 (538 d) · 130 compromisos
 - [media] 2025-06-22 (533 d) · 2,1 %
 - [media] 2025-08-15 (479 d) · La cumbre de Alaska duró cerca de tres horas
 - [media] 2025-08-22 (472 d) · Reacción de mercado el 22-ago-2025
-- … y 212 más en el Seguimiento
+- [media] 2025-10-30 (403 d) · China se comprometió a comprar 25 millones de toneladas de soja al año
+- [media] 2025-11-22 (380 d) · Contenido de deuda, minerales y clima del texto
+- [media] 2025-11-22 (380 d) · hoja de ruta de combustibles fósiles
+- [media] 2026-01-20 (321 d) · Discurso de Carney sobre la «ruptura» del orden mundial
+- … y 209 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (73) → W03 · Se revisan con la rutina de países
@@ -172,7 +172,7 @@ Hechas en este periodo: W01, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Despertador de la app, Verificación mensual
+- Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)

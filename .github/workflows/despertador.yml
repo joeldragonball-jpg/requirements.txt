@@ -2,7 +2,7 @@ name: Despertador de la app
 
 on:
   schedule:
-    - cron: "41 4,10,16,22 * * *"   # 6:41 de la mañana en España y luego cada 6 horas (hora UTC)
+    - cron: "41 1,4,7,10,13,16,19,22 * * *"   # cada 3 horas (hora UTC): GitHub se salta muchas pasadas, así quedan huecos menores de 12 h
   workflow_dispatch:                # botón "Run workflow" para lanzarlo a mano
 
 concurrency: despertador

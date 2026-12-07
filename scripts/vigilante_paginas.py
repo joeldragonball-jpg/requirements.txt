@@ -23,6 +23,7 @@ REDES = ["XRP", "XRPL", "Ripple", "RLUSD", "Stellar", "Solana", "Hedera", "Ether
 
 PAGINAS = [
     {"id": "dtcc-hub", "nombre": "DTCC · hub de tokenización", "url": "https://www.dtcc.com/products-and-services/digital-assets/tokenization/hub", "kw": REDES + ["multi-chain"], "modo": "crudo"},
+    {"id": "dtcc-servicio", "nombre": "DTCC · página del servicio de tokenización (redes admitidas)", "url": "https://www.dtcc.com/products-and-services/digital-assets/tokenization", "kw": REDES + ["private blockchain", "Additional networks"], "modo": "crudo"},
     {"id": "bis-agora", "nombre": "BIS · Proyecto Agorá", "url": "https://www.bis.org/project/agora", "kw": REDES + ["real-value", "RVT", "central banks"]},
     {"id": "bce-pontes", "nombre": "BCE · Pontes", "url": "https://www.ecb.europa.eu/paym/target/pontes/html/index.en.html", "kw": REDES + ["participants", "Appia", "go-live"]},
     {"id": "swift-ledger", "nombre": "Swift · libro mayor en cadena (suele dar 403)", "url": "https://www.swift.com/payments/payment-innovation/blockchain-based-ledger", "kw": REDES + ["ledger", "banks"]},
@@ -85,6 +86,7 @@ def fragmentos(html, kw):
 def fragmentos_crudo(html, kw):
     """Para páginas cuyo texto viaja dentro de JSON/JS: contextos de ±50 caracteres alrededor de cada nombre, sin etiquetas."""
     rx = re.compile("|".join(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])" for k in kw), re.I)
+    html = re.sub(r"polygon\([^)]*\)|@keyframes[^{]*", " ", html)   # CSS: «polygon(...)» no es la red Polygon
     vistos, out = set(), []
     for m in rx.finditer(html):
         c = _html.unescape(re.sub(r"<[^>]+>", " ", html[max(0, m.start() - 50):m.end() + 50]))

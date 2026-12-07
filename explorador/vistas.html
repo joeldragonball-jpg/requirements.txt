@@ -4006,8 +4006,10 @@ function bOfacSdn(){
   const c=cxCaja('Sanciones de EE. UU. (OFAC, lista SDN): Irán, Rusia y direcciones cripto','mx-ofac-sdn');
   const p0=el('p','nota-v');p0.append(el('b',null,'Publicada '+(O.publicada||'vacío')+' · leída '+(O.fecha_lectura||'vacío')+' · '),cxNiv('P'),document.createTextNode(' '+(O.fuente||'')));c.append(p0);
   const k=O.por_categoria||{},m=O.cripto_por_moneda||{};
+  const cambiosOfac=x=>{if(!x||typeof x!=='object')return 'Cambios: '+(x||'vacío')+'.';const n=v=>(v&&typeof v==='object')?(v.nuevas_total||0):0;
+    return 'Cambios desde '+(x.desde||'vacío')+': '+num(x.total||0,0)+' registros de diferencia en total; altas en programas de Irán '+num(n(x.iran),0)+', de Rusia '+num(n(x.rusia),0)+'.'};
   c.append(kpis([[num(O.total_registros,0)+' registros','Total SDN'],[num(k.iran,0)+' registros','Programas de Irán'],[num(k.rusia,0)+' registros','Programas de Rusia'],[num(k.cripto,0)+' registros','Con dirección cripto']]));
-  c.append(el('p','nota-v','Direcciones por moneda: '+Object.keys(m).map(x=>x+' '+num(m[x],0)).join(' · ')+'. Cambios: '+(O.cambios||'vacío')+' Limitaciones: '+(O.limitaciones||'')+' Filtro Irán/Rusia por prefijo de programa [VERIFICAR].'));
+  c.append(el('p','nota-v','Direcciones por moneda: '+Object.keys(m).map(x=>x+' '+num(m[x],0)).join(' · ')+'. '+cambiosOfac(O.cambios)+' Limitaciones: '+(O.limitaciones||'')+' Filtro Irán/Rusia por prefijo de programa [VERIFICAR].'));
   return c}
 function bStableJur(){
   const S=(R&&R.stablecoins_jurisdiccion)||null;if(!S)return null;
