@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-07 07:10 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-07 08:07 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W01 Tipos de interés · Gemini Noticias XRP / XLM de las últimas 24 h
+**Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
 **Periódicas (próxima):** W01 12-07 · W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W08 12-23 · W07 01-02
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (73):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
@@ -12,7 +12,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Hoy (lun 2026-12-07): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 30 días
-- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-11-30 · `research/prompts/W01-*.md`
+- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-12-07 · `research/prompts/W01-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -23,14 +23,13 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W01 · Tipos de interés · ~2 % · cada lunes · último 2026-11-30 · `research/prompts/W01-*.md`
 - W02 · Deuda y subastas · ~2 % · cada martes · último 2026-12-01 · `research/prompts/W02-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-02 · `research/prompts/W03-*.md`
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-04 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-04 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-05 · `research/prompts/W10-*.md`
-Hechas en este periodo: W04, W07
+Hechas en este periodo: W01, W04, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -166,14 +165,14 @@ Hechas en este periodo: W04, W07
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (75) → W03 · Se revisan con la rutina de países
-- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (3) → W03 · EEUU/custodia; IN/politica; UE/ia
+- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · EEUU/custodia; UE/ia
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 15 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (39) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 30, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
 
 ## Bots con problema
-- Verificación mensual, Paneles de datos
+- Votos de noticias, Verificación mensual, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-27 · Francia: revisión programada de la calificación de S&P (hoy A+, establ (medio) → ✓ revisado (hecho)
