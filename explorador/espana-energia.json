@@ -1,9 +1,45 @@
 {
  "titulo": "España: energía (precio eléctrico, combustibles, dependencia, mix, embalses)",
  "nivel": "P",
- "leido": "2026-11-19",
- "_nota": "C233. Nivel P = fuente oficial leída; S = prensa; VERIFICAR = sin cifra leída. Combustibles del Boletín Petrolero: € por litro = (€/1000 l)/1000, con impuestos. No sustituye a espana-energia-vivienda.json (REData diario). C233 (18-nov): MITECO embalses 10 y 17-nov, MIBGAS PVB, REData 1-16 nov y comprobación del Boletín Petrolero añadidos. 19-nov: CORREGIDA la media OMIE (se usaba la columna de Portugal); añadidos PVPC, mix 1-18 nov, Boletín Petrolero del 16-nov (publicado 19-nov) y MIBGAS 18-nov. AGSI+ ahora exige clave de API: gas almacenado sin cambios (16-nov).",
+ "leido": "2026-12-08",
+ "_nota": "C233. Nivel P = fuente oficial leída; S = prensa; VERIFICAR = sin cifra leída. Combustibles del Boletín Petrolero: € por litro = (€/1000 l)/1000, con impuestos. No sustituye a espana-energia-vivienda.json (REData diario). C233 (18-nov): MITECO embalses 10 y 17-nov, MIBGAS PVB, REData 1-16 nov y comprobación del Boletín Petrolero añadidos. 19-nov: CORREGIDA la media OMIE (se usaba la columna de Portugal); añadidos PVPC, mix 1-18 nov, Boletín Petrolero del 16-nov (publicado 19-nov) y MIBGAS 18-nov. AGSI+ ahora exige clave de API: gas almacenado sin cambios (16-nov). 8-dic: OMIE, PVPC y mix de noviembre completo y 1-8 dic; Boletín Petrolero del 30-nov. Gas (MIBGAS, almacenamiento) y embalses no releídos.",
  "electricidad": [
+  {
+   "nombre": "Precio mayorista (mercado diario OMIE), 1 a 8 de diciembre",
+   "valor": 224.63,
+   "unidad": "€/MWh",
+   "anio": "1-8 dic-2026",
+   "fuente": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc (ficheros marginalpdbc_AAAAMMDD; columna 6 = zona España)",
+   "nivel": "P",
+   "nota": "Cálculo propio: media simple de las medias diarias."
+  },
+  {
+   "nombre": "Precio mayorista (mercado diario OMIE), media de noviembre",
+   "valor": 167.89,
+   "unidad": "€/MWh",
+   "anio": "nov-2026",
+   "fuente": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc (ficheros marginalpdbc_AAAAMMDD; columna 6 = zona España)",
+   "nivel": "P",
+   "nota": "Cálculo propio: media simple de las medias diarias. Mín. diario 32,68; máx. 246,01 €/MWh."
+  },
+  {
+   "nombre": "PVPC (precio horario), 1 a 7 de diciembre",
+   "valor": 243.78,
+   "unidad": "€/MWh",
+   "anio": "1-7 dic-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+   "nivel": "P",
+   "nota": "Media simple horaria, cálculo propio."
+  },
+  {
+   "nombre": "PVPC (precio horario), media de noviembre",
+   "valor": 210.86,
+   "unidad": "€/MWh",
+   "anio": "nov-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+   "nivel": "P",
+   "nota": "Media simple horaria, cálculo propio."
+  },
   {
    "nombre": "Precio mayorista (mercado diario OMIE), media de octubre",
    "valor": 166.66,
@@ -71,6 +107,42 @@
  "mix_generacion": [
   {
    "nombre": "Ciclo combinado, cuota de la generación nacional",
+   "valor": 19.7,
+   "unidad": "%",
+   "anio": "nov-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion",
+   "nivel": "P",
+   "nota": "Cálculo propio sobre REData."
+  },
+  {
+   "nombre": "Eólica, cuota de la generación nacional",
+   "valor": 29.0,
+   "unidad": "%",
+   "anio": "nov-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion",
+   "nivel": "P",
+   "nota": "Cálculo propio sobre REData."
+  },
+  {
+   "nombre": "Solar fotovoltaica, cuota de la generación nacional",
+   "valor": 13.2,
+   "unidad": "%",
+   "anio": "nov-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion",
+   "nivel": "P",
+   "nota": "Cálculo propio sobre REData."
+  },
+  {
+   "nombre": "Nuclear, cuota de la generación nacional",
+   "valor": 18.6,
+   "unidad": "%",
+   "anio": "nov-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/generacion/estructura-generacion",
+   "nivel": "P",
+   "nota": "Cálculo propio sobre REData."
+  },
+  {
+   "nombre": "Ciclo combinado, cuota de la generación nacional",
    "valor": 21.4,
    "unidad": "%",
    "anio": "oct-2026",
@@ -116,6 +188,42 @@
   }
  ],
  "combustibles": [
+  {
+   "nombre": "Gasolina 95 en España (con impuestos)",
+   "valor": 1.497,
+   "unidad": "€/l",
+   "anio": "30-nov-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasolina 95, media UE-27 (con impuestos)",
+   "valor": 1.745,
+   "unidad": "€/l",
+   "anio": "30-nov-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasóleo en España (con impuestos)",
+   "valor": 1.731,
+   "unidad": "€/l",
+   "anio": "30-nov-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasóleo, media UE-27 (con impuestos)",
+   "valor": 1.955,
+   "unidad": "€/l",
+   "anio": "30-nov-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
   {
    "nombre": "Gasolina 95 en España (con impuestos)",
    "valor": 1.624,

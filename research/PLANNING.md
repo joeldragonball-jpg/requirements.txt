@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-08 15:56 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-08 16:45 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
 **Periódicas (próxima):** W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
-**Parciales (5):** C470 falta: CTO de Ripple y SDF; Fink y DTCC; resto de vídeos. · C471 falta: Rocket Pool, Coinbase (403), Bitvavo, Aave, Compou · C472 falta: Directorio del FMI sobre Argentina; pagos BRICS; s · C473 falta: 7 celdas de México; Hong Kong, Brasil, Emiratos y  · C474 falta: Releer el resto de causas; seguir la convalidación
+**Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Coinbase Earn y Bitvavo (403), Compound, cuadrar l · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Novedad oficial de Hong Kong, Brasil, Emiratos y E · C474 falta: Causas sin releer (pieza de Cerdán, Adif, Guardia  · C475 falta: Flujos diarios por emisor, custodio de XRPC y XRPR
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -37,7 +37,7 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 - C472 ◐ en parte · Bloque Cumbres y geopolítica ·   · ~ · ``
 - C473 ◐ en parte · Bloque Países y Latinoamérica ·   · ~ · ``
 - C474 ◐ en parte · Bloque España: justicia, contratos, subvenciones y cuentas ·   · ~ · ``
-- C475 · Bloque ETF: flujos y productos ·   · ~ · ``
+- C475 ◐ en parte · Bloque ETF: flujos y productos ·   · ~ · ``
 - C476 · Bloque Diseño de la Órbita y el móvil ·   · ~ · ``
 - C477 · Seguridad: tus pasos en los paneles (doble factor, tope de gasto, tokens, Worker ·   · ~ · ``
 
@@ -65,12 +65,12 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (11) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/custodia
-- 🔴 Voces: Voces sin confirmar (35) → W06 · 19 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (37) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 28, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
-- 🟡 Radar regulatorio: Celdas sin dato (19) → W03 · Más huecos: MX 6, IR 3, AR 2, SV 2, AE 1
+- 🔴 Voces: Voces sin confirmar (38) → W06 · 21 llevan más de 14 días
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (35) → rutina de cada tema (ver explorador/frescura.json) · verdes 63, amarillos 26, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Noticias con IA, Aviso de eventos
+- Aviso de eventos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)

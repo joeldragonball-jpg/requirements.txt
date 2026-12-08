@@ -1,10 +1,10 @@
 {
  "id": "espana-vivienda",
  "titulo": "España: vivienda (precios, alquiler, hipotecas, esfuerzo) y deuda autonómica",
- "leido": "2026-11-20",
+ "leido": "2026-12-08",
  "nivel": "P",
  "unidad": "M€ = millones de euros; % = porcentaje; €/m² = euros por metro cuadrado. Cifras como número puro.",
- "nota": "Leído el 17-nov-2026: CSV oficial BdE be1309 (deuda PDE CCAA; miles de € convertidos a M€), API INE Tempus (IPV, IPVA tabla 59056, IRAV 72975, HPT 13896/24457, EH 76197, CRE 82284) y PDF del Informe Anual 2025 del BdE (cuadros 2.5 y 2.6). Lo no leído = null/[VERIFICAR]. Es información, no recomendación. 21-nov-2026: API INE Tempus comprobada: tipo medio hipotecas HPT64408 y HPT64407 siguen con último dato agosto-2026 (3,08 % y 3,16 %); septiembre aún no publicado; sin otro dato oficial nuevo.",
+ "nota": "Leído el 17-nov-2026: CSV oficial BdE be1309 (deuda PDE CCAA; miles de € convertidos a M€), API INE Tempus (IPV, IPVA tabla 59056, IRAV 72975, HPT 13896/24457, EH 76197, CRE 82284) y PDF del Informe Anual 2025 del BdE (cuadros 2.5 y 2.6). Lo no leído = null/[VERIFICAR]. Es información, no recomendación. 21-nov-2026: API INE Tempus comprobada: tipo medio hipotecas HPT64408 y HPT64407 siguen con último dato agosto-2026 (3,08 % y 3,16 %); septiembre aún no publicado; sin otro dato oficial nuevo. 8-dic-2026: IPV 3T26 (nota INE 4-dic), HPT sep-2026 (API INE) y euríbor nov (nota BdE 1-dic). Visados: sin dato oficial leído [VERIFICAR].",
  "fuentes": {
   "bde_deuda": "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1309.csv",
   "bde_informe_anual_2025": "https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesAnuales/InformesAnuales/25/InfAnual_2025.pdf",
@@ -229,11 +229,15 @@
    ]
   },
   "precio_vivienda_ine_ipv": {
-   "periodo": "2T-2026",
-   "nacional_var_anual_pct": 12.2,
-   "fuente": "INE IPV (leído por scripts/leer_espana_energia_vivienda.py el 15-nov; no releído hoy)",
+   "periodo": "3T-2026",
+   "nacional_var_anual_pct": 11.9,
+   "fuente": "https://www.ine.es/dyngs/Prensa/IPV3T26.htm",
    "nivel": "P",
-   "nota": "El archivo de origen mezcla 'indice_base_2015' con 'base 2025=100': contradicción; uso solo la variación anual [VERIFICAR]."
+   "nota": "INE, IPV base 2025, publicado 4-dic-2026. La tabla por CCAA de este archivo sigue en 2T-2026.",
+   "nueva_var_anual_pct": 10.4,
+   "segunda_mano_var_anual_pct": 12.1,
+   "var_trimestral_pct": 2.7,
+   "anterior_2t26_var_anual_pct": 12.2
   },
   "precio_m2_registradores": {
    "periodo": "2T-2026",
@@ -269,7 +273,7 @@
    "tipo_variable_viviendas_pct": 2.95,
    "fuente": "INE HPT tablas 13896 y 24457",
    "nivel": "P",
-   "nota": "El número es de total fincas (no solo viviendas). 20-nov: releído en la API: sigue siendo ago-2026 el último mes (sep-2026 aún no publicado).",
+   "nota": "El número es de total fincas (no solo viviendas). 20-nov: releído en la API: sigue siendo ago-2026 el último mes (sep-2026 aún no publicado). 8-dic: la API INE ya publica sep-2026 (viviendas y tipos). Total de fincas y tipo variable de sep: no leídos.",
    "viviendas_ago26": {
     "numero": 33841,
     "numero_ago25": 33065,
@@ -281,7 +285,15 @@
     "nota": "Importe en miles de € en la API convertido a M€. Variaciones: cálculo propio."
    },
    "n_hipotecas_total_fincas_ago26_var_anual_pct": 0.5,
-   "proxima_publicacion": "INE HPT de septiembre: ~dic-2026 [VERIFICAR calendario]"
+   "proxima_publicacion": "INE HPT de octubre: fecha [VERIFICAR calendario]",
+   "tipo_interes_medio_viviendas_sep26_pct": 3.05,
+   "tipo_fijo_viviendas_sep26_pct": 3.06,
+   "viviendas_sep26": {
+    "numero": 46469,
+    "importe_total_meur": 8287.8,
+    "series": "HPT34618 / HPT34565",
+    "nivel": "P"
+   }
   },
   "ejecuciones_hipotecarias": {
    "anio": 2025,
@@ -361,6 +373,38 @@
     "tabla": 6149
    },
    "nota": "Variaciones anuales: cálculo propio sobre las cifras de la API (ago-2026 está por debajo de sep-2026 por estacionalidad). Una caída de compraventas con IPV al +12 % es un dato mixto: no implica por sí sola cambio de tendencia de precios [ESPECULACIÓN]."
-  }
+  },
+  "euribor_12m": {
+   "periodo": "nov-2026",
+   "valor_pct": 3.314,
+   "anterior_oct_pct": 3.239,
+   "diferencia_anual_puntos": 1.097,
+   "fuente": "https://www.bde.es/f/webbe/GAP/Secciones/SalaPrensa/NotasInformativas/26/presbe2026-115.pdf",
+   "nivel": "P",
+   "nota": "Media mensual, nota del BdE de 1-dic-2026."
+  },
+  "visados_obra_nueva": {
+   "periodo": "ene-jul 2026",
+   "viviendas": 93200,
+   "var_anual_pct": 10.9,
+   "fuente": "https://brainsre.news/?p=319519",
+   "nivel": "S",
+   "nota": "Prensa; cifra oficial del Ministerio no leída [VERIFICAR]."
+  },
+  "medidas_boe": [
+   {
+    "fecha": "2026-11-12",
+    "medida": "Convalidado por la Diputación Permanente el RDL de función social de la vivienda y ampliación de oferta asequible (aprobado 6-oct; BOE-A-2026-23755).",
+    "fuente": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/vivienda-agenda-urbana/Paginas/2026/decreto-vivienda-medidas.aspx",
+    "nivel": "P"
+   },
+   {
+    "fecha": "2026-11-12",
+    "medida": "Derogado (no convalidado) el RDL de estabilidad del alquiler publicado en octubre.",
+    "fuente": "https://www.cuatrecasas.com/resources/sector-inmobiliario-text-esp-6afad0c9eb818491716489.pdf",
+    "nivel": "S",
+    "nota": "Numeración del RDL distinta según la fuente [VERIFICAR en BOE]."
+   }
+  ]
  }
 }

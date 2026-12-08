@@ -193,6 +193,13 @@ def _vivienda(d):
                                       f("Tipo de interés medio (viviendas)", h.get("tipo_interes_medio_viviendas_ago26_pct"), "%", "ago-2026", h),
                                       f("  · tipo fijo", h.get("tipo_fijo_viviendas_pct"), "%", "ago-2026", h),
                                       f("  · tipo variable", h.get("tipo_variable_viviendas_pct"), "%", "ago-2026", h)]))
+    hs = h.get("viviendas_sep26") or {}
+    eu = b.get("euribor_12m") or {}
+    if hs:
+        g.append(("Hipotecas y euríbor, último dato", [f("Hipotecas sobre viviendas", hs.get("numero"), "n.º", "sep-2026", h),
+                                                       f("Importe de hipotecas sobre viviendas", hs.get("importe_total_meur"), "M€", "sep-2026", h),
+                                                       f("Tipo de interés medio (viviendas)", h.get("tipo_interes_medio_viviendas_sep26_pct"), "%", "sep-2026", h),
+                                                       f("Euríbor a 12 meses (media)", eu.get("valor_pct"), "%", eu.get("periodo"), eu)]))
     e = b.get("ejecuciones_hipotecarias") or {}
     if e:
         g.append(("Ejecuciones hipotecarias (INE)", [f("Fincas con inscripción de ejecución", e.get("total_fincas"), "n.º", e.get("anio"), e, "2024: " + str(e.get("total_fincas_2024"))),

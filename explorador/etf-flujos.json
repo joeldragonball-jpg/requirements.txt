@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-07",
+ "generado": "2026-12-08",
  "metodo": "flujo diario = (acciones_t - acciones_t-1) x NAV_t; requiere >=2 instantáneas. Las webs de emisores solo muestran la última, así que el historial se acumula con scripts/leer_etf_flujos.py (una instantánea por día hábil). Al 15-nov (domingo) las webs repiten el ultimo dia habil (12/13-nov): 1 instantanea diaria por fondo, flujo diario = null. XRPZ, XRPC y GXLM solo tienen datos trimestrales/portada de la SEC (10-Q del 13-nov y 10-nov-2026).",
  "nota_nivel": "P = leido en la web del emisor o en EDGAR (10-Q; parte interesada, no auditado). Agregadores (Farside, SoSoValue) solo como contraste [S]; no consultados.",
  "etfs": [
@@ -325,7 +325,8 @@
    "lanzamiento": "2025-11-13",
    "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/2039505/000199937126025352/xrpc-10q_093026.htm",
    "fecha_prospecto": "2026-11-13",
-   "exencion_vigente": "ninguna en 2T ni 3T-2026 (10-Q/XBRL)"
+   "exencion_vigente": "ninguna en 2T ni 3T-2026 (10-Q/XBRL)",
+   "custodio_nota": "Dos fuentes P no coinciden: el 10-Q del 13-nov-2026 (datos a 30-sep) cita Coinbase Custody Trust y BitGo Bank & Trust; la web del emisor (4-dic) cita BitGo y Gemini Trust. Puede ser un cambio posterior al trimestre [VERIFICAR]."
   },
   {
    "ticker": "GXLM",
@@ -375,6 +376,17 @@
    "web": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
    "historial": [
     {
+     "fecha": "2026-09-30",
+     "acciones": 1414760000,
+     "nav": 47.38,
+     "tenencia_monedas": null,
+     "aum_usd": 67031315113,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/ibit20260930_10q.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    },
+    {
      "fecha": "2026-11-13",
      "acciones": 1387960000.0,
      "nav": 39.003,
@@ -397,7 +409,12 @@
      "flujo_motivo": "acciones derivadas (no leidas del emisor): flujo no fiable"
     }
    ],
-   "flujo_usd": null
+   "flujo_usd": null,
+   "comision_pct": 0.25,
+   "custodio": "Coinbase Custody Trust Company, LLC; Anchorage Digital Bank como custodio adicional (sin uso previsto según el 10-Q)",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/ibit20260930_10q.htm",
+   "fecha_prospecto": "2026-11-06",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
   },
   {
    "ticker": "FBTC",
@@ -406,6 +423,17 @@
    "emisor": "Fidelity",
    "web": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=FBTC",
    "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 210553476,
+     "nav": 72.8,
+     "tenencia_monedas": null,
+     "aum_usd": 15327476000,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526451451/ck0001852317-20260930.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    },
     {
      "fecha": "2026-11-13",
      "acciones": 199128000.0,
@@ -416,7 +444,12 @@
      "nota": "NAV 59,884562 y BTC en fondo 173.157,01 (13-nov, web Fidelity); patrimonio 13,47 B USD es del 31-oct; acciones NO publicadas (la web dice no disponible): derivadas = BTC x 1.149,988 acciones/BTC [calculo propio]"
     }
    ],
-   "flujo_usd": null
+   "flujo_usd": null,
+   "comision_pct": 0.25,
+   "custodio": "Fidelity Digital Assets, N.A. (filial del patrocinador); BitGo Bank & Trust como custodio adicional",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1852317/000119312526451451/ck0001852317-20260930.htm",
+   "fecha_prospecto": "2026-11-06",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
   },
   {
    "ticker": "EZBC",
@@ -425,6 +458,17 @@
    "emisor": "Franklin Templeton",
    "web": "https://www.franklintempleton.com/investments/options/exchange-traded-funds/products/39639/SINGLCLASS/franklin-bitcoin-etf/EZBC",
    "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 9700000,
+     "nav": 48.34,
+     "tenencia_monedas": null,
+     "aum_usd": 468937238,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/ef20080543_10q.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    },
     {
      "fecha": "2026-11-13",
      "acciones": 9200000.0,
@@ -436,7 +480,12 @@
      "nota": "NAV 39,80 y acciones 9.200.000 al 13-nov; patrimonio total 366,14 M USD con fecha 15-nov (web Franklin)"
     }
    ],
-   "flujo_usd": null
+   "flujo_usd": null,
+   "comision_pct": 0.19,
+   "custodio": "Coinbase Custody Trust Company, LLC (efectivo: BNY Mellon)",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/ef20080543_10q.htm",
+   "fecha_prospecto": "2026-11-13",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
   },
   {
    "ticker": "GXRP",
@@ -1072,6 +1121,110 @@
    ],
    "flujo_usd": null,
    "flujo_motivo": "una sola instantanea"
+  },
+  {
+   "ticker": "ARKB",
+   "nombre": "ARK 21Shares Bitcoin ETF",
+   "activo": "BTC",
+   "emisor": "21Shares / ARK",
+   "web": "https://www.sec.gov/Archives/edgar/data/1869699/000121390026116875/ea0309786-10q_ark21shares.htm",
+   "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 104310000,
+     "nav": 27.7,
+     "tenencia_monedas": null,
+     "aum_usd": 2889039000,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1869699/000121390026116875/ea0309786-10q_ark21shares.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    }
+   ],
+   "flujo_usd": null,
+   "comision_pct": 0.21,
+   "custodio": "Coinbase, BitGo (incl. BitGo New York) y Anchorage Digital Bank (efectivo: BNY Mellon)",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1869699/000121390026116875/ea0309786-10q_ark21shares.htm",
+   "fecha_prospecto": "2026-11-06",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
+  },
+  {
+   "ticker": "BITB",
+   "nombre": "Bitwise Bitcoin ETF",
+   "activo": "BTC",
+   "emisor": "Bitwise",
+   "web": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526451777/bitb-20260930.htm",
+   "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 69890000,
+     "nav": 45.34,
+     "tenencia_monedas": null,
+     "aum_usd": 3168481000,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526451777/bitb-20260930.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    }
+   ],
+   "flujo_usd": null,
+   "comision_pct": 0.2,
+   "custodio": "Coinbase Custody Trust Company, LLC",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1763415/000119312526451777/bitb-20260930.htm",
+   "fecha_prospecto": "2026-11-06",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
+  },
+  {
+   "ticker": "GBTC",
+   "nombre": "Grayscale Bitcoin Trust ETF",
+   "activo": "BTC",
+   "emisor": "Grayscale",
+   "web": "https://www.sec.gov/Archives/edgar/data/1588489/000158848926000007/gbtc-20260930.htm",
+   "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 164350100,
+     "nav": 64.56,
+     "tenencia_monedas": null,
+     "aum_usd": 10609862000,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/1588489/000158848926000007/gbtc-20260930.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    }
+   ],
+   "flujo_usd": null,
+   "comision_pct": 1.5,
+   "custodio": "Coinbase Custody Trust Company, LLC; Anchorage Digital Bank como alternativo",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/1588489/000158848926000007/gbtc-20260930.htm",
+   "fecha_prospecto": "2026-11-05",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
+  },
+  {
+   "ticker": "BTC",
+   "nombre": "Grayscale Bitcoin Mini Trust ETF",
+   "activo": "BTC",
+   "emisor": "Grayscale",
+   "web": "https://www.sec.gov/Archives/edgar/data/2015034/000201503426000010/btc-20260930.htm",
+   "historial": [
+    {
+     "fecha": "2026-09-30",
+     "acciones": 142719963,
+     "nav": 36.93,
+     "tenencia_monedas": null,
+     "aum_usd": 5270957000,
+     "fuente": "https://www.sec.gov/Archives/edgar/data/2015034/000201503426000010/btc-20260930.htm",
+     "nivel": "P (SEC, 10-Q trimestral a 30-sep; emisor = parte interesada)",
+     "flujo_usd": null,
+     "flujo_motivo": "instantánea trimestral: no es un flujo diario"
+    }
+   ],
+   "flujo_usd": null,
+   "comision_pct": 0.15,
+   "custodio": "Coinbase Custody Trust Company, LLC; Anchorage Digital Bank como alternativo",
+   "fuente_prospecto": "https://www.sec.gov/Archives/edgar/data/2015034/000201503426000010/btc-20260930.htm",
+   "fecha_prospecto": "2026-11-05",
+   "comision_nota": "Comisión anual del patrocinador según el 10-Q a 30-sep-2026 (SEC EDGAR, leído 8-dic-2026); P, emisor = parte interesada."
   }
  ],
  "bloques_no_hechos": {
@@ -1196,7 +1349,7 @@
   "periodo": "2026-09-30",
   "leido": "2026-11-17",
   "nivel": "S (13f.info, agregador) contrastado con P solo en Goldman Sachs Group (13F-HR 0000886982-26-000647, EDGAR, infotable XML leido en Chrome: coincide al dolar en los 5 ETF de XRP leidos y en IBIT/FBTC)",
-  "completitud": "PARCIAL [VERIFICAR]: el plazo vencio el 16-nov; 13f.info ya indexa los 13F-HR presentados pero pueden faltar los de ultima hora o con retraso; repetir en unos dias. 13f.info no lista filas para GXLM (CUSIP 38963R105): 0 declarantes (fideicomiso OTC).",
+  "completitud": "PARCIAL [VERIFICAR]: el plazo vencio el 16-nov; 13f.info ya indexa los 13F-HR presentados pero pueden faltar los de ultima hora o con retraso; repetir en unos dias. 13f.info no lista filas para GXLM (CUSIP 38963R105): 0 declarantes (fideicomiso OTC). · 8-dic: Totales por fondo unificados con etf-13f.json (21-nov); top 10 y unión, del 17-nov.",
   "union_xrp": {
    "declarantes_3T": 190,
    "declarantes_2T": 163,
@@ -1209,8 +1362,8 @@
     "nombre": "Bitwise XRP ETF",
     "cusip": "09174F107",
     "declarantes": 99,
-    "valor_declarado_usd_miles": 139730,
-    "acciones_declaradas": 8414700,
+    "valor_declarado_usd_miles": 139784,
+    "acciones_declaradas": 8417413,
     "declarantes_2T": 70,
     "valor_2T_usd_miles": 71679,
     "acciones_2T": 6149732,
@@ -1275,7 +1428,12 @@
       "valor_usd_miles": 3511,
       "acciones": 211158
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 99,
+     "valor_declarado_usd_miles": 139730,
+     "acciones_declaradas": 8414700
+    }
    },
    "XRPZ": {
     "nombre": "Franklin XRP Trust",
@@ -1352,9 +1510,9 @@
    "XRPC": {
     "nombre": "Canary XRP ETF",
     "cusip": "13723M100",
-    "declarantes": 45,
-    "valor_declarado_usd_miles": 66625,
-    "acciones_declaradas": 4229369,
+    "declarantes": 46,
+    "valor_declarado_usd_miles": 69654,
+    "acciones_declaradas": 4421419,
     "declarantes_2T": 42,
     "valor_2T_usd_miles": 38953,
     "acciones_2T": 3515497,
@@ -1419,7 +1577,12 @@
       "valor_usd_miles": 692,
       "acciones": 43902
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 45,
+     "valor_declarado_usd_miles": 66625,
+     "acciones_declaradas": 4229369
+    }
    },
    "GXRP": {
     "nombre": "Grayscale XRP Trust ETF",
@@ -1544,9 +1707,9 @@
    "XRPI": {
     "nombre": "Volatility Shares XRP ETF",
     "cusip": "92864M780",
-    "declarantes": 42,
-    "valor_declarado_usd_miles": 13617,
-    "acciones_declaradas": 1696663,
+    "declarantes": 44,
+    "valor_declarado_usd_miles": 13978,
+    "acciones_declaradas": 1741538,
     "declarantes_2T": 39,
     "valor_2T_usd_miles": 11362,
     "acciones_2T": 1982526,
@@ -1611,13 +1774,18 @@
       "valor_usd_miles": 144,
       "acciones": 17981
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 42,
+     "valor_declarado_usd_miles": 13617,
+     "acciones_declaradas": 1696663
+    }
    },
    "XRPR": {
     "nombre": "REX-Osprey XRP ETF",
     "cusip": "26923N231",
     "declarantes": 25,
-    "valor_declarado_usd_miles": 8550,
+    "valor_declarado_usd_miles": 8551,
     "acciones_declaradas": 704809,
     "declarantes_2T": 27,
     "valor_2T_usd_miles": 5095,
@@ -1683,7 +1851,12 @@
       "valor_usd_miles": 151,
       "acciones": 12439
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 25,
+     "valor_declarado_usd_miles": 8550,
+     "acciones_declaradas": 704809
+    }
    },
    "GXLM": {
     "nombre": "Grayscale Stellar Lumens Trust (OTC)",
@@ -1699,9 +1872,9 @@
    "IBIT": {
     "nombre": "iShares Bitcoin Trust ETF",
     "cusip": "46438F101",
-    "declarantes": 1654,
-    "valor_declarado_usd_miles": 19419158,
-    "acciones_declaradas": 410552710,
+    "declarantes": 1667,
+    "valor_declarado_usd_miles": 19435373,
+    "acciones_declaradas": 410891449,
     "declarantes_2T": 1501,
     "valor_2T_usd_miles": 11576640,
     "acciones_2T": 346804108,
@@ -1766,14 +1939,19 @@
       "valor_usd_miles": 539984,
       "acciones": 11408930
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 1654,
+     "valor_declarado_usd_miles": 19419158,
+     "acciones_declaradas": 410552710
+    }
    },
    "FBTC": {
     "nombre": "Fidelity Wise Origin Bitcoin",
     "cusip": "315948109",
-    "declarantes": 667,
-    "valor_declarado_usd_miles": 3527996,
-    "acciones_declaradas": 47617130,
+    "declarantes": 673,
+    "valor_declarado_usd_miles": 3540959,
+    "acciones_declaradas": 47797912,
     "declarantes_2T": 634,
     "valor_2T_usd_miles": 1719042,
     "acciones_2T": 33589310,
@@ -1838,7 +2016,12 @@
       "valor_usd_miles": 76272,
       "acciones": 1050000
      }
-    ]
+    ],
+    "lectura_17nov": {
+     "declarantes": 667,
+     "valor_declarado_usd_miles": 3527996,
+     "acciones_declaradas": 47617130
+    }
    }
   },
   "lecturas_edgar": {
@@ -2078,7 +2261,8 @@
     "leido": "2026-11-17"
    },
    "_nota": "17-nov-2026, scripts/leer_etf_flujos.py --13f: suma de TODAS las filas infoTable por CUSIP. Goldman coincide con 13f.info; Susquehanna (XRP 1.291.386 en 3 filas; GXRP 206.374 en 2), Jane Street (XRP 785.672 en 4 filas) y Millennium difieren del top10 de 13f.info, que probablemente cuenta una sola fila: prevalece EDGAR [P]. 13F no son flujos ni explican motivo."
-  }
+  },
+  "fuente_vigente": "explorador/etf-13f.json (lectura del 2026-11-21). Totales por fondo unificados con ella el 8-dic-2026; la del 17-nov queda en lectura_17nov. La diferencia se atribuye a presentaciones indexadas después del 17-nov [RAZONADO, sin verificar declarante a declarante]. Los top 10 y la unión de 7 fondos siguen siendo los del 17-nov."
  },
  "unidades": {
   "valor_usd": "USD (dólares) en lecturas_edgar y valor_mercado_tenencia_usd",
@@ -2134,5 +2318,892 @@
    "XRP en cartera de TOXR",
    "ETF spot de XLM: no rebuscado hoy; el informe del 27-nov no hallo ninguno"
   ]
+ },
+ "flujo_cero_8dic": {
+  "leido": "2026-12-08",
+  "unidad": "millones de USD (M$)",
+  "criterio": "Días en que SoSoValue [S] da flujo 0 (serie de etf-comparativa.json). 'dudoso' = la segunda fuente de XRP (xrp-insights [S], |flujo| >= 0,5 M$) o la variación de acciones de algún emisor [P] no es 0; 'sin confirmar' = no hay otra lectura que lo desmienta, que no equivale a confirmado. Las fuentes pueden fechar la creación de acciones con un día de desfase.",
+  "fuente": "explorador/etf-comparativa.json",
+  "dias": {
+   "btc": [],
+   "eth": [
+    {
+     "fecha": "2025-11-10",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-14",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    }
+   ],
+   "xrp": [
+    {
+     "fecha": "2025-11-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2025-12-26",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-02-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-02-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-02-20",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-02-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-18",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-19",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-26",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-27",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-31",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-06",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-08",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-21",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-27",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-01",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-07",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-27",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-02",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-05",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-08",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-25",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-06",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-07",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-09",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-14",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-15",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-22",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-24",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-28",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-04",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-07",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-10",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-12",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-14",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-04",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-15",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-21",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-29",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-30",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-05",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-07",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-09",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-12",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-19",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-20",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-27",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-28",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-03",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-04",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-05",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-06",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-11",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-12",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-16",
+     "estado": "dudoso",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": {
+      "GXRP": -5.17
+     }
+    },
+    {
+     "fecha": "2026-11-18",
+     "estado": "dudoso",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": -5.25,
+     "emisores_Musd": {
+      "GXRP": -1.12
+     }
+    },
+    {
+     "fecha": "2026-11-19",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": 0.18,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-24",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": -0.43,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-12-01",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": 0.01,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-12-02",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": -0.11,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-12-04",
+     "estado": "dudoso",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": 0.79,
+     "emisores_Musd": null
+    }
+   ],
+   "sol": [
+    {
+     "fecha": "2025-12-26",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-01-09",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-10",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-20",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-25",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-03-31",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-01",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-09",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-21",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-22",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-27",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-28",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-04-29",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-01",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-15",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-20",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-05-26",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-01",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-10",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-12",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-22",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-06-24",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-14",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-07-24",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-03",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-05",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-07",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-12",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-13",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-14",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-08-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-09-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-10-23",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-02",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-03",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-04",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-17",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-18",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-11-25",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-12-02",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    },
+    {
+     "fecha": "2026-12-03",
+     "estado": "sin confirmar",
+     "sosovalue_Musd": 0,
+     "segunda_fuente_Musd": null,
+     "emisores_Musd": null
+    }
+   ]
+  }
  }
 }
