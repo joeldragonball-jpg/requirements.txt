@@ -5066,7 +5066,7 @@
     "fuente": "FRED (M2SL) y BCE (BSI, M3)",
     "nivel": "P",
     "manual": {
-      "_actualizado": "2026-12-08",
+      "_actualizado": "2026-12-04",
       "aviso": "fed, eurosistema, jp y cn los lee scripts/leer_liquidez.py de fuentes oficiales (FRED, BCE, Banco de Japón, PBoC) [P]; cada bloque lleva su fecha. China: la web en inglés del PBoC va con retraso y sin balance del banco central; Japón requiere pdftotext.",
       "jp": {
         "serie": "Japón: M2 (Money Stock), base monetaria y balance del BoJ",
@@ -5115,16 +5115,18 @@
       },
       "eurosistema": {
         "serie": "Activo total del Eurosistema (balance consolidado, ILM)",
-        "fecha": "2026-W49",
-        "semana_empieza": "2026-11-30",
+        "fecha": "2026-W48",
+        "semana_empieza": "2026-11-23",
         "unidad": "mil M€",
-        "valor": 5891.7,
-        "hace_4_sem": 5913.2,
-        "fecha_hace_4_sem": "2026-W45",
+        "valor": 5917.5,
+        "hace_4_sem": 5945.4,
+        "fecha_hace_4_sem": "2026-W44",
         "fuente": "BCE Data Portal, ILM/W.U2.C.T000000.Z5.Z01 (millones de euros, convertidos)",
-        "nivel": "P"
+        "nivel": "P",
+        "conservado_sin_actualizar": true
       },
       "fallos": [
+        "eurosistema: HTTPError: HTTP Error 503: Service Temporarily Unavailable",
         "jp: FileNotFoundError: [Errno 2] No such file or directory: 'pdftotext'"
       ]
     },

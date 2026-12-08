@@ -216,6 +216,10 @@ if RUTA_VOC.exists():
             aviso(dv, f"confirmación desconocida: {v.get('conf')}")
         if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", str(v.get("cuando", ""))):
             aviso(dv, f"fecha no válida: {v.get('cuando')}")
+        elif str(v.get("cuando")) > __import__("datetime").date.today().isoformat():
+            aviso(dv, f"«cuando» es el día en que se dijo o anotó y está en el futuro ({v.get('cuando')}); la fecha límite va en «hasta»")
+        if v.get("hasta") and not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", str(v["hasta"])):
+            aviso(dv, f"«hasta» no válida: {v['hasta']}")
         for k in v.get("capas", []):
             if k not in ids:
                 aviso(dv, f"capa inexistente: {k}")
