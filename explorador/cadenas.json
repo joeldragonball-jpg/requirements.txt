@@ -7450,14 +7450,14 @@
         "red": "Algorand",
         "grado": "A",
         "hoy": "Cuentas nativas Falcon-1024 en mainnet desde la versión 5.0.0 (agosto de 2026): son opcionales, las de Ed25519 siguen funcionando y pagan más comisión porque la firma ocupa más. «State proofs» con Falcon desde 2022.",
-        "plan": "Falcon-512 «antes de fin de año». Siguen sin migrar el VRF y los mensajes de consenso (artículo sobre un VRF poscuántico a principios de 2027). Resiliencia amplia a finales de 2027.",
+        "plan": "Hoja de ruta oficial: Falcon-512 nativo «a final de año» y multifirma poscuántica nativa antes de terminar 2026; artículo sobre un VRF poscuántico a principios de 2027; mensajes de consenso (Ed25519) aún sin migrar. Resiliencia amplia a finales de 2027.",
         "algoritmos": "Falcon (FN-DSA; el estándar FIPS 206 sigue «en desarrollo» en el NIST, sin borrador público)",
         "celda": {
-          "t": "Blog de Algorand (16-ago-2026, actualizado el 6-nov): «post-quantum accounts are now a native part of the Algorand protocol». La propia fundación avisa de que ningún sistema está a prueba de futuro.",
+          "t": "Hoja de ruta de Algorand: «native Falcon-512 support is planned for year’s end». v5.0.0: «post-quantum accounts are now a native part of the Algorand protocol».",
           "n": "P",
           "f": "algorand.co (fundación, parte interesada)",
           "d": "2026-11-06",
-          "u": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you"
+          "u": "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap"
         },
         "lectura": "Confirmada en la fuente oficial: es la única red grande con cuentas poscuánticas nativas para usuarios. Riesgo: depende de Falcon, aún sin estandarizar. El CIRG (30-nov) solo evalúa ML-KEM y ML-DSA y no menciona Falcon; Falcon usa retículos NTRU y gana seguridad subiendo el grado n (512 → 1024), que es justo la variable donde el ataque de Anthropic mejora asintóticamente, así que no se puede descartar que le afecte [RAZONADO] [VERIFICAR]. Trail of Bits (1-dic) sí lo incluye: FN-DSA no queda roto, pero la fortaleza de sus claves debería reevaluarse, y no recomienda actuar ya [S, firma de seguridad; leído 7-dic]."
       },
@@ -7465,22 +7465,22 @@
         "red": "Hedera",
         "grado": "C",
         "hoy": "Hash SHA-384 en los árboles de Merkle de bloques y estado (HIP-1424, aprobada; Hedera la aceptó el 27-may-2026): el hash de la red ya es poscuántico. Las firmas siguen siendo Ed25519 o ECDSA.",
-        "plan": "Hoja de ruta oficial (10-abr): consenso con firma híbrida Ed25519 + FN-DSA y, cuando NIST cierre FIPS 206 (Falcon), un tipo de clave poscuántico para los usuarios. El blog no da fecha; la de «principios de 2027» viene de prensa [S]. Lo del cifrado AES-256 no está en la HIP-1424 [VERIFICAR].",
-        "algoritmos": "FN-DSA (Falcon) o ML-DSA",
+        "plan": "Hoja de ruta oficial (10-abr): TLS poscuántico; firma de eventos híbrida Ed25519 + FN-DSA cuando haya borrador de Falcon; tipo de clave poscuántico para usuarios previsto para 2027 una vez final FIPS 206. Si FIPS 206 se retrasa, usarán ML-DSA. Lo del cifrado AES-256 no está en la HIP-1424 [VERIFICAR].",
+        "algoritmos": "FN-DSA (Falcon); ML-DSA como alternativa",
         "celda": {
-          "t": "HIP-1424 «Block and State Merkle Tree Hashing Scheme» (estado Approved, hedera-acceptance-decision: Accepted, 2026-05-27): «SHA-384 was chosen to ensure the network hashing would be post quantum». Hoja de ruta de firmas: blog de Hedera del 10-abr-2026.",
+          "t": "Blog de Hedera (10-abr-2026): «A new post-quantum key type for users is targeted for 2027. If FIPS 206 is delayed, Dilithium (ML-DSA) will be used instead of Falcon». HIP-1424 (Approved, aceptada el 27-may-2026): SHA-384.",
           "n": "P",
-          "f": "github.com/hiero-ledger (Hiero/Hedera, parte interesada)",
-          "d": "2026-05-27",
-          "u": "https://github.com/hiero-ledger/hiero-improvement-proposals/blob/main/HIP/hip-1424.md"
+          "f": "hedera.com y github.com/hiero-ledger (parte interesada)",
+          "d": "2026-04-10",
+          "u": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/"
         },
-        "lectura": "La HIP-1424 existe y está aprobada: confirma la base de hash. Las firmas de los usuarios dependen de que FIPS 206 (Falcon) salga, y Falcon queda en duda tras el resultado de Anthropic [RAZONADO]."
+        "lectura": "La base de hash está aprobada (HIP-1424). Las firmas siguen sin cambiar; el plan prefiere Falcon pero prevé ML-DSA si el estándar se retrasa, así que no depende solo de FIPS 206 [RAZONADO]."
       },
       {
         "red": "Solana",
         "grado": "B",
         "hoy": "Las cuentas normales siguen con Ed25519. Firmas poscuánticas en un clúster de prueba desde octubre (18.500 TPS el 11-oct). El formato de transacción v1 (4.096 bytes) ya está en mainnet desde el 15-sep. Squads probó multifirma poscuántica el 13-oct.",
-        "plan": "31-mar-2027: claves de recuperación prerregistradas con varios esquemas (si uno cae, la red lo deja de aceptar). Las carteras con frase semilla pueden probar la propiedad con Ed25519-PoKoS aunque la curva se rompa. Consenso con hash («Quantumglow») a finales de 2027.",
+        "plan": "31-mar-2027: objetivo de seguridad poscuántica de los activos en mainnet, con un programa nativo para prerregistrar claves de recuperación (1T-2027) en Falcon-512, ML-DSA-44 o SLH-DSA-128s; SIMD-0579 (Keccak-p1600) en el 1T-2027. Consenso con hash («Quantumglow») a finales de 2027. Quien use frase semilla podrá probar la propiedad con Ed25519-PoKoS; para claves importadas sin semilla falta detallar la vía.",
         "algoritmos": "Falcon-512, ML-DSA-44, SLH-DSA-128s",
         "celda": {
           "t": "Solana Foundation (3-dic-2026): «Core developers are targeting March 31, 2027 to bring post-quantum asset security to Solana mainnet»",
@@ -7510,8 +7510,8 @@
         "red": "Bitcoin",
         "grado": "C",
         "hoy": "BIP-360 (P2MR) es un borrador desde el 11-feb-2026: un tipo de salida nuevo, sin firma poscuántica todavía. Unos 6,9 millones de BTC están en carteras con la clave pública ya visible.",
-        "plan": "BIP-361 propone retirar por fases las direcciones vulnerables (sus autores admiten que no se puede adoptar aún). 4-dic: Jeremy Rubin propone cuatro opcodes para firmas basadas en hash. Sin fecha ni consenso.",
-        "algoritmos": "Basados en hash (SHRINCS, propuestas)",
+        "plan": "BIP-361 (borrador) propone retirar por fases las firmas antiguas. 3 a 6-dic: nuevas propuestas de firma ML-DSA para P2MR en el repositorio de BIP (#2381 cerrada sin fusionar; #2395 y #2398 abiertas). La propuesta de Rubin (4-dic) es de prensa [S]. Sin fecha ni consenso.",
+        "algoritmos": "Basados en hash (SHRINCS, propuestas); ML-DSA en propuestas abiertas sin aceptar",
         "celda": {
           "t": "Repositorio oficial de BIP: BIP-360 «Pay-to-Merkle-Root (P2MR)», Consensus (soft fork), estado Draft. Sin implementación en Bitcoin Core ni fecha de activación. La propuesta de Rubin (4-dic) y la cifra de 6,9 M BTC (Coinbase) son de prensa [S].",
           "n": "P",
@@ -7539,14 +7539,14 @@
       {
         "red": "Canton Network",
         "grado": "C",
-        "hoy": "ML-DSA disponible en Canton detrás de un indicador experimental (no activado por defecto). Varios socios ya prueban ML-DSA. Criptografía «enchufable» para añadir esquemas.",
+        "hoy": "ML-DSA disponible detrás de un indicador experimental (no activado por defecto). Varios socios ya lo prueban. El 7-dic un usuario del foro reporta que con ML-DSA-65 aún fallan flujos de firmante externo en v3.8.0 (sin confirmar por Digital Asset) y DA responde que está revisando el soporte y que habrá noticias pronto.",
         "plan": "Implantar firma y cifrado poscuánticos en 6-12 meses desde ago-2026; luego soporte en carteras, MPC, exchanges y SDK, y por último migrar las partes. Se estudian modos híbridos (ML-DSA + ECDSA). Sin fechas cerradas.",
         "algoritmos": "ML-DSA (experimental); híbridos en estudio",
         "celda": {
-          "t": "Digital Asset en el foro oficial de Canton (actualización del 26-ago-2026): «Canton intends to implement PQC algorithms over the next 6-12 months, with ML-DSA based signing currently available in Canton behind an experimental flag». 1-dic: cita la nota del CIRG sobre Anthropic.",
+          "t": "Digital Asset (26-ago): «ML-DSA based signing currently available in Canton behind an experimental flag», plan a 6-12 meses. 7-dic: «Expect to hear more shortly».",
           "n": "P",
           "f": "forum.canton.network (empleado de Digital Asset, parte interesada)",
-          "d": "2026-08-26",
+          "d": "2026-12-07",
           "u": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877"
         },
         "lectura": "Ya hay posición oficial de Digital Asset, aunque en un foro y no en una hoja de ruta con fechas. Pesa por los bancos que lo usan. El 1-dic DA lee el resultado de Anthropic como que afecta a ML-DSA y ML-KEM, mientras el CIRG dice que hoy no los compromete [RAZONADO]."
@@ -7555,14 +7555,14 @@
         "red": "Cardano",
         "grado": "C",
         "hoy": "Sin firma poscuántica en producción. Investigación de Input Output (programa Cardano Vision 2026) y varias propuestas abiertas en el repositorio oficial de CIP.",
-        "plan": "IOR: sustituir firmas y firmas evolutivas (KES) de Ouroboros, un VRF poscuántico, prototipo y estrategia de migración publicada. Propuestas abiertas: CIP-0197 (firmas ZK poscuánticas para carteras HD), CIP-0206 (verificar ML-DSA y SLH-DSA en Plutus) y una CIP de hoja KES con ML-DSA-44 (28-nov). Sin fechas.",
+        "plan": "IOR: sustituir firmas y KES de Ouroboros, VRF poscuántico, prototipo y estrategia de migración. Propuestas abiertas: CIP-0197, CIP-0206, hoja KES con ML-DSA-44 (#1341) y, desde el 7-dic, tres borradores: migración de credenciales (#1346), retirada de firmas Ed25519 con cuenta atrás de al menos un año (#1347) y qué hacer con el valor no recuperado (#1348). Sin fechas.",
         "algoritmos": "ML-DSA, SLH-DSA, Falcon en estudio (KES)",
         "celda": {
-          "t": "Input Output, «Cardano Vision 2026» (19-jun-2026): «a published migration strategy in the form of a SIP». PR abiertos en cardano-foundation/CIPs: #1242 (CIP-0197), #1300 (CIP-0206), #1341.",
+          "t": "IOG «Cardano Vision 2026» (19-jun) y, en cardano-foundation/CIPs, borradores #1346-#1348 abiertos el 7-dic-2026.",
           "n": "P",
           "f": "iog.io y github.com/cardano-foundation (partes interesadas)",
-          "d": "2026-06-19",
-          "u": "https://www.iog.io/news/cardano-vision-2026-the-research-program-securing-cardano"
+          "d": "2026-12-07",
+          "u": "https://github.com/cardano-foundation/CIPs/pull/1346"
         },
         "lectura": "Confirmado como programa de investigación, no como entrega: las CIP siguen abiertas y no hay hard fork fijado. Lo de la cadena de pruebas aparte con Mithril es de declaraciones de Hoskinson en prensa [S]."
       },
@@ -7618,10 +7618,10 @@
         "plan": "Sin plan oficial. Avalanche: solo una idea de la comunidad en el foro («AIP-QR-001») y, según prensa, Ava Labs estudia una «criptografía de reserva» (oct-2026) [S].",
         "algoritmos": "—",
         "celda": {
-          "t": "Búsqueda de «quantum» en avalanche-foundation/ACPs y 0xPolygon/Polygon-Improvement-Proposals: sin resultados (4-dic-2026). El PR #278 que cita la idea del foro es un cambio del README, cerrado.",
+          "t": "Búsqueda de «quantum» en avalanche-foundation/ACPs y 0xPolygon/Polygon-Improvement-Proposals (7-dic-2026): ninguna propuesta; en Avalanche solo el PR #278 (cambio del README, cerrado).",
           "n": "P",
           "f": "github.com/avalanche-foundation y github.com/0xPolygon",
-          "d": "2026-12-04",
+          "d": "2026-12-07",
           "u": "https://github.com/avalanche-foundation/ACPs"
         },
         "lectura": "Comprobado que no hay propuesta formal; puede haber trabajo interno no publicado [VERIFICAR]. Polygon tiene pruebas STARK (basadas en hash), pero eso no cubre las firmas de los usuarios [RAZONADO]."

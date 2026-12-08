@@ -67,3 +67,10 @@ Resuelto por navegador: D04 China (ChinaBond, navegador integrado, 29-oct).
 - **Se leen en el navegador integrado de la app (no hace falta Chrome)** aunque den 403 a script: consilium.europa.eu (hoy SÍ abrió; el 2-dic falló en Chrome), rba.gov.au, cisa.gov, enb.iisd.org, swift.com, theblock.co. Leer con `javascript_tool` y `document.body.innerText`.
 - **Se leen por script (200, sin navegador):** api.nasdaq.com (histórico del Nasdaq Composite en JSON), api.coingecko.com (market_chart/range), farside.co.uk (tabla de flujos de ETF en HTML), federalreserve.gov (calendario FOMC y H.4.1), xrpl.org/blog, esma.europa.eu (PDF; extraer con `pdftotext`), data.consilium.europa.eu (PDF), api.fiscaldata.treasury.gov, data-api.ecb.europa.eu, stats.bis.org/api/v2, api.imf.org (SDMX), home.treasury.gov (XML de curvas), api.alternative.me, stablecoins.llama.fi, csrc.nist.gov, eur-lex.europa.eu.
 - **No se pudo hoy:** fred.stlouisfed.org (el script se queda sin respuesta en 30 s y el navegador integrado no navegó: pendiente probar en Chrome); stooq.com (verificación de navegador con prueba de trabajo en JS: NO evadir; usar api.nasdaq.com o Yahoo en su lugar).
+
+## 8-dic-2026 (repaso de bloqueos con Chrome)
+- **senate.gov: YA FUNCIONA** (`/legislative/votes_new.htm` y `/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00NNN.htm`). Cloture de CLARITY, voto 234 del 15-sep: rechazado 49-50, 1 sin votar [P].
+- **sec.gov, swift.com, rbi.org.in, juntaelectoralcentral.es, resultados.29neleccionesgenerales.es, cftc.gov, federalregister.gov, rules.house.gov: FUNCIONAN.**
+- **congress.gov: sigue con verificación anti-bots de Cloudflare.** No se salta. Alternativa: govinfo.gov.
+- **cnmv.es/portal/inicio: página de error (ruta mala, no consta bloqueo).** canaryfunds.com/xrpc: no carga.
+- **X (x.com): legible con la sesión de Joel**; búsquedas `from:cuenta` con `javascript_tool`. Es nivel [S].

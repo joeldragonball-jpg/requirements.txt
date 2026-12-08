@@ -579,6 +579,10 @@ def verificaciones():
             reg += [e for e in json.loads(leer(_p)).get("eventos", []) if isinstance(e, dict)]
         except Exception:
             pass
+    ultimo = {}   # si un dato se revisó varias veces, manda la revisión más reciente
+    for e in sorted(reg, key=lambda x: x.get("verificado") or ""):
+        ultimo[(e.get("fecha"), e.get("contiene"))] = e
+    reg = list(ultimo.values())
     out = []
     for v in reg:
         if v.get("estado") in ("dudoso", "desmentido"):

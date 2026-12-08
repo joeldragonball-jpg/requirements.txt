@@ -1,10 +1,10 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-08 13:12 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-08 14:06 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
-**Periódicas (próxima):** W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11⚠ · W09 12-11 · W10 12-12 · W01 12-14 · W08 12-23 · W07 01-02
+**Periódicas (próxima):** W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W08 12-23 · W07 01-02
 **Bloqueadas (6):** C79 (4-nov: AEAT OK. IGAE BOE y MENSUAL 12-24 OK con Ch) · C80B (Chrome no conectado; senate.gov y congress.gov blo) · C137 (Chrome para leer fechas oficiales) · C139 (Decidir con Joel si se añaden como países nuevos a) · C140 (Chrome conectado) · C235 (Joel pasa podcasts, canales y personas que sigue)
 **Parciales (77):** C30 falta: Leer en ine.mx, eci.gov.in, CNE y gov.uk; confirma · C39 falta: 17-nov: 20 movimientos volcados a datos.json (305) · C42 falta: 18-nov 3.ª: ESMA, SFC y MAS leídos; VARA parcial.  · C58 falta: 18-nov: Rusia a P (Duma 450), India Lok Sabha 540/ · C59 falta: 17-nov: salario mínimo y fichas añadidos a indicad · C68 falta: Resolver por qué el Portal paga a SE/Subsecretario · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
@@ -22,13 +22,12 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-11-25 · ATRASADA · `research/prompts/W06-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-02 · `research/prompts/W03-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · `research/prompts/W05-*.md`
+- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-04 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-04 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-05 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W04, W07
+Hechas en este periodo: W01, W02, W04, W05, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -121,6 +120,9 @@ Hechas en este periodo: W01, W02, W04, W07
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
 - C459 ◐ en parte · Hitos medibles de XRP Ledger y Stellar en Cadenas · Sonnet S · ~~1 % · `Revisa explorador/hitos-redes.json: estado y fuente de cada hito, sin recomendaciones; lo no leído queda [VERIFICAR].`
 - C461 ◐ en parte · Estética de la Órbita: bloques largos abajo, «Ver completo» flotante, fechas en  · Sonnet M · ~~3 % · `Sigue CLAUDE.md. Continúa la auditoría estética de explorador/vistas.html (tema oscuro): Noticias, Línea de tiempo, Países, España y tablet; fichas redactadas con fuente para los tenedores 13F con ficha automática. Sin commit sin «sube».`
+- C464 · Cadenas: seguridad poscuántica, interconexiones, pagos y rendimientos · Sonnet L · ~~6 % · `Sigue CLAUDE.md. Amplía explorador/cadenas.json con fuentes oficiales: plan poscuántico de cada red (estado: propuesta, pruebas o activo), enlaces entre redes y con la banca, casos de pago en producción y de dónde sale cada rendimiento y su riesgo. Sin recomendaciones.`
+- C465 · Móvil: portada corta con actualidad de EE. UU., cumbres y noticias · Sonnet M · ~~3 % · `Sigue CLAUDE.md. Propón y construye en la app de seguimiento móvil una portada corta y muy visible: 5 titulares de EE. UU., próximas citas y últimas cumbres, con color por tipo de actor y enlaces. No duplicar datos: leer los JSON de explorador/.`
+- C466 · Subagentes fijos (estética, contenido, verificación): prueba con el de verificac · Sonnet S · ~~2 % · `Sigue CLAUDE.md. Define en .claude/agents/ un subagente verificador (coteja fecha, cifra y fuente oficial de lo añadido hoy; no edita datos), pruébalo con un lote pequeño y dime cuánta cuota gasta antes de crear los de estética y contenido.`
 - C58 ◐ en parte · Centro · Fichas políticas de 12 países (UE: España, Alemania, Francia, Italia, P · Sonnet M · ~3 % · `research/prompts/C58-fichas-politicas-paises.md`
 - C59 ◐ en parte · Centro · Indicadores económicos por país (IPC, paro total y juvenil, PIB, deuda, · Sonnet M · ~3 % · `research/prompts/C59-indicadores-sociales-economicos.md`
 - C68 ◐ en parte · Centro · España · Sueldos de cada cargo político (presidente, ministros, secreta · Sonnet L · ~~6 % · `research/prompts/C68-sueldos-por-persona-politicos.md`
@@ -151,37 +153,28 @@ Hechas en este periodo: W01, W02, W04, W07
 - Auditoría mensual W08: última semana del mes (miércoles)
 
 ## Verificaciones abiertas ([VERIFICAR]; las cierra W05 o W08)
-- [VERIFICAR] Texto literal de la **sección 404** de CLARITY en congress.gov (hoy solo [S]). → W05
-- [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, Solvexia) y cierre de BC Payments Australi
-- [VERIFICAR] Fecha de Palisade: 3-nov frente a ~4-nov-2025 (unificar con ripple.com). → W05
-- [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov). → W05
-- [VERIFICAR] MEI 2026 leído en el propio BOE (hoy [S]). → W05
-- [VERIFICAR] Vigencia 2026 de la escala del ahorro (art. 66 LIRPF) y texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE. → W05
-- [VERIFICAR] Consulta DGT V0648-24 leída en petete; fiscalidad de tokens LP de AMM.
-- [VERIFICAR] El «Treasury al 5,34 %» del resumen W43 (casi seguro el 30 años, 5,33 %) y la cifra de Bloomberg sobre flujos de crudo frente a PortWatch.
-- [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-12-07 (1 d) · Incidente en el Estrecho de Ormuz: buque cisterna golpeado.
 - [alta] 2026-12-07 (1 d) · La Fed subirá tipos esta semana, pero el siguiente paso es incierto.
-- [alta] 2026-12-07 (1 d) · El Senado confirma a cuatro comisionados de la SEC y la CFTC.
 - [alta] 2026-12-08 (0 d) · Incidente grave en el Estrecho de Ormuz: tres petroleros afectados.
 - [alta] 2026-12-08 (0 d) · La Fed se prepara para subir tipos mañana por encima del 4 %.
-- [media] 2025-06-17 (539 d) · 130 compromisos
-- [media] 2025-06-22 (534 d) · 2,1 %
-- [media] 2025-08-15 (480 d) · La cumbre de Alaska duró cerca de tres horas
-- … y 214 más en el Seguimiento
+- [media] 2026-05-16 (206 d) · China y EE. UU. acordaron recortar aranceles a escalas equivalentes
+- [media] 2026-10-07 (62 d) · El RBI subió el repo 25 pb a 5,50 % el 7-oct-2026 (6-0).
+- [media] 2026-10-07 (62 d) · El RBI subió el repo a 5,50 % el 7-oct-2026 con postura de «calibrated tightening».
+- [media] 2026-10-16 (53 d) · Hungría con Magyar bloquea clusters de Ucrania y apoya prorrogar sanciones
+- … y 140 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (72) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/custodia
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 15 llevan más de 14 días
-- 🔴 Predicciones: Vencidas sin resultado (4) → W06 · #80, #76, #24, #68
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (44) → rutina de cada tema (ver explorador/frescura.json) · verdes 54, amarillos 35, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
-- 🟡 Radar regulatorio: Celdas sin dato (22) → W03 · Más huecos: IR 3, AR 3, SV 3, AE 2, BRICS 2
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (42) → rutina de cada tema (ver explorador/frescura.json) · verdes 56, amarillos 33, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🟡 Radar regulatorio: Celdas sin dato (13) → W03 · Más huecos: IR 3, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Aviso de eventos, Paneles de datos
+- Aviso de eventos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
@@ -189,6 +182,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
 - 2026-12-02 · Reunión del RBI (India) (medio) → ✓ revisado (hecho)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → ✓ revisado (hecho)
+- 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
@@ -200,17 +194,13 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → cubre W01 (Tipos de interés)
 - 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → cubre W01 (Tipos de interés)
 - 2026-12-10 · Inflación EE. UU. (IPC de noviembre) (alto) → cubre W01 (Datos macro y tipos)
-- 2026-12-10 · EE. UU.: entra en vigor la orden de FinCEN que veta las tran (medio) → sin rutina: valorar research EV
 - 2026-12-10 · Suiza: evaluación de política monetaria del SNB (medio) → sin rutina: valorar research EV
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura) (medio) → cubre W02 (Deuda y subastas)
 - 2026-12-11 · EE. UU.: vence la financiación federal temporal (resolución  (medio) → sin rutina: valorar research EV
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → cubre W10 (Energía y geopolítica)
+- 2026-12-14→12-15 · Cumbre del G20 en Miami (medio) → cubre W03 (Regulación por países)
 
 ## Predicciones que vencen en 14 días
-- #80 · 2026-11-22 · Despeja La X (David Martínez), en vídeo
-- #76 · 2026-11-27 · Despeja La X (David Martínez), en vídeo
-- #24 · 2026-11-30 · Abbas Araqchi (ministro de Exteriores de Irán), vía Catar, según prensa
-- #68 · 2026-11-30 · Richard Blumenthal (cartas del 5-nov), según Cointelegraph y Unchained
 - #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
 
 ## Próximas fechas clave
