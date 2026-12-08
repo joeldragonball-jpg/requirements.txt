@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-07 21:40 UTC",
+  "generado_utc": "2026-12-08 07:07 UTC",
   "nivel": "S",
-  "ventana": "2025-12-07 a 2026-12-07",
+  "ventana": "2025-12-08 a 2026-12-08",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1395,
-  "incidentes_sin_red_mapeada": 157,
+  "total_incidentes_en_fuente": 1400,
+  "incidentes_sin_red_mapeada": 161,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -246,7 +246,7 @@
       },
       "puentes": {
         "n": 28,
-        "importe_usd": 357572562.378132,
+        "importe_usd": 358212562.378132,
         "ultimo": "2026-12-02",
         "casos": [
           {
@@ -270,8 +270,8 @@
           {
             "fecha": "2026-11-21",
             "nombre": "Chainflip AMM",
-            "importe_usd": 11960000,
-            "tecnica": "Validator Key Compromised",
+            "importe_usd": 12600000,
+            "tecnica": "Key Leaked via Infrastructure",
             "recuperado_usd": null,
             "otras_redes": [
               "Bitcoin"
@@ -570,10 +570,18 @@
     },
     "bnb": {
       "base": {
-        "n": 65,
-        "importe_usd": 98725920.24000001,
-        "ultimo": "2026-11-29",
+        "n": 66,
+        "importe_usd": 101325920.24000001,
+        "ultimo": "2026-12-07",
         "casos": [
+          {
+            "fecha": "2026-12-07",
+            "nombre": "MSTFinance",
+            "importe_usd": 2600000,
+            "tecnica": "Swap Logic Flaw",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-11-29",
             "nombre": "POTS Money",
@@ -659,14 +667,6 @@
             "nombre": "Predict Fun",
             "importe_usd": 400000,
             "tecnica": "Frontend Compromise",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-10-26",
-            "nombre": "Myriad Markets",
-            "importe_usd": 0,
-            "tecnica": "Key Leaked via Infrastructure",
             "recuperado_usd": null,
             "otras_redes": []
           }
