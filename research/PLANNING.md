@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-08 14:45 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-08 15:20 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -32,7 +32,6 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
-- C469 · Bloque EE. UU.: leyes, shutdown y reguladores ·   · ~ · ``
 - C470 · Bloque Voces: quién dijo qué y si se cumple ·   · ~ · ``
 - C471 · Bloque Cadenas: refrescar datos y completar fichas ·   · ~ · ``
 - C472 · Bloque Cumbres y geopolítica ·   · ~ · ``
@@ -71,7 +70,7 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 - 🟡 Radar regulatorio: Celdas sin dato (13) → W03 · Más huecos: IR 3, AR 2, SV 2, AE 1, BRICS 1
 
 ## Bots con problema
-- Aviso de eventos
+- Alertas de precio, Noticias con IA, Aviso de eventos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
