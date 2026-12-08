@@ -34,10 +34,20 @@ def items(d):
         for s in lista(dia.get("seccion")):
             if s.get("codigo") != "1":
                 continue
-            for dep in lista(s.get("departamento")):
-                for ep in lista(dep.get("epigrafe")):
-                    for it in lista(ep.get("item")):
-                        yield it
+            yield from disposiciones(s)
+
+
+def disposiciones(nodo):
+    """Recorre la sección entera: hay disposiciones sin epígrafe (p. ej. reales decretos-ley)."""
+    if isinstance(nodo, list):
+        for x in nodo:
+            yield from disposiciones(x)
+    elif isinstance(nodo, dict):
+        if "identificador" in nodo and "titulo" in nodo:
+            yield nodo
+        else:
+            for x in nodo.values():
+                yield from disposiciones(x)
 
 
 def main():

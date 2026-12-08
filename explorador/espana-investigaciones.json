@@ -1,6 +1,6 @@
 {
  "_nota": "C239 · España: investigaciones y fondos públicos. COMPLEMENTA a explorador/espana-judicial.json (no lo duplica): allí está el caso «adif-transportes-fondos-ue» (Fiscalía Europea 20-mar y 6-nov-2026, Tribunal de Cuentas PRTR-Adif, CIAF Adamuz/Urda, pieza de obra pública de la Audiencia Nacional); aquí solo lo que faltaba o ha cambiado. Solo hechos de fuente primaria con fecha. Presunción de inocencia: investigar, registrar o pedir documentación no es ser culpable. Importes en euros con unidad explícita (M€ = millones de euros); campo null = no consta en fuente primaria. Nivel P = fuente primaria leída entera; S = prensa; V = sin verificar.",
- "actualizado": "2026-11-18",
+ "actualizado": "2026-12-08",
  "unidad": "EUR",
  "vinculo_pagina": "España › judicial/fondos (misma página que espana-judicial.json; no crear capa nueva)",
  "remite_a": [
@@ -8,7 +8,8 @@
    "archivo": "explorador/espana-judicial.json",
    "caso_id": "adif-transportes-fondos-ue",
    "estado_17_nov": "Sin novedades oficiales localizadas tras el 6-nov-2026 (comunicados de la Fiscalía Europea sobre España leídos hasta el 12-nov; el listado general de la web no pudo filtrarse por país, así que 'sin novedades' se apoya en búsquedas, no en un listado completo) [VERIFICAR]",
-   "revision_21_nov": "21-nov-2026: sin dato oficial nuevo comprobado. La web de la Fiscalía Europea devolvió 429 (curl) y 404 en la ruta de noticias (Chrome); la búsqueda del Tribunal de Cuentas no mostró notas posteriores al 27-jul-2026 en las páginas leídas [VERIFICAR]."
+   "revision_21_nov": "21-nov-2026: sin dato oficial nuevo comprobado. La web de la Fiscalía Europea devolvió 429 (curl) y 404 en la ruta de noticias (Chrome); la búsqueda del Tribunal de Cuentas no mostró notas posteriores al 27-jul-2026 en las páginas leídas [VERIFICAR].",
+   "revision_8_dic": "8-dic-2026: búsquedas web sin comunicado oficial nuevo de la Fiscalía Europea sobre Adif posterior al 6-nov; no es un listado completo [VERIFICAR]. La página de notas de prensa del Tribunal de Cuentas leída no mostró notas posteriores al 15-nov (solo antiguas en la primera página). Los 5 casos de este archivo no se han releído."
   }
  ],
  "casos": [
@@ -264,5 +265,13 @@
   "eppo_comunicados": "https://www.eppo.europa.eu/en/media/news (el listado con filtro por país dio error 404; se abren los comunicados por URL directa o desde el buscador) [Chrome/navegador integrado: OK por URL directa]",
   "tcu_resultados": "https://www.tcu.es/es/fiscalizacion/actividad-fiscalizadora/resultados-de-las-fiscalizaciones/ (HTML; enlaces a informe, resumen, infografía y nota de prensa se leen con JavaScript) [API/Chrome: Chrome OK]",
   "boe_xml": "https://www.boe.es/diario_boe/xml.php?id=BOE-B-AAAA-NNNNN (anuncios de contratación en XML; abre sin bloqueo)"
- }
+ },
+ "prensa_por_verificar": [
+  {
+   "fecha": "2026-11-12",
+   "nivel": "S",
+   "texto": "Según prensa, el informe n.º 1.703 del Tribunal de Cuentas (Pleno del 29-oct-2026) señala unos 3.539 M€ de premios de Loterías no repartidos sobre los que no pudo obtener la rendición de cuentas. Informe oficial sin leer [VERIFICAR]. Es una fiscalización, no una causa penal.",
+   "fuente": "https://www.eldebate.com/espana/20261112/tribunal-cuentas-busca-3500-millones-loterias-hacienda-ingreso-premios-no-repartidos_480208.html"
+  }
+ ]
 }

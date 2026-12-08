@@ -4150,11 +4150,11 @@ function bStableJur(){
   const T=S.total||{};
   const tot=()=>{const d=el('div');d.append(kpis([[mu(T.musd_1dic),'Total 1-dic'],[mu(T.musd_1nov),'Total 1-nov'],[(T.cambio_nov_musd>0?'+':'')+num(T.cambio_nov_musd,0)+' M$','Cambio en noviembre']]),el('p','nota-v',T.nota||''));
     d.append(scrollX(tabla([{t:'Moneda',f:r=>r.moneda},{t:'En circulación',n:1,f:r=>mu(r.musd,r.moneda)},{t:'Cuota (%)',n:1,f:r=>r.pct==null?'—':num(r.pct,1)+' %'},{t:'Hace 30 días',n:1,f:r=>mu(r.musd_hace_30d,r.moneda)},{t:'Activos (n.º)',n:1,f:r=>r.activos==null?'—':num(r.activos,0)+' activos'},{t:'Nota',f:r=>r.nota||''},{t:'Nivel',f:r=>cxNiv(cxNivTx(r.nota,'S'))}],S.por_moneda||[])));return d};
-  const JN={eeuu:'EE. UU.',ue:'UE',sg:'Singapur',hk:'Hong Kong',jp:'Japón',ru:'Rusia',cn:'China'};
+  const JN={eeuu:'EE. UU.',ue:'UE',sg:'Singapur',hk:'Hong Kong',jp:'Japón',ru:'Rusia',cn:'China',kr:'Corea del Sur',uk:'Reino Unido',in:'India',ae:'Emiratos',br:'Brasil',ar:'Argentina',sv:'El Salvador',mx:'México'};
   const jur=()=>scrollX(tabla([{t:'Jurisdicción',f:r=>JN[r.jur]||r.jur},{t:'Régimen',f:r=>r.regimen},{t:'Estado',f:r=>r.estado},{t:'Cifras',f:r=>r.cifras},{t:'Fuente',f:r=>r.fuente||'vacío'},{t:'Nivel',f:r=>cxNiv(cxNivTx((r.estado||'')+(r.cifras||''),'S'))}],S.jurisdicciones||[]));
   const emi=()=>scrollX(tabla([{t:'Emisor',f:r=>r.emisor},{t:'Moneda',f:r=>r.moneda},{t:'En circulación',n:1,f:r=>r.musd==null?'— (sin cifra por emisor)':mu(r.musd)},{t:'Marco y registro (ESMA / MiCA)',f:r=>r.marco},{t:'Nivel',f:r=>cxNiv(cxNivTx(r.marco,'S'))}],S.emisores||[]));
   const cas=()=>{const g=el('div','cx-grid');[['Caso alcista',S.caso_alcista],['Caso bajista',S.caso_bajista],['Sesgos',S.sesgos],['Informe',S.informe]].forEach(([t,x])=>{const d=el('div','cx-card');d.append(el('b',null,t),el('div','nota-v',x||'vacío'));g.append(d)});return g};
-  c.append(cxPest([['Total y por moneda',tot],['7 jurisdicciones',jur],['Emisores (incl. EMT de ESMA)',emi],['Alcista · bajista · sesgos',cas]]));
+  c.append(cxPest([['Total y por moneda',tot],[(S.jurisdicciones||[]).length+' jurisdicciones',jur],['Emisores (incl. EMT de ESMA)',emi],['Alcista · bajista · sesgos',cas]]));
   return c}
 function pPaneles(){
   const s=$('v-paneles');s.textContent='';

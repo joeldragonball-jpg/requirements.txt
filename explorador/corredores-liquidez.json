@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revisado": "2026-11-15",
+  "revisado": "2026-12-08",
   "tarea": "C305, C315",
   "metodo": "Manual: lectura de BIS (nota de prensa Agorá), Reuters/The Block/Cryptovalley Journal sobre datos del Atlantic Council (mBridge), buscadores para Nexus, CIPS, Partior y Ripple. El Atlantic Council y Reuters directos dieron 404/no se abrieron: las cifras de mBridge son [S] vía prensa que cita ambas. Sin IA en el cálculo del índice.",
   "aviso": "Análisis neutral de infraestructura de pagos; sin recomendación. Cifras no confirmadas en fuente primaria = [VERIFICAR].",
@@ -849,6 +849,157 @@
         "nivel": null,
         "formula": "fórmula: HHI = Σ(cuota_i²), cuota en % (0-10.000)",
         "motivo": "Partior no publica volumen por moneda; solo se sabe qué monedas están vivas (USD, SGD, EUR)."
+      }
+    },
+    {
+      "id": "dbs-kinexys",
+      "nombre": "DBS – Kinexys (USD, EE. UU.-Singapur)",
+      "tipo": "Depósitos tokenizados en USD entre dos bancos, 24/7",
+      "participantes": [
+        "DBS",
+        "Kinexys by J.P. Morgan",
+        "Partior",
+        "Ant International (primer cliente)"
+      ],
+      "pais_id": [
+        "US",
+        "SG"
+      ],
+      "activos_liquidacion": [
+        "Depósitos tokenizados en USD"
+      ],
+      "monedas_peso": null,
+      "monedas_peso_motivo": "La fuente no publica volumen ni cuota por moneda.",
+      "volumen": null,
+      "estado": "Producción",
+      "fecha": "2026-11-16",
+      "indice": {
+        "cuota_dominante_pct": null,
+        "hhi_min": null,
+        "hhi_max": null,
+        "calculo": null,
+        "nota": "null: sin cuota por moneda publicada."
+      },
+      "fuentes": [
+        {
+          "titulo": "DBS, nota de prensa",
+          "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+          "nivel": "P"
+        }
+      ],
+      "verificar": [
+        "Volumen",
+        "Número de clientes"
+      ],
+      "operativo": {
+        "estado": "en producción",
+        "fecha": "2026-11-16",
+        "nivel": "P",
+        "evidencia": "HECHO P: DBS anuncia que las instituciones ya pueden hacer transferencias instantáneas en USD entre cuentas en EE. UU. y Singapur. Sin volumen publicado.",
+        "fuentes": [
+          {
+            "titulo": "DBS, nota de prensa",
+            "url": "https://www.dbs.com/newsroom/DBS_and_Kinexys_by_JP_Morgan_launch_industry_first_247_interoperability_solution_for_cross_border_tokenised_deposit_transfers",
+            "nivel": "P",
+            "fecha": "2026-11-16"
+          }
+        ]
+      },
+      "participantes_detalle": [
+        {
+          "pais": "Estados Unidos",
+          "iso": "US",
+          "moneda": "Dólar",
+          "iso4217": "USD",
+          "rol": "Cuentas Kinexys",
+          "nivel": "P",
+          "nota": ""
+        },
+        {
+          "pais": "Singapur",
+          "iso": "SG",
+          "moneda": "Dólar estadounidense",
+          "iso4217": "USD",
+          "rol": "Cuentas DBS",
+          "nivel": "P",
+          "nota": ""
+        }
+      ],
+      "cuota_moneda": {
+        "valor": null,
+        "nivel": null,
+        "formula": "fórmula: HHI = Σ(cuota_i²), cuota en % (0-10.000)",
+        "motivo": "Sin volumen por moneda publicado."
+      }
+    },
+    {
+      "id": "ensemble-hkd",
+      "nombre": "Project Ensemble TX (Hong Kong)",
+      "tipo": "Depósitos tokenizados con liquidación interbancaria en dinero de banco central tokenizado (HKD)",
+      "participantes": [
+        "HKMA",
+        "12 bancos participantes"
+      ],
+      "pais_id": [
+        "HK"
+      ],
+      "activos_liquidacion": [
+        "Depósitos tokenizados",
+        "Dinero de banco central tokenizado en HKD"
+      ],
+      "monedas_peso": null,
+      "monedas_peso_motivo": "La fuente no publica volumen ni cuota por moneda.",
+      "volumen": null,
+      "estado": "Piloto con valor real (entorno controlado)",
+      "fecha": "2026-11-02",
+      "indice": {
+        "cuota_dominante_pct": null,
+        "hhi_min": null,
+        "hhi_max": null,
+        "calculo": null,
+        "nota": "null: sin cuota por moneda publicada."
+      },
+      "fuentes": [
+        {
+          "titulo": "HKMA, nota de prensa",
+          "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/",
+          "nivel": "P"
+        }
+      ],
+      "verificar": [
+        "Volumen",
+        "Fecha de conexión transfronteriza con Swift"
+      ],
+      "operativo": {
+        "estado": "piloto con valor real",
+        "fecha": "2026-11-02",
+        "nivel": "P",
+        "evidencia": "HECHO P: la HKMA indica liquidación 24/7 y operaciones con valor real en un piloto controlado. La conexión con el ledger de Swift (16-nov) es exploratoria.",
+        "fuentes": [
+          {
+            "titulo": "HKMA, nota de prensa",
+            "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/11/20261102-5/",
+            "nivel": "P",
+            "fecha": "2026-11-02"
+          }
+        ]
+      },
+      "participantes_detalle": [
+        {
+          "pais": "Hong Kong",
+          "iso": "HK",
+          "moneda": "Dólar de Hong Kong",
+          "iso4217": "HKD",
+          "rol": "Liquidación interbancaria",
+          "nivel": "P",
+          "nota": ""
+        }
+      ],
+      "cuota_moneda": {
+        "valor": null,
+        "nivel": null,
+        "formula": "fórmula: HHI = Σ(cuota_i²), cuota en % (0-10.000)",
+        "motivo": "Sin volumen por moneda publicado."
       }
     }
   ],

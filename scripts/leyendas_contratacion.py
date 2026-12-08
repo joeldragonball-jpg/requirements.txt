@@ -28,7 +28,7 @@ LEYENDA_CONTRATACION = {
     "estados": {"PUB": "Publicada (se puede ofertar)", "EV": "En evaluación de ofertas", "ADJ": "Adjudicada",
                 "RES": "Resuelta (adjudicada y formalizada o cerrada)", "PRE": "Anuncio previo", "ANUL": "Anulada"},
     "no_dice": "Un contrato grande, un adjudicatario repetido o un órgano con muchos expedientes NO es una irregularidad. Y esta lista NO es toda la contratación pública de España: solo recoge las entidades con perfil en la plataforma estatal; faltan plataformas autonómicas y locales propias. Tampoco son pagos: son contratos adjudicados.",
-    "ventana": "Solo octubre de 2026: expedientes cuya última actualización cayó en ese mes (algunos son de años anteriores, p. ej. una adjudicación de 2021 que se modificó en octubre).",
+    "ventana": "Solo noviembre de 2026: expedientes cuya última actualización cayó en ese mes (algunos son de años anteriores).",
 }
 
 LEYENDA_SUBVENCIONES = {

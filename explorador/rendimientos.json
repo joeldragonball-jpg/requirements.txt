@@ -1,11 +1,11 @@
 {
- "_actualizado": "2026-11-19",
- "fuente": "Paneles oficiales de cada protocolo o plataforma, leidos en Chrome el 19-nov-2026 (ver cada celda). Las plataformas que ofrecen rendimiento son parte interesada.",
+ "_actualizado": "2026-12-08",
+ "fuente": "Paneles oficiales de cada protocolo o plataforma, leidos en Chrome el 19-nov-2026 y, en parte, actualizados el 8-dic-2026 (ver la fecha de cada celda). Las plataformas que ofrecen rendimiento son parte interesada.",
  "nivel": "P (cifra leida en el panel oficial del propio protocolo) / S (tercero, o plataforma sin norma verificada) / V (sin dato). Las tasas son datos puntuales con fecha, no rentabilidad futura ni recomendacion.",
  "nota": "No hay staking de protocolo en XRPL ni en Stellar. Las cifras de Aave, Compound, Lido, Rocket Pool y Coinbase son estimaciones del propio emisor y cambian a diario. Importes en M$ (millones de dolares) o mil M$ (miles de millones).",
  "filas": [
   {"id": "staking-eth-lido", "modalidad": "Staking liquido", "activo": "ETH (stETH, Lido)",
-   "celda": {"t": "APR medio de 7 dias de stETH: 2,33 % (diario entre 2,23 % y 2,67 %, del 12 al 18-nov-2026). La web de stake.lido.fi no muestra la cifra sin conectar monedero y advierte que son estimaciones sin garantia. Comision del protocolo: no leida [VERIFICAR].", "f": "API publica de Lido eth-api.lido.fi (apr/sma) y stake.lido.fi", "u": "https://eth-api.lido.fi/v1/protocol/steth/apr/sma", "d": "2026-11-19", "n": "P"},
+   "celda": {"t": "APR medio de 7 dias de stETH: 3,34 % (diario muy irregular, entre 2,23 % y 5,22 %, del 2 al 8-dic-2026; el 18-nov la media era 2,33 %). Son estimaciones sin garantia. Comision del protocolo: no leida [VERIFICAR].", "f": "API publica de Lido eth-api.lido.fi (apr/sma) y stake.lido.fi", "u": "https://eth-api.lido.fi/v1/protocol/steth/apr/sma", "d": "2026-12-08", "n": "P"},
    "riesgo": "Contrato inteligente, validadores y desviacion del precio de stETH frente a ETH; concentracion de la cuota de Lido."},
   {"id": "staking-eth-rocketpool", "modalidad": "Staking liquido y de nodo", "activo": "ETH (rETH, Rocket Pool)",
    "celda": {"t": "Web oficial: rETH aprox. 1,86 % APR (media de 7 dias); staking de nodo aprox. 3,79 % APR mas recompensas en RPL; 534.464 ETH en staking y 16.702 validadores. Boveda RockSolid rETH aprox. 2,86 % + APR (media de 7 dias, con riesgos descritos aparte).", "f": "rocketpool.net (portada)", "u": "https://rocketpool.net/", "d": "2026-11-19", "n": "P"},
@@ -29,7 +29,7 @@
    "celda": {"t": "Panel oficial mainnet.blend.capital: unico pool visible Fixed v2.1: suministrado 203,66 mil $, prestado 49,78 mil $, backstop 87,55 mil $ (miles de dolares; mercado muy pequeno frente a Aave). Los terminos de uso excluyen a EE. UU. y advierten de liquidaciones y de que Script3 no esta registrada ante ningun regulador.", "f": "mainnet.blend.capital (panel y terminos de uso)", "u": "https://mainnet.blend.capital/", "d": "2026-11-19", "n": "P"},
    "riesgo": "Liquidez minima, liquidaciones, contrato y oraculos; acceso restringido por pais."},
   {"id": "lending-xrpl-nativo", "modalidad": "Lending nativo", "activo": "XRP (XRPL, XLS-65/66)",
-   "celda": {"t": "LendingProtocol y SingleAssetVault siguen sin activar en la red principal; el recuento de votos y el estado estan en explorador/cadenas.json (rendimiento_redes). Sin staking de protocolo en XRPL.", "f": "Ver cadenas.json y xrpl.org known-amendments", "u": "https://xrpl.org/resources/known-amendments", "d": "2026-11-19", "n": "S"},
+   "celda": {"t": "A 8-dic-2026 LendingProtocol (XLS-66, 9 votos) y SingleAssetVault (XLS-65, 10 votos) siguen sin activar en la red principal; hacen falta 28. Sin staking de protocolo en XRPL.", "f": "API de XRPSCAN (explorador de terceros) y explorador/cadenas.json", "u": "https://api.xrpscan.com/api/v1/amendments", "d": "2026-12-08", "n": "S"},
    "riesgo": "Activacion incierta; depende de los validadores [ESPECULACION]."},
   {"id": "amm-xrpl", "modalidad": "AMM", "activo": "XRPL (cualquier par, maximo un lado XRP)",
    "celda": {"t": "Documentacion oficial: AMM de media geometrica con peso 0,5 (funciona como producto constante). Los proveedores de liquidez votan la comision de 0 % a 1 % (pasos de 0,001 %; cuentan solo los 8 mayores votantes por LP tokens). Hueco de subasta de 24 h con 1/10 de comision. Enmienda AMM activada el 22-mar-2024. La documentacion habla de riesgo de divisa (no usa perdida impermanente); si un activo del par se congela, tambien los LP tokens.", "f": "xrpl.org: Automated Market Makers (concepto oficial)", "u": "https://xrpl.org/docs/concepts/tokens/decentralized-exchange/automated-market-makers", "d": "2026-11-19", "n": "P"},
@@ -45,6 +45,15 @@
    "riesgo": "Riesgo del emisor, de transferencia (permisos) y de liquidez de rescate."},
   {"id": "fiscal-es-dgt", "modalidad": "Fiscalidad Espana", "activo": "Staking, lending y colateral",
    "celda": {"t": "Hallazgo del 19-nov: la consulta vinculante DGT V0648-24 trata staking, DeFi, permutas y airdrops y excluye los LP tokens, pero NO cubre colateral ni lending. No releida por mi en la web de la DGT en esta pasada: [VERIFICAR] antes de citarla fuera de aqui.", "f": "DGT V0648-24 (segun hallazgo de la sesion)", "i": "informes/research/2026-11-17-C42-rendimientos.md", "d": "2026-11-19", "n": "S"},
-   "riesgo": "Sin criterio administrativo publicado para colateral y lending: encuadre incierto."}
+   "riesgo": "Sin criterio administrativo publicado para colateral y lending: encuadre incierto."},
+  {"id": "colateral-xrp-fintertech", "modalidad": "Prestamo en yenes con colateral XRP", "activo": "XRP (Fintertech, Japon)",
+   "celda": {"t": "En oferta desde el 1-dic-2026, solo empresas y autonomos: de 50 a 500 millones de yenes, tipo anual 4,0-6,8 %, se presta como maximo el 30 % del valor del XRP; plazo 1 ano. Se declara primera en Japon segun estudio propio. Sin cifras de prestamos concedidos.", "f": "Fintertech, nota de prensa en PR TIMES (parte interesada)", "u": "https://prtimes.jp/main/html/rd/p/000000374.000056375.html", "d": "2026-12-01", "n": "P"},
+   "riesgo": "Caida del precio del XRP y exigencia de mas garantia o liquidacion (condiciones no leidas); es un coste para quien pide, no un rendimiento."},
+  {"id": "colateral-xrp-sbivc", "modalidad": "Prestamo en yenes con colateral cripto (plan)", "activo": "BTC, ETH, XRP (SBI VC Trade, Japon)",
+   "celda": {"t": "ANUNCIO, no disponible: registro como prestamista el 27-nov-2026 y prestamos en yenes previstos durante 2027. El cliente presta sus criptoactivos a la plataforma. Condiciones sin publicar en lo leido.", "f": "SBI VC Trade, nota de prensa en PR TIMES (parte interesada)", "u": "https://prtimes.jp/main/html/rd/p/000000229.000059421.html", "d": "2026-12-01", "n": "P"},
+   "riesgo": "Al ceder el activo en prestamo hay riesgo de la propia plataforma."},
+  {"id": "oro-tokenizado-dbs", "modalidad": "Oro tokenizado (no paga rendimiento)", "activo": "Physical Gold Token (DBS, Singapur)",
+   "celda": {"t": "En venta desde dic-2026 para clientes de DBS en Singapur: 1 token = 1 gramo en camara de DBS, minimo 1 gramo. El comunicado no nombra la blockchain. Canje por lingotes de 1 kg y cotizacion en DBS Digital Exchange: planes.", "f": "DBS, newsroom (parte interesada)", "u": "https://www.dbs.com/newsroom/DBS_launches_tokenised_physical_gold_for_customers_in_Singapore_from_as_little_as_one_gram", "d": "2026-12-08", "n": "P"},
+   "riesgo": "Precio del oro y riesgo del banco emisor y custodio; el canje por lingotes aun no esta disponible segun el comunicado."}
  ]
 }
