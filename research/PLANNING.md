@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-08 15:20 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-08 15:56 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
 **Periódicas (próxima):** W02 12-08 · W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
-**Parciales (0):** ninguna
+**Parciales (5):** C470 falta: CTO de Ripple y SDF; Fink y DTCC; resto de vídeos. · C471 falta: Rocket Pool, Coinbase (403), Bitvavo, Aave, Compou · C472 falta: Directorio del FMI sobre Argentina; pagos BRICS; s · C473 falta: 7 celdas de México; Hong Kong, Brasil, Emiratos y  · C474 falta: Releer el resto de causas; seguir la convalidación
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -32,11 +32,11 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
 - C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
-- C470 · Bloque Voces: quién dijo qué y si se cumple ·   · ~ · ``
-- C471 · Bloque Cadenas: refrescar datos y completar fichas ·   · ~ · ``
-- C472 · Bloque Cumbres y geopolítica ·   · ~ · ``
-- C473 · Bloque Países y Latinoamérica ·   · ~ · ``
-- C474 · Bloque España: justicia, contratos, subvenciones y cuentas ·   · ~ · ``
+- C470 ◐ en parte · Bloque Voces: quién dijo qué y si se cumple ·   · ~ · ``
+- C471 ◐ en parte · Bloque Cadenas: refrescar datos y completar fichas ·   · ~ · ``
+- C472 ◐ en parte · Bloque Cumbres y geopolítica ·   · ~ · ``
+- C473 ◐ en parte · Bloque Países y Latinoamérica ·   · ~ · ``
+- C474 ◐ en parte · Bloque España: justicia, contratos, subvenciones y cuentas ·   · ~ · ``
 - C475 · Bloque ETF: flujos y productos ·   · ~ · ``
 - C476 · Bloque Diseño de la Órbita y el móvil ·   · ~ · ``
 - C477 · Seguridad: tus pasos en los paneles (doble factor, tope de gasto, tokens, Worker ·   · ~ · ``
@@ -60,17 +60,17 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 - [media] 2026-10-07 (62 d) · El RBI subió el repo 25 pb a 5,50 % el 7-oct-2026 (6-0).
 - [media] 2026-10-07 (62 d) · El RBI subió el repo a 5,50 % el 7-oct-2026 con postura de «calibrated tightening».
 - [media] 2026-10-16 (53 d) · Hungría con Magyar bloquea clusters de Ucrania y apoya prorrogar sanciones
-- … y 140 más en el Seguimiento
+- … y 148 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (11) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/custodia
-- 🔴 Voces: Voces sin confirmar (30) → W06 · 15 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (42) → rutina de cada tema (ver explorador/frescura.json) · verdes 56, amarillos 33, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
-- 🟡 Radar regulatorio: Celdas sin dato (13) → W03 · Más huecos: IR 3, AR 2, SV 2, AE 1, BRICS 1
+- 🔴 Voces: Voces sin confirmar (35) → W06 · 19 llevan más de 14 días
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (37) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 28, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🟡 Radar regulatorio: Celdas sin dato (19) → W03 · Más huecos: MX 6, IR 3, AR 2, SV 2, AE 1
 
 ## Bots con problema
-- Alertas de precio, Noticias con IA, Aviso de eventos
+- Noticias con IA, Aviso de eventos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
