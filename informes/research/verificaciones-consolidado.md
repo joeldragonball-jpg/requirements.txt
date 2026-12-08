@@ -235,3 +235,29 @@ Sesgos: los resúmenes de bufetes y medios cripto (The Block, CryptoSlate) prese
 
 ## Vídeo Despeja La X (5-dic)
 - Autor de la frase del canal localizado: Gottheimer y Horsford (D) en la Crypto Summit de Punchbowl, 1-dic; cotejado en punchbowl.news. Dicho del canal pasa a «matizado»; 3 voces nuevas nivel V (Gottheimer, Horsford, Barr).
+
+## Rutina W05 · 8-dic-2026
+
+Niveles: [P] primaria leída hoy · [S] prensa o agregador · [VERIFICAR]. Sin recomendaciones. Resultado: ✔ confirmado · ◐ parcial · ✘ sigue sin verificar.
+
+| ID | Afirmación | Origen | Resultado | Fuente y fecha |
+|---|---|---|---|---|
+| W05-0812-01 | Tipo de la Fed vigente: 3,75-4,00 % | 2026-11-28-etf-fedwatch-2.md | ✔ [P] mantenido en 3-3/4 a 4 %, 10-2 (Cook y Hammack querían subir) | federalreserve.gov, comunicado del 28-oct-2026 |
+| W05-0812-02 | El calendario FOMC de 2027 no lista diciembre | informe de calendario (7-dic) | ✔ [P] las 8 reuniones de 2027 acaban el 16-17 de noviembre; «Monetary Policy Strategy Meeting» es una nota de la fila de octubre | federalreserve.gov, fomccalendars (actualizado 18-nov) |
+| W05-0812-03 | La NCUA envió a la Casa Blanca su norma final de la GENIUS Act el 4-dic | informe del 7-dic | ✔ [P] RIN 3133-AG10, recibida 4-dic, pendiente. Además: Tesoro «GENIUS Act Implementation» recibida el 7-dic; FDIC y FinCEN (18-nov) siguen pendientes | reginfo.gov, EO Review (leído 8-dic) |
+| W05-0812-04 | Propuesta de la SEC sobre custodia de cripto (S7-2026-35) sin fecha de norma final | sesión 7-dic | ◐ [P] comentarios cerrados el 7-dic-2026; sigue siendo propuesta, sin fecha de norma final | sec.gov, página S7-2026-35 |
+| W05-0812-05 | Hueco de la HKMA entre el 10-nov y el 1-dic | informe del 7-dic | ✔ [P] 12-nov seminario HKMA-SFC sobre tokenización (Ensemble); 16-nov HKMA y Swift siguen explorando interoperabilidad con Ensemble y el libro de Swift (titulares, no el texto) | api.hkma.gov.hk, listado de notas |
+| W05-0812-06 | Publicaciones del CPMI (BIS) de nov-dic | informe del 7-dic | ✘ el canal de comunicados solo muestra nombramientos (10-nov); el listado de publicaciones no se pudo leer (404) | bis.org RSS |
+| W05-0812-07 | Eurozona nov.: energía 18,1 %, servicios 3,1 %, subyacente 2,4 % | informe BCE/macro | ✔ [P] IPCA 3,7 % (4,0 % oct.); energía 18,1 % (21,0), servicios 3,1 % (3,3), sin energía ni alimentos 2,4 % (2,6). Es dato adelantado | Eurostat, 1-dic-2026 |
+| W05-0812-08 | España sin transponer DAC8 y con expediente | 2026-12-07 sesión autónoma | ✔ [P] dictamen motivado a España (INFR(2026)0060) y Chequia. Que el proyecto 121/000060 decayera con las elecciones es [S] | Comisión Europea, INF/26/2269, 19-nov-2026 |
+| W05-0812-09 | Euro digital: siguiente trílogo el 9-dic | informes de diciembre | ◐ [P] sin acuerdo: «Awaiting Parliament's position in 1st reading». La fecha del 9-dic (otras fuentes: 16-dic) sigue [S][VERIFICAR] | OEIL 2023/0212(COD), leído 8-dic |
+| W05-0812-10 | El Senado de EE. UU. votaba el 7-dic el vehículo de financiación | sesión 7-dic | ◐ [P] no hubo esa votación: el 7-dic solo consta S.Res. 979 (nombramientos). Que se aplazó por consentimiento unánime es [S]. Plazo: 11-dic | senate.gov, lista de votaciones 119-2 |
+| W05-0812-11 | Wells Fargo arrancó los depósitos tokenizados en otoño | informe de cadenas | ✘ [P] el anuncio del 4-ago dice «this fall» (USD-GBP, ampliación en 2027); no encontré nota de arranque. Un titular [S] dice «lanza» | newsroom.wf.com, 4-ago-2026 |
+| W05-0812-12 | «DTCC lleva bonos del Tesoro a Canton» (6-dic) | informe del 7-dic | ✘ no hallé anuncio nuevo; el acuerdo DTCC-Digital Asset es del 17-dic-2025 [S]. La página de Insights de DTCC no lo trae | dtcc.com/insights (leído 8-dic) |
+| W05-0812-13 | Evernorth: 388,9 M aportados frente a 473 M pro forma | W04 / datos.json | ✔ [P+cálculo] 473.276.430 = 388.910.554 en especie + 84.365.876 comprados con $214,1 M | 10-Q 30-sep (13-nov-2026), SEC EDGAR |
+| W05-0812-14 | Custodios de Canary XRPC | sesión 7-dic (abierto) | ✔ [P] Coinbase Custody Trust Company y BitGo Bank & Trust | 10-Q de XRPC, 13-nov-2026 |
+| W05-0812-15 | Custodio de la tesorería de Evernorth | W04 | ✔ [P] «initially BitGo Trust» | 10-Q de Evernorth, 13-nov-2026 |
+| W05-0812-16 | ETF de XRP: +$2,83 M en la semana 30-nov a 4-dic; patrimonio $863 M | W04 | ◐ [S] SoSoValue vía ChainCatcher; el desglose cuadra (+3,24 Franklin, +2,25 Canary, −2,66 Bitwise) y el patrimonio coincide con la suma de emisores del 4-dic ($862,81 M) | prensa (leído 8-dic) |
+| W05-0812-17 | Ripple gastó ~$150 M en defensa y valoró cerrar | investigación de corredores | ◐ [S] es declaración del propio Garlinghouse (parte interesada), no cifra auditada | PYMNTS y otros, jul-2026 |
+
+**Conteo:** 17 revisados · 9 ✔ · 5 ◐ · 3 ✘. Tareas vigiladas de W05 (C68B, C261, C340, C341, C342): ninguna vencía hoy (todas el 10-dic).
