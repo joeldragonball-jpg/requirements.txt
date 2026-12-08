@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-08 16:45 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-08 20:19 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -52,15 +52,15 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-07 (1 d) · Incidente en el Estrecho de Ormuz: buque cisterna golpeado.
-- [alta] 2026-12-07 (1 d) · La Fed subirá tipos esta semana, pero el siguiente paso es incierto.
-- [alta] 2026-12-08 (0 d) · Incidente grave en el Estrecho de Ormuz: tres petroleros afectados.
-- [alta] 2026-12-08 (0 d) · La Fed se prepara para subir tipos mañana por encima del 4 %.
 - [media] 2026-05-16 (206 d) · China y EE. UU. acordaron recortar aranceles a escalas equivalentes
 - [media] 2026-10-07 (62 d) · El RBI subió el repo 25 pb a 5,50 % el 7-oct-2026 (6-0).
 - [media] 2026-10-07 (62 d) · El RBI subió el repo a 5,50 % el 7-oct-2026 con postura de «calibrated tightening».
 - [media] 2026-10-16 (53 d) · Hungría con Magyar bloquea clusters de Ucrania y apoya prorrogar sanciones
-- … y 148 más en el Seguimiento
+- [media] 2026-10-25 (44 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
+- [media] 2026-10-25 (44 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-25 (44 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
+- [media] 2026-10-25 (44 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
+- … y 143 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (11) → W03 · Se revisan con la rutina de países
@@ -70,7 +70,7 @@ Hechas en este periodo: W01, W02, W04, W05, W07
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Aviso de eventos
+- Votos de noticias
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
