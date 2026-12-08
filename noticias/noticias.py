@@ -23,7 +23,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-import anthropic
 import feedparser
 import requests
 
@@ -321,6 +320,7 @@ def alertas_pagadas_hoy():
 
 
 def llamar_claude(system, prompt, esquema=None, max_tokens=16000, origen="noticias", modelo=None):
+    import anthropic   # aquí y no arriba: el bot de votos no necesita (ni instala) este paquete
     client = anthropic.Anthropic()
     if not modelo:   # con el tope de gasto (mensual o diario) superado, las llamadas "grandes" pasan al modelo de ahorro
         ahorro = AHORRO[0] or tope_diario_superado() or sonnet_dia_superado()

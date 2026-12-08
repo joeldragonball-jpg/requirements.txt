@@ -16,7 +16,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CSV = RAIZ / "research" / "tareas.csv"
 URL = RAIZ / "research" / "tareas-url.txt"
 COLUMNAS = ["id", "origen", "tema", "estado", "tipo", "modelo", "tam", "est", "real", "prompt", "cuando", "falta", "bloqueo", "detalle"]
-ESTADOS = ("pendiente", "en curso", "en parte", "bloqueada", "vigilada", "hecha")  # «vigilada»: sin fuente o a la espera; la revisa una rutina periódica (fecha en «cuando»)
+ESTADOS = ("pendiente", "en curso", "en parte", "bloqueada", "vigilada", "hecha", "agrupada", "aparcada", "archivada")  # «vigilada»: sin fuente o a la espera; la revisa una rutina periódica (fecha en «cuando»)
 # interno (construir_seguimiento) ↔ CSV: «recurrente» y «cubierta» se guardan como estado + tipo para no ampliar los estados fijos
 A_CSV = {"hecha": ("hecha", ""), "pendiente": ("pendiente", ""), "parcial": ("en parte", ""),
          "recurrente": ("en curso", "recurrente"), "cubierta": ("hecha", "cubierta"), "otro": ("pendiente", "otro")}

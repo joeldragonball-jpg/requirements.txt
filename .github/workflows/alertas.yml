@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests
+      - run: pip install --require-hashes -r .github/requisitos/requests.txt
 
       # La "memoria" del bot (qué niveles ya avisó) se guarda en la caché de GitHub,
       # así no se hacen commits cada media hora ni se reinicia la app de Streamlit.

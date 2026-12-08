@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests feedparser anthropic
+      - run: pip install --require-hashes -r .github/requisitos/votos.txt
 
       # Solo copia tus 👍/👎 del Worker de Cloudflare al historial. No lee fuentes ni usa la IA (coste 0).
       - name: Votos

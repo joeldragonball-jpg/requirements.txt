@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: pip install --require-hashes -r .github/requisitos/despertador.txt && python -m playwright install --with-deps chromium
 
       - name: Abrir la app para que esté despierta
         run: python despertador/despertar.py

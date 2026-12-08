@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests anthropic
+      - run: pip install --require-hashes -r .github/requisitos/ia.txt
 
       - name: Verificar datos dudosos de los apuntes
         run: python verificacion/verificar.py

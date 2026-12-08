@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests feedparser anthropic
+      - run: pip install --require-hashes -r .github/requisitos/ia.txt
 
       - name: Noticias
         run: python noticias/noticias.py

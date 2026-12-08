@@ -116,7 +116,7 @@ def observaciones():
         if "permissions:" not in t:
             o.append(f"{f.name}: sin bloque `permissions` (usa los permisos por defecto del token)")
         for m in re.findall(r"pip install ([^\n]+)", t):
-            if not re.search(r"==", m):
+            if not re.search(r"==|--require-hashes", m):
                 o.append(f"{f.name}: pip install sin versión fijada ({m.strip()[:50]})")
     dc = RAIZ / ".devcontainer" / "devcontainer.json"
     if dc.exists() and "enableXsrfProtection false" in dc.read_text(encoding="utf-8", errors="ignore"):

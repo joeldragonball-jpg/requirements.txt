@@ -128,7 +128,8 @@ def _desde_csv(origen, respaldo):
     filas = tareas_csv.cargar()
     if not filas:
         return respaldo()
-    return [{**f, "origen": "R" if f["origen"] in ("R", "G", "W", "C") else f["origen"]} for f in filas if f["origen"] == origen or (origen == "R" and f["origen"] in ("R", "G", "W", "C"))]
+    cola = lambda f: f["origen"] if f["origen"] in ("T", "D") else "R"   # «Joel 30-oct», «C»… van a la cola general; antes se perdían
+    return [{**f, "origen": cola(f)} for f in filas if cola(f) == origen]
 
 
 def cola_r():

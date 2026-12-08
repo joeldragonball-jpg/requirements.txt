@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests anthropic
+      - run: pip install --require-hashes -r .github/requisitos/ia.txt
 
       # UNA llamada a Claude por semana (≈ 0,07 $). Solo informa: no modifica nada del cerebro.
       - name: Revisar el cerebro
