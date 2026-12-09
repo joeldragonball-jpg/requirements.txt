@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-09 11:08 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-09 11:36 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
 **Periódicas (próxima):** W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W02 12-15 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
-**Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Coinbase Earn y Bitvavo (403), Compound, cuadrar l · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Flujos diarios por emisor, custodio de XRPC y XRPR
+**Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Desglose de TOXR y GXRP (7-dic: −14,07 M$ en total
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -51,15 +51,15 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-08 (1 d) · La SEC propone reglas para que los brokers custodien cripto.
-- [alta] 2026-12-08 (1 d) · EE. UU. aprueba la norma definitiva sobre cripto en los planes 401(k).
-- [media] 2026-05-16 (207 d) · China y EE. UU. acordaron recortar aranceles a escalas equivalentes
-- [media] 2026-10-07 (63 d) · El RBI subió el repo 25 pb a 5,50 % el 7-oct-2026 (6-0).
-- [media] 2026-10-07 (63 d) · El RBI subió el repo a 5,50 % el 7-oct-2026 con postura de «calibrated tightening».
-- [media] 2026-10-16 (54 d) · Hungría con Magyar bloquea clusters de Ucrania y apoya prorrogar sanciones
 - [media] 2026-10-25 (45 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (45 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- … y 147 más en el Seguimiento
+- [media] 2026-10-25 (45 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
+- [media] 2026-10-25 (45 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
+- [media] 2026-10-25 (45 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
+- [media] 2026-10-25 (45 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
+- [media] 2026-10-25 (45 d) · Consulta DGT V0648-24 leída en petete
+- [media] 2026-10-25 (45 d) · Vigencia 2026 de la escala del ahorro
+- … y 141 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · EEUU/custodia; AU/politica
