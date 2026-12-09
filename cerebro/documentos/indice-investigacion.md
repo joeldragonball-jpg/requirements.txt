@@ -12,14 +12,14 @@ Mapa de los informes más recientes por tema. Lo genera `scripts/indice_investig
 Por tema, los 3 informes más recientes (fecha · título · ruta · una frase de su resumen).
 
 ## Auditorías y verificaciones
+- 2026-12-09 · Verificación 9-dic-2026: SEC custodia cripto de brokers y norma DOL 401(k) (`informes/research/2026-12-09-verificacion-sec-custodia-dol-401k.md`): SEC: propuesta de responsabilidad financiera de broker dealers para cripto: CONFIRMADA (con matices) [P]
+- 2026-12-09 · Verificaciones de afirmaciones antiguas (9-dic-2026) (`informes/research/2026-12-09-verificaciones-antiguas.md`): RBI: «subió el repo 25 pb a 5,50 % el 7 oct (6 0), postura calibrated tightening»
 - 2026-12-04 · W05 (lote W05L) + C448 · 4-dic-2026 (`informes/research/2026-12-04-W05-verificacion-C448-cuantica.md`): Algorand y Solana quedan confirmadas en sus fuentes oficiales; Algorand es la única red grande con cuentas poscuánticas nativas en producción.
-- 2026-12-04 · Auditoría de contenido de la Órbita (4-dic-2026) (`informes/research/2026-12-04-auditoria-contenido-orbita.md`): Leyes por país ( leyes pais.json ) : EE. UU. está bien cubierto en dichos y en conexiones. Pero su calendario solo trae Congreso y shutdown: faltan…
-- 2026-12-01 · Verificación del vídeo «Despeja La X» (30-nov-2026, wDdQGJbu940) – semana 23-27 nov 2026 (`informes/research/2026-12-01-video-wDdQGJbu940-verificacion.md`): (a) Warren y otros piden a Atkins retirar regulación de activos digitales CONFIRMADO con matiz Carta 24 nov 2026, líder Warren con Van Hollen y Tina…
 
 ## Voces y predicciones
+- 2026-12-09 · Voces «sin_confirmar»: las 12 más antiguas por fecha (revisión 9-dic-2026) (`informes/research/2026-12-09-voces-sin-confirmar.md`): Origen: explorador/voces.json (46 voces con conf=sin confirmar al leer el archivo; el encargo decía 39). Orden por «cuando». Ninguna de las 12 tiene…
 - 2026-12-08 · Voces: huecos de bancos, infraestructuras y Washington (8-dic-2026, segunda tanda) (`informes/research/2026-12-08b-voces.md`): Añadidas 11 entradas a explorador/voces.json (v459 v469). Informativo, sin recomendación.
 - 2026-12-08 · Voces: dos fechas por entrada y repaso del 8-dic (tarde) (`informes/research/2026-12-08c-voces-fechas.md`): 12 entradas «a vigilar» mostraban la fecha límite como si fuera la fecha en que se dijo. Ahora cuando = día en que se dijo o anotó y hasta = fecha…
-- 2026-12-08 · Voces de redes e instituciones (8-dic-2026) (`informes/research/2026-12-08-voces-redes.md`): Garlinghouse, 3 dic (X) Protección poscuántica del XRPL como prioridad de 2027; plan antes de fin de 2026 S
 
 ## Fiscal
 - 2026-11-28 · España a 28-nov-2026 (jornada de reflexión): justicia, Fiscalía, TC, Cataluña, financiación, vivienda, fiscal, (`informes/research/2026-11-28-espana-judicial-fiscal.md`): Limitaciones de acceso: Democrata.es devolvió 403 al intentar leer el artículo de recaudación (no se evadió). El PDF de la comunicación del Banco de…
@@ -42,9 +42,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-01 · Previa de citas de diciembre de 2026 (blockchain, stablecoins, liquidez) (`informes/research/2026-12-01-previa-cumbres-dic.md`): Duplicados evitados: en explorador/cumbres.json ya existen consejo europeo 2026 12 , g20 miami 2026 12 14 y fomc 2026 12 09 (FedWatch 98,4 % leído el…
 
 ## Cripto y ETF
+- 2026-12-09 · C475 · ETF de XRP al contado (EE. UU.): flujos por fondo y custodios (`informes/research/2026-12-09-C475-etf-xrp.md`): Flujos diarios por fondo (M$, SoSoValue [S], gráfico de cada fondo, leído por tooltip)
 - 2026-12-08 · W04 · ETF de XRP/XLM y tesorerías (8-dic-2026) (`informes/research/2026-12-08-W04-etf.md`): Rutina desatendida. Solo cubre lo nuevo desde el volcado del 7 dic (13F y patrimonio por emisor ya están allí). Niveles: [P] · [S] · [VERIFICAR]. Sin…
 - 2026-12-08 · ETF spot de XRP, XLM, Solana y BTC (8-dic-2026, C280 · C343 · C380) (`informes/research/2026-12-08b-etf.md`): Sin recomendaciones. [P] = EDGAR o web del emisor (parte interesada); [S] = agregador. Unidad: millones de USD (M$).
-- 2026-12-02 · ETF spot de XRP (EE. UU.): flujos diarios 21-nov a 2-dic-2026 (`informes/research/2026-12-02-etf-xrp-flujos.md`): Tabla (flujo neto en M$, patrimonio neto total en M$)
 
 ## Regulación por país
 - 2026-12-09 · W03 · 9-dic-2026 · Corea del Sur (fiscal) e Indonesia (huecos) (`informes/research/2026-12-09-W03-corea-indonesia.md`): Cabecera: rutina desatendida, Sonnet, coste <1 % semanal. Chrome no estaba conectado.
