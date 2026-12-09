@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-09 09:57 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-09 10:01 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** R00 Apertura del día · Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
+**Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
 **Periódicas (próxima):** W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W02 12-15 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Coinbase Earn y Bitvavo (403), Compound, cuadrar l · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Novedad oficial de Hong Kong, Brasil, Emiratos y E · C474 falta: Causas sin releer (pieza de Cerdán, Adif, Guardia  · C475 falta: Flujos diarios por emisor, custodio de XRPC y XRPR
@@ -11,7 +11,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hechas en 7 días (0):** ninguna
 
 ## Hoy (mié 2026-12-09): solo lo casi obligatorio
-- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 31 días
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 32 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -70,7 +70,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-04; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- ninguno
+- Noticias con IA
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)

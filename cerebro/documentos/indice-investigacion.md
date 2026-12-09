@@ -1,7 +1,7 @@
 ---
 tema: Índice de la investigación (autogenerado)
 etiquetas: [indice, informes, research]
-actualizado: 2026-12-08
+actualizado: 2026-12-09
 ---
 # Índice de la investigación
 
@@ -47,14 +47,14 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-02 · ETF spot de XRP (EE. UU.): flujos diarios 21-nov a 2-dic-2026 (`informes/research/2026-12-02-etf-xrp-flujos.md`): Tabla (flujo neto en M$, patrimonio neto total en M$)
 
 ## Regulación por país
+- 2026-12-09 · W03 · 9-dic-2026 · Corea del Sur (fiscal) e Indonesia (huecos) (`informes/research/2026-12-09-W03-corea-indonesia.md`): Cabecera: rutina desatendida, Sonnet, coste <1 % semanal. Chrome no estaba conectado.
 - 2026-12-08 · Radar «vigila esto» · 8-dic-2026 (`informes/research/2026-12-08-radar-vigila-esto.md`): Resumen de los bloques de research del 8 dic. Las fuentes y los enlaces de cada dato están en el informe del bloque ( informes/research/2026 12 08…
 - 2026-12-08 · Países: stablecoins, CBDC, depósitos tokenizados y activos digitales (8-dic-2026) (`informes/research/2026-12-08-paises-stablecoins-cbdc.md`): Rechaza las stablecoins privadas: solo China continental (Notice 42 de 6 feb 2026 [P]).
-- 2026-12-08 · Movimientos de tokenización y CBDC desde el 1-oct-2026 (hecho el 8-dic-2026) (`informes/research/2026-12-08-tokenizacion-movimientos.md`): 17 hechos nuevos en explorador/datos.json : 6 depósitos tokenizados, 8 fondos tokenizados y 3 CBDC. Los fondos tokenizados van en la capa token (la…
 
 ## Sesiones diarias (apertura y cierre)
+- 2026-12-09 · Informe de APERTURA — 2026-12-09 (mié) (`informes/2026-12-09-apertura.md`): Bloque: cierres de Asia del miércoles, lo ocurrido tras el cierre de EE. UU. del martes y cripto desde anoche. Lectura a las 09:55 UTC (10:55…
 - 2026-12-08 · Informe de CIERRE — 2026-12-08 (mar) (`informes/2026-12-08-cierre.md`): Bloque: cierre de América (Wall Street, Tesoro, petróleo y cripto del día). Precios leídos a las 21:02 UTC (22:02 Madrid) con scripts/precios…
 - 2026-12-08 · Informe de APERTURA — 2026-12-08 (mar) (`informes/2026-12-08-apertura.md`): Bloque: cierres de Asia del martes, lo ocurrido tras el cierre de EE. UU. y cripto desde anoche. Europa aún no había abierto al leer (07:10 UTC,…
-- 2026-12-07 · W19 · Revisión anual (7-dic-2026) (`informes/research/2026-12-07-W19-revision-anual.md`): Rutina desatendida. Sin recomendaciones de compra o venta. Nada de lo propuesto en §2 a §5 se ha aplicado: decide Joel. Etiquetas: [P] fuente oficial…
 
 ## Otros
 - 2026-12-08 · W16 — Capas lentas (8-dic-2026) (`informes/research/2026-12-08-W16-capas-lentas.md`): Capas: CBDC, Stablecoins, Tokenización (RWA), Depósitos tokenizados, Liquidación y custodia. La rutina ya corrió ayer (7 dic): hoy se revisa solo lo…
