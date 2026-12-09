@@ -43,13 +43,13 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 
 ## Cripto y ETF
 - 2026-12-09 · C475 · ETF de XRP al contado (EE. UU.): flujos por fondo y custodios (`informes/research/2026-12-09-C475-etf-xrp.md`): Flujos diarios por fondo (M$, SoSoValue [S], gráfico de cada fondo, leído por tooltip)
+- 2026-12-09 · Actualidad XRPL / Stellar / Ripple / ETF — 9-dic-2026 (`informes/research/2026-12-09-actualidad-xrpl-ripple-etf.md`): Solo lectura. Sin consejos de compra/venta. Etiquetas: [P] primaria, [S] secundaria, [VERIFICAR], [ESPECULACIÓN].
 - 2026-12-08 · W04 · ETF de XRP/XLM y tesorerías (8-dic-2026) (`informes/research/2026-12-08-W04-etf.md`): Rutina desatendida. Solo cubre lo nuevo desde el volcado del 7 dic (13F y patrimonio por emisor ya están allí). Niveles: [P] · [S] · [VERIFICAR]. Sin…
-- 2026-12-08 · ETF spot de XRP, XLM, Solana y BTC (8-dic-2026, C280 · C343 · C380) (`informes/research/2026-12-08b-etf.md`): Sin recomendaciones. [P] = EDGAR o web del emisor (parte interesada); [S] = agregador. Unidad: millones de USD (M$).
 
 ## Regulación por país
 - 2026-12-09 · W03 · 9-dic-2026 · Corea del Sur (fiscal) e Indonesia (huecos) (`informes/research/2026-12-09-W03-corea-indonesia.md`): Cabecera: rutina desatendida, Sonnet, coste <1 % semanal. Chrome no estaba conectado.
-- 2026-12-08 · Radar «vigila esto» · 8-dic-2026 (`informes/research/2026-12-08-radar-vigila-esto.md`): Resumen de los bloques de research del 8 dic. Las fuentes y los enlaces de cada dato están en el informe del bloque ( informes/research/2026 12 08…
-- 2026-12-08 · Países: stablecoins, CBDC, depósitos tokenizados y activos digitales (8-dic-2026) (`informes/research/2026-12-08-paises-stablecoins-cbdc.md`): Rechaza las stablecoins privadas: solo China continental (Notice 42 de 6 feb 2026 [P]).
+- 2026-12-09 · Regulación cripto EE. UU. a 9-dic-2026: CLARITY, SEC, CFTC, GENIUS (`informes/research/2026-12-09-actualidad-regulacion-eeuu.md`): Votación final del pleno de Levine, Johnson, Anonick, Rowland (lame duck, diciembre).
+- 2026-12-09 · Actualidad 9-dic-2026: CBDC, NSA/poscuántica, Casa Blanca y partidos en cripto (`informes/research/2026-12-09-actualidad-cbdc-nsa-casablanca.md`): Método: búsqueda web + lectura de páginas (WebFetch). Etiquetas: [P] primaria leída hoy · [S] secundaria (prensa, blogs, vendors) · [VERIFICAR] sin…
 
 ## Sesiones diarias (apertura y cierre)
 - 2026-12-09 · Informe de APERTURA — 2026-12-09 (mié) (`informes/2026-12-09-apertura.md`): Bloque: cierres de Asia del miércoles, lo ocurrido tras el cierre de EE. UU. del martes y cripto desde anoche. Lectura a las 09:55 UTC (10:55…
