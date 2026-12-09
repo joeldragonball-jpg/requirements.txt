@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-09 10:01 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-09 11:08 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,7 +6,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Evento: Reunión de la Fed (FOMC) con proyecciones económicas
 **Periódicas (próxima):** W03 12-09 · W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W02 12-15 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
-**Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Coinbase Earn y Bitvavo (403), Compound, cuadrar l · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Novedad oficial de Hong Kong, Brasil, Emiratos y E · C474 falta: Causas sin releer (pieza de Cerdán, Adif, Guardia  · C475 falta: Flujos diarios por emisor, custodio de XRPC y XRPR
+**Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Coinbase Earn y Bitvavo (403), Compound, cuadrar l · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Flujos diarios por emisor, custodio de XRPC y XRPR
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-10) · C340 (12-10) · C341 (12-10) · C342 (12-10) · C68B (12-10) · C230 (12-25) · C245 (12-25) · C267 (12-25)
 **Hechas en 7 días (0):** ninguna
 
@@ -63,14 +63,13 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · EEUU/custodia; AU/politica
-- 🔴 Voces: Voces sin confirmar (39) → W06 · 24 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (46) → W06 · 25 llevan más de 14 días
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 62, amarillos 27, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 - 🟡 Radar regulatorio: Celdas sin revisar en más de 30 días (10) → W03 · Se revisan con la rutina de países
-- 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-04; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Noticias con IA
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
@@ -78,9 +77,9 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
 - 2026-12-02 · Reunión del RBI (India) (medio) → ✓ revisado (hecho)
 - 2026-12-04 · Empleo EE. UU. (informe de noviembre) (alto) → ✓ revisado (hecho)
-- 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85 % vigente) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
+- 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
+- 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85 % vigente) (medio) → ✓ revisado (hecho)
 - 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura) (medio) → ◐ rutina ejecutada (W02 del 2026-12-08); dato sin marcar como leído
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
