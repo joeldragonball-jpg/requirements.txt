@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-09 06:11 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-09 07:13 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -72,7 +72,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-04; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Votos de noticias, Paneles de datos
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-11-29 · España: elecciones generales anticipadas (alto) → ✓ revisado (hecho)
