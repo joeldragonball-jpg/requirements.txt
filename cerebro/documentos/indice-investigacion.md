@@ -14,7 +14,7 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 ## Auditorías y verificaciones
 - 2026-12-09 · Verificación 9-dic-2026: SEC custodia cripto de brokers y norma DOL 401(k) (`informes/research/2026-12-09-verificacion-sec-custodia-dol-401k.md`): SEC: propuesta de responsabilidad financiera de broker dealers para cripto: CONFIRMADA (con matices) [P]
 - 2026-12-09 · Verificaciones de afirmaciones antiguas (9-dic-2026) (`informes/research/2026-12-09-verificaciones-antiguas.md`): RBI: «subió el repo 25 pb a 5,50 % el 7 oct (6 0), postura calibrated tightening»
-- 2026-12-04 · W05 (lote W05L) + C448 · 4-dic-2026 (`informes/research/2026-12-04-W05-verificacion-C448-cuantica.md`): Algorand y Solana quedan confirmadas en sus fuentes oficiales; Algorand es la única red grande con cuentas poscuánticas nativas en producción.
+- 2026-12-09 · Verificaciones abiertas (~45 días) · 2026-12-09 (`informes/research/2026-12-09-verificaciones-45-dias.md`): Adquisiciones de Ripple sin precio publicado
 
 ## Voces y predicciones
 - 2026-12-09 · Voces «sin_confirmar»: las 12 más antiguas por fecha (revisión 9-dic-2026) (`informes/research/2026-12-09-voces-sin-confirmar.md`): Origen: explorador/voces.json (46 voces con conf=sin confirmar al leer el archivo; el encargo decía 39). Orden por «cuando». Ninguna de las 12 tiene…
@@ -57,9 +57,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-08 · Informe de APERTURA — 2026-12-08 (mar) (`informes/2026-12-08-apertura.md`): Bloque: cierres de Asia del martes, lo ocurrido tras el cierre de EE. UU. y cripto desde anoche. Europa aún no había abierto al leer (07:10 UTC,…
 
 ## Otros
+- 2026-12-09 · Previa FOMC 9-dic-2026 (decisión 20:00 h España / 14:00 ET; rueda de prensa 20:30 h España) (`informes/research/2026-12-09-FOMC-previa.md`): Elaborado el 9 dic 2026 antes de la decisión. No es recomendación de compra/venta. Etiquetas: [P] primaria leída, [S] prensa, [VERIFICAR],…
 - 2026-12-09 · Post-evento · EE. UU.: el Senado y la financiación temporal (9-dic-2026) (`informes/research/2026-12-09-EV-senado-financiacion.md`): Evento: «2026 12 07 · el Senado vota si avanza el vehículo de la financiación temporal (H.R. 2913)». Financiación vigente hasta el 11 dic (medianoche…
 - 2026-12-09 · Post-evento 9-dic-2026: STEO de la EIA (8-dic) y RBA (8-dic) (`informes/research/2026-12-09-EV-eia-steo-y-rba.md`): A. EIA, STEO de diciembre (publicado 8 dic; previsión cerrada el 3 dic)
-- 2026-12-09 · C474 España — decretos-ley 42-45/2026 y causas seguidas (9-dic-2026) (`informes/research/2026-12-09-C474-espana.md`): RDL 42, 43, 44 y 45/2026: NO convalidados todavía (a 9 dic)
 
 ## Fuentes y datos nuevos (sin fecha en el nombre)
 - A. Tipos de interés de los bancos centrales: fuentes y calendario de actualización (`research/fuentes-nuevas/A-tipos-bancos-centrales.md`): La tabla tipos vivos cubre 5 bancos con fuente primaria directa (Fed, BCE, BoE, BCB Brasil, Banco de Canadá) y tipos bis otros 10 vía BIS (RU, ZA,…
