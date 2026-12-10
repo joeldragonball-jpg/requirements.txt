@@ -58,8 +58,8 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 
 ## Otros
 - 2026-12-10 · NSA: criptografía e IA, qué vigilar (10-dic-2026) (`informes/research/2026-12-10-nsa-criptografia-ia.md`): [P] primaria leída hoy · [S] prensa o resumen de buscador · [VERIFICAR] · [ESPECULACIÓN]. Sin recomendaciones de inversión. Sesgo propio: lo redacta…
+- 2026-12-10 · IPC de EE. UU. de noviembre de 2026 (publicado el 10-dic, 14:30 España) (`informes/research/2026-12-10-EV-ipc.md`): [P] fuente oficial leída · [S] prensa o resumen · Sin recomendaciones.
 - 2026-12-10 · Geopolítica y actualidad (8 a 10-dic-2026) (`informes/research/2026-12-10-geopolitica-actualidad.md`): [P] fuente oficial · [S] prensa o terceros · [VERIFICAR] · [ESPECULACIÓN]. Lecturas web resumidas por un lector: cotejar citas antes de…
-- 2026-12-10 · EV 10-dic-2026: acuerdo provisional del euro digital y decisión del SNB (`informes/research/2026-12-10-EV-euro-digital-y-snb.md`): Límite: consilium.europa.eu dio 403 (no se forzó) y no hallé nota del Parlamento en su sala de prensa. Texto legal final aún no publicado.
 
 ## Fuentes y datos nuevos (sin fecha en el nombre)
 - A. Tipos de interés de los bancos centrales: fuentes y calendario de actualización (`research/fuentes-nuevas/A-tipos-bancos-centrales.md`): La tabla tipos vivos cubre 5 bancos con fuente primaria directa (Fed, BCE, BoE, BCB Brasil, Banco de Canadá) y tipos bis otros 10 vía BIS (RU, ZA,…
