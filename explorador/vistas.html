@@ -538,6 +538,7 @@ td .seg-v small{white-space:normal;max-width:34ch}
 <section class="vista" id="v-noticias"></section>
 <section class="vista" id="v-voces"></section>
 <section class="vista" id="v-cumbres"></section>
+<section class="vista" id="v-geo"></section>
 <section class="vista" id="v-bancos"></section>
 <section class="vista" id="v-paises"></section>
 <section class="vista" id="v-espana"></section>
@@ -561,7 +562,7 @@ const num=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-ES',{max
 const usd=x=>x==null?'—':'$'+(Math.abs(x)>=1e12?num(x/1e12,2)+' billones':Math.abs(x)>=1e9?num(x/1e9,1)+' mil M':Math.abs(x)>=1e6?num(x/1e6,0)+' M':num(x,0));
 /* C164 · separador de miles también en números de 4 cifras (es-ES no agrupa 1234) */
 const miles=t=>typeof t!=='string'?t:t.replace(/(?<![\d.,])\d{4,}(?=,\d|[^\d.,]|$)/g,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
-const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['leyes','Leyes y EE. UU.'],['voces','Voces'],['cumbres','Cumbres'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['cadenas','Cadenas']];
+const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['leyes','Leyes y EE. UU.'],['voces','Voces'],['cumbres','Cumbres'],['geo','Geopolítica'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['cadenas','Cadenas']];
 let R,D,V,CUM,BCE,ENC,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
 
 /* ---------- utilidades de pintado ---------- */
@@ -713,7 +714,7 @@ function contar(sec){
 function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:document.querySelectorAll('table:not(.mat),.mis .cols2>div,details.bl,.grp,.mcol>.grp');
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
-function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,cadenas:pCadenas})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);
+function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,cadenas:pCadenas})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);
   if(tab==='espana')[...$('v-espana').querySelectorAll('details')].filter(d=>!d.parentElement.closest('details')).forEach(d=>{let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);d.open=(d.dataset.cerr&&cer[k]===undefined)?false:!cer[k];d.addEventListener('toggle',()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');if(d.open){if(d.dataset.cerr)c2[k]=0;else delete c2[k]}else c2[k]=1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}})});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
@@ -2231,6 +2232,32 @@ function pPaises(){
   const cmp=document.createElement('details');cmp.style.marginTop='14px';cmp.className='cerrado-por-defecto';cmp.appendChild(el('summary','','Comparar todos los países (tablas completas)'));cmp.appendChild(s);
   S0.append(chs,caja,cmp);
 }
+/* 10-dic · Geopolítica: frentes abiertos, hechos fechados, efecto posible y qué vigilar (explorador/geopolitica.json). Todo texto con textContent. */
+function pGeo(){
+  const s=$('v-geo');s.textContent='';const G=D.geopolitica;
+  if(!G||!(G.frentes||[]).length){s.textContent='No se pudo leer geopolitica.json';return}
+  const NV=(CUM&&CUM.niveles)||{};
+  const nv=n=>{const x=NV[n]||[n,'#888',''];const b=el('span','badge',x[0]);b.style.color=x[1];b.style.borderColor=x[1];b.style.background=x[1]+'24';b.title=x[2];return b};
+  const lk=(t,u)=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+  const lista=(tit,arr)=>{const d=el('div','alt');d.append(el('h4',null,tit));const u=el('ul');(arr||[]).forEach(t=>u.append(el('li',null,t)));d.append(u);return d};
+  const c=el('div','caja');c.append(el('h2',null,'Geopolítica: frentes abiertos y su efecto en la economía'),el('p','nota-v',(G.aviso||'')+' Actualizado: '+(G.actualizado||'sin dato')+'.'));
+  const barra=el('div','cad-sel cum-sel'),host=el('div');let cur=G.frentes[0].id;
+  function pinta(){host.textContent='';const f=G.frentes.find(x=>x.id===cur);
+    [...barra.children].forEach(b=>b.classList.toggle('on',b.dataset.id===cur));
+    const ti=el('div','alt');ti.append(el('h4',null,f.nombre+' · en una línea'),el('p',null,f.estado));host.append(ti);
+    host.append(el('h3',null,'Hechos (del más reciente al más antiguo)'));
+    for(const h of (f.hechos||[]).slice().sort((a,b)=>a.fecha<b.fecha?1:-1)){const it=el('div','item'),hd=el('div');hd.append(nv(h.nivel),el('b',null,' '+h.fecha));it.append(hd,el('div',null,h.texto));
+      if(h.url){const p=el('div','nota-v');p.append(lk(h.fuente||'fuente',h.url));it.append(p)}host.append(it)}
+    if(f.efecto)host.append(el('h3',null,'Causa y posible consecuencia [ESPECULACIÓN]'),el('p',null,f.efecto));
+    if((f.a_favor||[]).length)host.append(lista('Lectura que calma',f.a_favor));
+    if((f.en_contra||[]).length)host.append(lista('Lectura que preocupa',f.en_contra));
+    if((f.vigilar||[]).length)host.append(lista('Qué vigilar',f.vigilar));
+    if((f.sin_verificar||[]).length)host.append(lista('Sin verificar [VERIFICAR]',f.sin_verificar))}
+  G.frentes.forEach(f=>{const b=el('button','cad-bt',f.nombre);b.type='button';b.dataset.id=f.id;b.onclick=()=>{cur=f.id;pinta()};barra.append(b)});
+  c.append(barra,host);
+  const hoy=new Date().toISOString().slice(0,10),pr=(G.proximas||[]).filter(x=>x.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
+  if(pr.length){c.append(el('h3',null,'Próximas citas'));for(const x of pr){const it=el('div','item');it.append(el('b',null,x.fecha+' · '+x.titulo));if(x.detalle)it.append(el('div','nota-v',x.detalle));if(x.url){const p=el('div','nota-v');p.append(lk('fuente',x.url));it.append(p)}c.append(it)}}
+  s.append(c);pinta()}
 /* 24-nov · Cumbres: reuniones de líderes con impacto en mercado (explorador/cumbres.json). Todo texto con textContent. */
 function pCumbres(){
   const s=$('v-cumbres');s.textContent='';

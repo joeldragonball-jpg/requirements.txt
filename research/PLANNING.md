@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 11:31 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 11:36 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -66,7 +66,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (4) → W03 · EEUU/politica; BR/politica; AE/politica; CA/politica
 - 🔴 Voces: Voces sin confirmar (72) → W06 · 33 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (1) → W06 · #18
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (38) → rutina de cada tema (ver explorador/frescura.json) · verdes 60, amarillos 29, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (38) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 29, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
@@ -92,13 +92,13 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura) (medio) → cubre W02 (Deuda y subastas)
 - 2026-12-11 · EE. UU.: vence la financiación federal temporal (resolución  (medio) → sin rutina: valorar research EV
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → cubre W10 (Energía y geopolítica)
+- 2026-12-11 · AIE: informe mensual de petróleo (medio) → cubre W10 (Energía y geopolítica)
 - 2026-12-14→12-15 · Cumbre del G20 en Miami (medio) → cubre W03 (Regulación por países)
 - 2026-12-14 · CFTC: fin de comentarios al ANPRM de mercados de criptoactiv (medio) → sin rutina: valorar research EV
 - 2026-12-14 · Polygon: bifurcación Salvador (recupera POL de 5 direcciones (medio) → sin rutina: valorar research EV
 - 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → cubre W01 (Datos macro y tipos)
 - 2026-12-15 · EE. UU.: precios de producción (IPP de noviembre) (medio) → sin rutina: valorar research EV
 - 2026-12-16 · EE. UU.: ventas minoristas de noviembre (medio) → sin rutina: valorar research EV
-- 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → cubre W01 (Datos macro y tipos)
 
 ## Predicciones que vencen en 14 días
 - #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
@@ -109,5 +109,5 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura)
 - 2026-12-11 · EE. UU.: vence la financiación federal temporal (resolución continuada)
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre)
+- 2026-12-11 · AIE: informe mensual de petróleo
 - 2026-12-14 · Cumbre del G20 en Miami
-- 2026-12-14 · CFTC: fin de comentarios al ANPRM de mercados de criptoactivos

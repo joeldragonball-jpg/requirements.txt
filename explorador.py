@@ -302,6 +302,10 @@ def _html(conceptos, publico=False):
         datos["cumbres"] = json.loads((CARPETA / "cumbres.json").read_text(encoding="utf-8"))
     except Exception:
         datos["cumbres"] = None
+    try:                              # 10-dic: pestaña Geopolítica (frentes, hechos fechados y qué vigilar)
+        datos["geopolitica"] = json.loads((CARPETA / "geopolitica.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["geopolitica"] = None
     try:                              # 25-nov: tráfico diario en Ormuz (scripts/leer_portwatch.py, IMF PortWatch)
         datos["ormuz"] = json.loads((CARPETA / "ormuz-portwatch.json").read_text(encoding="utf-8"))
     except Exception:
