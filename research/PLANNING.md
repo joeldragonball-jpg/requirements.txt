@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 18:15 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 19:10 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -51,7 +51,6 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-09 (1 d) · La Fed subirá tipos hoy; la clave es el ritmo posterior.
 - [media] 2026-10-25 (46 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (46 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (46 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
@@ -59,7 +58,8 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - [media] 2026-10-25 (46 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
 - [media] 2026-10-25 (46 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
 - [media] 2026-10-25 (46 d) · Consulta DGT V0648-24 leída en petete
-- … y 144 más en el Seguimiento
+- [media] 2026-10-25 (46 d) · Vigencia 2026 de la escala del ahorro
+- … y 140 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (11) → W03 · Se revisan con la rutina de países
