@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 19:10 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 21:18 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -11,7 +11,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hechas en 7 días (0):** ninguna
 
 ## Hoy (jue 2026-12-10): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 33 días
+- R00 apertura ✓ · cierre ✓ · racha 33 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -62,12 +62,12 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - … y 140 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (11) → W03 · Se revisan con la rutina de países
-- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (4) → W03 · EEUU/politica; BR/politica; AE/politica; CA/politica
+- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · AE/politica
 - 🔴 Voces: Voces sin confirmar (77) → W06 · 33 llevan más de 14 días
 - 🔴 Predicciones: Vencidas sin resultado (1) → W06 · #18
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (38) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 29, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
+- 🟡 Radar regulatorio: Celdas sin revisar en más de 30 días (10) → W03 · Se revisan con la rutina de países
 
 ## Bots con problema
 - Votos de noticias, Paneles de datos
