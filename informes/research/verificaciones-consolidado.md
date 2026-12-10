@@ -261,3 +261,32 @@ Niveles: [P] primaria leída hoy · [S] prensa o agregador · [VERIFICAR]. Sin r
 | W05-0812-17 | Ripple gastó ~$150 M en defensa y valoró cerrar | investigación de corredores | ◐ [S] es declaración del propio Garlinghouse (parte interesada), no cifra auditada | PYMNTS y otros, jul-2026 |
 
 **Conteo:** 17 revisados · 9 ✔ · 5 ◐ · 3 ✘. Tareas vigiladas de W05 (C68B, C261, C340, C341, C342): ninguna vencía hoy (todas el 10-dic).
+
+## Rutina W05 · 10-dic-2026
+
+Niveles: [P] primaria leída hoy · [S] prensa o agregador · [VERIFICAR]. Sin recomendaciones. Resultado: ✔ confirmado · ✎ corregido · ◐ parcial · ✘ sigue sin verificar.
+
+| ID | Afirmación | Origen | Resultado | Fuente y fecha |
+|---|---|---|---|---|
+| W05-1012-01 | Resultado de la votación del Senado del 9-dic sobre H.R. 2913 | cierre 9-dic; EV-senado-financiacion | ✔ [P] rechazada la cloture para abrir el debate, 45-50 (votación 300). El registro titula H.R. 2913 como ley de apoyo a Ucrania: no hay discrepancia, es el vehículo. La 299 (presupuesto FY2027) cayó 40-58 | senate.gov, vote_menu_119_2.xml (leído 10-dic) |
+| W05-1012-02 | CLARITY: «Roll Call 234» y sin nueva votación | verificaciones-45-dias; C342 | ✔ [P] votación 234 del 15-sep, rechazada 49-50; ninguna posterior sobre H.R. 3633 hasta la 300 | senate.gov (leído 10-dic) |
+| W05-1012-03 | Anti-CBDC (H.R. 1919): 219-210 o 216-192 | actualidad-cbdc 9-dic | ✎ [P] 219-210, 3 sin votar (17-jul-2025). El 216-192 no es la votación de aprobación | clerk.house.gov, roll 201 de 2025 |
+| W05-1012-04 | Comentarios de la CFTC (Regulation Crypto Asset Transactions/Markets) cierran ≈12-dic | verificacion-primarias 9-dic | ✎ [P] cierran el 14-dic-2026 (91 FR 64811, publicado el 13-oct) | federalregister.gov, 2026-20888 |
+| W05-1012-05 | Plazo de comentarios de la custodia SEC | actualidad-etf 9-dic | ✔ [P] 7-dic-2026 (91 FR 63870) | federalregister.gov, 2026-20466 |
+| W05-1012-06 | Norma provisional del comité de certificación de stablecoins estatales | actualidad-regulacion-eeuu | ✔ [P] en vigor 30-sep, comentarios hasta 30-nov (91 FR 61688) | federalregister.gov, 2026-19966 |
+| W05-1012-07 | Antes de septiembre el rango de la Fed era 3,50-3,75 % | FOMC-previa | ✔ [P+cálculo] el 16-sep subió 25 pb hasta 3,75-4,00 % (12-0). El 9-dic subió otros 25 pb hasta 4,00-4,25 % (12-0) | federalreserve.gov, monetary20260916a y 20261209a |
+| W05-1012-08 | Lista de votantes del FOMC 2026 | FOMC-previa | ✔ [P] Warsh, Williams, Barr, Bowman, Cook, Jefferson, Powell, Waller, Hammack, Kashkari, Logan y Paulson | federalreserve.gov/monetarypolicy/fomc.htm |
+| W05-1012-09 | Copom del 9-dic sin leer | cierre 9-dic | ✔ [P] mantiene la Selic en 13,75 % | bcb.gov.br, comunicado de la reunión 283 |
+| W05-1012-10 | Curva oficial del Tesoro del 9-dic; 10 años «5,00 %» | cierre 9-dic; panorama-mercados | ✎ [P] 2 años 4,78 %, 10 años 4,92 % (5,01 % el 8-dic), 30 años 5,31 %. El 5,00 % del agregador estaba desfasado | home.treasury.gov, curva diaria 2026 |
+| W05-1012-11 | Contenido del 10-Q de Nvidia | apertura 10-dic | ✔ [P] debilidades materiales; controles de información no eficaces a 25-oct. Investigación independiente abierta el 8-nov por el consejo sobre la relación del consejero delegado con un exdirectivo de Megaspeed, y revisa posibles incumplimientos de control de exportaciones (abierta, sin conclusión). La empresa dice que no ha supuesto errores en las cuentas; pide no confiar ya en la valoración del control interno del 10-K de ene-2026. Ingresos del trimestre $115,8 mil M; beneficio neto $65,3 mil M | SEC EDGAR, 10-Q presentado el 9-dic |
+| W05-1012-12 | fixCleanup3_5_0 incluye arreglos de bóvedas y préstamos (voz v513) | verificacion-primarias | ✔ [P] sí: comisión en VaultWithdraw, rechazos en VaultClawback e importes fuera de rango, controles en LoanBroker y LoanSet. Corregida la voz v513 | xrpl.org, blog de xrpld 3.5.0 (4-dic) |
+| W05-1012-13 | NIST «deprecia tras 2030 y prohíbe tras 2035» | verificacion-primarias | ✔ [P] el PDF final (oct-2026) lo dice en el texto; los activos federales de alto valor tienen plazos anteriores (2030/2031) | nvlpubs.nist.gov, NIST IR 8547 |
+| W05-1012-14 | IRPF del ahorro: la escala autonómica es «la del art. 74» | verificaciones-45-dias | ✎ [P] es el art. 76 (el 74 es la escala de la base general). Art. 66 y art. 76 tienen la misma escala (9,5 a 15 %), total 19-30 % | BOE, Ley 35/2006 consolidada |
+| W05-1012-15 | Modelo 721: del 1-ene al 31-mar, umbral 50.000 € | actualidad-ue-espana | ◐ [P] plazo confirmado; el umbral no está en el texto de la Orden y no releí el Reglamento. Si el proyecto DAC8 cambia algo: [VERIFICAR] | BOE-A-2023-17429 (Orden HFP/886/2023) |
+| W05-1012-16 | Préstamos del XRPL: sin mayoría (C340) | W22; tareas vigiladas | ✔ [P] libro validado 108888912 sin ninguna mayoría; las 3 enmiendas y fixCleanup3_5_0 sin activar. Votos [S] de 35 (umbral 28): bóveda 10, préstamos 9, V1_1 9, fixCleanup 8 | xrplcluster.com; api.xrpscan.com |
+| W05-1012-17 | Resultado del trílogo del euro digital del 9-dic | W22 | ✘ sin resultado publicado. consilium.europa.eu pide comprobación anti-bots (navegador integrado y Chrome); no se evade | búsqueda web 10-dic |
+| W05-1012-18 | Saldo o novedades de Evernorth ante la SEC | W04 8-dic | ◐ [P] S-8 del 8-dic: registra 8.930.929 acciones (plan de incentivos) y 1.786.185 (compra de empleados). No da saldo de XRP posterior al cierre | SEC EDGAR, CIK 2092592 |
+
+**Conteo:** 18 revisados · 11 ✔ · 4 ✎ · 2 ◐ · 1 ✘.
+
+**Tareas vigiladas (vencían hoy):** C340 sigue (sin mayoría, [P]); C342 sigue (sin nueva votación, [P]); C341 sigue (no re-buscado hoy: las cifras siguen [S]); C68B sigue (sin respuesta de transparencia registrada); C261 sigue (sin aviso real comprobable desde la sesión). Todas, nueva revisión el 17-dic.
