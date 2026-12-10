@@ -436,6 +436,13 @@ def localizar(candidatas, n, titular):
     if not f:
         return None
     parecido = [jaccard(f, firma_titulo(c["titulo_original"])) for c in candidatas]
+    # La lista que ve el modelo es «titular — descripción»: si copia las dos cosas, el parecido cae aunque haya
+    # leído la noticia correcta. Vale también que la copia EMPIECE por el titular completo (no uno muy corto).
+    copia = normalizar_texto(titular)
+    for i, c in enumerate(candidatas):
+        original = normalizar_texto(c["titulo_original"])
+        if len(original) >= 25 and re.sub(r"^\[\d+\]\s*(\([^)]*\)\s*)?", "", copia).startswith(original):
+            parecido[i] = 1.0
     if 0 <= n < len(candidatas) and parecido[n] >= 0.6:
         return n
     mejor = max(range(len(candidatas)), key=lambda i: parecido[i], default=None)
@@ -807,7 +814,8 @@ def seleccionar(db, candidatas, maximo):
     for s in datos["noticias"]:
         i = localizar(candidatas, s["n"], s.get("titular", ""))   # el titular copiado debe ser el del número indicado
         if i is None:
-            print(f"Noticia descartada (el titular no cuadra con el número): {s.get('titulo', '')[:70]!r}")
+            print(f"Noticia descartada (el titular no cuadra con el número): {s.get('titulo', '')[:70]!r}"
+                  f" · copió: {s.get('titular', '')[:120]!r}")
             continue
         novedad = normalizar_texto(s.get("novedad", ""))
         if not novedad or novedad.startswith(("ninguna", "ninguno", "sin novedad", "no aporta", "nada")):
