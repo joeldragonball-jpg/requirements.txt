@@ -2254,9 +2254,22 @@ function pGeo(){
     if((f.vigilar||[]).length)host.append(lista('Qué vigilar',f.vigilar));
     if((f.sin_verificar||[]).length)host.append(lista('Sin verificar [VERIFICAR]',f.sin_verificar))}
   G.frentes.forEach(f=>{const b=el('button','cad-bt',f.nombre);b.type='button';b.dataset.id=f.id;b.onclick=()=>{cur=f.id;pinta()};barra.append(b)});
-  c.append(barra,host);
+  const vF=el('div'),vO=el('div');vF.append(barra,host);
+  const orgs=G.organismos||[];
+  if(orgs.length){const modo=el('div','cad-sel cum-sel');const ver=m=>{vF.style.display=m==='f'?'':'none';vO.style.display=m==='o'?'':'none';[...modo.children].forEach(b=>b.classList.toggle('on',b.dataset.id===m))};
+    for(const [id,t] of [['f','Frentes abiertos'],['o','Organismos ('+orgs.length+')']]){const b=el('button','cad-bt',t);b.type='button';b.dataset.id=id;b.onclick=()=>ver(id);modo.append(b)}
+    const grupos=[...new Set(orgs.map(o=>o.grupo))];let gc=grupos[0];const bg=el('div','cad-sel cum-sel'),hg=el('div');hg.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px;align-items:start;margin-top:10px';
+    function pintaO(){hg.textContent='';[...bg.children].forEach(b=>b.classList.toggle('on',b.dataset.id===gc));
+      for(const o of orgs.filter(x=>x.grupo===gc)){const it=el('div','alt');it.style.margin='0';it.append(el('h4',null,o.nombre),el('p',null,o.que_es));
+        const dato=(t,v)=>{if(!v)return;const p=el('p','nota-v');p.append(el('b',null,t+': '),document.createTextNode(v));it.append(p)};
+        dato('Qué decide',o.que_decide);dato('Dinero',o.dinero);
+        for(const h of (o.ultimo||[]).slice().sort((x,y)=>x.fecha<y.fecha?1:-1)){const d=el('div','item'),hd=el('div');hd.append(nv(h.nivel),el('b',null,' '+h.fecha));d.append(hd,el('div',null,h.texto));if(h.url){const p=el('div','nota-v');p.append(lk(h.fuente||'fuente',h.url));d.append(p)}it.append(d)}
+        dato('Por qué importa',o.importa);dato('Próxima cita',o.proxima);dato('Vigilar',o.vigilar);hg.append(it)}}
+    for(const g of grupos){const b=el('button','cad-bt',g);b.type='button';b.dataset.id=g;b.onclick=()=>{gc=g;pintaO()};bg.append(b)}
+    vO.append(bg,hg);c.append(modo,vF,vO);pintaO();ver('f')}
+  else c.append(vF);
   const hoy=new Date().toISOString().slice(0,10),pr=(G.proximas||[]).filter(x=>x.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
-  if(pr.length){c.append(el('h3',null,'Próximas citas'));for(const x of pr){const it=el('div','item');it.append(el('b',null,x.fecha+' · '+x.titulo));if(x.detalle)it.append(el('div','nota-v',x.detalle));if(x.url){const p=el('div','nota-v');p.append(lk('fuente',x.url));it.append(p)}c.append(it)}}
+  if(pr.length){vF.append(el('h3',null,'Próximas citas'));for(const x of pr){const it=el('div','item');it.append(el('b',null,x.fecha+' · '+x.titulo));if(x.detalle)it.append(el('div','nota-v',x.detalle));if(x.url){const p=el('div','nota-v');p.append(lk('fuente',x.url));it.append(p)}vF.append(it)}}
   s.append(c);pinta()}
 /* 24-nov · Cumbres: reuniones de líderes con impacto en mercado (explorador/cumbres.json). Todo texto con textContent. */
 function pCumbres(){
