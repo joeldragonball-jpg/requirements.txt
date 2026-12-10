@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 18:14 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 18:15 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -79,10 +79,10 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
 - 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85 % vigente) (medio) → ✓ revisado (hecho)
-- 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura) (medio) → ◐ rutina ejecutada (W02 del 2026-12-08); dato sin marcar como leído
+- 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura) (medio) → ✓ revisado (hecho)
 - 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → ✓ revisado (hecho)
-- 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → ✓ revisado (hecho)
+- 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → ✓ revisado (hecho)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
