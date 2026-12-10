@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 08:13 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 09:39 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W05 Verificación por lotes · Gemini Evento: Inflación EE. UU. (IPC de noviembre)
+**Hoy (máx. 3):** Gemini Evento: Inflación EE. UU. (IPC de noviembre)
 **Periódicas (próxima):** W04 12-10 · W05 12-10 · W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W02 12-15 · W03 12-16 · W08 12-23 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Desglose de TOXR y GXRP (7-dic: −14,07 M$ en total
@@ -80,7 +80,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
 - 2026-12-08 · Australia: decisión del RBA sobre el tipo de efectivo (4,85 % vigente) (medio) → ✓ revisado (hecho)
 - 2026-12-08 · EE. UU.: subasta de notas del Tesoro a 10 años (reapertura) (medio) → ◐ rutina ejecutada (W02 del 2026-12-08); dato sin marcar como leído
-- 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → ⏳ SIN research: decidir (EV)
+- 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → ✓ revisado (hecho)
 - 2026-12-09 · Decisión del Banco de Canadá (tipo a un día) (medio) → ⏳ SIN research: decidir (EV)
 - 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
