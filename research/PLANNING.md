@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-10 10:11 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-10 11:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -70,7 +70,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Noticias con IA, Votos de noticias, Paneles de datos
+- Noticias con IA, Despertador de la app, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
@@ -94,11 +94,11 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → cubre W10 (Energía y geopolítica)
 - 2026-12-14→12-15 · Cumbre del G20 en Miami (medio) → cubre W03 (Regulación por países)
 - 2026-12-14 · CFTC: fin de comentarios al ANPRM de mercados de criptoactiv (medio) → sin rutina: valorar research EV
+- 2026-12-14 · Polygon: bifurcación Salvador (recupera POL de 5 direcciones (medio) → sin rutina: valorar research EV
 - 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → cubre W01 (Datos macro y tipos)
 - 2026-12-15 · EE. UU.: precios de producción (IPP de noviembre) (medio) → sin rutina: valorar research EV
 - 2026-12-16 · EE. UU.: ventas minoristas de noviembre (medio) → sin rutina: valorar research EV
 - 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → cubre W01 (Datos macro y tipos)
-- 2026-12-16 · India-UE: firma prevista del acuerdo de libre comercio en Br (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
 - #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
