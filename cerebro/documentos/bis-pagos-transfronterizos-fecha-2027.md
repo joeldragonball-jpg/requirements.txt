@@ -43,3 +43,5 @@ Sin cambios por este tema. Si se vende o permuta XRP/XLM: ganancia patrimonial e
 - Texto original de la entrevista (Sibos TV / Swift) para comprobar que no hay fecha.
 - Fecha oficial de Sibos 2027.
 - Sesgo: titular "BIS pone fecha" exagera el contenido; el propio vídeo reconoce que es su interpretación. Tono promocional (suscripción, campanita).
+
+- [CORRECCIÓN 11-dic-2026] La página oficial de Sibos da Singapur del 20 al 23 de septiembre de 2027 (https://www.sibos.com/about/future-sibos): la fecha «23 de septiembre» del vídeo sí cae en el congreso. Scotti sí marcó un horizonte (volver al año siguiente y ver avances en cifras y usuario final); lo que no dijo es que algo estuviera lanzado para entonces.
