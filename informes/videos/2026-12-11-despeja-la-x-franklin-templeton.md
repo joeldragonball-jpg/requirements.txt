@@ -56,3 +56,13 @@ Afirma que un depósito bancario está «backed 100 % by actual cash» (10:37). 
 - En contra: nada de lo dicho por ella señala qué token capturará ese valor; las stablecoins, los depósitos tokenizados y las CBDC pueden interoperar sin activo puente.
 - Sesgo de la ponente: Franklin Templeton vende ETF de cripto (entre ellos uno de XRP), el fondo Benji y gestión activa de tokens; pedir «selección experta» favorece su negocio.
 - Sesgo del presentador: tenedor de XRP y XLM, titular que promete más de lo que ella dice, pide «me gusta».
+
+## Fotogramas de la charla original (revisados 11-dic, vídeo UQY4xspFrj4)
+Cuatro diapositivas vistas directamente en el vídeo (no solo transcripción):
+- «Evolution of Existing Financial Platforms» (~5:00): de conectividad punto a punto a una red interoperable (gestores, bancos y redes de pago, bolsas/brokers, custodia) con plantillas programables comunes 24/7/365.
+- «Next Gen Financial Platform» (~8:00): pila 2026-2027 con tres capas: Liquidez (stablecoins, depósitos tokenizados, pagos, CBDC, préstamos, productos de rendimiento), Conectividad (redes oráculo, protocolos, APIs) y Almacenamiento (wallets, blockchains). El texto dice que mover efectivo y colateral en los nuevos raíles es la capacidad clave y el foco a corto plazo de las instituciones.
+- «The Tokenization Path Forward» (~15:00): individuos (cripto, valores tokenizados, carteras gestionadas con IA) e instituciones (ETF cripto, productos de rendimiento tokenizados, estructurados, fondos cripto multiestrategia).
+- Ninguna diapositiva vista nombra XRP, XLM, Ripple ni «activo puente». Sí respalda «2026-2027», stablecoins, depósitos tokenizados y CBDC conviviendo. Limitación: no se vio la presentación entera, solo cuatro puntos; [VERIFICAR] si alguna otra diapositiva menciona un activo concreto.
+
+## Sobre «uno de los mayores bancos… pago transfronterizo» (David, 1:21–1:28)
+Releído: la frase es ambigua. Viene tras presentar a Franklin Templeton («lo haga uno de los mayores bancos del mundo»), así que lo más natural es que se refiera a FT; pero FT es gestora (ex-holding bancario hasta 2014), no un banco de pagos. Joel apunta que podría referirse al BIS u otra entidad: no se puede descartar. Veredicto: imprecisión de lenguaje, no un dato verificable; no se marca como falso.

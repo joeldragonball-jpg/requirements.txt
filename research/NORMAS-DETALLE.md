@@ -62,3 +62,6 @@ Reglas de código: nunca desactivar la verificación de certificados; ni claves 
 - Cierra con la pregunta del Seguimiento y el planning, y con el «sube» para commit y push (en comandos separados).
 - Rutina diaria gratis: 1 consulta ligera al día (~15 fuentes, sin repetirla). Rotación: lun/mié/vie/dom `NOTICIAS-24h`, mar `W02-deuda`, jue `W05-verificacion`, sáb `W10-energia`; si hay un evento de impacto alto hoy o mañana, `EV-post-evento`. La tarea del día sale en el Seguimiento («Tarea para Gemini») y en `research/PLANNING.md`.
 - Cada sesión de Gemini se anota en `research/gemini-uso.json` (campo `sesiones`: fecha, prompt, fuentes aprox., nota) y, si Joel avisa de que Gemini le ha dado límite, en `avisos`; con aviso, se para por ese día. La cuota se comparte con NotebookLM.
+
+## Recomprobar siempre (regla de Joel, 11-dic-2026)
+Antes de un veredicto sobre una voz o dato: releer la fuente primaria (vídeo/transcripción/página oficial), re-buscar, re-traducir y re-transcribir las veces necesarias; no fiarse de notas viejas ni de la primera respuesta; sacar fotogramas clave si el presentador dice que va a enseñar algo; graduar el veredicto (no «falso» si es en parte cierto). Auditoría de todas las voces: fin de semana 12-13-dic.
