@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-11 18:12 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-11 19:08 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -50,15 +50,15 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-10 (1 d) · El IPC de EE. UU. baja en noviembre, pero la tasa anual sigue en el 3,7 %.
-- [alta] 2026-12-10 (1 d) · Las bolsas se hunden tras la subida de la Fed y el aviso de más subidas.
 - [alta] 2026-12-10 (1 d) · Bitcoin cae a 47.000 $ con la inflación y la Fed.
 - [alta] 2026-12-11 (0 d) · El petróleo toca su mínimo desde agosto por esperanzas de distensión con Irán.
 - [media] 2026-10-25 (47 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (47 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (47 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
 - [media] 2026-10-25 (47 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
-- … y 149 más en el Seguimiento
+- [media] 2026-10-25 (47 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
+- [media] 2026-10-25 (47 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
+- … y 145 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
