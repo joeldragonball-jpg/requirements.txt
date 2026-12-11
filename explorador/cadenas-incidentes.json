@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-09 21:37 UTC",
+  "generado_utc": "2026-12-11 13:08 UTC",
   "nivel": "S",
-  "ventana": "2025-12-09 a 2026-12-09",
+  "ventana": "2025-12-11 a 2026-12-11",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1401,
-  "incidentes_sin_red_mapeada": 161,
+  "total_incidentes_en_fuente": 1403,
+  "incidentes_sin_red_mapeada": 162,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -175,6 +175,16 @@
           },
           {
             "fecha": "2026-11-19",
+            "nombre": "CALC",
+            "importe_usd": 26900,
+            "tecnica": "Key Leaked via Infrastructure",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Hyperliquid L1"
+            ]
+          },
+          {
+            "fecha": "2026-11-19",
             "nombre": "Fluidkey",
             "importe_usd": 1600000,
             "tecnica": "Database Breach",
@@ -185,16 +195,6 @@
               "Arbitrum",
               "bnb",
               "polygon"
-            ]
-          },
-          {
-            "fecha": "2026-11-19",
-            "nombre": "CALC",
-            "importe_usd": 26900,
-            "tecnica": "Key Leaked via Infrastructure",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Hyperliquid L1"
             ]
           },
           {
@@ -571,22 +571,14 @@
     "bnb": {
       "base": {
         "n": 66,
-        "importe_usd": 101325920.24000001,
+        "importe_usd": 99911394.24000001,
         "ultimo": "2026-12-07",
         "casos": [
           {
             "fecha": "2026-12-07",
             "nombre": "MSTFinance",
-            "importe_usd": 2600000,
-            "tecnica": "Swap Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-29",
-            "nombre": "POTS Money",
-            "importe_usd": 5724519,
-            "tecnica": "Private Key Compromised",
+            "importe_usd": 1185474,
+            "tecnica": "Reward Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
           },
@@ -595,6 +587,14 @@
             "nombre": "EYEONTHESKY (EOS)",
             "importe_usd": 68700,
             "tecnica": "Arithmetic Error",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-11-29",
+            "nombre": "POTS Money",
+            "importe_usd": 5724519,
+            "tecnica": "Private Key Compromised",
             "recuperado_usd": null,
             "otras_redes": []
           },
@@ -727,18 +727,6 @@
           },
           {
             "fecha": "2026-07-26",
-            "nombre": "Garden",
-            "importe_usd": 450000,
-            "tecnica": "Database Breach",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Base",
-              "Arbitrum",
-              "ethereum"
-            ]
-          },
-          {
-            "fecha": "2026-07-26",
             "nombre": "ChainConnect",
             "importe_usd": 650000,
             "tecnica": "Improper Access Control",
@@ -747,6 +735,18 @@
               "avalanche",
               "ethereum",
               "polygon"
+            ]
+          },
+          {
+            "fecha": "2026-07-26",
+            "nombre": "Garden",
+            "importe_usd": 450000,
+            "tecnica": "Database Breach",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "Arbitrum",
+              "ethereum"
             ]
           },
           {
