@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-11 13:15 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-11 17:26 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -23,9 +23,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · `research/prompts/W05-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-05 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W06, W07, W09
+Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -63,12 +62,12 @@ Hechas en este periodo: W01, W02, W03, W04, W06, W07, W09
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · HK/politica; AE/politica
-- 🔴 Voces: Voces sin confirmar (72) → W06 · 35 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (35) → rutina de cada tema (ver explorador/frescura.json) · verdes 64, amarillos 26, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
+- 🔴 Voces: Voces sin confirmar (75) → W06 · 35 llevan más de 14 días
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (36) → rutina de cada tema (ver explorador/frescura.json) · verdes 63, amarillos 27, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Votos de noticias, Paneles de datos
+- Votos de noticias
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
