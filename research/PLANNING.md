@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-11 07:13 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-11 08:18 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W06 Voces y predicciones · W09 Resumen semanal · Gemini Bulos y desmentidos de la semana
+**Hoy (máx. 3):** Gemini Bulos y desmentidos de la semana
 **Periódicas (próxima):** W06 12-11 · W09 12-11 · W10 12-12 · W01 12-14 · W02 12-15 · W03 12-16 · W05 12-17 · W08 12-23 · W04 12-24 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Desglose de TOXR y GXRP (7-dic: −14,07 M$ en total
@@ -12,7 +12,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Hoy (vie 2026-12-11): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 34 días
-- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-12-04 · `research/prompts/W09-*.md`
+- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-12-11 · `research/prompts/W09-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Bulos y desmentidos de la semana** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -23,10 +23,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-04 · `research/prompts/W06-*.md`
-- W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-04 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-05 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W05, W07
+Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -64,13 +62,12 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · HK/politica; AE/politica
-- 🔴 Voces: Voces sin confirmar (75) → W06 · 34 llevan más de 14 días
-- 🔴 Predicciones: Vencidas sin resultado (1) → W06 · #18
+- 🔴 Voces: Voces sin confirmar (71) → W06 · 35 llevan más de 14 días
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (39) → rutina de cada tema (ver explorador/frescura.json) · verdes 60, amarillos 30, rojos 9, grises 0. Rojos: bancos-eba, espana-empleados,
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Despertador de la app, Paneles de datos
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-01 · Zona euro: IPCA adelantado de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
@@ -103,7 +100,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-16 · UE: trílogo del euro digital (posible acuerdo político antes (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
-- #18 · 2026-12-09 · Minutas del FOMC (16-sep), federalreserve.gov
+- ninguna
 
 ## Próximas fechas clave
 - 2026-12-11 · EE. UU.: vence la financiación federal temporal (resolución continuada)
