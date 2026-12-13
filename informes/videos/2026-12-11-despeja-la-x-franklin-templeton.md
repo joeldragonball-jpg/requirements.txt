@@ -66,3 +66,6 @@ Cuatro diapositivas vistas directamente en el vídeo (no solo transcripción):
 
 ## Sobre «uno de los mayores bancos… pago transfronterizo» (David, 1:21–1:28)
 Releído: la frase es ambigua. Viene tras presentar a Franklin Templeton («lo haga uno de los mayores bancos del mundo»), así que lo más natural es que se refiera a FT; pero FT es gestora (ex-holding bancario hasta 2014), no un banco de pagos. Joel apunta que podría referirse al BIS u otra entidad: no se puede descartar. Veredicto: imprecisión de lenguaje, no un dato verificable; no se marca como falso.
+
+## Pausas reales en «uno de los mayores bancos del mundo…» (12-dic)
+Tiempos por palabra de los subtítulos automáticos de YouTube (privado/videos/09EK_vCk6uY.es-orig.vtt): 1:14 «yo pongo aquí y hago un gráfico, yo creo que la infraestructura quedará así»; 1:19 «no es lo mismo que lo haga una persona interesada en esto que lo haga uno de los mayores bancos del mundo»; 1:25 «uno de los que mueve más dinero en el pago [transfronterizo]»; pausa de 2,2 s y después «si estás en XRP o XLM…». Entre «bancos del mundo» y «pago transfronterizo» no hay pausa larga (solo ~0,5 s tras «mundo»). Por contexto, el sujeto es quien dibuja la infraestructura (en el vídeo, Franklin Templeton), no el BIS. Limitación: son subtítulos automáticos; la palabra «transfronterizo» no sale con hora; falta oír el audio para el tono.
