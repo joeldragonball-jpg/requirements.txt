@@ -1,7 +1,7 @@
 ---
 tema: Índice de la investigación (autogenerado)
 etiquetas: [indice, informes, research]
-actualizado: 2026-12-12
+actualizado: 2026-12-13
 ---
 # Índice de la investigación
 
@@ -52,9 +52,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-09 · Regulación cripto EE. UU. a 9-dic-2026: CLARITY, SEC, CFTC, GENIUS (`informes/research/2026-12-09-actualidad-regulacion-eeuu.md`): Votación final del pleno de Levine, Johnson, Anonick, Rowland (lame duck, diciembre).
 
 ## Sesiones diarias (apertura y cierre)
-- 2026-12-12 · Informe de CIERRE — 2026-12-12 (sáb) (`informes/2026-12-12-cierre.md`): Bloque: cripto y noticias del sábado. Fin de semana: no hay sesión en América , así que no hay cierre nuevo de bolsa, bonos ni materias primas…
-- 2026-12-12 · Informe de APERTURA — 2026-12-12 (sáb) (`informes/2026-12-12-apertura.md`): Bloque: lo posterior al informe de cierre del viernes (cierres oficiales de Europa y EE. UU. del 11 dic) y la cripto de la noche. Fin de semana: no…
-- 2026-12-11 · W09 · Resumen semanal (viernes 11-dic-2026, por la mañana) (`informes/research/2026-12-11-W09-resumen-semanal.md`): Sin recomendaciones de compra/venta. Etiquetas: [P] primaria leída, [D] dato de base de datos o documento propio de la parte, [S] prensa/agregador,…
+- 2026-12-13 · R00 cierre — 2026-12-13 (domingo) (`informes/2026-12-13-cierre.md`): Bloque: solo cripto del día. Domingo: sin sesión en Wall Street ni en el Tesoro. Informe reducido: sin búsqueda de noticias (cupo de 5 horas casi…
+- 2026-12-13 · Informe de APERTURA — 2026-12-13 (dom) (`informes/2026-12-13-apertura.md`): Bloque: lo posterior al informe de cierre del sábado. Fin de semana: no hay sesión en Asia, Europa ni América , así que los cierres de bolsa, bonos y…
+- 2026-12-13 · EV · Cierre de calendario W14 (13-dic-2026) (`informes/research/2026-12-13-EV-cierre-w14.md`): Sin recomendaciones. [P] primaria leída · [S] prensa · [VERIFICAR] · [ESPECULACIÓN]. Rutina desatendida.
 
 ## Otros
 - 2026-12-10 · W19 · Complemento a la revisión anual (10-dic-2026) (`informes/research/2026-12-10-W19-complemento.md`): Completa 2026 12 07 W19 revision anual.md , que sigue vigente. Sin recomendaciones de compra o venta. Etiquetas: [P] fuente oficial leída · [S]…

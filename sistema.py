@@ -13,7 +13,7 @@ REPO = "joeldragonball-jpg/requirements.txt"
 WORKFLOWS = [
     ("alertas.yml", "Alertas de precio", 2.5),
     ("noticias.yml", "Noticias con IA", 7.0),     # GitHub retrasa los programados: huecos de 3-6 h son normales
-    ("votos.yml", "Votos de noticias", 6.0),
+    ("votos.yml", "Votos de noticias", 30),      # el cron de GitHub lo salta mucho (huecos de hasta 27 h); el bot de noticias también recoge votos
     ("onchain.yml", "Vigilancia on-chain", 2.5),
     ("escrow.yml", "Escrow de Ripple", 30),
     ("eventos.yml", "Aviso de eventos", 30),

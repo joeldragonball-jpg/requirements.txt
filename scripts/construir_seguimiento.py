@@ -17,7 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 SALIDA = RAIZ / "docs" / "movil" / "seguimiento.json"
 REPO = "joeldragonball-jpg/requirements.txt"
-WORKFLOWS = [("alertas.yml", "Alertas de precio", 2.5), ("noticias.yml", "Noticias con IA", 7.0), ("votos.yml", "Votos de noticias", 6.0),
+WORKFLOWS = [("alertas.yml", "Alertas de precio", 2.5), ("noticias.yml", "Noticias con IA", 7.0), ("votos.yml", "Votos de noticias", 30),
              ("onchain.yml", "Vigilancia on-chain", 2.5), ("escrow.yml", "Escrow de Ripple", 30), ("eventos.yml", "Aviso de eventos", 30),
              ("despertador.yml", "Despertador de la app", 12), ("revision.yml", "Revisión semanal del cerebro", 24 * 8),
              ("paneles.yml", "Paneles de datos", 72)]

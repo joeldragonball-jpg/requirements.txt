@@ -16,7 +16,7 @@ concurrency: paneles
 jobs:
   paneles:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30   # con 15 se cancelaba antes de guardar (las pasadas buenas ya tardaban ~14 min)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -33,7 +33,7 @@ jobs:
       - name: Descargar los datos
         id: datos
         continue-on-error: true
-        timeout-minutes: 8   # si una fuente se cuelga, se corta aquí y se guarda lo que haya (antes se perdían los 15 min del trabajo entero)
+        timeout-minutes: 12  # si una fuente se cuelga, se corta aquí y el resto del trabajo sigue (llega a tardar más de 8 min)
         run: python scripts/actualizar_paneles.py
 
       # Histórico de precios diarios para «Ver reacción» de la línea de tiempo. Solo stdlib, sin IA ni claves; si un símbolo falla conserva la serie anterior.
@@ -130,7 +130,7 @@ jobs:
         run: |
           python scripts/leer_comparativa.py || true
           python scripts/leer_profundidad.py || true
-          python scripts/leer_pagos_espana.py || true
+          timeout 240 python scripts/leer_pagos_espana.py || true
 
       # 7-dic: reservas por moneda (FMI COFER), Brent (FRED) y rublo (Banco de Rusia). Sin IA ni claves; si falla conserva lo anterior.
       - name: Leer reservas por moneda, Brent y rublo
@@ -214,6 +214,9 @@ jobs:
           EOF
 
       - name: Guardar si hay cambios
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # para reconstruir el Seguimiento si hay conflicto
+          PYTHONIOENCODING: utf-8
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -221,7 +224,20 @@ jobs:
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Paneles de datos: actualización automática (sin IA)"
           git checkout -- .   # descarta restos generados que no se guardan (evita «unstaged changes» al hacer pull --rebase)
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
+            # Alguien subió archivos generados mientras corría el trabajo: se toma la versión de main y se reconstruyen encima
+            # (durante un rebase, --ours es main). Si choca otro archivo, «rebase --continue» falla y el trabajo sale en rojo.
+            GENERADOS="explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md"
+            git checkout --ours -- $GENERADOS
+            # «|| true»: estos scripts salen con error si una fuente no responde y eso no debe impedir el guardado
+            python scripts/noticias_a_orbita.py || true
+            python scripts/construir_movil.py || true
+            python scripts/construir_seguimiento.py || true
+            python scripts/construir_orbita.py || true
+            git add $GENERADOS
+            git checkout -- . || true   # «rebase --continue» no admite cambios sin añadir
+            GIT_EDITOR=true git rebase --continue
+          fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Avisar si alguna fuente falló
