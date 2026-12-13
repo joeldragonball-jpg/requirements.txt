@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-13 11:38 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-13 18:16 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -62,12 +62,12 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (21) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · HK/politica; AE/politica
-- 🔴 Voces: Voces sin confirmar (69) → W06 · 35 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (67) → W06 · 34 llevan más de 14 días
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (38) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 25, rojos 13, grises 0. Rojos: bancos-eba, espana-empleados
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Votos de noticias, Paneles de datos
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-02 · Reunión del RBI (India) (medio) → ✓ revisado (hecho)
