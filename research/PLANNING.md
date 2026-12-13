@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-13 07:10 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-13 10:09 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -67,7 +67,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Paneles de datos
+- Votos de noticias, Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-02 · Reunión del RBI (India) (medio) → ✓ revisado (hecho)
@@ -81,8 +81,8 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 - 2026-12-09 · Brasil: decisión del Copom sobre la Selic (medio) → ✓ revisado (hecho)
 - 2026-12-10 · Inflación EE. UU. (IPC de noviembre) (alto) → ✓ revisado (hecho)
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura) (medio) → ✓ revisado (hecho)
-- 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → ◐ rutina ejecutada (W10 del 2026-12-12); dato sin marcar como leído
-- 2026-12-11 · AIE: informe mensual de petróleo (medio) → ◐ rutina ejecutada (W10 del 2026-12-12); dato sin marcar como leído
+- 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → ✓ revisado (hecho)
+- 2026-12-11 · AIE: informe mensual de petróleo (medio) → ✓ revisado (hecho)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
