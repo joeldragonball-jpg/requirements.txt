@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-11 13:08 UTC",
+  "generado_utc": "2026-12-14 07:13 UTC",
   "nivel": "S",
-  "ventana": "2025-12-11 a 2026-12-11",
+  "ventana": "2025-12-14 a 2026-12-14",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1403,
-  "incidentes_sin_red_mapeada": 162,
+  "total_incidentes_en_fuente": 1405,
+  "incidentes_sin_red_mapeada": 161,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -60,10 +60,18 @@
     },
     "stellar": {
       "base": {
-        "n": 2,
-        "importe_usd": 11687000,
-        "ultimo": "2026-08-25",
+        "n": 3,
+        "importe_usd": 11806600,
+        "ultimo": "2026-12-06",
         "casos": [
+          {
+            "fecha": "2026-12-06",
+            "nombre": "Aquarius Stellar",
+            "importe_usd": 119600,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-08-25",
             "nombre": "CometDEX",
@@ -145,8 +153,8 @@
     },
     "ethereum": {
       "base": {
-        "n": 104,
-        "importe_usd": 260848606.17000002,
+        "n": 103,
+        "importe_usd": 258148606.17000002,
         "ultimo": "2026-12-05",
         "casos": [
           {
@@ -406,10 +414,18 @@
     },
     "solana": {
       "base": {
-        "n": 20,
-        "importe_usd": 378356588.7,
-        "ultimo": "2026-11-27",
+        "n": 21,
+        "importe_usd": 383546588.7,
+        "ultimo": "2026-12-11",
         "casos": [
+          {
+            "fecha": "2026-12-11",
+            "nombre": "Hylo Protocol",
+            "importe_usd": 5190000,
+            "tecnica": "Spot Price Manipulation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-11-27",
             "nombre": "DiversiFi",
@@ -489,14 +505,6 @@
             "tecnica": "Withdrawal Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-08-06",
-            "nombre": "Hyperliquid Malaysia",
-            "importe_usd": null,
-            "tecnica": "Private Key Compromised",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
@@ -570,8 +578,8 @@
     },
     "bnb": {
       "base": {
-        "n": 66,
-        "importe_usd": 99911394.24000001,
+        "n": 65,
+        "importe_usd": 99661394.24000001,
         "ultimo": "2026-12-07",
         "casos": [
           {
