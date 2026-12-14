@@ -1,7 +1,7 @@
 ---
 tema: Índice de la investigación (autogenerado)
 etiquetas: [indice, informes, research]
-actualizado: 2026-12-13
+actualizado: 2026-12-14
 ---
 # Índice de la investigación
 
@@ -37,9 +37,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-08 · EE. UU.: financiación del Gobierno, cierre y techo de deuda (8-dic-2026) (`informes/research/2026-12-08-eeuu-shutdown.md`): [P] primaria leída · [S] prensa/una fuente · [RAZONADO] · [ESPECULACIÓN] · [VERIFICAR]. Sin consejo de compra/venta. Foto de la mañana del 8 dic…
 
 ## Macro y tipos
+- 2026-12-14 · W01 · Tipos de interés — lunes 2026-12-14 (`informes/research/2026-12-14-W01-tipos.md`): Rutina desatendida (Sonnet 5.5). Fuentes: panel tipos vivos y calendario del repo, HKMA y WAM leídos hoy [P], BoJ citado en la apertura de hoy [P].
 - 2026-12-11 · David Martínez, Franklin Templeton y la «capa de liquidez universal» (11-dic-2026) (`informes/videos/2026-12-11-despeja-la-x-franklin-templeton.md`): Vídeo analizado: https://youtu.be/09EK vCk6uY (20:38; canal Despeja La X). Transcripción solo en local (privado/videos/). Subtítulos automáticos.…
 - 2026-12-07 · W01 · Tipos de interés — lunes 2026-12-07 (`informes/research/2026-12-07-W01-tipos.md`): Rutina desatendida, sesión corta (Sonnet 5.5). Fuentes: panel tipos vivos [P, leído solo], rbi.org.in [P, navegador], prensa y calendarios vistos por…
-- 2026-12-01 · Seguimiento geopolítico con efecto en liquidez/mercados, 24-nov a 1-dic-2026 (`informes/research/2026-12-01-geopolitica-seguimiento.md`): Corte: 1 dic 2026. Búsqueda web + lectura de páginas. Niveles: P = oficial/primaria, D = declaración de una parte, S = medio o secundaria. Sin…
 
 ## Cripto y ETF
 - 2026-12-10 · XRPL, Stellar, Ripple y ETF de XRP: novedades a 10-dic-2026 (`informes/research/2026-12-10-xrpl-stellar-etf.md`): [P] primaria leída · [S] prensa · [VERIFICAR]. Sin recomendaciones. Solo lo añadido a [actualidad 9 dic](2026 12 09 actualidad xrpl ripple etf.md),…
@@ -52,9 +52,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-09 · Regulación cripto EE. UU. a 9-dic-2026: CLARITY, SEC, CFTC, GENIUS (`informes/research/2026-12-09-actualidad-regulacion-eeuu.md`): Votación final del pleno de Levine, Johnson, Anonick, Rowland (lame duck, diciembre).
 
 ## Sesiones diarias (apertura y cierre)
+- 2026-12-14 · Revisión semanal del cerebro · 14/12/2026 (`informes/2026-12-14-revision.md`): Informe automático. No modifica nada del cerebro : tú decides qué corregir. Cada hallazgo lleva citas literales comprobadas contra los archivos.
+- 2026-12-14 · Informe de APERTURA — 2026-12-14 (lun) (`informes/2026-12-14-apertura.md`): Bloque: Asia del lunes, futuros de EE. UU. y lo ocurrido desde el cierre del domingo. Europa aún no había abierto en la lectura (unas 08:10–08:20 de…
 - 2026-12-13 · R00 cierre — 2026-12-13 (domingo) (`informes/2026-12-13-cierre.md`): Bloque: solo cripto del día. Domingo: sin sesión en Wall Street ni en el Tesoro. Informe reducido: sin búsqueda de noticias (cupo de 5 horas casi…
-- 2026-12-13 · Informe de APERTURA — 2026-12-13 (dom) (`informes/2026-12-13-apertura.md`): Bloque: lo posterior al informe de cierre del sábado. Fin de semana: no hay sesión en Asia, Europa ni América , así que los cierres de bolsa, bonos y…
-- 2026-12-13 · EV · Cierre de calendario W14 (13-dic-2026) (`informes/research/2026-12-13-EV-cierre-w14.md`): Sin recomendaciones. [P] primaria leída · [S] prensa · [VERIFICAR] · [ESPECULACIÓN]. Rutina desatendida.
 
 ## Otros
 - 2026-12-10 · W19 · Complemento a la revisión anual (10-dic-2026) (`informes/research/2026-12-10-W19-complemento.md`): Completa 2026 12 07 W19 revision anual.md , que sigue vigente. Sin recomendaciones de compra o venta. Etiquetas: [P] fuente oficial leída · [S]…

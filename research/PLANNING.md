@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-14 09:46 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-14 12:05 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -63,11 +63,11 @@ Hechas en este periodo: W01, W04, W07
 - [media] 2026-10-25 (50 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
 - [media] 2026-10-25 (50 d) · Consulta DGT V0648-24 leída en petete
 - [media] 2026-10-25 (50 d) · Vigencia 2026 de la escala del ahorro
-- … y 145 más en el Seguimiento
+- … y 148 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (28) → W06 · 17 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (29) → W06 · 17 llevan más de 14 días
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (39) → rutina de cada tema (ver explorador/frescura.json) · verdes 60, amarillos 24, rojos 15, grises 0. Rojos: bancos-eba, espana-empleados
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 

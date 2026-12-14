@@ -1,0 +1,36 @@
+{
+  "aviso": "Propuestas sin aplicar (14-dic-2026). Revisar duplicados antes de volcar. «correcciones» son cambios a voces que ya existen.",
+  "correcciones": [
+    {
+      "id": "v332",
+      "texto": "RLUSD en XRPL cae a ~622 M$ (729 M$ el 30-nov, 885 M$ el 7-nov) mientras Ethereum sube a ~2.092 M$; el total en todas las cadenas era ~2.730 M$ (2.807 M$ el 30-nov). Del 7-nov al 1-dic el total casi no cambia (reparto entre cadenas); del 30-nov al 1-dic bajan 77 M$ netos, repuestos el 2-dic.",
+      "conf": "compatible",
+      "nota": "[corregido 14-dic] Antes decía 3.991 / 4.068 M$. Cotejado con DefiLlama stablecoin/250, XRPL (gateway_balances del emisor) y contrato de Ethereum."
+    },
+    {
+      "id": "v333, v334 y las que repiten la nota del 5-dic",
+      "nota": "[14-dic] Resuelto el [VERIFICAR]: la suma correcta es ~2.800 M$; los ~3.991 M$ eran un error de cálculo."
+    },
+    {
+      "id": "v528",
+      "nota": "[14-dic] Caída 107,4 → 56,6 M$ explicada: migración del pool «Fixed» a «Fixed v2.1», que DefiLlama no cuenta. Ver informes/rutinas/2026-12-14-rlusd-blend.md. No dice nada sobre la cifra de CoinTurk de agosto."
+    }
+  ],
+  "voces": [
+    {
+      "quien": "Stellar (cadena) y documentación de Blend",
+      "cuando": "2026-12-11",
+      "tipo": "dato",
+      "texto": "El TVL de Blend que muestra DefiLlama cae de 107 a 57 M$, pero los fondos pasaron al pool nuevo «Fixed v2.1», que DefiLlama no cuenta: unos 316 M XLM de una sola cuenta y unos 13 M USDC de bóvedas. Depositado total en Blend: ~122,7 M$ antes, ~122,9 M$ después.",
+      "nivel": "P",
+      "conf": "confirmada",
+      "capa": "riesgos",
+      "fuente_nombre": "Blend docs-v2 (mainnet-deployments) y eventos on-chain de Stellar, 2026-12-10/14",
+      "url": "https://github.com/blend-capital/docs-v2/blob/main/mainnet-deployments.md",
+      "nota": "Cálculo propio con RPC público. Motivo de v2.1 (exploit de Comet del 25-ago) solo con fuentes de terceros."
+    }
+  ],
+  "movimientos": [
+    {"fecha": "2026-12-11", "capa": "riesgos", "actor": "Blend (usuarios)", "texto": "Unos 316 M XLM y 13 M USDC pasan del pool «Fixed» al pool «Fixed v2.1» en Stellar (10-11 dic). DefiLlama lo muestra como caída del TVL de 107 a 57 M$.", "estado": "hecho", "nombra": "XLM", "fuente": "Eventos on-chain de Stellar y Blend docs-v2, 14-dic-2026 [P]", "ent": ["Blend"], "act": ["XLM", "USDC"], "pais": [], "url": "https://github.com/blend-capital/docs-v2/blob/main/mainnet-deployments.md", "pais_id": [], "nivel": "P", "informe": "informes/rutinas/2026-12-14-rlusd-blend.md"}
+  ]
+}

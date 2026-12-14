@@ -43,7 +43,7 @@ MERCADO = (("BZ=F", "brent", "Petróleo Brent (futuro)", "$/barril"), ("CL=F", "
            ("ES=F", "sp500_fut", "Futuros S&P 500", "puntos"), ("^IXIC", "nasdaq", "Nasdaq Composite", "puntos"),
            ("SOXX", "soxx", "Chips (fondo SOXX)", "$"), ("^TNX", "us10y", "Bono de EE. UU. a 10 años (rendimiento)", "%"))
 # cripto y ETF extra que se añaden a la tabla de seguimiento además de watchlist.toml
-EXTRA = (("XRP-USD", "XRP", "XRP", "Cripto (lo que tengo)"), ("XLM-USD", "XLM", "Stellar (XLM)", "Cripto (lo que tengo)"),
+EXTRA = (("XRP-USD", "XRP", "XRP", "Cripto (principales)"), ("XLM-USD", "XLM", "Stellar (XLM)", "Cripto (principales)"),
          ("BTC-USD", "BTC", "Bitcoin", "Cripto (referencia)"), ("ETH-USD", "ETH", "Ether", "Cripto (referencia)"),
          ("IBIT", "IBIT", "iShares Bitcoin Trust ETF", "ETF cripto"), ("ETHA", "ETHA", "iShares Ethereum Trust ETF", "ETF cripto"),
          ("COIN", "COIN", "Coinbase", "Empresas cripto"), ("MSTR", "MSTR", "Strategy (antes MicroStrategy)", "Empresas cripto"))

@@ -355,6 +355,11 @@ small.per{color:var(--tx2);font-size:var(--fs-xs);font-weight:400}
 #estado button{margin-left:4px}#estado span[hidden]{display:none}
 /* C216 · índice fijo arriba al desplazarse y botón subir */
 .idx{position:sticky;top:0;z-index:6;flex-wrap:nowrap;overflow-x:auto}.idx>*{flex:0 0 auto;white-space:nowrap}
+/* 14-dic: índice largo en pantalla ancha = en varias filas y sin fijar (antes se cortaba a la derecha) */
+@media(min-width:700px){.idx.largo{position:static;flex-wrap:wrap;overflow:visible}}
+/* 14-dic: en móvil el glosario es un icono y la página deja hueco abajo para que no tape cifras */
+@media(max-width:699px){#glos-b{font-size:0!important;width:44px;padding:0!important;opacity:.9}#glos-b::before{content:'📖';font-size:20px}main{padding-bottom:120px}}
+.mas-b{width:100%;min-height:40px;margin:6px 0;background:var(--bg);color:var(--ac);border:1px solid var(--lin);border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
 #subir{position:fixed;right:14px;bottom:14px;z-index:20;min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--lin);background:var(--panel);color:var(--tx);cursor:pointer;font:inherit;display:none}
 #subir.on{display:block}
 /* C214 · tablet: zonas de toque de 40 px, tablas con primera columna fija y Noticias sin desborde */
@@ -715,7 +720,7 @@ function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:d
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
 function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,cadenas:pCadenas})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);
-  if(tab==='espana')[...$('v-espana').querySelectorAll('details')].filter(d=>!d.parentElement.closest('details')).forEach(d=>{let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);d.open=(d.dataset.cerr&&cer[k]===undefined)?false:!cer[k];d.addEventListener('toggle',()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');if(d.open){if(d.dataset.cerr)c2[k]=0;else delete c2[k]}else c2[k]=1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}})});setTimeout(marcarScroll,60)}
+  if(tab==='espana'||(tab==='paneles'&&innerWidth<700))[...$('v-'+tab).querySelectorAll('details:not(.mas):not(.cerrado-por-defecto)')].filter(d=>!d.parentElement.closest('details')).forEach((d,iD)=>{d.dataset.auto='1';let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=(tab==='paneles'?'pan:':'')+((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);const movil=innerWidth<700;d.open=cer[k]!==undefined?!cer[k]:!(d.dataset.cerr||(movil&&iD>0));const sm=d.querySelector(':scope>summary');if(sm)sm.addEventListener('click',()=>setTimeout(()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');c2[k]=d.open?0:1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}},0))});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
 const PL=['3M','6M','1A','2A','3A','5A','10A','15A','20A','30A'];
@@ -903,6 +908,7 @@ function anclas(s,tb){
   L.forEach((h,i)=>{const t=h.textContent.replace(/\s+/g,' ').trim(),dest=h.closest('details')||h,a=el('a',null,t.length>46?t.slice(0,44)+'…':t);
     dest.id='a-'+tb+'-'+i;dest.style.scrollMarginTop='54px';a.href='#'+dest.id;
     a.onclick=e=>{e.preventDefault();if(dest.tagName==='DETAILS')dest.open=true;dest.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};nav.append(a)});
+  if(L.length>8)nav.classList.add('largo');
   s.insertBefore(nav,s.firstChild)}
 /* C165 · «qué cambia hoy»: 5 líneas, solo hechos y fechas, sin recomendar */
 function cambiaHoy(){
@@ -1061,7 +1067,7 @@ function pResumenCompleto(){
   const av=oz&&avisoViejo(oz.ultimo.fecha);
   const gc=el('div','cc-grid');
   gc.append(
-    cc('Cripto','#f5a623',ac('XRP')?{e:'XRP (lo que tienes)',v:pr(ac('XRP')),c:cambio(ac('XRP').cambio_24h,'% en 24 h',2),n:'S',p:perM,tip:capi(ac('XRP'))}:null,[
+    cc('Cripto','#f5a623',ac('XRP')?{e:'XRP',v:pr(ac('XRP')),c:cambio(ac('XRP').cambio_24h,'% en 24 h',2),n:'S',p:perM,tip:capi(ac('XRP'))}:null,[
       ac('XRP')?desdeAp('cripto','XRP',ac('XRP').precio,'XRP','$'):null,
       ac('XLM')?{e:'Stellar (XLM)',v:pr(ac('XLM')),c:cambio(ac('XLM').cambio_24h,'% en 24 h',2),n:'S',tip:capi(ac('XLM'))}:null,
       ac('BTC')?{e:'Bitcoin',v:pr(ac('BTC')),c:cambio(ac('BTC').cambio_24h,'% en 24 h',2),n:'S',tip:capi(ac('BTC'))}:null,
@@ -1766,7 +1772,7 @@ function focoPanel(){
   const mas=[];for(const k of ['liquidez','indicadores']){const f=(D.manuales||{})[k];if(f&&semaforo(f,true).c!=='v')mas.push(k+' (comprobado '+f+')')}
   const oz=P&&P.ormuz,avz=oz&&avisoViejo(oz.ultimo.fecha);if(avz)mas.push('Ormuz: dato del '+oz.ultimo.fecha+' ('+avz.replace('⚠ ','')+')');
   c2.append(el('h3',null,'Datos que se quedan viejos'));
-  if(fr.length){const ro=fr.filter(i=>i.semaforo==='rojo').sort((a,b)=>b.dias-a.dias);c2.append(el('p','nota-v',ro.length+' ficheros en rojo y '+(fr.length-ro.length)+' en ámbar. Los más viejos:'));c2.append(tabla([{t:'Fichero',f:i=>i.archivo},{t:'Dato de',f:i=>i.fecha_dato||'—'},{t:'Días',n:1,f:i=>String(i.dias)}],ro.slice(0,8)))}
+  if(fr.length){const ro=fr.filter(i=>i.semaforo==='rojo').sort((a,b)=>b.dias-a.dias);c2.append(el('p','nota-v',ro.length+' ficheros en rojo y '+(fr.length-ro.length)+' en ámbar. Los más viejos:'));c2.append(tabla([{t:'Fichero',f:i=>i.archivo},{t:'Dato de',f:i=>i.fecha_dato||'—'},{t:'Antigüedad',n:1,f:i=>i.dias+' días'},{t:'Periodicidad o nota',f:i=>i.periodico||''}],ro.slice(0,8)))}
   else c2.append(el('p','nota-v',mas.length?'Con aviso: '+mas.join(' · ')+'.':'Sin avisos de frescura en los datos cargados.'));
   if(fr.length&&mas.length)c2.append(el('p','nota-v','Además: '+mas.join(' · ')+'.'));
   w.append(c1,c2);return w}
@@ -1966,7 +1972,7 @@ function verifNoticia(m){
   return {cl:'sc',t:'◐ Sin contrastar'};
 }
 function pNoticias(){
-  setTimeout(()=>{const n=[...document.querySelectorAll('nav.idx')].find(x=>x.offsetHeight);document.documentElement.style.setProperty('--idx-h',(n?n.offsetHeight:0)+'px')},400);
+  setTimeout(()=>{const n=[...document.querySelectorAll('nav.idx')].find(x=>x.offsetHeight);document.documentElement.style.setProperty('--idx-h',(n&&getComputedStyle(n).position==='sticky'?n.offsetHeight:0)+'px')},400);
   const s=$('v-noticias');s.textContent='';
   const c=el('div','caja');c.append(el('h2',null,'Antigüedad de la noticia (24 h · 7 días · 30 días)'));
   const g={n24:[],n7:[],n30:[],arch:[],prox:[]};
@@ -1980,6 +1986,7 @@ function pNoticias(){
   for(const k of ['n24','n7','n30']){
     const col=el('div');col.append(el('h3',null,tit[k]+' ('+g[k].length+')'));
     if(!g[k].length){col.append(el('div','nota n30','Nada en este tramo.'));if(ultM)col.append(el('div','nota-v','Lo último registrado: '+ultM.fecha+' · '+ultM.actor+' ('+dias(ultM.fecha)+' días).'))}
+    const tanda=innerWidth<700?8:20,ocultas=[];
     for(const m of g[k].sort((a,b)=>a.fecha<b.fecha?1:-1)){
       const n=el('div','nota '+k);
       const cab=el('div','cab');cab.append(el('b',null,m.fecha),el('span','hace',dias(m.fecha)<=0?'hoy':dias(m.fecha)===1?'ayer':'hace '+dias(m.fecha)+' días'),el('span','capa-tag',capaNom(m.capa)));
@@ -1989,7 +1996,9 @@ function pNoticias(){
       n.append(cab,el('div','txt',m.texto));
       const pie=el('div','pie');pie.append(document.createTextNode(m.actor));
       if(m.url){pie.append(document.createTextNode(' · '));const a=el('a',null,'abrir noticia');a.href=m.url;a.target='_blank';pie.append(a)}
-      n.append(pie);col.append(n)}
+      n.append(pie);col.append(n);if(col.querySelectorAll(':scope>.nota').length>tanda){n.hidden=true;ocultas.push(n)}}
+    if(ocultas.length){const b=el('button','mas-b');b.type='button';const rot=()=>{b.textContent='Ver '+Math.min(tanda,ocultas.length)+' más (quedan '+ocultas.length+' noticias)'};rot();
+      b.onclick=()=>{ocultas.splice(0,tanda).forEach(x=>x.hidden=false);if(ocultas.length){rot();col.append(b)}else b.remove()};col.append(b)}
     cols.append(col)}
   c.append(cols);
   if(g.prox.length){const dp=el('details');dp.open=true;dp.append(el('summary',null,'Próximas (planificadas, aún no han ocurrido): '+g.prox.length));
@@ -2282,8 +2291,9 @@ function pCumbres(){
   const c=el('div','caja');c.append(el('h2',null,'Cumbres y declaraciones con impacto en mercado'),el('p','nota-v',CUM.aviso));
   const hoyC=new Date().toISOString().slice(0,10);
   const futC=CUM.cumbres.filter(k=>(k.fecha||'')>hoyC).sort((x,y)=>x.fecha<y.fecha?-1:1);
-  const pasC=CUM.cumbres.filter(k=>(k.fecha||'')<=hoyC).sort((x,y)=>x.fecha<y.fecha?1:-1);
-  const sel=el('div');let cur=(pasC[0]||futC[0]).id;const host=el('div');
+  const hoyL=CUM.cumbres.filter(k=>k.fecha===hoyC);
+  const pasC=CUM.cumbres.filter(k=>(k.fecha||'')<hoyC).sort((x,y)=>x.fecha<y.fecha?1:-1);
+  const sel=el('div');let cur=(hoyL[0]||pasC[0]||futC[0]).id;const host=el('div');
   function pinta(){host.textContent='';const k=CUM.cumbres.find(x=>x.id===cur);
     host.append(el('h3',null,k.titulo),el('p','nota-v',[k.fecha,k.lugar,(k.participantes||[]).join(', ')].filter(Boolean).join(' · ')));
     if(k.horario)host.append(el('p','nota-v','Horario (hora local → hora de España): '+k.horario));
@@ -2294,7 +2304,7 @@ function pCumbres(){
     if((k.bilaterales||[]).length){host.append(el('h3',null,'Las reuniones bilaterales de ese día'));for(const b of k.bilaterales){const it=el('div','item');const hd=el('div');hd.append(nv(b.nivel),el('b',null,' '+b.reunion+' · '+b.duracion));const m=el('small');m.append(document.createTextNode('Fuente: '+b.fuente+' · '),lk('abrir',b.url));it.append(hd,el('div',null,b.que_se_dijo),el('div','nota-v',b.que_no),m);host.append(it)}}
     if((k.declaraciones||[]).length)host.append(el('h3',null,'Declaraciones (quién dijo qué, cuándo y dónde se recoge)'));
     for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append(b2,el('b',null,' '+d.quien+' · '+d.cuando+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');m.append(document.createTextNode('Fuente: '+d.fuente+' · '),lk('abrir',d.url));it.append(m);host.append(it)}
-    if((k.hipotesis||[]).length)host.append(el('h3',null,'Tus hipótesis frente a los hechos'));
+    if((k.hipotesis||[]).length)host.append(el('h3',null,'Hipótesis frente a los hechos'));
     for(const q of (k.hipotesis||[])){const it=el('div','item');const hd=el('div');hd.append(nv(q.nivel),el('b',null,' '+q.estado));it.append(hd,el('div',null,'«'+q.afirmacion+'»'),el('div','nota-v',q.porque));host.append(it)}
     if(k.lecturas){host.append(el('h3',null,'Caso alcista y caso bajista (mercado)'));
     const a1=el('div','alt');a1.append(el('h4',null,'Alcista [RAZONADO]'),el('p',null,k.lecturas.alcista));const a2=el('div','alt');a2.append(el('h4',null,'Bajista [RAZONADO]'),el('p',null,k.lecturas.bajista));host.append(a1,a2)}
@@ -2321,6 +2331,7 @@ function pCumbres(){
   const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel cum-sel');arr.forEach(k=>{const tx=k.fecha+' · '+k.titulo.split(' (')[0],b=el('button');b.append(el('span',null,tx));b.title=tx;b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl);
     if(arr.length>12){const ocultas=[...fl.children].slice(12).filter(x=>x.dataset.id!==cur);const bt=el('button','cum-ver');bt.type='button';let abierto=false;
       const pon=()=>{ocultas.forEach(x=>x.hidden=!abierto);bt.textContent=abierto?'Ver menos':'Ver las '+ocultas.length+' anteriores'};bt.onclick=()=>{abierto=!abierto;pon()};pon();sel.append(bt)}};
+  if(hoyL.length)filaC('Hoy (aún sin cerrar)',hoyL);
   filaC('Próximas cumbres (de la más cercana a la más lejana)',futC);filaC('Ya celebradas (de la más reciente a la más antigua)',pasC);
   c.append(sel,host);
   if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),(()=>{const hy=new Date().toISOString().slice(0,10),a=CUM.proximas.slice().sort((x,y)=>(x.fecha||'')<(y.fecha||'')?-1:1),fu=a.filter(x=>(x.fecha||'')>=hy),pa=a.filter(x=>(x.fecha||'')<hy).reverse();return tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Hora de España (y local)',f:r=>r.hora_es||'—'},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>{if(!/^https?:/.test(r.fuente||''))return r.fuente||'—';const x=el('a',null,r.fuente.split('/')[2].replace(/^www\./,'')+' ↗');x.href=r.fuente;x.target='_blank';x.rel='noopener';return x}}],fu.concat(pa),Math.min(Math.max(fu.length,8),14),'más lejanas y ya pasadas')})())}
@@ -2353,7 +2364,12 @@ function pBancos(){
     if((b.calendario||[]).length)host.append(el('h3',null,'Calendario futuro'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.calendario,10));
     if((b.postura_tokenizacion||[]).length){host.append(el('h3',null,'Postura sobre tokenización, stablecoins y dinero digital (quién lo dijo y cuándo)'));
       for(const d of b.postura_tokenizacion){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel),el('b',null,' '+d.quien+' · '+(d.cuando||'')));it.append(hd,el('div',null,d.texto||''));if(d.url){const m=el('small','nota-v');m.append(lk(d.url));it.append(m)}host.append(it)}}
-    if((b.notas||[]).length){const u=el('ul');b.notas.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
+    if((b.datos_vivos||[]).length)host.append(el('h3',null,'Datos vigentes'),tablaCorta([{t:'Dato',f:r=>r.dato},{t:'Valor y unidad',f:r=>[r.valor,r.unidad].filter(Boolean).join(' ')},{t:'Fecha',f:r=>r.fecha||''},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');if(r.url)sp.append(lk(r.url));else sp.textContent=r.fuente||'';if(r.fuente)sp.title=r.fuente;return sp}},{t:'Nota',f:r=>r.nota||''}],b.datos_vivos,10));
+    const CO=b.contraste;
+    if(CO){host.append(el('h3',null,'Caso alcista y caso bajista'));for(const [t,v] of [['Alcista',CO.alcista],['Bajista',CO.bajista]]){if(!v)continue;const a=el('div','alt');a.append(el('h4',null,t),el('p',null,v));host.append(a)}
+      for(const v of [CO.nota,CO.pendiente])if(v)host.append(el('p','nota-v',[].concat(v).join(' · ')))}
+    const NO=[].concat(b.notas||[]);
+    if(NO.length){const u=el('ul');NO.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
   BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
   c.append(sel,host,...plegs,el('p','nota-v',BCE.como_se_usa||''));
   s.append(c);pinta()}
@@ -3770,6 +3786,7 @@ function cadNav(S,cab){
   bl.forEach((b,i)=>{if(!b.id)b.id='cad-sec-'+i;b.style.scrollMarginTop='54px';const h=b.querySelector('h2');
     let t=h.textContent.replace(/\s*\(.*$/,'').replace(/:.*$/,'').trim();if(t.length>40)t=t.slice(0,t.lastIndexOf(' ',40)>14?t.lastIndexOf(' ',40):40)+'…';
     const a=el('a',null,t);a.href='#'+b.id;a.title=h.textContent;a.onclick=e=>{e.preventDefault();b.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};nv.append(a)});
+  if(bl.length>8)nv.classList.add('largo');
   S.insertBefore(nv,S.firstChild)}
 /* 7-dic · Hitos medibles de XRPL y Stellar (explorador/hitos-redes.json). Las cifras de «hoy» salen de tokenizado.json y cadenas-onchain.json. */
 function cxHitos(){
@@ -4901,7 +4918,7 @@ function proxTarjetas(lista){
 function temaFichas(cs,temas,escala){
   const g=el('div','fc-g');cs.forEach(r=>{
     const barra=el('div','fc-et');for(let i=1;i<=5;i++)barra.append(el('i',i<=r.etapa?'on':''));barra.title='Etapa '+r.etapa+' de 5';
-    const txt=[r.estado,r.proxima?'Próximo: '+r.proxima:'',r.falta?'Falta: '+r.falta:''].filter(Boolean).join('\n');
+    const txt=[r.estado,r.proxima?'Próximo: '+(typeof r.proxima==='string'?r.proxima:[r.proxima.fecha,r.proxima.que].filter(Boolean).join(' · ')):'',r.falta?'Falta: '+r.falta:''].filter(Boolean).join('\n');
     const f=ficha({cab:[el('b',null,(temas.find(t=>t.id===r.tema)||{}).nombre||r.tema),el('span',null,'etapa '+r.etapa+' · '+(escala[r.etapa]||''))],texto:txt,lim:100});
     f.insertBefore(barra,f.children[1]);g.append(f)});
   return g}
