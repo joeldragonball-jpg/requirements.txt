@@ -1,4 +1,4 @@
-# Cobertura, huecos y repeticiones (2026-12-07)
+# Cobertura, huecos y repeticiones (2026-12-14)
 
 Generado por `scripts/auditar_cobertura.py` (local, sin IA). Los hallazgos son datos objetivos; interpretarlos es aparte.
 
@@ -8,31 +8,31 @@ Ojo: solo cuenta la Línea de tiempo; la Matriz de regulación es otro almacén 
 
 | Capa | Hechos | Último | Días | Niveles |
 |---|---|---|---|---|
-| Depósitos tokenizados | 7 | 2026-10-19 | 49 | {'S': 2, 'P': 5} |
-| Fondos, ETF y tesorerías | 22 | 2026-11-20 | 17 | {'sin nivel': 1, 'S': 5, 'P': 16} |
-| Bancos centrales y CBDC | 21 | 2026-11-20 | 17 | {'S': 4, 'P': 17} |
-| Liquidación y custodia | 17 | 2026-11-25 | 12 | {'P': 11, 'sin nivel': 3, 'S': 3} |
-| Tokenización (RWA) | 35 | 2026-11-29 | 8 | {'P': 26, 'S': 9} |
-| Deuda soberana y bonos | 46 | 2026-11-30 | 7 | {'P': 41, 'S': 5} |
-| Stablecoins | 43 | 2026-12-01 | 6 | {'P': 33, 'S': 7, 'sin nivel': 3} |
-| Matriz de riesgos | 37 | 2026-12-02 | 5 | {'sin nivel': 7, 'P': 27, 'S': 3} |
-| Regulación y política monetaria | 95 | 2026-12-03 | 4 | {'P': 76, 'S': 18, 'sin nivel': 1} |
-| Redes y activo puente | 41 | 2026-12-03 | 4 | {'sin nivel': 6, 'P': 27, 'S': 8} |
-| Política y elecciones | 86 | 2026-12-04 | 3 | {'S': 16, 'P': 69, 'V': 1} |
-| Liquidez y tipos oficiales | 70 | 2026-12-04 | 3 | {'P': 54, 'S': 16} |
-| Energía y Ormuz | 42 | 2026-12-04 | 3 | {'P': 26, 'S': 15, 'V': 1} |
+| Stablecoins | 46 | 2026-12-08 | 6 | {'P': 36, 'S': 7, 'sin nivel': 3} |
+| Liquidación y custodia | 24 | 2026-12-08 | 6 | {'P': 18, 'sin nivel': 3, 'S': 3} |
+| Fondos, ETF y tesorerías | 25 | 2026-12-08 | 6 | {'sin nivel': 1, 'S': 5, 'P': 19} |
+| Redes y activo puente | 47 | 2026-12-09 | 5 | {'sin nivel': 6, 'P': 32, 'S': 9} |
+| Matriz de riesgos | 44 | 2026-12-09 | 5 | {'sin nivel': 7, 'P': 34, 'S': 3} |
+| Deuda soberana y bonos | 50 | 2026-12-10 | 4 | {'P': 45, 'S': 5} |
+| Bancos centrales y CBDC | 30 | 2026-12-10 | 4 | {'S': 7, 'P': 23} |
+| Depósitos tokenizados | 19 | 2026-12-11 | 3 | {'S': 5, 'P': 14} |
+| Política y elecciones | 95 | 2026-12-12 | 2 | {'S': 16, 'P': 78, 'V': 1} |
+| Tokenización (RWA) | 55 | 2026-12-13 | 1 | {'P': 38, 'S': 17} |
+| Liquidez y tipos oficiales | 90 | 2026-12-13 | 1 | {'P': 60, 'S': 30} |
+| Energía y Ormuz | 60 | 2026-12-13 | 1 | {'P': 32, 'S': 27, 'V': 1} |
+| Regulación y política monetaria | 113 | 2026-12-14 | 0 | {'P': 81, 'S': 31, 'sin nivel': 1} |
 
 ## 2. Concentración por país en los hechos
 
-Menciones totales: 554. Las 3 primeras: EE. UU. 159 (28 %), España 69 (12 %), Internacional 64 (11 %).
+Menciones totales: 673. Las 3 primeras: EE. UU. 188 (27 %), Internacional 80 (11 %), España 73 (10 %).
 
 - Países con ficha pero **0 hechos** en la Órbita (3): Venezuela, Cuba, México.
-- Países con hechos pero **sin ficha**: Hong Kong, Unión Europea, Luxemburgo, Arabia Saudí, Corea del Sur, Zona euro, Taiwán, Catar, Singapur, Australia, UE, Ucrania, Filipinas, Türkiye, Bélgica, Portugal, Hungría, Suiza, Tailandia, Malasia, Turquía.
+- Países con hechos pero **sin ficha**: Hong Kong, Unión Europea, Luxemburgo, Arabia Saudí, Corea del Sur, Zona euro, Taiwán, Catar, Singapur, Australia, UE, Ucrania, Filipinas, Türkiye, Bélgica, Portugal, Hungría, Suiza, Tailandia, Malasia, Turquía, Irlanda, Suecia, Omán, Nueva Zelanda.
 
 ## 3. Calidad de los hechos
 
-- Sin nivel de certeza: 21 de 563.
-- Sin informe de respaldo: 36 de 563.
+- Sin nivel de certeza: 21 de 699.
+- Sin informe de respaldo: 77 de 699.
 - Con fecha futura: 1.
 
 ## 4. Posibles repeticiones (mismo actor y fecha, o texto casi igual)
@@ -51,22 +51,20 @@ Menciones totales: 554. Las 3 primeras: EE. UU. 159 (28 %), España 69 (12 %), I
 - 2026-11-24 · Consejo de Ministros (España): Aprueba un RDL que prorroga en 2027 el impuesto sobre el margen de intereses de  ⟷ Aprueba un RDL sobre contratos de crédito al consumo, sobreendeudamiento y fraud ⟷ Aprueba un RDL de transporte público: bonificación de abonos en 2027 y financiac ⟷ Aprueba un RDL de permisos por nacimiento, duelo y cuidados (modifica el Estatut
 - 2026-07-08 · OTAN: Declaración de la Cumbre de Ankara: los aliados prometen 70.000 M€ en equipo mil ⟷ Cumbre de Ankara: más de 50.000 M€ en nuevos contratos de compra de defensa y pr
 - 2026-12-01 · Eurostat: Inflación adelantada de la eurozona en noviembre: 3,7 % (4,0 % en octubre); ener ⟷ IPCA adelantado de la zona euro en noviembre: 3,7 % anual (octubre 4,0 %). Estim
-- 2026-11-30 · CoinDesk: El Senado avanza los candidatos a la CFTC hacia la votación final. ⟷ El sistema de préstamos nativo de XRPL consigue los votos de validadores.
+- 2026-11-19 · MAS (Singapur): Anuncia que el 6-nov emitió 100 M S$ en letras MAS tokenizadas a 4 semanas, nati ⟷ Su director gerente informa de que la MAS ha publicado orientación sobre la toke
 
 ## 5. Tensiones entre hechos del mismo tema (revisar a mano)
 
-- Hechos que hablan de tipos: {'tipos: sube': 10}. Si hay de ambos signos en el mismo mes, comprobar que no se contradicen.
+- Hechos que hablan de tipos: {'tipos: sube': 13}. Si hay de ambos signos en el mismo mes, comprobar que no se contradicen.
 
 ## 6. Sincronía entre almacenes (para corregir, no para interpretar)
 
-- Celdas de la Matriz con fuente [P] de los últimos 75 días **sin ningún hecho de la Línea de tiempo cerca** (±10 d, mismo país): 14.
+- Celdas de la Matriz con fuente [P] de los últimos 75 días **sin ningún hecho de la Línea de tiempo cerca** (±10 d, mismo país): 12.
   - 2026-11-21 · sv · tokenizacion
   - 2026-11-14 · es · stablecoins
   - 2026-11-14 · es · custodia
-  - 2026-11-14 · Suiza · tokenizacion
   - 2026-11-13 · Canadá · ley_marco
   - 2026-11-04 · es · fiscal
-  - 2026-11-02 · Suiza · fiscal
   - 2026-10-31 · Suiza · cbdc
   - 2026-10-30 · brics · ley_marco
   - 2026-10-28 · es · tokenizacion
@@ -75,10 +73,9 @@ Menciones totales: 554. Las 3 primeras: EE. UU. 159 (28 %), España 69 (12 %), I
   - 2026-10-12 · brics · stablecoins
   - 2026-10-01 · sv · ley_marco
 - Celdas de la Matriz **caducadas**: 0.
-- Celdas con «próxima fecha» **ya pasada** (falta anotar qué ocurrió): 2.
+- Celdas con «próxima fecha» **ya pasada** (falta anotar qué ocurrió): 1.
   - India · cbdc (próxima 2026-12)
-  - Suiza · fiscal (próxima 2026-12)
 - Tipos oficiales: el panel y la Matriz **no coinciden** en: ninguno.
 - Voces con plazo vencido y aún «pendiente»: 0.
-- Proyectos de CBDC/blockchain sin dato o sin fuente: Singapur: wCBDC, BLOOM, letras MAS tokenizadas, Hong Kong: Ensemble / EnsembleTX, Brasil: Drex, EAU: Dirham digital, Palau (Ripple, XRPL), Bután, Montenegro, Georgia, Colombia (Ripple), Corea: Hangang (Banco de Corea), fase 2, China: CIPS (pagos transfronterizos en RMB), China: e-CNY, cifras PBoC y mBridge (actualización), Rusia: SPFS y ley de cripto para comercio exterior, EE. UU.: prohibición de CBDC minorista vs. GENIUS, UE: euro digital (trílogo) y Pontes/Appia, Singapur: Ubin+, Guardian y MAS (referencia a la fila existente), DTCC: servicio de tokenización (multi-chain), Agorá: detalle de la prueba con valor real (jul-2026), Ripple: registros de valores y fondos en XRPL (Brasil e Irlanda).
-- Elecciones aún «en recuento» tras su fecha: EE. UU. (2026-11-03), Nueva Zelanda (2026-11-07).
+- Proyectos de CBDC/blockchain sin dato o sin fuente: Singapur: wCBDC, BLOOM, letras MAS tokenizadas, Hong Kong: Ensemble / EnsembleTX, Brasil: Drex, EAU: Dirham digital, Palau (Ripple, XRPL), Bután, Montenegro, Georgia, Colombia (Ripple), Corea: Hangang (Banco de Corea), fase 2, China: CIPS (pagos transfronterizos en RMB), China: e-CNY, cifras PBoC y mBridge (actualización), Rusia: SPFS y ley de cripto para comercio exterior, EE. UU.: prohibición de CBDC minorista vs. GENIUS, Singapur: Ubin+, Guardian y MAS (referencia a la fila existente), DTCC: servicio de tokenización (multi-chain), Agorá: detalle de la prueba con valor real (jul-2026), Ripple: registros de valores y fondos en XRPL (Brasil e Irlanda).
+- Elecciones aún «en recuento» tras su fecha: EE. UU. (2026-11-03), España (2026-11-29).
