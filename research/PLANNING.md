@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-15 08:16 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-15 11:08 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -62,18 +62,17 @@ Hechas en este periodo: W01, W02, W04, W07
 - [media] 2026-10-25 (51 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (51 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (51 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
-- … y 155 más en el Seguimiento
+- … y 156 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (34) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 16 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (43) → rutina de cada tema (ver explorador/frescura.json) · verdes 56, amarillos 25, rojos 17, grises 0. Rojos: bancos-eba, espana-empleados
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (42) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 25, rojos 17, grises 0. Rojos: bancos-eba, espana-empleados
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
-- 🟡 Paneles automáticos: No se pudo leer (JSONDecodeError) (0) → paneles.yml
 
 ## Bots con problema
-- ninguno
+- Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
