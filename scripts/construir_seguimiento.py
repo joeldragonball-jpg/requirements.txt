@@ -697,6 +697,24 @@ def grupos(colas, h, rut, gem):
         if t["estado"] == "hecha" and m and (hoy - date.fromisoformat(m.group(1))).days <= 7:
             rec.append({"id": t["id"], "txt": corto(t["tema"], 80), "fecha": m.group(1)})
     rec.sort(key=lambda x: x["fecha"], reverse=True)
+    # Actividad real de los últimos 7 días (auditoría 15-dic): commits, movimientos y voces; las filas «Hecho AAAA-MM-DD» no ven los lotes de actualidad
+    act = {"commits": None, "movimientos": 0, "voces": 0}
+    try:
+        import subprocess
+        o = subprocess.run(["git", "log", "--since=7.days", "--oneline"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30).stdout
+        act["commits"] = len([l for l in o.splitlines() if l.strip()])
+    except Exception:
+        pass
+    try:
+        lim = (hoy - timedelta(days=7)).isoformat()
+        # movimientos nuevos o reescritos: líneas "t" añadidas a datos.json en 7 días (aproximado)
+        base = subprocess.run(["git", "rev-list", "-1", "--before=7.days.ago", "HEAD"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30).stdout.strip()
+        o2 = subprocess.run(["git", "diff", base, "--", "explorador/datos.json"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60).stdout if base else ""
+        act["movimientos"] = sum(1 for l in o2.splitlines() if re.match(r'\+\s+"actor": ', l))
+        vj = json.loads((RAIZ / "explorador" / "voces.json").read_text(encoding="utf-8"))
+        act["voces"] = sum(1 for v_ in vj.get("voces", []) if lim <= str(v_.get("anadido", ""))[:10] <= hoy.isoformat())
+    except Exception:
+        pass
     # Orden recomendado (research/orden.csv: id, orden, fase, fase_nombre): datos y research antes que diseño; sin fechas
     fases = {}
     try:
@@ -718,7 +736,7 @@ def grupos(colas, h, rut, gem):
         for it_ in f_["items"]:
             k_ += 1
             it_["orden"] = k_
-    return {"hoy": hoy_l, "periodicas": per, "bloqueadas": bloq, "listas": listas, "cuentas": cuentas, "orden": orden, "parciales": parc, "vigiladas": vig, "hechas": rec}
+    return {"hoy": hoy_l, "periodicas": per, "bloqueadas": bloq, "listas": listas, "cuentas": cuentas, "orden": orden, "parciales": parc, "vigiladas": vig, "hechas": rec, "actividad": act}
 
 
 def construir(bots_estado=False):
@@ -821,7 +839,8 @@ def planning_md(d):
               f"**Bloqueadas ({len(G['bloqueadas'])}):** " + (" · ".join(f"{x['id']} ({x['motivo'][:50]})" for x in G["bloqueadas"][:6]) or "ninguna") + (" · …" if len(G["bloqueadas"]) > 6 else ""),
               f"**Parciales ({len(G['parciales'])}):** " + (" · ".join(f"{x['id']} falta: {x['falta'][:50]}" for x in G["parciales"][:6]) or "ninguna") + (" · …" if len(G["parciales"]) > 6 else ""),
               f"**Vigiladas ({len(G.get('vigiladas', []))}, sin cerrar; las revisa W05 o W08):** " + (" · ".join(f"{x['id']} ({x['proxima'][5:] or '?'})" for x in G.get("vigiladas", [])[:8]) or "ninguna"),
-              f"**Hechas en 7 días ({len(G['hechas'])}):** " + (", ".join(x["id"] for x in G["hechas"][:15]) or "ninguna"), ""]
+              f"**Hechas en 7 días ({len(G['hechas'])}):** " + (", ".join(x["id"] for x in G["hechas"][:15]) or "ninguna"),
+              (lambda A: f"**Actividad real en 7 días:** {A.get('commits', '?')} commits · {A.get('movimientos', 0)} movimientos nuevos o reescritos · {A.get('voces', 0)} voces añadidas (los lotes de actualidad no tienen fila en el plan)")(G.get("actividad", {})), ""]
     L += [f"## Hoy ({dias[hoy.weekday()]} {hoy.isoformat()}): solo lo casi obligatorio",
           f"- R00 apertura {'✓' if h['apertura'] else '⏳ pendiente'} · cierre {'✓' if h['cierre'] else '⏳ pendiente (desde las 22:00, cierre de EE. UU.)'} · racha {h['racha']} días"]
     rut = {r["id"]: r for r in d["rutinas"]}

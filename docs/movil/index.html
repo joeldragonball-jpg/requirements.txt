@@ -504,7 +504,7 @@ function vSeg(){
     + Object.entries(G5.listas || {}).filter(([k, v]) => v.length).map(([k, v]) => `<details class="plegado"><summary>Listas para hacer · ${esc(k)} · ${v.length}</summary>${v.map(x => g5f(x, [x.modelo, x.cuando].filter(Boolean).join(' · '))).join('')}</details>`).join('')
     + `<details class="plegado"><summary>Parciales · ${G5.parciales.length}</summary>${G5.parciales.map(x => g5f(x, 'Falta: ' + x.falta)).join('')}</details>`
     + `<details class="plegado"><summary>Vigiladas (no cerradas; las revisa W05 o W08) · ${(G5.vigiladas || []).length}</summary>${(G5.vigiladas || []).map(x => g5f(x, 'Revisión: ' + (x.proxima || '?') + ' · ' + x.motivo)).join('')}</details>`
-    + `<details class="plegado"><summary>Hechas en 7 días · ${G5.hechas.length}</summary>${G5.hechas.map(x => g5f(x, x.fecha)).join('')}</details></div>` : '';
+    + `<details class="plegado"><summary>Hechas en 7 días · ${G5.hechas.length}</summary>${G5.actividad ? `<div class="meta2" style="margin:6px 0"><b>Actividad real:</b> ${G5.actividad.commits ?? '?'} commits · ${G5.actividad.movimientos} movimientos nuevos o reescritos · ${G5.actividad.voces} voces añadidas (los lotes de actualidad no tienen fila en el plan)</div>` : ''}${G5.hechas.map(x => g5f(x, x.fecha)).join('')}</details></div>` : '';
   return hero + g5 + frescuraN + verHtml + epHtml + `<details class="plegado"><summary>Más detalle: plan completo, rutinas, plazos, predicciones, bots e informes</summary>${resto}</details>`;   // la hora de la última lectura va en el botón «↻» de «Todo el plan»
 }
 function vCerebro(){
