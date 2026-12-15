@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-15 19:27 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-15 19:37 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,9 +6,9 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini Macro y tipos
 **Periódicas (próxima):** W02 12-15 · W03 12-16 · W05 12-17 · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W08 12-23 · W04 12-24 · W07 01-02
 **Bloqueadas (0):** ninguna
-**Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Desglose de TOXR y GXRP (7-dic: −14,07 M$ en total · …
-**Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C230 (12-25) · C245 (12-25) · C267 (12-25)
-**Hechas en 7 días (0):** ninguna
+**Parciales (5):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f
+**Vigiladas (12, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C472 (12-18) · C230 (12-25) · C245 (12-25)
+**Hechas en 7 días (2):** C450, C475
 
 ## Hoy (mar 2026-12-15): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 38 días
@@ -32,13 +32,10 @@ Hechas en este periodo: W01, W02, W04, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
-- C450 · Rutinas W20-W24: comprobar si .claude/settings.json evita la espera de permiso,  · Joel S · ~~0,5 % · `Lee informes/auditoria/2026-12-06-auditoria-global.md (apartado Automatización). 1) Mira con list_task_runs las ejecuciones de W20b, W23, W22 y W12 de esta noche y del 7-dic: ¿terminan o se quedan ~48 min esperando? Con list_events localiza la herramienta que pedía permiso. 2) Propón a Joel (sin aplicarlo sin su OK) la lista mínima que falte en .claude/settings.json (por ejemplo Bash(PYTHONIOENCODING=utf8 python *), Bash(cd *), Bash(head *), Bash(tail *), Bash(mkdir *), herramientas mcp del navegador) y las denegaciones (Edit/Write en privado/**, Bash(git clean*), Bash(git config*), Bash(git remote*), Bash(git branch -D*)). Avisa de que Bash(python *) equivale a ejecutar cualquier código. 3) Compara en la app el modo de permisos de R00/W12/W14 (terminan en 2-4 min) con el de W20-W24. 4) Con OK de Joel, mueve W16 al día 11 y W19 al 12 para que no coincidan con W05 el 10-dic.`
 - C470 ◐ en parte · Bloque Voces: quién dijo qué y si se cumple ·   · ~ · ``
 - C471 ◐ en parte · Bloque Cadenas: refrescar datos y completar fichas ·   · ~ · ``
-- C472 ◐ en parte · Bloque Cumbres y geopolítica ·   · ~ · ``
 - C473 ◐ en parte · Bloque Países y Latinoamérica ·   · ~ · ``
 - C474 ◐ en parte · Bloque España: justicia, contratos, subvenciones y cuentas ·   · ~ · ``
-- C475 ◐ en parte · Bloque ETF: flujos y productos ·   · ~ · ``
 - C476 · Bloque Diseño de la Órbita y el móvil ·   · ~ · ``
 - C477 · Seguridad: tus pasos en los paneles (doble factor, tope de gasto, tokens, Worker ·   · ~ · ``
 - C479 ◐ en parte · Auditoría de todas las voces (releer fuentes, retranscribir, fotogramas) antes d · Sonnet L · ~ · `Auditar explorador/voces.json (~640): releer fuente primaria de cada voz, re-transcribir/traducir vídeos, sacar fotogramas cuando el presentador enseñe algo, graduar veredictos sin ser radical; no fiarse de notas viejas. Pedido por Joel 11-dic.`
