@@ -1,10 +1,10 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-15 15:56 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-15 17:58 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Macro y tipos
-**Periódicas (próxima):** W02 12-15 · W03 12-16 · W05 12-17⚠ · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W08 12-23 · W04 12-24 · W07 01-02
+**Periódicas (próxima):** W02 12-15 · W03 12-16 · W05 12-17 · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W08 12-23 · W04 12-24 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C472 falta: FMI sobre Argentina (mediados de dic), India-UE (1 · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C475 falta: Desglose de TOXR y GXRP (7-dic: −14,07 M$ en total · …
 **Vigiladas (11, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C230 (12-25) · C245 (12-25) · C267 (12-25)
@@ -23,8 +23,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-09 · `research/prompts/W03-*.md`
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-10 · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-11 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-11 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-12 · `research/prompts/W10-*.md`
@@ -62,7 +62,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - [alta] 2026-12-15 (0 d) · Bitcoin cae a 44.000 $ con dólar fuerte y semana de bancos centrales.
 - [media] 2026-10-25 (51 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (51 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- … y 169 más en el Seguimiento
+- … y 170 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (34) → W03 · Se revisan con la rutina de países
@@ -72,7 +72,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- Despertador de la app, Paneles de datos
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
