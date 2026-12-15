@@ -1,0 +1,3476 @@
+{
+ "version": 1,
+ "fecha": "2026-12-15",
+ "informe": "informes/auditoria/2026-12-15-auditoria-fuentes.md",
+ "aviso": "Catálogo de fuentes para Órbita. Informativo: no es recomendación de compra ni de venta. Una fuente abierta no es una fuente cierta: el peso dice cuánto vale lo que afirma.",
+ "leyendas": {
+  "peso": {
+   "A": "Primaria: documento oficial, registro o dato de la red",
+   "B": "Secundaria buena: medio con fecha, autor y causa",
+   "C": "Parte interesada o agregador: sirve para localizar o como declaración de parte",
+   "D": "No usar (generado por IA, SEO, anónimo)"
+  },
+  "lectura": {
+   "directo": "Script con curl/urllib y User-Agent identificado (200 con contenido)",
+   "API": "API oficial o pública, a veces con clave gratuita (la clave nunca va al repo)",
+   "Chrome": "Solo con navegador real (Claude in Chrome o el integrado), en solo lectura",
+   "VPN-extension": "Bloqueo geográfico: abre con la VPN del navegador de Joel",
+   "bloqueada": "No se pudo leer sin saltar un control; no se salta"
+  },
+  "velocidad": "Tiempo típico desde el hecho hasta que la fuente lo publica",
+  "capas": "Mismos identificadores que explorador/datos.json (cbdc, stable, deposit, puente, token, custodia, reg, fondos, deuda, energia, politica, liquidez, riesgos)",
+  "prueba_15dic": "Resultado real de la prueba del 15-dic-2026 (curl con User-Agent identificado y/o Chrome de Joel en solo lectura)"
+ },
+ "fuentes": [
+  {
+   "id": "us-whitehouse",
+   "nombre": "Casa Blanca (órdenes ejecutivas, comunicados)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.whitehouse.gov/presidential-actions/",
+   "cubre": "Órdenes ejecutivas, proclamaciones, memorandos, hojas informativas",
+   "velocidad": "horas",
+   "sesgo": "Gobierno: encuadre político favorable",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 200 (presidential-actions y briefings-statements); /feed/ 404",
+   "nota": "Lo que dice que hará es intención (nivel D) hasta orden firmada o publicación en Federal Register."
+  },
+  {
+   "id": "us-federal-register",
+   "nombre": "Federal Register (API)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.federalregister.gov/api/v1/documents.json",
+   "cubre": "Texto oficial de normas, propuestas, órdenes; fechas de comentarios",
+   "velocidad": "diaria",
+   "sesgo": "Ninguno (boletín)",
+   "peso": "A",
+   "lectura": [
+    "API",
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "API 200 JSON",
+   "nota": ""
+  },
+  {
+   "id": "us-sec",
+   "nombre": "SEC (comunicados, reglas, discursos)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.sec.gov/newsroom/press-releases",
+   "cubre": "Reglas, exenciones, cartas de no acción, acciones de cumplimiento, comités asesores",
+   "velocidad": "horas",
+   "sesgo": "Regulador con agenda del presidente de turno",
+   "peso": "A",
+   "lectura": [
+    "Chrome",
+    "API"
+   ],
+   "capas": [
+    "reg",
+    "fondos",
+    "token"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403 a la web (sin User-Agent con contacto); Chrome OK (8-dic)",
+   "nota": "La SEC pide User-Agent con nombre y correo de contacto para scripts: no usar el correo personal de Joel en un repo público."
+  },
+  {
+   "id": "us-edgar",
+   "nombre": "SEC EDGAR (APIs data.sec.gov y búsqueda de texto)",
+   "tipo": "primaria_oficial",
+   "url": "https://data.sec.gov/submissions/",
+   "cubre": "Formularios S-1, 8-K, 13F, 10-Q de emisores de ETF, Evernorth, bancos",
+   "velocidad": "minutos",
+   "sesgo": "Ninguno: lo declara el emisor bajo su responsabilidad",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "fondos",
+    "custodia",
+    "token"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "data.sec.gov 200 y efts.sec.gov 200 con User-Agent identificado; browse-edgar atom 403",
+   "nota": "Lo que escribe el emisor en el folleto es declaración del emisor, no verificación de la SEC."
+  },
+  {
+   "id": "us-cftc",
+   "nombre": "CFTC (comunicados, RSS, COT por API Socrata)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.cftc.gov/PressRoom/PressReleases",
+   "cubre": "Derivados, mercados de predicción, mesas redondas, COT de futuros de XRP y XLM",
+   "velocidad": "horas",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "reg",
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 200, RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "us-fed",
+   "nombre": "Reserva Federal (Junta)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+   "cubre": "Tipos, actas, H.4.1, discursos, guías a bancos sobre cripto",
+   "velocidad": "minutos",
+   "sesgo": "Banco central",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "liquidez",
+    "deposit",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 200, RSS press_all.xml 200",
+   "nota": ""
+  },
+  {
+   "id": "us-nyfed",
+   "nombre": "Fed de Nueva York",
+   "tipo": "primaria_oficial",
+   "url": "https://www.newyorkfed.org/newsevents/news",
+   "cubre": "Operaciones de mercado, tipos de referencia (SOFR), discursos de Williams",
+   "velocidad": "diaria",
+   "sesgo": "Banco central",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "us-occ",
+   "nombre": "OCC (bancos nacionales y cartas de fideicomiso)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.occ.gov/rss/occ_news.xml",
+   "cubre": "Cartas condicionales y definitivas a bancos cripto (Ripple, Circle, Paxos…), interpretaciones",
+   "velocidad": "diaria",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "custodia",
+    "stable",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "RSS 200; página de interpretaciones 200; la ruta de notas probada dio 404 (ruta mal)",
+   "nota": ""
+  },
+  {
+   "id": "us-treasury",
+   "nombre": "Tesoro de EE. UU.",
+   "tipo": "primaria_oficial",
+   "url": "https://home.treasury.gov/news/press-releases",
+   "cubre": "Comunicados, GENIUS (reglamentos), deuda, sanciones",
+   "velocidad": "horas",
+   "sesgo": "Gobierno",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "deuda",
+    "stable",
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200; FiscalData API conocida en el repo",
+   "nota": ""
+  },
+  {
+   "id": "us-ofac",
+   "nombre": "OFAC (acciones recientes y lista SDN)",
+   "tipo": "primaria_oficial",
+   "url": "https://ofac.treasury.gov/recent-actions",
+   "cubre": "Sanciones, direcciones cripto sancionadas, licencias generales",
+   "velocidad": "horas",
+   "sesgo": "Ninguno: acto administrativo",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "riesgos",
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "us-fincen",
+   "nombre": "FinCEN",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fincen.gov/news-room",
+   "cubre": "Antiblanqueo, mezcladores, avisos, reglas de bancos",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "riesgos",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 200 de 311 bytes (página de comprobación o redirección) y /press-releases 404: leer en Chrome [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "us-fdic",
+   "nombre": "FDIC",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fdic.gov/news/press-releases",
+   "cubre": "Bancos y depósitos tokenizados, reglas GENIUS para bancos",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "deposit",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403; Chrome sin probar hoy [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "us-nsa",
+   "nombre": "NSA (comunicados y avisos de ciberseguridad)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/",
+   "cubre": "Criptografía postcuántica (CNSA 2.0), avisos conjuntos con CISA, IA",
+   "velocidad": "semanal",
+   "sesgo": "Agencia de inteligencia: comunica lo que decide hacer público",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403; Chrome OK 15-dic",
+   "nota": ""
+  },
+  {
+   "id": "us-congress",
+   "nombre": "Congress.gov (textos y acciones de leyes)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/3633/all-actions",
+   "cubre": "Estado de CLARITY, GENIUS y otras leyes; votos; textos",
+   "velocidad": "diaria",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "bloqueada",
+    "API"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403; Chrome: «Verificación de seguridad en curso» (Cloudflare) 15-dic; api.congress.gov 403 sin clave",
+   "nota": "Desbloqueo legítimo: API oficial con clave gratuita de api.data.gov (la guarda Joel como secreto, nunca en el repo) o govinfo.gov."
+  },
+  {
+   "id": "us-govinfo",
+   "nombre": "GovInfo (GPO): leyes, proyectos, Congressional Record",
+   "tipo": "primaria_oficial",
+   "url": "https://www.govinfo.gov/app/collection/bills",
+   "cubre": "Textos oficiales de proyectos y leyes, actas",
+   "velocidad": "diaria",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "Chrome",
+    "API"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 200 pero carcasa JS (1,8 KB); api.govinfo.gov 401 sin clave (misma clave de api.data.gov)",
+   "nota": ""
+  },
+  {
+   "id": "us-senate",
+   "nombre": "Senado de EE. UU. (votaciones nominales)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.senate.gov/legislative/votes_new.htm",
+   "cubre": "Votos nominales (cloture de CLARITY), calendario",
+   "velocidad": "horas",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403 (Akamai); Chrome OK desde el 8-dic",
+   "nota": ""
+  },
+  {
+   "id": "us-senate-banking",
+   "nombre": "Comité de Banca del Senado",
+   "tipo": "primaria_oficial",
+   "url": "https://www.banking.senate.gov/newsroom",
+   "cubre": "Audiencias, testigos, notas de mayoría y minoría, markups",
+   "velocidad": "diaria",
+   "sesgo": "Cada nota es de un partido (mayoría o minoría)",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403; Chrome OK 15-dic",
+   "nota": ""
+  },
+  {
+   "id": "us-senate-ag",
+   "nombre": "Comité de Agricultura del Senado (CFTC)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.agriculture.senate.gov/newsroom",
+   "cubre": "Parte de la estructura de mercado que toca a la CFTC",
+   "velocidad": "semanal",
+   "sesgo": "Partidista por nota",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403; Chrome sin probar [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "us-house-clerk",
+   "nombre": "Secretaría de la Cámara (votos)",
+   "tipo": "primaria_oficial",
+   "url": "https://clerk.house.gov/Votes",
+   "cubre": "Votos nominales de la Cámara",
+   "velocidad": "horas",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "us-house-fsc",
+   "nombre": "Comité de Servicios Financieros de la Cámara",
+   "tipo": "primaria_oficial",
+   "url": "https://financialservices.house.gov/news/",
+   "cubre": "Audiencias y notas (mayoría republicana)",
+   "velocidad": "diaria",
+   "sesgo": "Mayoría del comité",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "us-house-ag",
+   "nombre": "Comité de Agricultura de la Cámara",
+   "tipo": "primaria_oficial",
+   "url": "https://agriculture.house.gov/news/",
+   "cubre": "Notas y audiencias (CFTC)",
+   "velocidad": "semanal",
+   "sesgo": "Mayoría del comité",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cn-pboc",
+   "nombre": "Banco Popular de China",
+   "tipo": "primaria_oficial",
+   "url": "http://www.pbc.gov.cn/en/",
+   "cubre": "Tipos (LPR), yuan digital, normas de pagos",
+   "velocidad": "diaria",
+   "sesgo": "Banco central de un Estado de partido único: lo que no publica no consta",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "cbdc",
+    "liquidez"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "la ruta /en/3688110/ dio 404 (ruta mal); el repo lo lee con curl y User-Agent (21-oct)",
+   "nota": ""
+  },
+  {
+   "id": "cn-csrc",
+   "nombre": "CSRC (valores de China)",
+   "tipo": "primaria_oficial",
+   "url": "http://www.csrc.gov.cn/csrc_en/index.shtml",
+   "cubre": "Mercado de valores, RWA de empresas chinas en Hong Kong",
+   "velocidad": "semanal",
+   "sesgo": "Regulador estatal",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "token"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cn-safe",
+   "nombre": "SAFE (divisas de China)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.safe.gov.cn/en/",
+   "cubre": "Control de capitales, reservas",
+   "velocidad": "mensual",
+   "sesgo": "Regulador estatal",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "liquidez",
+    "politica"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cn-govcn",
+   "nombre": "Gobierno de China (english.gov.cn)",
+   "tipo": "primaria_oficial",
+   "url": "https://english.www.gov.cn/",
+   "cubre": "Consejo de Estado, políticas",
+   "velocidad": "diaria",
+   "sesgo": "Propaganda oficial además de normas",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cn-nfra",
+   "nombre": "NFRA (supervisor bancario de China)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.nfra.gov.cn/en/view/pages/index/index.html",
+   "cubre": "Bancos y aseguradoras",
+   "velocidad": "semanal",
+   "sesgo": "Regulador estatal",
+   "peso": "A",
+   "lectura": [
+    "bloqueada"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "sin respuesta en 20 s [VERIFICAR con Chrome o VPN]",
+   "nota": ""
+  },
+  {
+   "id": "sg-mas",
+   "nombre": "MAS (Autoridad Monetaria de Singapur)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.mas.gov.sg/news",
+   "cubre": "Licencias DPT, stablecoins, letras tokenizadas, Project Guardian",
+   "velocidad": "diaria",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "token",
+    "stable"
+   ],
+   "pais": [
+    "SG"
+   ],
+   "prueba_15dic": "200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "hk-hkma",
+   "nombre": "HKMA (Hong Kong)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/",
+   "cubre": "Licencias de stablecoins, e-HKD, Ensemble",
+   "velocidad": "diaria",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "stable",
+    "cbdc",
+    "token"
+   ],
+   "pais": [
+    "HK"
+   ],
+   "prueba_15dic": "200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "hk-sfc",
+   "nombre": "SFC (valores de Hong Kong)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.sfc.hk/en/News-and-announcements/News",
+   "cubre": "Plataformas cripto, ETF de contado, staking",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg",
+    "fondos"
+   ],
+   "pais": [
+    "HK"
+   ],
+   "prueba_15dic": "200 pero 3,9 KB (carcasa JS): leer en navegador; apps.sfc.hk bloquea (27-oct)",
+   "nota": ""
+  },
+  {
+   "id": "jp-fsa",
+   "nombre": "FSA de Japón",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fsa.go.jp/en/news/index.html",
+   "cubre": "Ley de cripto (FIEA), stablecoins, bancos",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "stable"
+   ],
+   "pais": [
+    "JP"
+   ],
+   "prueba_15dic": "200; PDF en japonés exigen pdf.js en navegador (sin fuentes CJK)",
+   "nota": ""
+  },
+  {
+   "id": "jp-boj",
+   "nombre": "Banco de Japón",
+   "tipo": "primaria_oficial",
+   "url": "https://www.boj.or.jp/en/whatsnew/index.htm",
+   "cubre": "Tipos, M2, CBDC",
+   "velocidad": "diaria",
+   "sesgo": "Banco central",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "liquidez",
+    "cbdc"
+   ],
+   "pais": [
+    "JP"
+   ],
+   "prueba_15dic": "200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "jp-mof",
+   "nombre": "Ministerio de Finanzas de Japón",
+   "tipo": "primaria_oficial",
+   "url": "https://www.mof.go.jp/english/",
+   "cubre": "Bonos, curva, intervenciones de divisa",
+   "velocidad": "diaria",
+   "sesgo": "Gobierno",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "deuda"
+   ],
+   "pais": [
+    "JP"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "eu-ecb",
+   "nombre": "BCE (comunicados, RSS, API de datos)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+   "cubre": "Tipos, euro digital, Pontes/Appia, Boletín, estabilidad financiera",
+   "velocidad": "minutos",
+   "sesgo": "Banco central; defiende su proyecto de euro digital",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "cbdc",
+    "liquidez",
+    "stable"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "eu-esma",
+   "nombre": "ESMA (noticias y registro interino MiCA en CSV)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv",
+   "cubre": "CASP autorizados (CASPS.csv), white papers (OTHER.csv), EMT (EMTWP.csv), ART (ARTZZ.csv), no autorizados (NCASP.csv)",
+   "velocidad": "semanal",
+   "sesgo": "Regulador; registro interino con algún error de fecha",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "stable",
+    "custodia"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200: CASPS 430 filas (última 10-dic), OTHER 1.104 (9-dic), EMTWP 51 (13-nov); RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "eu-eba",
+   "nombre": "EBA (Autoridad Bancaria Europea)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.eba.europa.eu/publications-and-media/press-releases",
+   "cubre": "EMT/ART de MiCA, informes de DeFi, Pillar 3",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "stable",
+    "reg"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "eu-eurlex",
+   "nombre": "EUR-Lex (Diario Oficial UE)",
+   "tipo": "primaria_oficial",
+   "url": "https://eur-lex.europa.eu/oj/direct-access.html",
+   "cubre": "Reglamentos y directivas",
+   "velocidad": "diaria",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "202 sin cuerpo a script (solo navegador)",
+   "nota": ""
+  },
+  {
+   "id": "eu-consilium",
+   "nombre": "Consejo de la UE",
+   "tipo": "primaria_oficial",
+   "url": "https://www.consilium.europa.eu/en/press/press-releases/",
+   "cubre": "Conclusiones, sanciones, trílogos (euro digital)",
+   "velocidad": "diaria",
+   "sesgo": "Institución",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "curl 403; el navegador integrado lo abrió el 6-dic, Chrome falló el 2-dic",
+   "nota": ""
+  },
+  {
+   "id": "eu-commission",
+   "nombre": "Comisión Europea (Press Corner)",
+   "tipo": "primaria_oficial",
+   "url": "https://ec.europa.eu/commission/presscorner/home/en",
+   "cubre": "Propuestas, sanciones, revisión de MiCA",
+   "velocidad": "diaria",
+   "sesgo": "Institución",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200 (carga parte por JS)",
+   "nota": ""
+  },
+  {
+   "id": "eu-parliament",
+   "nombre": "Parlamento Europeo (sala de prensa y OEIL)",
+   "tipo": "primaria_oficial",
+   "url": "https://oeil.secure.europarl.europa.eu/oeil/",
+   "cubre": "Estado del euro digital (2023/0212(COD)) y votos",
+   "velocidad": "semanal",
+   "sesgo": "Institución",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "cbdc",
+    "reg"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "sala de prensa: curl 403; OEIL legible (17-oct)",
+   "nota": ""
+  },
+  {
+   "id": "lu-cssf",
+   "nombre": "CSSF (Luxemburgo) y su buscador eDesk",
+   "tipo": "primaria_oficial",
+   "url": "https://edesk.apps.cssf.lu/search-entities/search?lng=en",
+   "cubre": "Registro de entidades: CASP, entidades de dinero electrónico, bancos",
+   "velocidad": "diaria",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "LU"
+   ],
+   "prueba_15dic": "web 200; eDesk es app: en Chrome da ficha con fecha y servicios (Ripple leído 15-dic)",
+   "nota": ""
+  },
+  {
+   "id": "ie-cbi",
+   "nombre": "Banco Central de Irlanda",
+   "tipo": "primaria_oficial",
+   "url": "https://www.centralbank.ie/news-media",
+   "cubre": "CASP de Coinbase/Kraken, EMT de Circle",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "IE"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "es-cnmv",
+   "nombre": "CNMV",
+   "tipo": "primaria_oficial",
+   "url": "https://www.cnmv.es/portal/home.aspx",
+   "cubre": "CASP en España, advertencias",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "ES"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "es-bde",
+   "nombre": "Banco de España",
+   "tipo": "primaria_oficial",
+   "url": "https://www.bde.es/wbe/es/noticias-eventos/",
+   "cubre": "Banca, euro digital, estabilidad",
+   "velocidad": "diaria",
+   "sesgo": "Banco central",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "deposit",
+    "cbdc"
+   ],
+   "pais": [
+    "ES"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "uk-boe",
+   "nombre": "Banco de Inglaterra",
+   "tipo": "primaria_oficial",
+   "url": "https://www.bankofengland.co.uk/news",
+   "cubre": "Tipos, régimen de stablecoins sistémicas",
+   "velocidad": "diaria",
+   "sesgo": "Banco central",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "stable",
+    "liquidez"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "uk-fca",
+   "nombre": "FCA (Reino Unido)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fca.org.uk/news",
+   "cubre": "Nuevo régimen cripto, registro",
+   "velocidad": "semanal",
+   "sesgo": "Regulador",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200 hoy (antes daba 403: intermitente)",
+   "nota": ""
+  },
+  {
+   "id": "uk-hmt",
+   "nombre": "HM Treasury",
+   "tipo": "primaria_oficial",
+   "url": "https://www.gov.uk/government/organisations/hm-treasury",
+   "cubre": "Leyes de cripto y sanciones del Reino Unido",
+   "velocidad": "semanal",
+   "sesgo": "Gobierno",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "int-bis",
+   "nombre": "BIS (Banco de Pagos Internacionales)",
+   "tipo": "primaria_oficial",
+   "url": "https://www.bis.org/doclist/all_pressrels.rss",
+   "cubre": "Agorá, mBridge (salida), informes sobre stablecoins, CPMI",
+   "velocidad": "semanal",
+   "sesgo": "Club de bancos centrales; crítico con stablecoins",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "cbdc",
+    "stable",
+    "puente"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "RSS 200; la ruta /press/index.htm dio 404; stats.bis.org API conocida",
+   "nota": ""
+  },
+  {
+   "id": "int-fsb",
+   "nombre": "FSB",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fsb.org/press/",
+   "cubre": "Hoja de ruta de pagos del G20, cripto",
+   "velocidad": "mensual",
+   "sesgo": "Institución del G20",
+   "peso": "A",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "puente"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 y feed 200",
+   "nota": ""
+  },
+  {
+   "id": "int-imf",
+   "nombre": "FMI",
+   "tipo": "primaria_oficial",
+   "url": "https://www.imf.org/en/News",
+   "cubre": "Artículo IV, WEO, informes sobre stablecoins y CBDC",
+   "velocidad": "semanal",
+   "sesgo": "Institución; visión de soberanía monetaria",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "deuda",
+    "cbdc"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 403 (web, RSS y hoy también DataMapper); Chrome OK 15-dic",
+   "nota": ""
+  },
+  {
+   "id": "int-swift",
+   "nombre": "Swift",
+   "tipo": "primaria_oficial",
+   "url": "https://www.swift.com/news-events/news",
+   "cubre": "Libro mayor compartido, pruebas con bancos, Sibos",
+   "velocidad": "semanal",
+   "sesgo": "Parte interesada (red de mensajería bancaria)",
+   "peso": "A/C",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "puente",
+    "token"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 403 (web y RSS); navegador integrado OK (6-dic)",
+   "nota": "Primaria de lo que Swift afirma; no de su efecto en XRP."
+  },
+  {
+   "id": "int-fatf",
+   "nombre": "GAFI / FATF",
+   "tipo": "primaria_oficial",
+   "url": "https://www.fatf-gafi.org/en/publications.html",
+   "cubre": "Travel Rule, listas grises",
+   "velocidad": "mensual",
+   "sesgo": "Institución",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "riesgos",
+    "reg"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 403; navegador OK (21-oct)",
+   "nota": ""
+  },
+  {
+   "id": "int-iosco",
+   "nombre": "IOSCO",
+   "tipo": "primaria_oficial",
+   "url": "https://www.iosco.org/news/",
+   "cubre": "Normas de mercados para cripto y tokenización",
+   "velocidad": "mensual",
+   "sesgo": "Institución",
+   "peso": "A",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 403 [VERIFICAR en Chrome]",
+   "nota": ""
+  },
+  {
+   "id": "pr-reuters",
+   "nombre": "Reuters",
+   "tipo": "prensa_agencia",
+   "url": "https://www.reuters.com/markets/",
+   "cubre": "Agencia: exclusivas, datos LSEG",
+   "velocidad": "minutos",
+   "sesgo": "Bajo; de pago para profesionales",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "politica",
+    "liquidez"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 401 (anti-bot); Chrome: portada OK 15-dic; artículos pueden pedir registro [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "pr-bloomberg",
+   "nombre": "Bloomberg",
+   "tipo": "prensa_agencia",
+   "url": "https://feeds.bloomberg.com/markets/news.rss",
+   "cubre": "Mercados, exclusivas, ETF (Balchunas/Seyffart)",
+   "velocidad": "minutos",
+   "sesgo": "Bajo; muro de pago",
+   "peso": "B",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "fondos",
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 403 a script; RSS 200 (titulares); Chrome portada OK; cuerpo con muro de pago (no se evade)",
+   "nota": ""
+  },
+  {
+   "id": "pr-ft",
+   "nombre": "Financial Times",
+   "tipo": "prensa_agencia",
+   "url": "https://www.ft.com/rss/home",
+   "cubre": "Finanzas, banca europea, política",
+   "velocidad": "horas",
+   "sesgo": "Bajo; muro de pago",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "web 403; RSS 200 (titulares); cuerpo de pago",
+   "nota": ""
+  },
+  {
+   "id": "pr-wsj",
+   "nombre": "Wall Street Journal / Dow Jones",
+   "tipo": "prensa_agencia",
+   "url": "https://feeds.a.dj.com/rss/RSSMarketsMain.xml",
+   "cubre": "Mercados, Washington, empresas",
+   "velocidad": "horas",
+   "sesgo": "Bajo; muro de pago",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica",
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 401; RSS 200 (titulares); MarketWatch RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "pr-cnbc",
+   "nombre": "CNBC",
+   "tipo": "prensa_agencia",
+   "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+   "cubre": "Mercados de EE. UU., entrevistas a CEOs en vídeo",
+   "velocidad": "minutos",
+   "sesgo": "Medio; entrevistas sin contrapunto",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "liquidez",
+    "fondos"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 200 y RSS 200 (a veces 403 intermitente)",
+   "nota": ""
+  },
+  {
+   "id": "pr-fox",
+   "nombre": "Fox Business",
+   "tipo": "prensa_agencia",
+   "url": "https://moxie.foxbusiness.com/google-publisher/markets.xml",
+   "cubre": "Mercados; acceso a la Administración",
+   "velocidad": "horas",
+   "sesgo": "Línea editorial afín a la Administración republicana",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 200 y RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "pr-cnn",
+   "nombre": "CNN Business",
+   "tipo": "prensa_agencia",
+   "url": "http://rss.cnn.com/rss/money_latest.rss",
+   "cubre": "Economía y política",
+   "velocidad": "horas",
+   "sesgo": "Línea editorial crítica con la Administración",
+   "peso": "B",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web sin respuesta a curl; RSS 200 pero 1,6 KB [VERIFICAR si está vivo]",
+   "nota": ""
+  },
+  {
+   "id": "pr-ap",
+   "nombre": "Associated Press",
+   "tipo": "prensa_agencia",
+   "url": "https://apnews.com/hub/business",
+   "cubre": "Agencia: hechos y resultados electorales",
+   "velocidad": "minutos",
+   "sesgo": "Bajo",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403 (web y RSS); Chrome portada OK 15-dic",
+   "nota": ""
+  },
+  {
+   "id": "pr-afp",
+   "nombre": "AFP",
+   "tipo": "prensa_agencia",
+   "url": "https://www.afp.com/en",
+   "cubre": "Agencia (se lee a través de medios abonados: France 24, etc.)",
+   "velocidad": "minutos",
+   "sesgo": "Bajo",
+   "peso": "B",
+   "lectura": [
+    "bloqueada"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "FR"
+   ],
+   "prueba_15dic": "curl 403; afp.com es web corporativa: usar medios que publican sus teletipos",
+   "nota": ""
+  },
+  {
+   "id": "pr-nikkei",
+   "nombre": "Nikkei Asia",
+   "tipo": "prensa_agencia",
+   "url": "https://asia.nikkei.com/",
+   "cubre": "Japón y Asia, bancos japoneses (SBI)",
+   "velocidad": "horas",
+   "sesgo": "Bajo; muro métrico",
+   "peso": "B",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "politica",
+    "deuda"
+   ],
+   "pais": [
+    "JP"
+   ],
+   "prueba_15dic": "200 (portada); artículos con límite gratuito [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "pr-scmp",
+   "nombre": "South China Morning Post",
+   "tipo": "prensa_agencia",
+   "url": "https://www.scmp.com/rss/92/feed",
+   "cubre": "China y Hong Kong",
+   "velocidad": "horas",
+   "sesgo": "Propiedad de Alibaba; prudente con Pekín",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "HK"
+   ],
+   "prueba_15dic": "web 200, RSS 200; muro métrico",
+   "nota": ""
+  },
+  {
+   "id": "pr-caixin",
+   "nombre": "Caixin Global",
+   "tipo": "prensa_agencia",
+   "url": "https://www.caixinglobal.com/",
+   "cubre": "Economía y regulación china con fuentes propias",
+   "velocidad": "diaria",
+   "sesgo": "Independiente dentro de la censura china; casi todo de pago",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "reg",
+    "politica"
+   ],
+   "pais": [
+    "CN"
+   ],
+   "prueba_15dic": "portada 200; RSS 403; cuerpo de pago",
+   "nota": ""
+  },
+  {
+   "id": "pr-politico",
+   "nombre": "Politico (RSS del Congreso)",
+   "tipo": "prensa_agencia",
+   "url": "https://rss.politico.com/congress.xml",
+   "cubre": "Congreso de EE. UU.",
+   "velocidad": "horas",
+   "sesgo": "Bajo",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "web 403; RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "pr-punchbowl",
+   "nombre": "Punchbowl News",
+   "tipo": "prensa_agencia",
+   "url": "https://punchbowl.news/",
+   "cubre": "Calendario del Congreso, cripto en el Senado",
+   "velocidad": "diaria",
+   "sesgo": "Bajo; parte de pago",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica",
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "pr-axios",
+   "nombre": "Axios",
+   "tipo": "prensa_agencia",
+   "url": "https://www.axios.com/",
+   "cubre": "Política y empresas, exclusivas breves",
+   "velocidad": "horas",
+   "sesgo": "Bajo",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403 [VERIFICAR en Chrome]",
+   "nota": ""
+  },
+  {
+   "id": "pr-googlenews",
+   "nombre": "Google News RSS (búsqueda)",
+   "tipo": "agregador",
+   "url": "https://news.google.com/rss/search?q=Ripple+MiCA",
+   "cubre": "Localizar titulares por tema; no es fuente",
+   "velocidad": "minutos",
+   "sesgo": "Algoritmo; mezcla SEO",
+   "peso": "C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200",
+   "nota": "Solo para encontrar el original."
+  },
+  {
+   "id": "cr-coindesk",
+   "nombre": "CoinDesk (RSS y blog en vivo)",
+   "tipo": "prensa_especializada",
+   "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+   "cubre": "Cripto: mercado, política",
+   "velocidad": "minutos",
+   "sesgo": "Propiedad de Bullish (exchange): conflicto posible",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "cr-theblock",
+   "nombre": "The Block (noticias y datos)",
+   "tipo": "prensa_especializada",
+   "url": "https://www.theblock.co/",
+   "cubre": "Cripto y datos de mercado",
+   "velocidad": "minutos",
+   "sesgo": "Medio especializado",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg",
+    "token"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cr-decrypt",
+   "nombre": "Decrypt",
+   "tipo": "prensa_especializada",
+   "url": "https://decrypt.co/feed",
+   "cubre": "Cripto",
+   "velocidad": "horas",
+   "sesgo": "Medio especializado",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "cr-dlnews",
+   "nombre": "DL News",
+   "tipo": "prensa_especializada",
+   "url": "https://www.dlnews.com/",
+   "cubre": "Cripto y regulación europea",
+   "velocidad": "horas",
+   "sesgo": "Medio especializado",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "cr-ledgerinsights",
+   "nombre": "Ledger Insights",
+   "tipo": "prensa_especializada",
+   "url": "https://www.ledgerinsights.com/feed/",
+   "cubre": "Tokenización bancaria, CBDC",
+   "velocidad": "diaria",
+   "sesgo": "Medio de nicho riguroso",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "token",
+    "cbdc"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "cr-cointelegraph",
+   "nombre": "Cointelegraph",
+   "tipo": "prensa_especializada",
+   "url": "https://cointelegraph.com/rss",
+   "cubre": "Cripto",
+   "velocidad": "minutos",
+   "sesgo": "Contenido patrocinado mezclado; promocional",
+   "peso": "C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "reg"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "RSS 200",
+   "nota": ""
+  },
+  {
+   "id": "da-rwaxyz",
+   "nombre": "RWA.xyz",
+   "tipo": "datos",
+   "url": "https://app.rwa.xyz/",
+   "cubre": "Activos tokenizados por red y gestor (distribuido/representado)",
+   "velocidad": "diaria",
+   "sesgo": "Empresa privada; detalle tras «Login to Unlock»",
+   "peso": "B/C",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "token",
+    "fondos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 (portada)",
+   "nota": ""
+  },
+  {
+   "id": "da-defillama",
+   "nombre": "DefiLlama (APIs)",
+   "tipo": "datos",
+   "url": "https://stablecoins.llama.fi/stablecoins",
+   "cubre": "Stablecoins por cadena, TVL, protocolos",
+   "velocidad": "horas",
+   "sesgo": "Metodología propia; categorías discutibles (RWA excluye BUIDL)",
+   "peso": "B",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "stable",
+    "token",
+    "liquidez"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "API 200",
+   "nota": ""
+  },
+  {
+   "id": "da-xrpscan",
+   "nombre": "XRPSCAN (web y API)",
+   "tipo": "datos",
+   "url": "https://api.xrpscan.com/api/v1/amendments",
+   "cubre": "Enmiendas, cuentas etiquetadas del XRPL",
+   "velocidad": "minutos",
+   "sesgo": "Tercero; etiquetas de la comunidad",
+   "peso": "B",
+   "lectura": [
+    "API",
+    "Chrome"
+   ],
+   "capas": [
+    "token"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "API 200; web 200 de 6 KB (JS)",
+   "nota": ""
+  },
+  {
+   "id": "da-xrpl-node",
+   "nombre": "Nodo público del XRPL (JSON-RPC)",
+   "tipo": "datos",
+   "url": "https://xrplcluster.com/",
+   "cubre": "Libro mayor: enmiendas, emisiones de RLUSD, escrow",
+   "velocidad": "tiempo real",
+   "sesgo": "Ninguno (dato de la red)",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "token",
+    "stable"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "da-horizon",
+   "nombre": "Stellar Horizon (API pública)",
+   "tipo": "datos",
+   "url": "https://horizon.stellar.org/",
+   "cubre": "Libro mayor de Stellar, protocolo, comisiones",
+   "velocidad": "tiempo real",
+   "sesgo": "Ninguno (dato de la red; servidor de la SDF)",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "token",
+    "stable"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "da-stellarexpert",
+   "nombre": "Stellar Expert",
+   "tipo": "datos",
+   "url": "https://stellar.expert/explorer/public",
+   "cubre": "Explorador de Stellar con activos",
+   "velocidad": "minutos",
+   "sesgo": "Tercero; ojo con unidades ÷10^7",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "token"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 de 3 KB (JS)",
+   "nota": ""
+  },
+  {
+   "id": "da-farside",
+   "nombre": "Farside Investors (flujos de ETF)",
+   "tipo": "datos",
+   "url": "https://farside.co.uk/",
+   "cubre": "Flujos diarios de ETF de BTC/ETH (y otros)",
+   "velocidad": "diaria",
+   "sesgo": "Gestora; suma por fondo",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "fondos"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "/xrp/ dio 404 (ruta mal o sin tabla de XRP) [VERIFICAR]; tabla BTC legible (6-dic)",
+   "nota": ""
+  },
+  {
+   "id": "da-sosovalue",
+   "nombre": "SoSoValue",
+   "tipo": "datos",
+   "url": "https://sosovalue.com/",
+   "cubre": "Flujos y activos de ETF por fondo (incluye XRP)",
+   "velocidad": "diaria",
+   "sesgo": "Agregador privado; discrepa a veces por fondo",
+   "peso": "B/C",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "fondos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "curl 403; Chrome OK (29-oct)",
+   "nota": ""
+  },
+  {
+   "id": "da-dune",
+   "nombre": "Dune",
+   "tipo": "datos",
+   "url": "https://dune.com/",
+   "cubre": "Paneles on-chain de terceros (p. ej. RWA de Stellar por la SDF)",
+   "velocidad": "horas",
+   "sesgo": "Depende de quién mantiene el panel",
+   "peso": "C",
+   "lectura": [
+    "Chrome",
+    "API"
+   ],
+   "capas": [
+    "token"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 (carcasa); API exige clave",
+   "nota": ""
+  },
+  {
+   "id": "da-coingecko",
+   "nombre": "CoinGecko (API)",
+   "tipo": "datos",
+   "url": "https://api.coingecko.com/api/v3/ping",
+   "cubre": "Precios, capitalización (no usar como argumento)",
+   "velocidad": "minutos",
+   "sesgo": "Agregador",
+   "peso": "B",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "liquidez"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200; 429 si se abusa",
+   "nota": ""
+  },
+  {
+   "id": "da-cftc-cot",
+   "nombre": "CFTC COT (Socrata)",
+   "tipo": "datos",
+   "url": "https://publicreporting.cftc.gov/resource/gpe5-46if.json",
+   "cubre": "Posiciones en futuros de XRP y XLM",
+   "velocidad": "semanal",
+   "sesgo": "Ninguno",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "liquidez"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "API conocida en el repo (17-oct)",
+   "nota": ""
+  },
+  {
+   "id": "da-artemis",
+   "nombre": "Artemis",
+   "tipo": "datos",
+   "url": "https://www.artemis.xyz/",
+   "cubre": "Métricas de uso por cadena y stablecoins",
+   "velocidad": "diaria",
+   "sesgo": "Empresa privada; parte de pago",
+   "peso": "B/C",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "stable",
+    "token"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200 (portada)",
+   "nota": ""
+  },
+  {
+   "id": "da-tokenterminal",
+   "nombre": "Token Terminal",
+   "tipo": "datos",
+   "url": "https://www.tokenterminal.com/",
+   "cubre": "Ingresos y uso de protocolos",
+   "velocidad": "diaria",
+   "sesgo": "Privada; mucho de pago",
+   "peso": "C",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "token"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 (portada)",
+   "nota": ""
+  },
+  {
+   "id": "da-coinshares",
+   "nombre": "CoinShares (flujos semanales)",
+   "tipo": "datos",
+   "url": "https://coinshares.com/us/insights/research-data/",
+   "cubre": "Flujos semanales a ETP por activo",
+   "velocidad": "semanal",
+   "sesgo": "Emisor de ETP: parte interesada",
+   "peso": "C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "fondos"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200; el 2-dic el último informe era de junio [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "da-21shares",
+   "nombre": "21Shares (informe mensual de flujos)",
+   "tipo": "datos",
+   "url": "https://cdn.21shares.com/",
+   "cubre": "Flujos mensuales con datos de Bloomberg",
+   "velocidad": "mensual",
+   "sesgo": "Emisor de ETF de XRP: parte interesada",
+   "peso": "C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "fondos"
+   ],
+   "pais": [
+    "CH"
+   ],
+   "prueba_15dic": "PDF por curl (17-oct)",
+   "nota": ""
+  },
+  {
+   "id": "emp-ripple",
+   "nombre": "Ripple (notas de prensa)",
+   "tipo": "empresa",
+   "url": "https://ripple.com/press-releases/",
+   "cubre": "Lo que Ripple afirma: licencias, socios, RLUSD",
+   "velocidad": "semanal",
+   "sesgo": "Parte interesada directa",
+   "peso": "C (primaria de lo que dice)",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "stable",
+    "puente",
+    "custodia"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200; /feed/ 404; fechas del listado desplazadas una entrada (17-oct)",
+   "nota": ""
+  },
+  {
+   "id": "emp-sdf",
+   "nombre": "Stellar Development Foundation (prensa y blog)",
+   "tipo": "empresa",
+   "url": "https://stellar.org/press",
+   "cubre": "Lo que afirma la SDF",
+   "velocidad": "semanal",
+   "sesgo": "Parte interesada directa",
+   "peso": "C (primaria de lo que dice)",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "token",
+    "stable"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200; /feed 404",
+   "nota": ""
+  },
+  {
+   "id": "os-portwatch",
+   "nombre": "IMF PortWatch",
+   "tipo": "osint",
+   "url": "https://portwatch.imf.org/",
+   "cubre": "Tránsitos por Ormuz, Suez, Mar Rojo (AIS)",
+   "velocidad": "diaria (2-3 d de retraso)",
+   "sesgo": "Bajo; AIS apagable",
+   "peso": "A/B",
+   "lectura": [
+    "Chrome",
+    "API"
+   ],
+   "capas": [
+    "energia",
+    "riesgos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "web 200; API ArcGIS cambió el 4-nov (400)",
+   "nota": ""
+  },
+  {
+   "id": "os-ukmto",
+   "nombre": "UKMTO",
+   "tipo": "osint",
+   "url": "https://www.ukmto.org/",
+   "cubre": "Avisos de ataques a buques",
+   "velocidad": "horas",
+   "sesgo": "Marina británica",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "Chrome"
+   ],
+   "capas": [
+    "energia",
+    "riesgos"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200; PDF solo en navegador",
+   "nota": ""
+  },
+  {
+   "id": "os-opensanctions",
+   "nombre": "OpenSanctions",
+   "tipo": "osint",
+   "url": "https://data.opensanctions.org/datasets/latest/index.json",
+   "cubre": "Listas de sanciones agregadas",
+   "velocidad": "diaria",
+   "sesgo": "Agregador: cotejar con el original",
+   "peso": "B",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "os-opensky",
+   "nombre": "OpenSky Network",
+   "tipo": "osint",
+   "url": "https://opensky-network.org/api/states/all",
+   "cubre": "Vuelos ADS-B",
+   "velocidad": "tiempo real",
+   "sesgo": "Huecos de cobertura; militares sin transpondedor",
+   "peso": "B",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200 JSON",
+   "nota": ""
+  },
+  {
+   "id": "os-firms",
+   "nombre": "NASA FIRMS",
+   "tipo": "osint",
+   "url": "https://firms.modaps.eosdis.nasa.gov/",
+   "cubre": "Focos de calor (ataques a refinerías)",
+   "velocidad": "horas",
+   "sesgo": "Detecta calor, no causa",
+   "peso": "B",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "energia",
+    "riesgos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200; API con clave gratuita",
+   "nota": ""
+  },
+  {
+   "id": "os-acled",
+   "nombre": "ACLED",
+   "tipo": "osint",
+   "url": "https://acleddata.com/",
+   "cubre": "Eventos de conflicto geolocalizados",
+   "velocidad": "semanal",
+   "sesgo": "Método publicado",
+   "peso": "B",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "200; API con registro",
+   "nota": ""
+  },
+  {
+   "id": "os-isw",
+   "nombre": "ISW",
+   "tipo": "osint",
+   "url": "https://www.understandingwar.org/",
+   "cubre": "Frente de Ucrania",
+   "velocidad": "diaria",
+   "sesgo": "Favorable al apoyo a Ucrania",
+   "peso": "B",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "curl 403",
+   "nota": ""
+  },
+  {
+   "id": "os-gdelt",
+   "nombre": "GDELT",
+   "tipo": "osint",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+   "cubre": "Cobertura mediática mundial",
+   "velocidad": "15 min",
+   "sesgo": "Automático, ruido",
+   "peso": "C",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "politica"
+   ],
+   "pais": [
+    "INT"
+   ],
+   "prueba_15dic": "sin respuesta en 20 s hoy [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "os-entsoe",
+   "nombre": "ENTSO-E Transparency",
+   "tipo": "osint",
+   "url": "https://transparency.entsoe.eu/",
+   "cubre": "Electricidad UE",
+   "velocidad": "horas",
+   "sesgo": "Operadores",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "energia"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200; API con token gratuito",
+   "nota": ""
+  },
+  {
+   "id": "os-agsi",
+   "nombre": "GIE AGSI+",
+   "tipo": "osint",
+   "url": "https://agsi.gie.eu/",
+   "cubre": "Gas almacenado en la UE",
+   "velocidad": "diaria",
+   "sesgo": "Operadores",
+   "peso": "A",
+   "lectura": [
+    "API"
+   ],
+   "capas": [
+    "energia"
+   ],
+   "pais": [
+    "EU"
+   ],
+   "prueba_15dic": "200; API con clave gratuita",
+   "nota": ""
+  },
+  {
+   "id": "os-eia",
+   "nombre": "EIA",
+   "tipo": "osint",
+   "url": "https://www.eia.gov/petroleum/",
+   "cubre": "Crudo, inventarios, STEO",
+   "velocidad": "diaria/semanal",
+   "sesgo": "Agencia de EE. UU.",
+   "peso": "A",
+   "lectura": [
+    "directo",
+    "API"
+   ],
+   "capas": [
+    "energia"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "os-bellingcat",
+   "nombre": "Bellingcat",
+   "tipo": "osint",
+   "url": "https://www.bellingcat.com/",
+   "cubre": "Investigación abierta y método",
+   "velocidad": "semanal",
+   "sesgo": "Foco en Rusia",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "NL"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "os-elliptic",
+   "nombre": "Elliptic (blog)",
+   "tipo": "osint",
+   "url": "https://www.elliptic.co/blog",
+   "cubre": "Cripto ilícito, sanciones (A7A5, Garantex)",
+   "velocidad": "semanal",
+   "sesgo": "Vende análisis de cadena",
+   "peso": "B/C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "GB"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "os-trm",
+   "nombre": "TRM Labs (recursos)",
+   "tipo": "osint",
+   "url": "https://www.trmlabs.com/resources",
+   "cubre": "Flujos ilícitos y sanciones",
+   "velocidad": "semanal",
+   "sesgo": "Vende análisis de cadena",
+   "peso": "B/C",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  },
+  {
+   "id": "os-chainalysis",
+   "nombre": "Chainalysis (blog)",
+   "tipo": "osint",
+   "url": "https://www.chainalysis.com/blog/",
+   "cubre": "Informes de cripto y crimen",
+   "velocidad": "semanal",
+   "sesgo": "Vende análisis de cadena",
+   "peso": "B/C",
+   "lectura": [
+    "Chrome"
+   ],
+   "capas": [
+    "riesgos"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "sin respuesta a curl hoy [VERIFICAR]",
+   "nota": ""
+  },
+  {
+   "id": "os-cbdctracker",
+   "nombre": "Atlantic Council CBDC Tracker",
+   "tipo": "osint",
+   "url": "https://www.atlanticcouncil.org/cbdctracker/",
+   "cubre": "Estado de CBDC por país",
+   "velocidad": "mensual",
+   "sesgo": "Think tank; cita a bancos centrales",
+   "peso": "B",
+   "lectura": [
+    "directo"
+   ],
+   "capas": [
+    "cbdc"
+   ],
+   "pais": [
+    "US"
+   ],
+   "prueba_15dic": "200",
+   "nota": ""
+  }
+ ],
+ "voces": [
+  {
+   "plataforma": "X",
+   "cuenta": "Ripple",
+   "url": "https://x.com/Ripple",
+   "nombre": "Ripple",
+   "rol": "Empresa",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "bgarlinghouse",
+   "url": "https://x.com/bgarlinghouse",
+   "nombre": "Brad Garlinghouse",
+   "rol": "CEO de Ripple (bio)",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "JoelKatz",
+   "url": "https://x.com/JoelKatz",
+   "nombre": "David Schwartz",
+   "rol": "CTO emérito de Ripple (bio)",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Ya no es CTO en activo según su bio: citar como CTO emérito."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "MonicaLongSF",
+   "url": "https://x.com/MonicaLongSF",
+   "nombre": "Monica Long",
+   "rol": "Presidenta de Ripple (bio)",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "s_alderoty",
+   "url": "https://x.com/s_alderoty",
+   "nombre": "Stuart Alderoty",
+   "rol": "Director jurídico de Ripple y presidente de la National Cryptocurrency Association (bio)",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "RippleXDev",
+   "url": "https://x.com/RippleXDev",
+   "nombre": "RippleX",
+   "rol": "Desarrollo del XRPL (Ripple)",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "XRPLF",
+   "url": "https://x.com/XRPLF",
+   "nombre": "XRP Ledger Foundation",
+   "rol": "Fundación sin ánimo de lucro del XRPL",
+   "grupo": "Ripple/XRPL",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "StellarOrg",
+   "url": "https://x.com/StellarOrg",
+   "nombre": "Stellar",
+   "rol": "Red / SDF",
+   "grupo": "Stellar",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "DenelleDixon",
+   "url": "https://x.com/DenelleDixon",
+   "nombre": "Denelle Dixon",
+   "rol": "CEO y directora ejecutiva de la SDF (bio)",
+   "grupo": "Stellar",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "tomerweller",
+   "url": "https://x.com/tomerweller",
+   "nombre": "Tomer Weller",
+   "rol": "Producto en la SDF (bio)",
+   "grupo": "Stellar",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "jedmccaleb",
+   "url": "https://x.com/jedmccaleb",
+   "nombre": "Jed McCaleb",
+   "rol": "Fundador de la SDF (bio)",
+   "grupo": "Stellar",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SECGov",
+   "url": "https://x.com/SECGov",
+   "nombre": "SEC",
+   "rol": "Regulador",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SECPaulSAtkins",
+   "url": "https://x.com/SECPaulSAtkins",
+   "nombre": "Paul Atkins",
+   "rol": "34.º presidente de la SEC (bio)",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Trampas: @PAtkinsSEC y @SECChairAtkins no existen; @PaulAtkinsSEC (nombre «PaulAtkins», sin bio) NO es la cuenta oficial."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "HesterPeirce",
+   "url": "https://x.com/HesterPeirce",
+   "nombre": "Hester Peirce",
+   "rol": "Comisionada de la SEC; cuenta personal (bio)",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "CFTC",
+   "url": "https://x.com/CFTC",
+   "nombre": "CFTC",
+   "rol": "Regulador",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "ChairmanSelig",
+   "url": "https://x.com/ChairmanSelig",
+   "nombre": "Mike Selig",
+   "rol": "Presidente de la CFTC (bio)",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "federalreserve",
+   "url": "https://x.com/federalreserve",
+   "nombre": "Reserva Federal",
+   "rol": "Banco central",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "USTreasury",
+   "url": "https://x.com/USTreasury",
+   "nombre": "Tesoro de EE. UU.",
+   "rol": "Gobierno",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SecScottBessent",
+   "url": "https://x.com/SecScottBessent",
+   "nombre": "Scott Bessent",
+   "rol": "Secretario del Tesoro (bio)",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "USOCC",
+   "url": "https://x.com/USOCC",
+   "nombre": "OCC",
+   "rol": "Regulador bancario",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "FinCENnews",
+   "url": "https://x.com/FinCENnews",
+   "nombre": "FinCEN",
+   "rol": "Antiblanqueo",
+   "grupo": "Reguladores EE. UU.",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "NSAGov",
+   "url": "https://x.com/NSAGov",
+   "nombre": "NSA/CSS",
+   "rol": "Agencia de Seguridad Nacional",
+   "grupo": "Seguridad",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "NSACyber",
+   "url": "https://x.com/NSACyber",
+   "nombre": "NSA Cyber",
+   "rol": "Ciberseguridad de la NSA",
+   "grupo": "Seguridad",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "WhiteHouse",
+   "url": "https://x.com/WhiteHouse",
+   "nombre": "Casa Blanca",
+   "rol": "Gobierno",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "POTUS",
+   "url": "https://x.com/POTUS",
+   "nombre": "Presidente de EE. UU.",
+   "rol": "Cuenta institucional del presidente",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "realDonaldTrump",
+   "url": "https://x.com/realDonaldTrump",
+   "nombre": "Donald J. Trump",
+   "rol": "Cuenta personal del presidente",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "davidsacks",
+   "url": "https://x.com/davidsacks",
+   "nombre": "David Sacks",
+   "rol": "Responsable de IA y cripto de la Casa Blanca; inversor (Craft Ventures, All-In)",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Doble papel: cargo público e inversor; cargo actual [VERIFICAR] en whitehouse.gov."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "patrickjwitt",
+   "url": "https://x.com/patrickjwitt",
+   "nombre": "Patrick Witt",
+   "rol": "Ex de la Casa Blanca (su bio dice «Former @WhiteHouse»)",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Ya no está en el cargo según su bio: sus plazos pasan a ser opinión. Trampa: @PatrickWitt es otra persona."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenatorTimScott",
+   "url": "https://x.com/SenatorTimScott",
+   "nombre": "Tim Scott",
+   "rol": "Senador (Carolina del Sur); presidente del Comité de Banca [VERIFICAR cargo a dic-2026]",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenLummis",
+   "url": "https://x.com/SenLummis",
+   "nombre": "Cynthia Lummis",
+   "rol": "Senadora (Wyoming); activos digitales",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenatorHagerty",
+   "url": "https://x.com/SenatorHagerty",
+   "nombre": "Bill Hagerty",
+   "rol": "Senador (Tennessee); autor de GENIUS",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Trampas: @SenBillHagerty está suspendida y @SenHagerty es protegida (no oficial).",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "BernieMoreno",
+   "url": "https://x.com/BernieMoreno",
+   "nombre": "Bernie Moreno",
+   "rol": "Senador (Ohio); cuenta personal",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: insignia; cuenta personal, no la de oficina",
+   "pais": "US",
+   "nota": "@SenBernieMoreno suspendida; @SenMoreno es otra persona.",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenThomTillis",
+   "url": "https://x.com/SenThomTillis",
+   "nombre": "Thom Tillis",
+   "rol": "Senador (Carolina del Norte)",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "@SenTillis no existe.",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "JohnBoozman",
+   "url": "https://x.com/JohnBoozman",
+   "nombre": "John Boozman",
+   "rol": "Senador (Arkansas); presidente del Comité de Agricultura (bio)",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "LeaderJohnThune",
+   "url": "https://x.com/LeaderJohnThune",
+   "nombre": "John Thune",
+   "rol": "Líder de la mayoría del Senado (bio): controla el calendario del pleno",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "@SenJohnThune aparece suspendida: usar @LeaderJohnThune.",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenWarren",
+   "url": "https://x.com/SenWarren",
+   "nombre": "Elizabeth Warren",
+   "rol": "Senadora (Massachusetts); voz crítica con cripto",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenGillibrand",
+   "url": "https://x.com/SenGillibrand",
+   "nombre": "Kirsten Gillibrand",
+   "rol": "Senadora (Nueva York); coautora con Lummis",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenRubenGallego",
+   "url": "https://x.com/SenRubenGallego",
+   "nombre": "Ruben Gallego",
+   "rol": "Senador (Arizona); negociador demócrata de estructura de mercado",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "Sen_Alsobrooks",
+   "url": "https://x.com/Sen_Alsobrooks",
+   "nombre": "Angela Alsobrooks",
+   "rol": "Senadora (Maryland); GENIUS",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Trampa: @SenAlsobrooks es una cuenta de PARODIA.",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "MarkWarner",
+   "url": "https://x.com/MarkWarner",
+   "nombre": "Mark Warner",
+   "rol": "Senador (Virginia); vicepresidente del Comité de Inteligencia",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenatorWarnock",
+   "url": "https://x.com/SenatorWarnock",
+   "nombre": "Raphael Warnock",
+   "rol": "Senador (Georgia)",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenatorSlotkin",
+   "url": "https://x.com/SenatorSlotkin",
+   "nombre": "Elissa Slotkin",
+   "rol": "Senadora (Míchigan)",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenatorLujan",
+   "url": "https://x.com/SenatorLujan",
+   "nombre": "Ben Ray Luján",
+   "rol": "Senador (Nuevo México)",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenSchumer",
+   "url": "https://x.com/SenSchumer",
+   "nombre": "Chuck Schumer",
+   "rol": "Líder de la minoría del Senado",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "RepFrenchHill",
+   "url": "https://x.com/RepFrenchHill",
+   "nombre": "French Hill",
+   "rol": "Presidente del Comité de Servicios Financieros [VERIFICAR cargo]",
+   "grupo": "Cámara",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "RepMaxineWaters",
+   "url": "https://x.com/RepMaxineWaters",
+   "nombre": "Maxine Waters",
+   "rol": "Miembro de mayor rango demócrata del mismo comité [VERIFICAR]",
+   "grupo": "Cámara",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "D"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "RepBryanSteil",
+   "url": "https://x.com/RepBryanSteil",
+   "nombre": "Bryan Steil",
+   "rol": "Representante (Wisconsin); subcomité de activos digitales [VERIFICAR]",
+   "grupo": "Cámara",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "GOPMajorityWhip",
+   "url": "https://x.com/GOPMajorityWhip",
+   "nombre": "Tom Emmer",
+   "rol": "Jefe de disciplina de la mayoría (bio)",
+   "grupo": "Cámara",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "",
+   "partido": "R"
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "FinancialCmte",
+   "url": "https://x.com/FinancialCmte",
+   "nombre": "Servicios Financieros (republicanos)",
+   "rol": "Comité de la Cámara",
+   "grupo": "Cámara",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "BankingGOP",
+   "url": "https://x.com/BankingGOP",
+   "nombre": "Comité de Banca del Senado (republicanos)",
+   "rol": "Comité del Senado",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenateBanking",
+   "url": "https://x.com/SenateBanking",
+   "nombre": "Comité de Banca del Senado (demócratas, minoría)",
+   "rol": "Comité del Senado",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SenateAgGOP",
+   "url": "https://x.com/SenateAgGOP",
+   "nombre": "Comité de Agricultura del Senado (republicanos)",
+   "rol": "Comité del Senado",
+   "grupo": "Senado",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "FSCDems",
+   "url": "https://x.com/FSCDems",
+   "nombre": "Servicios Financieros (demócratas)",
+   "rol": "Comité de la Cámara",
+   "grupo": "Cámara",
+   "comprobada_15dic": "dudosa: insignia pero sin bio legible [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "ecb",
+   "url": "https://x.com/ecb",
+   "nombre": "BCE",
+   "rol": "Banco central",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "EU",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "Lagarde",
+   "url": "https://x.com/Lagarde",
+   "nombre": "Christine Lagarde",
+   "rol": "Presidenta del BCE",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "EU",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "ESMAComms",
+   "url": "https://x.com/ESMAComms",
+   "nombre": "ESMA",
+   "rol": "Regulador de valores de la UE",
+   "grupo": "Reguladores UE",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "EU",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "EBA_News",
+   "url": "https://x.com/EBA_News",
+   "nombre": "EBA",
+   "rol": "Autoridad Bancaria Europea",
+   "grupo": "Reguladores UE",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "EU",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "bankofengland",
+   "url": "https://x.com/bankofengland",
+   "nombre": "Banco de Inglaterra",
+   "rol": "Banco central",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "GB",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "TheFCA",
+   "url": "https://x.com/TheFCA",
+   "nombre": "FCA",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "GB",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "BIS_org",
+   "url": "https://x.com/BIS_org",
+   "nombre": "BIS",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "INT",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "IMFNews",
+   "url": "https://x.com/IMFNews",
+   "nombre": "FMI",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "INT",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "swiftcommunity",
+   "url": "https://x.com/swiftcommunity",
+   "nombre": "Swift",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "INT",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "MAS_sg",
+   "url": "https://x.com/MAS_sg",
+   "nombre": "MAS",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "SG",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "FSB_Updates",
+   "url": "https://x.com/FSB_Updates",
+   "nombre": "FSB",
+   "rol": "Institución",
+   "grupo": "Bancos centrales",
+   "comprobada_15dic": "sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR]",
+   "pais": "INT",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "EleanorTerrett",
+   "url": "https://x.com/EleanorTerrett",
+   "nombre": "Eleanor Terrett",
+   "rol": "Periodista; cofundadora de Crypto America (ex Fox Business)",
+   "grupo": "Periodistas",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": "Muchas exclusivas de «fuentes»: nivel S hasta documento."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "nikhileshde",
+   "url": "https://x.com/nikhileshde",
+   "nombre": "Nikhilesh De",
+   "rol": "Periodista de política en CoinDesk (remite a Bluesky)",
+   "grupo": "Periodistas",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "EricBalchunas",
+   "url": "https://x.com/EricBalchunas",
+   "nombre": "Eric Balchunas",
+   "rol": "Analista de ETF de Bloomberg",
+   "grupo": "Analistas",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "JSeyff",
+   "url": "https://x.com/JSeyff",
+   "nombre": "James Seyffart",
+   "rol": "Analista de fondos y cripto de Bloomberg",
+   "grupo": "Analistas",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "NateGeraci",
+   "url": "https://x.com/NateGeraci",
+   "nombre": "Nate Geraci",
+   "rol": "Asesor (NovaDius), ETF Prime; parte interesada en ETF",
+   "grupo": "Analistas",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "DavidMartinezX8",
+   "url": "https://x.com/DavidMartinezX8",
+   "nombre": "David Martínez",
+   "rol": "Comunicador (Despeja La X); tenedor de XRP y XLM",
+   "grupo": "Comunicadores",
+   "comprobada_15dic": "sí: perfil oficial, insignia verificada",
+   "pais": "ES",
+   "nota": "Conflicto de interés declarado en voces.json: canal de opinión, nivel C hasta localizar la cita original."
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "brian_armstrong",
+   "url": "https://x.com/brian_armstrong",
+   "nombre": "Brian Armstrong",
+   "rol": "CEO de Coinbase",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "jerallaire",
+   "url": "https://x.com/jerallaire",
+   "nombre": "Jeremy Allaire",
+   "rol": "CEO de Circle",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "paoloardoino",
+   "url": "https://x.com/paoloardoino",
+   "nombre": "Paolo Ardoino",
+   "rol": "CEO de Tether",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "SergeyNazarov",
+   "url": "https://x.com/SergeyNazarov",
+   "nombre": "Sergey Nazarov",
+   "rol": "Cofundador de Chainlink",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "Matt_Hougan",
+   "url": "https://x.com/Matt_Hougan",
+   "nombre": "Matt Hougan",
+   "rol": "CIO de Bitwise (emisor de ETF de XRP)",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "laurashin",
+   "url": "https://x.com/laurashin",
+   "nombre": "Laura Shin",
+   "rol": "Periodista (Unchained)",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "X",
+   "cuenta": "CryptoAmerica_",
+   "url": "https://x.com/CryptoAmerica_",
+   "nombre": "Crypto America",
+   "rol": "Programa de Terrett",
+   "grupo": "Sin comprobar",
+   "comprobada_15dic": "sin comprobar hoy (límite de ritmo de X) [VERIFICAR]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "CNBCtelevision",
+   "url": "https://www.youtube.com/@CNBCtelevision",
+   "nombre": "CNBC Television",
+   "rol": "Entrevistas a CEOs y reguladores",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": "último vídeo hace 44 min"
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "markets",
+   "url": "https://www.youtube.com/@markets",
+   "nombre": "Bloomberg Television",
+   "rol": "Mercados; entrevistas",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": "Trampa: @BloombergTelevision es una cuenta coreana ajena"
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "YahooFinance",
+   "url": "https://www.youtube.com/@YahooFinance",
+   "nombre": "Yahoo Finance",
+   "rol": "Mercados",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "FoxBusiness",
+   "url": "https://www.youtube.com/@FoxBusiness",
+   "nombre": "Fox Business",
+   "rol": "Mercados; acceso a la Administración",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "Reuters",
+   "url": "https://www.youtube.com/@Reuters",
+   "nombre": "Reuters",
+   "rol": "Agencia",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "cspan",
+   "url": "https://www.youtube.com/@cspan",
+   "nombre": "C-SPAN",
+   "rol": "Audiencias del Congreso íntegras (primaria en vídeo)",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "federalreserve",
+   "url": "https://www.youtube.com/@federalreserve",
+   "nombre": "Reserva Federal",
+   "rol": "Ruedas de prensa del FOMC",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "SenateBanking",
+   "url": "https://www.youtube.com/@SenateBanking",
+   "nombre": "Comité de Banca del Senado",
+   "rol": "Audiencias",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "WhiteHouse",
+   "url": "https://www.youtube.com/@WhiteHouse",
+   "nombre": "Casa Blanca",
+   "rol": "Ruedas de prensa y actos",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": "último vídeo hace 2 h"
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "ecbeuro",
+   "url": "https://www.youtube.com/@ecbeuro",
+   "nombre": "BCE",
+   "rol": "Ruedas de prensa (110 mil suscriptores)",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": "@europeancentralbank no existe"
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "IMF",
+   "url": "https://www.youtube.com/@IMF",
+   "nombre": "FMI",
+   "rol": "Ruedas de prensa (210 mil)",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "Ripple",
+   "url": "https://www.youtube.com/@Ripple",
+   "nombre": "Ripple",
+   "rol": "Eventos (Swell) y entrevistas (94,5 mil); parte interesada",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "StellarDevelopmentFoundation",
+   "url": "https://www.youtube.com/@StellarDevelopmentFoundation",
+   "nombre": "Stellar Development Foundation",
+   "rol": "Meridian y entrevistas (17,8 mil); parte interesada",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "DavidMartinezX88",
+   "url": "https://www.youtube.com/@DavidMartinezX88",
+   "nombre": "Despeja La X con David Martínez",
+   "rol": "Comunicador en español (18,2 K); tenedor",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": "Trampa: @DespejaLaX es otra persona (Ro Guerrero)"
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "CoinDesk",
+   "url": "https://www.youtube.com/@CoinDesk",
+   "nombre": "CoinDesk",
+   "rol": "Entrevistas cripto (210 mil)",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "Bankless",
+   "url": "https://www.youtube.com/@Bankless",
+   "nombre": "Bankless",
+   "rol": "Entrevistas largas (280 mil); sesgo pro-Ethereum",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "ForwardGuidanceBW",
+   "url": "https://www.youtube.com/@ForwardGuidanceBW",
+   "nombre": "Forward Guidance (Blockworks)",
+   "rol": "Macro y liquidez (192 mil)",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "RealVisionFinance",
+   "url": "https://www.youtube.com/@RealVisionFinance",
+   "nombre": "Real Vision",
+   "rol": "Macro (100 mil); parte de pago",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "CoinBureau",
+   "url": "https://www.youtube.com/@CoinBureau",
+   "nombre": "Coin Bureau",
+   "rol": "Divulgación cripto",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "paulbarronnetwork",
+   "url": "https://www.youtube.com/@paulbarronnetwork",
+   "nombre": "Paul Barron Network",
+   "rol": "Divulgación cripto; tono de entusiasta",
+   "grupo": "YouTube",
+   "comprobada_15dic": "sí: canal existe (página del canal 200)",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "YouTube",
+   "cuenta": "USSEC",
+   "url": "https://www.youtube.com/@USSEC",
+   "nombre": "U.S SEC (dudoso)",
+   "rol": "No consta como canal oficial: sin suscriptores ni vídeos visibles",
+   "grupo": "YouTube",
+   "comprobada_15dic": "dudosa: no usar [VERIFICAR canal oficial de la SEC]",
+   "pais": "US",
+   "nota": ""
+  },
+  {
+   "plataforma": "TruthSocial",
+   "cuenta": "realDonaldTrump",
+   "url": "https://truthsocial.com/@realDonaldTrump",
+   "nombre": "Donald J. Trump",
+   "rol": "Presidente; anuncios de política",
+   "grupo": "Casa Blanca",
+   "comprobada_15dic": "sí: perfil abre en el Chrome de Joel (sin Cloudflare); API pública de estados 200 desde la pestaña",
+   "pais": "US",
+   "nota": "Para scripts sigue usándose el RSS del archivo no oficial trumpstruth.org (200 a curl el 15-dic) y se coteja en el original."
+  }
+ ]
+}
