@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-15 15:50 UTC",
+  "generado_utc": "2026-12-15 21:39 UTC",
   "nivel": "S",
   "ventana": "2025-12-15 a 2026-12-15",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1407,
-  "incidentes_sin_red_mapeada": 163,
+  "total_incidentes_en_fuente": 1411,
+  "incidentes_sin_red_mapeada": 164,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 103,
-        "importe_usd": 258148606.17000002,
-        "ultimo": "2026-12-05",
+        "n": 104,
+        "importe_usd": 258161506.17000002,
+        "ultimo": "2026-12-14",
         "casos": [
+          {
+            "fecha": "2026-12-14",
+            "nombre": "NiftyConnect",
+            "importe_usd": 12900,
+            "tecnica": "Signature Verification Flaw",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-05",
             "nombre": "TokenWorks",
@@ -239,14 +247,6 @@
             "nombre": "Pennysia",
             "importe_usd": 5131,
             "tecnica": "Arbitrary External Call",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-12",
-            "nombre": "Edel",
-            "importe_usd": 300000,
-            "tecnica": "Unknown",
             "recuperado_usd": null,
             "otras_redes": []
           }
@@ -414,10 +414,26 @@
     },
     "solana": {
       "base": {
-        "n": 21,
-        "importe_usd": 383546588.7,
-        "ultimo": "2026-12-11",
+        "n": 23,
+        "importe_usd": 383973588.7,
+        "ultimo": "2026-12-14",
         "casos": [
+          {
+            "fecha": "2026-12-14",
+            "nombre": "Omnipair",
+            "importe_usd": 165000,
+            "tecnica": "Liquidation Logic Flaw",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-14",
+            "nombre": "Lavarage",
+            "importe_usd": 262000,
+            "tecnica": "Unknown",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-11",
             "nombre": "Hylo Protocol",
@@ -487,22 +503,6 @@
             "nombre": "Dominion",
             "importe_usd": null,
             "tecnica": "Private Key Compromised",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-08-31",
-            "nombre": "Aquifer",
-            "importe_usd": 2469729,
-            "tecnica": "Arbitrary External Call",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-08-28",
-            "nombre": "Avici",
-            "importe_usd": 500859,
-            "tecnica": "Withdrawal Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
           }
