@@ -1,7 +1,7 @@
 ---
 tema: Índice de la investigación (autogenerado)
 etiquetas: [indice, informes, research]
-actualizado: 2026-12-14
+actualizado: 2026-12-15
 ---
 # Índice de la investigación
 
@@ -32,9 +32,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-05 · W10 · Energía y geopolítica (5-dic-2026, sábado) (`informes/research/2026-12-05-W10-energia.md`): [P] Brent spot EIA 1 dic: $98,28; WTI spot $86,72 (release del 2 dic; próximo, 9 dic). El spot de Brent subió de $91,80 (24 nov) a $99,91 (27 nov):…
 
 ## Deuda y bonos
+- 2026-12-15 · W02 · Deuda, subastas y calificaciones (15-dic-2026) (`informes/research/2026-12-15-W02-deuda.md`): EE. UU.: la búsqueda no confirma ningún bono a 20 años esa semana; solo letras a 13 y 26 semanas (17 dic, liquidan 21 dic). Los 2, 5 y 7 años de fin…
 - 2026-12-10 · Tarde del 10-dic-2026: Senado, mercado tras el IPC, subastas, BoC, Copom, España, AIE (`informes/research/2026-12-10-EV-tarde-fed-subastas-senado.md`): Corte: ~19:20 España (13:20 ET). [P] fuente oficial leída · [S] prensa o proveedor de datos · Sin recomendaciones.
 - 2026-12-08 · W02 · Deuda, subastas y calificaciones (8-dic-2026) (`informes/research/2026-12-08-W02-deuda.md`): S&P puso a Francia en perspectiva negativa el 27 nov 2026 y afirmó A+/A 1 [P, [comunicado de…
-- 2026-12-08 · EE. UU.: financiación del Gobierno, cierre y techo de deuda (8-dic-2026) (`informes/research/2026-12-08-eeuu-shutdown.md`): [P] primaria leída · [S] prensa/una fuente · [RAZONADO] · [ESPECULACIÓN] · [VERIFICAR]. Sin consejo de compra/venta. Foto de la mañana del 8 dic…
 
 ## Macro y tipos
 - 2026-12-14 · W01 · Tipos de interés — lunes 2026-12-14 (`informes/research/2026-12-14-W01-tipos.md`): Rutina desatendida (Sonnet 5.5). Fuentes: panel tipos vivos y calendario del repo, HKMA y WAM leídos hoy [P], BoJ citado en la apertura de hoy [P].
@@ -52,9 +52,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-09 · Regulación cripto EE. UU. a 9-dic-2026: CLARITY, SEC, CFTC, GENIUS (`informes/research/2026-12-09-actualidad-regulacion-eeuu.md`): Votación final del pleno de Levine, Johnson, Anonick, Rowland (lame duck, diciembre).
 
 ## Sesiones diarias (apertura y cierre)
+- 2026-12-15 · Informe de APERTURA — 2026-12-15 (mar) (`informes/2026-12-15-apertura.md`): cubre: 2026 12 14 cierre, 2026 12 15 apertura
 - 2026-12-14 · Revisión semanal del cerebro · 14/12/2026 (`informes/2026-12-14-revision.md`): Informe automático. No modifica nada del cerebro : tú decides qué corregir. Cada hallazgo lleva citas literales comprobadas contra los archivos.
 - 2026-12-14 · Informe de APERTURA — 2026-12-14 (lun) (`informes/2026-12-14-apertura.md`): Bloque: Asia del lunes, futuros de EE. UU. y lo ocurrido desde el cierre del domingo. Europa aún no había abierto en la lectura (unas 08:10–08:20 de…
-- 2026-12-13 · R00 cierre — 2026-12-13 (domingo) (`informes/2026-12-13-cierre.md`): Bloque: solo cripto del día. Domingo: sin sesión en Wall Street ni en el Tesoro. Informe reducido: sin búsqueda de noticias (cupo de 5 horas casi…
 
 ## Otros
 - 2026-12-14 · Despeja La X (David Martínez) — «BlackRock: los tokens nativos capturan valor» (vídeo del 14-dic-2026, 17 min) (`informes/videos/2026-12-14-despeja-la-x-blackrock-tokens-nativos.md`): Vídeo: https://youtu.be/ R3lYC bG2A · Transcripción local: privado/videos/ R3lYC bG2A.txt (no se sube). Informe de BlackRock releído por mí el 14 dic…
