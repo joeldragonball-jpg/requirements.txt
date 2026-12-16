@@ -78,5 +78,6 @@ sal = {
     "aviso": "Análisis neutral, sin recomendación. Países sin celda en regulacion.json aparecen con valores null.",
     "fuente_corredores_revisado": cor["revisado"], "revisado": "2026-11-15", "caduca": "2027-02-15",
 }
+sal["rumbo"] = cargar("dinero-digital.json")   # CBDC frente a stablecoin por país y escenarios (manual)
 (E / "pais-corredores.json").write_text(json.dumps(sal, ensure_ascii=False, indent=1), encoding="utf-8")
 print("paises:", len(sal["paises"]))

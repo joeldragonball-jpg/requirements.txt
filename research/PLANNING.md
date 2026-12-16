@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-16 19:54 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-16 20:15 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (5):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C472 (12-18) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 162 commits · 283 movimientos nuevos o reescritos · 225 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 162 commits · 278 movimientos nuevos o reescritos · 225 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-16): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 39 días
@@ -66,12 +66,12 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (33) → W06 · 17 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (2) → W01 · JP (2026-10), CN (2026-10)
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (46) → rutina de cada tema (ver explorador/frescura.json) · verdes 54, amarillos 27, rojos 19, grises 0. Rojos: bancos-eba, conflictos-gdelt
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (45) → rutina de cada tema (ver explorador/frescura.json) · verdes 56, amarillos 27, rojos 18, grises 0. Rojos: bancos-eba, conflictos-gdelt
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Despertador de la app
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)

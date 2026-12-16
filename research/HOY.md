@@ -96,7 +96,7 @@
 - 2026-12-15 · liquidez · FMI y Argentina: El Directorio completa la tercera revisión del programa y dispensa el incumplimiento del criterio de balance primario de fin de j… [P]
 - 2026-12-16 · politica · Rusia y Ucrania: Completan dos tandas de canje de unos 500 prisioneros por bando (15 y 16-dic) en la frontera bielorrusa, con enviados de EE. UU. [S]
 
-## Qué está caducado (frescura roja: 19 de 100 archivos)
+## Qué está caducado (frescura roja: 18 de 101 archivos)
 
 - seguridad-eurostat.json: 715 días desde el dato (2024-12-31)
 - bancos-eba.json: 534 días desde el dato (2025-06-30)

@@ -1995,7 +1995,7 @@ function pMatriz(){
   if(R.huecos&&R.huecos.length){c.append(el('h3',null,'Huecos conocidos (zonas sin cubrir)'));c.append(tabla([{t:'Zona',f:h=>h.zona},{t:'Nota',f:h=>h.nota}],R.huecos))}
   s.append(c);
   {const b=el('button','cad-bt','Leyes por país, quién dijo qué y stablecoins →');b.onclick=()=>saltar('leyes');c.append(b)}
-  {const pc=bPaisCorr(fp);if(pc)s.append(pc)}
+  {const ru=bRumbo(fp);if(ru)s.append(ru)}{const pc=bPaisCorr(fp);if(pc)s.append(pc)}
   {const bo=bOfacSdn();if(bo)s.append(bo)}
 }
 /* Tablet/móvil: el toque emula mousemove pero nunca mouseleave, así que el tooltip se quedaba flotando al cambiar de pestaña. */
@@ -4115,6 +4115,30 @@ function icBloque(){
   const fu=el('p','nota-v');fu.append(document.createTextNode('Fuentes principales: '));(J.fuentes||[]).forEach((u,i)=>{fu.append(cxLk(u,'['+(i+1)+'] '),document.createTextNode(' '))});fu.append(document.createTextNode(' Informe: '+(J.informe||'vacío')));c.append(fu);
   return c}
 
+
+/* Dinero digital: CBDC frente a stablecoins por país y hacia dónde puede ir (explorador/dinero-digital.json) */
+function bRumbo(fp){
+  const J=(D.pais_corredores||{}).rumbo;if(!J)return null;
+  const c=cxCaja('Dinero digital: quién va con CBDC, quién con stablecoins y hacia dónde puede ir','mx-rumbo');
+  c.append(el('p','nota-v','En claro: '+J.que_es+' Leído: '+J.leido+'.'));
+  const enl=(u,t)=>cxLk(u,t||' fuente ↗');
+  const claves=el('div','ap-cols');J.claves.forEach(k=>{const s=el('section','cad-usc');s.append(el('h4',null,k.titulo));const p=el('p');p.append(document.createTextNode(k.texto+' '),cxNiv(k.nivel));k.fuentes.forEach((u,i)=>p.append(enl(u,' ['+(i+1)+'] ')));s.append(p,el('p','nota-v','En claro: '+k.en_claro));claves.append(s)});
+  const B=J.bce,sb=el('section','cad-usc');sb.append(el('h4',null,B.titulo));const vd=el('p');vd.append(el('b',null,B.veredicto));sb.append(vd);const ul=el('ul','cad-lst ap-ul');B.hechos.forEach(x=>{const li=el('li','ap-li');li.append(el('b',null,x.fecha+' · '),document.createTextNode(x.t+' '),cxNiv(x.nivel),enl(x.fuente));ul.append(li)});sb.append(ul);
+  const hi=el('p');hi.append(document.createTextNode('Cómo podría ser: '+B.hipotesis.replace(' [ESPECULACIÓN]','')+' '),cxEsp());sb.append(hi);
+  if(!fp||fp==='ue')claves.append(sb);
+  if(!fp)c.append(claves);else if(fp==='ue'||fp==='eeuu'){[...claves.children].filter((n,i)=>fp==='eeuu'?i===1:i!==1).forEach(n=>c.append(n))}
+  const filas=J.paises.filter(p=>!fp||p.jur===fp);
+  if(filas.length){c.append(el('h4',null,'País por país'));const url=p=>{const x=R.celdas.find(y=>y.jur===p.jur&&y.tema===(/^Stable/.test(p.camino)?'stablecoins':'cbdc'));return x&&x.url};
+    c.append(tablaCorta([
+      {t:'País',f:p=>p.nombre},
+      {t:'Camino',f:p=>{const s=el('span','chip',p.camino);return s}},
+      {t:'Hoy',f:p=>{const w=el('div','cad-h');w.append(document.createTextNode(p.hoy));const u=url(p);if(u)w.append(enl(u));return w}},
+      {t:'Hacia dónde puede ir [ESPECULACIÓN]',f:p=>p.hacia},
+      {t:'Qué vigilar',f:p=>p.vigilar}
+    ],filas,20,'resto de países'))}
+  if(!fp){c.append(el('h4',null,'Cuatro futuros posibles (2027-2030)'));const g=el('div','ap-cols');J.escenarios.forEach(e=>{const s=el('section','cad-usc');s.append(el('h4',null,e.titulo));const p=el('p');p.append(document.createTextNode(e.texto+' '),cxEsp());s.append(p,el('p','nota-v','A favor: '+e.a_favor),el('p','nota-v','En contra: '+e.en_contra),el('p','nota-v','Señal a vigilar: '+e.senal));g.append(s)});c.append(g)}
+  c.append(el('p','nota-v',J.aviso));
+  return c}
 
 /* 5 · Matriz: estado por país (CBDC, stablecoins privadas, corredores y redes con proyecto oficial; explorador/pais-corredores.json) */
 function bPaisCorr(fp){

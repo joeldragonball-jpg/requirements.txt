@@ -1,0 +1,60 @@
+{
+  "leido": "2026-12-16",
+  "revisado": "2026-12-16",
+  "nivel": "P",
+  "nota_nivel": "BCE, Parlamento Europeo, Tesoro de EE. UU. y BIS leídos el 16-dic-2026. El estado de cada país sale de las celdas de la Matriz (con su fecha y nivel). El camino y los escenarios son lectura propia.",
+  "metodo": "Lectura directa de las fuentes citadas y cruce con regulacion.json. Sin IA externa.",
+  "que_es": "CBDC = dinero digital del propio banco central. Minorista = para la gente; mayorista = solo entre bancos. Stablecoin = ficha privada que promete valer 1 dólar o 1 euro, respaldada por depósitos o deuda pública. Depósito tokenizado = tu dinero del banco normal, anotado en una blockchain.",
+  "claves": [
+    {
+      "titulo": "Unión Europea: las dos cosas, con el euro digital limitado",
+      "texto": "Acuerdo político del 10-dic-2026: cada persona tendrá un máximo de euros digitales, que fijará el BCE bajo un techo del Consejo; para empresas puede ser cero. Motivo dicho: proteger el sistema financiero. La cifra no está en la nota oficial (los ~3.000 € son prensa [VERIFICAR]). Falta la aprobación formal.",
+      "en_claro": "El tope evita que la gente saque sus ahorros del banco de golpe y los pase al banco central.",
+      "nivel": "P",
+      "fecha": "2026-12-10",
+      "fuentes": ["https://www.europarl.europa.eu/news/en/press-room/20261116IPR48916/digital-euro-deal-innovation-to-secure-sovereignty-privacy-and-stability"]
+    },
+    {
+      "titulo": "EE. UU.: stablecoins sí, CBDC vetada",
+      "texto": "El secretario del Tesoro, al firmarse la ley GENIUS (18-jul-2025), dijo que las stablecoins traerán «un auge de la demanda de deuda del Tesoro». La Reserva Federal tiene vetada una CBDC hasta el 31-dic-2030.",
+      "en_claro": "Matiz: que EE. UU. quiera financiarse así es una expectativa oficial, no un resultado. Según el BIS, las stablecoins compran sobre todo letras a corto plazo (casi 35.000 M$ en 2025): al entrar dinero bajan el interés a 3 meses unos 4 puntos básicos (0,04 %) en 10 días, sin efecto en la deuda a largo. Parte de ese dinero además ya estaba en bancos o fondos.",
+      "nivel": "P",
+      "fecha": "2025-07-18",
+      "fuentes": ["https://home.treasury.gov/news/press-releases/sb0197", "https://www.bis.org/publications/working-paper-1270-stablecoins-and-safe-asset-prices"]
+    }
+  ],
+  "bce": {
+    "titulo": "¿Blockchain del BCE conectada con los bancos para darles liquidez?",
+    "veredicto": "En parte: la conexión ya existe; el préstamo dentro de la blockchain no está anunciado.",
+    "hechos": [
+      {"fecha": "2026-09-21", "t": "Pontes en marcha: une las blockchains del mercado con TARGET (el sistema de pagos del BCE) para liquidar entre entidades en dinero de banco central. Primer grupo: 13 participantes (entre ellos ABANCA, Cecabank y Santander; en esa lista no hay bancos italianos), el Bundesbank y 4 operadores de blockchain. Servicio completo previsto en 2028.", "nivel": "P", "fuente": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260921~e754847a7b.en.html"},
+      {"fecha": "2026-11-23", "t": "Desde junio de 2027 (implantación prevista) el Eurosistema aceptará como garantía para prestar a los bancos activos emitidos en plataformas blockchain autorizadas (régimen piloto DLT de la UE). Además explora movilizar activos que vivan solo en blockchain.", "nivel": "P", "fuente": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261123~76b6f57b74.en.html"},
+      {"fecha": "2026-03-11", "t": "Appia: plan para diseñar el mercado europeo tokenizado, con un borrador en 2028. Estudia qué redes podrían servir de base, incluidas redes compartidas. No hay decisión de una única blockchain del BCE.", "nivel": "P", "fuente": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260311~14ddf51a77.en.html"}
+    ],
+    "hipotesis": "Un banco que necesite dinero deja un bono tokenizado como garantía y el BCE le presta en la misma red, en minutos y quizá fuera del horario actual. Las piezas apuntan ahí, pero no hay anuncio. [ESPECULACIÓN]"
+  },
+  "paises": [
+    {"jur": "ue", "nombre": "Unión Europea (incluye España)", "camino": "Las dos", "hoy": "Euro digital con acuerdo político (sin ser ley todavía), Pontes en marcha y stablecoins reguladas por MiCA.", "hacia": "Euro digital limitado para pagos diarios, dinero de banco central tokenizado entre bancos y stablecoins en euros bajo MiCA, a la vez.", "vigilar": "Votación final, cifra del tope, piloto en la 2.ª mitad de 2027."},
+    {"jur": "eeuu", "nombre": "EE. UU.", "camino": "Stablecoins", "hoy": "Ley GENIUS aprobada (entra en vigor el 18-ene-2027); CBDC vetada hasta fin de 2030.", "hacia": "Dólar digital privado: stablecoins y depósitos tokenizados de los bancos, con las reservas invertidas en deuda del Tesoro a corto.", "vigilar": "Normas finales de GENIUS y ley CLARITY."},
+    {"jur": "cn", "nombre": "China", "camino": "CBDC", "hoy": "e-CNY (desde 2026 paga interés como un depósito [S]); stablecoins sin permiso prohibidas.", "hacia": "Más uso del yuan digital en comercio exterior (mBridge y el centro de Shanghái).", "vigilar": "Volumen y países nuevos en mBridge."},
+    {"jur": "ru", "nombre": "Rusia", "camino": "CBDC", "hoy": "Rublo digital de uso amplio desde el 1-sep-2026; activos digitales extranjeros con límites.", "hacia": "Rublo digital en pagos del Estado y, si hay socios, en comercio exterior.", "vigilar": "Acuerdos con otros países y uso real."},
+    {"jur": "in", "nombre": "India", "camino": "CBDC", "hoy": "e-rupia en piloto; sin marco para stablecoins y banco central reticente.", "hacia": "Enlazar la e-rupia con las CBDC de otros países.", "vigilar": "Trabajo de pagos de los BRICS y pilotos bilaterales."},
+    {"jur": "uk", "nombre": "Reino Unido", "camino": "Las dos", "hoy": "Reglas de stablecoins publicadas (aún no en vigor); libra digital en diseño, sin decidir.", "hacia": "Stablecoins en libras primero; la libra digital solo si se decide.", "vigilar": "Decisión sobre la libra digital y topes del Banco de Inglaterra."},
+    {"jur": "kr", "nombre": "Corea del Sur", "camino": "Las dos", "hoy": "Piloto del banco central con bancos; ley de stablecoin en won sin aprobar.", "hacia": "Stablecoin en won emitida por consorcios con peso bancario, más CBDC mayorista.", "vigilar": "Quién podrá emitirla (disputa sobre el 51 % bancario)."},
+    {"jur": "jp", "nombre": "Japón", "camino": "Las dos", "hoy": "Stablecoins con marco desde 2023; yen digital solo en piloto, sin decisión.", "hacia": "Stablecoins y depósitos tokenizados por delante del yen digital.", "vigilar": "Decisión sobre el yen digital."},
+    {"jur": "hk", "nombre": "Hong Kong", "camino": "Las dos", "hoy": "Primeras licencias de stablecoin (abr-2026); CBDC enfocada a entidades financieras y depósitos tokenizados.", "hacia": "Puente: stablecoins reguladas y liquidación mayorista conectada con China.", "vigilar": "Más licencias y EnsembleTX."},
+    {"jur": "sg", "nombre": "Singapur", "camino": "Las dos", "hoy": "CBDC mayorista en pruebas reales; ley de stablecoins en consulta.", "hacia": "Red mayorista con CBDC, depósitos tokenizados y stablecoins autorizadas.", "vigilar": "Texto final de la ley."},
+    {"jur": "ae", "nombre": "Emiratos Árabes Unidos", "camino": "Las dos", "hoy": "Dírham digital con curso legal; stablecoins admitidas en zonas financieras.", "hacia": "Pagos transfronterizos con CBDC y stablecoins conviviendo.", "vigilar": "Uso real del dírham digital."},
+    {"jur": "ch", "nombre": "Suiza", "camino": "Las dos", "hoy": "Franco digital solo mayorista (piloto Helvetia, al menos hasta 2028); stablecoins con las leyes actuales.", "hacia": "CBDC mayorista estable para mercados tokenizados, sin versión para la gente.", "vigilar": "Si el piloto pasa a servicio permanente."},
+    {"jur": "br", "nombre": "Brasil", "camino": "Stablecoins con límites", "hoy": "Apagó la plataforma del Drex (nov-2025); regula las stablecoins como operaciones de cambio y limita su uso en pagos exteriores.", "hacia": "Stablecoins vigiladas; el Drex sigue por casos de uso sin tokens.", "vigilar": "Nuevas normas del Banco Central."},
+    {"jur": "ca", "nombre": "Canadá", "camino": "Stablecoins", "hoy": "Ley de stablecoins sancionada (casi sin vigor); CBDC minorista aparcada.", "hacia": "Stablecoins en dólar canadiense supervisadas.", "vigilar": "Entrada en vigor."},
+    {"jur": "au", "nombre": "Australia", "camino": "Aún por definir", "hoy": "Sin caso claro para una CBDC minorista (sep-2026); stablecoins sin ley propia todavía.", "hacia": "CBDC mayorista y stablecoins reguladas. [ESPECULACIÓN]", "vigilar": "Proyecto de ley de activos digitales."}
+  ],
+  "escenarios": [
+    {"titulo": "Convivencia (el que hoy tiene más apoyo en los hechos)", "texto": "Banco central para liquidar entre bancos, depósitos tokenizados y stablecoins para el resto, y en algunos países una CBDC limitada para la gente.", "a_favor": "La UE avanza en las tres a la vez; Hong Kong, Singapur y Emiratos también combinan.", "en_contra": "El BCE ve un riesgo en las stablecoins en dólares; China las prohíbe.", "senal": "Aprobación del euro digital y volumen de Pontes."},
+    {"titulo": "Redes mayoristas conectadas entre países", "texto": "Las plataformas de los bancos centrales se enlazan para pagos internacionales sin pasar por tantos intermediarios.", "a_favor": "Proyecto Agorá del BIS (prototipo con prueba real pequeña [S]); mBridge entre China, Hong Kong, Tailandia, Emiratos y Arabia Saudí [S]; los BRICS piden estudiar la interoperabilidad.", "en_contra": "Van por bloques separados y EE. UU. no quiere CBDC propia.", "senal": "Que Agorá pase de prototipo a servicio."},
+    {"titulo": "Las stablecoins en dólares ganan terreno fuera de EE. UU.", "texto": "Se usan para ahorrar y pagar en países con moneda débil y en pagos internacionales; la demanda de letras del Tesoro crece.", "a_favor": "El 99,4 % del mercado de stablecoins estaba en dólares (BIS, jun-2026).", "en_contra": "Brasil, India, China y la UE ponen límites; una retirada masiva movería los intereses a corto.", "senal": "Tamaño total del mercado y reglas de equivalencia UE–EE. UU."},
+    {"titulo": "Fragmentación", "texto": "Cada bloque cierra la puerta al dinero digital de los otros y se duplican las redes.", "a_favor": "Vetos opuestos (EE. UU. a la CBDC, China a las stablecoins).", "en_contra": "G20, FSB y BIS trabajan en normas comunes.", "senal": "Nuevas prohibiciones o exigencias de reciprocidad."}
+  ],
+  "aviso": "Los escenarios son [ESPECULACIÓN]: sirven para saber qué vigilar, no son predicciones ni recomendaciones."
+}
