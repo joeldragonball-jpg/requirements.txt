@@ -2442,6 +2442,12 @@ function bRutas(){
     out.append(el('p','nota-v','Quien paga y quien cobra no tienen que usar lo mismo: un proveedor de pagos puede recibir una cosa y entregar otra, siempre que cada extremo sea legal en su país.'));
     const u=el('ul','cad-lst ap-ul');par.forEach(p=>{const li=el('li','ap-li');li.append(el('b',null,p.nombre+': '),document.createTextNode('stablecoins: '+p.st_txt+' Dinero digital: '+p.cbdc_txt+' '),cxNiv(p.nivel));u.append(li)});out.append(u)};
   de.addEventListener('change',pinta);a.addEventListener('change',pinta);pinta();
+  const K=J.comparativa;
+  if(K){const det=(t,...x)=>{const d=el('details','cad-mas');d.append(el('summary',null,t),...x);c.append(d)};
+    const dos=(a,b)=>{const s=el('div');s.append(el('b',null,a),el('p','nota-v',b));return s};
+    det('Qué ganas y qué pierdes con cada forma de pagar (velocidad, coste, qué cobras) · desplegar',el('p','nota-v',K.aviso),scrollX(tabla([{t:'Forma y qué cobras',f:r=>dos(r.que,r.cobras)},{t:'Cómo se hace',f:r=>r.como},{t:'Velocidad',f:r=>r.velocidad},{t:'Coste',f:r=>r.coste},{t:'Ganas',f:r=>{const s=el('span',null,r.gana);s.style.color='#3fb950';return s}},{t:'Pierdes',f:r=>{const s=el('span',null,r.pierde);s.style.color='#f85149';return s}}],K.filas)));
+    const pf=el('p',null,'En claro: '+K.xrp.texto+' ');pf.append(cxLk(K.xrp.fuente,'documento ↗'));det('¿Qué cambia que XRP sea «commodity» en EE. UU.? · desplegar',pf);
+    det('A dónde quiere llegar cada uno a largo plazo · desplegar',scrollX(tabla([{t:'Quién',f:r=>r.quien},{t:'Objetivo',f:r=>r.que},{t:'Fuente',f:r=>r.fuente?cxLk(r.fuente,'abrir ↗'):''}],K.objetivos)))}
   const hoy=new Date().toISOString().slice(0,10),re=/euro digital|stablecoin|GENIUS|Pontes|CBDC|G20|tokeniz|Nexus|libra digital|e-HKD|FedNow|CLARITY/i;
   const pr=((CUM&&CUM.proximas)||[]).filter(p=>p.fecha>=hoy&&re.test(p.que)&&!/Sin objeto|Cumplido|Ocurrida|Celebrada/.test(p.estado||'')).sort((m,n)=>m.fecha<n.fecha?-1:1);
   if(pr.length){c.append(el('h4',null,'Próximas citas donde se mueve este tema'));c.append(tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Fuente',f:r=>/^https?:/.test(r.fuente||'')?cxLk(r.fuente,'abrir ↗'):r.fuente||''}],pr,8,'citas'))}

@@ -425,6 +425,88 @@
       "fuente": "https://www.bis.org/publications/202509-commentary-otc-derivatives",
       "que": "BIS, encuesta trienal: en qué parte de las operaciones de divisas estaba cada moneda en abril de 2025 (leído el 16-dic-2026). Como cada operación tiene dos monedas, el total suma 200 %.",
       "aviso": "La clasificación en fuerte, intermedia, local o débil es lectura propia [J], no del BIS. Controles, inflación y sanciones de cada país no se han recomprobado hoy [VERIFICAR]."
+    },
+    "comparativa": {
+      "leido": "2026-12-16",
+      "aviso": "No hay una tabla oficial que compare estas vías con la misma medida. Donde no hay dato auditado, se dice. Las ventajas y pegas son lectura propia [J].",
+      "filas": [
+        {
+          "que": "Transferencia bancaria (Swift)",
+          "cobras": "Dinero normal en el banco",
+          "como": "Tu banco manda el mensaje; el dinero pasa por cuentas que unos bancos tienen en otros (corresponsales).",
+          "velocidad": "Swift dice que el 75 % llega al banco del cobrador en menos de 10 minutos; llegar a la cuenta puede tardar más.",
+          "coste": "Comisión de cada banco más margen en el cambio de moneda. Varía mucho por país.",
+          "gana": "Llega a casi todo el mundo y la ley está clara.",
+          "pierde": "Dinero inmovilizado en cuentas corresponsales, horarios, poca transparencia en algunos países."
+        },
+        {
+          "que": "Depósito tokenizado (libro de Swift, Agorá)",
+          "cobras": "Dinero de banco anotado en blockchain",
+          "como": "Los bancos mueven el compromiso de pago 24 horas y liquidan después por los sistemas de siempre.",
+          "velocidad": "Pensado para 24/7. En fase inicial.",
+          "coste": "Sin tarifa publicada.",
+          "gana": "Sigue siendo tu banco, con sus garantías.",
+          "pierde": "Solo bancos participantes; Swift anunció 17 para las primeras pruebas."
+        },
+        {
+          "que": "Moneda digital de banco central (mBridge)",
+          "cobras": "CBDC, solo entre bancos autorizados",
+          "como": "Los dos bancos cambian las dos monedas a la vez en una plataforma común.",
+          "velocidad": "Segundos en las pruebas [S].",
+          "coste": "Sin tarifa publicada.",
+          "gana": "Sin cadena de corresponsales ni riesgo de que uno entregue y el otro no.",
+          "pierde": "Cinco países, casi todo en yuan, no la usa un particular."
+        },
+        {
+          "que": "Stablecoin",
+          "cobras": "Ficha que vale 1 dólar o 1 euro",
+          "como": "Compras la ficha, la envías y el otro la guarda o la cambia por su moneda.",
+          "velocidad": "Segundos o minutos en la red.",
+          "coste": "Céntimos en la red; lo caro es entrar y salir a moneda normal. Sin media auditada.",
+          "gana": "Funciona a cualquier hora y da dólares a quien tiene moneda débil.",
+          "pierde": "Prohibida o limitada en varios países; el emisor puede congelarla; dependes de quien la canjea."
+        },
+        {
+          "que": "Cripto de puente (XRP, XLM)",
+          "cobras": "Moneda local (la ficha va por dentro) o la propia ficha",
+          "como": "Un proveedor cambia la moneda A por la ficha y la ficha por la moneda B en el mismo momento.",
+          "velocidad": "La red confirma en segundos; los dos cambios y los controles añaden tiempo.",
+          "coste": "Comisión de red mínima; el coste real son los dos cambios. Sin media auditada.",
+          "gana": "Evita tener dinero aparcado en cada país (es lo que defienden Ripple y Stellar, parte interesada).",
+          "pierde": "Necesita mucho mercado en los dos lados; precio volátil; no permitido en China continental."
+        }
+      ],
+      "xrp": {
+        "texto": "En EE. UU. la SEC, con la CFTC, puso a XRP en la lista de «materias primas digitales», no valores (documento 33-11412, en vigor desde el 23-mar-2026). Quita un freno importante allí. Pero es una interpretación, no una ley; no cambia las normas de China ni de otros países; y no crea por sí sola uso ni liquidez.",
+        "fuente": "https://www.sec.gov/files/rules/interp/2026/33-11412.pdf"
+      },
+      "objetivos": [
+        {
+          "quien": "G20 (hoja de ruta, metas de 2021)",
+          "que": "Pagos más rápidos, baratos, transparentes y accesibles, la mayoría de metas para finales de 2027. El 16-nov-2026 el FSB dijo que el avance sigue siendo gradual y desigual.",
+          "fuente": "https://www.fsb.org/2026/11/further-work-by-jurisdictional-authorities-and-private-sector-necessary-to-enhance-cross-border-payments/"
+        },
+        {
+          "quien": "Swift",
+          "que": "Añadir su libro compartido en blockchain para dinero de banco tokenizado, 24 horas, sobre la red actual.",
+          "fuente": "https://www.swift.com/news-events/press-releases/swifts-blockchain-ledger-ready-use-17-banks-set-pioneer-tokenised-cross-border-payments-trusted-global-infrastructure"
+        },
+        {
+          "quien": "BIS (banco de los bancos centrales)",
+          "que": "Un «libro unificado» con reservas tokenizadas de bancos centrales, depósitos tokenizados y deuda pública. Ve con recelo las stablecoins como dinero. [De memoria de su informe anual de 2025; no releído hoy]",
+          "fuente": "https://www.bis.org/publ/arpdf/ar2025e3.htm"
+        },
+        {
+          "quien": "BRICS",
+          "que": "Que sus sistemas de pago se entiendan entre sí y comerciar más en moneda local (Declaración de Nueva Delhi, 12-sep-2026, párr. 90). No habla de cripto puente.",
+          "fuente": "https://www.brics2026.gov.in"
+        },
+        {
+          "quien": "Ripple y Stellar (parte interesada)",
+          "que": "Que un activo digital sirva de puente entre monedas. Es su objetivo comercial, no un plan de ningún organismo.",
+          "fuente": ""
+        }
+      ]
     }
   }
 }
