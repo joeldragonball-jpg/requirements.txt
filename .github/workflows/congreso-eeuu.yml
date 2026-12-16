@@ -1,0 +1,47 @@
+name: Vigilante del Congreso de EE. UU. (sin IA)
+
+on:
+  schedule:
+    - cron: "43 14,22 * * 1-5"   # días laborables, 14:43 y 22:43 UTC
+  workflow_dispatch:
+
+concurrency: congreso-eeuu
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Recuperar estado
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            alertas/estado_congreso_eeuu.json
+            alertas/congreso_eeuu.json
+          key: estado-congreso-eeuu-${{ github.run_id }}
+          restore-keys: estado-congreso-eeuu-
+
+      - name: Vigilar congress.gov
+        run: python scripts/vigilante_congreso_eeuu.py
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: Guardar estado
+        if: always() && hashFiles('alertas/estado_congreso_eeuu.json') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            alertas/estado_congreso_eeuu.json
+            alertas/congreso_eeuu.json
+          key: estado-congreso-eeuu-${{ github.run_id }}
