@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-16 07:20 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-16 08:09 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W03 Países (huecos del radar) · Gemini Evento: Reunión del BCE
-**Periódicas (próxima):** W03 12-16 · W05 12-17⚠ · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W07 01-02
+**Hoy (máx. 3):** Gemini Evento: Reunión del BCE
+**Periódicas (próxima):** W03 12-16 · W05 12-17 · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (5):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C472 (12-18) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 2 commits · 0 movimientos nuevos o reescritos · 215 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 146 commits · 247 movimientos nuevos o reescritos · 215 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-16): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 39 días
@@ -24,12 +24,11 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
-- W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-09 · `research/prompts/W03-*.md`
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-10 · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-11 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-11 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-12 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W04, W07
+Hechas en este periodo: W01, W02, W03, W04, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -63,7 +62,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - … y 168 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (34) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (33) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 17 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (2) → W01 · JP (2026-10), CN (2026-10)
@@ -72,7 +71,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Despertador de la app, Paneles de datos
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
@@ -86,7 +85,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura) (medio) → ✓ revisado (hecho)
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → ✓ revisado (hecho)
 - 2026-12-11 · AIE: informe mensual de petróleo (medio) → ✓ revisado (hecho)
-- 2026-12-14 · Cumbre del G20 en Miami (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-16); dato sin marcar como leído
 - 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
