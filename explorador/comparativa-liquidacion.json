@@ -1,32 +1,32 @@
 {
- "_actualizado": "2026-12-16T13:18:48Z",
+ "_actualizado": "2026-12-16T21:48:17Z",
  "nivel": "P",
  "aviso": "Medidas puntuales de nodos públicos (una instantánea, no un promedio histórico): la comisión y el TPS varían con la carga. No es recomendación.",
  "precios_usd": {
-  "xrp": 0.7336,
-  "xlm": 0.11459359831248006,
-  "eth": 1373.1534625,
-  "sol": 55.04,
-  "hbar": 0.044513,
-  "algo": 0.09234199825
+  "xrp": 0.72856,
+  "xlm": 0.11279,
+  "eth": 1349.5497707999998,
+  "sol": 54.04910279999999,
+  "hbar": 0.0442319801,
+  "algo": 0.09657251350000001
  },
  "precios_fuente": "coins.llama.fi (DefiLlama, precio de referencia en el momento de la medida)",
  "redes": {
   "xrpl": {
-   "tiempo_bloque_medio_s": 3.737,
+   "tiempo_bloque_medio_s": 3.684,
    "tiempo_bloque_mediano_s": 1,
    "muestra_bloques": 20,
-   "ventana_s": 71,
-   "tps_medio": 25.34,
-   "finalidad_medida_s": 3.737,
+   "ventana_s": 70,
+   "tps_medio": 17.1,
+   "finalidad_medida_s": 3.684,
    "finalidad_nota": "un ledger validado es final (consenso sin bifurcaciones); el tiempo medido es el intervalo de cierre",
    "comision_nativa": "0.00001000 XRP (10 gotas: comisión de ledger abierto, igual a la base; la «mediana» de la cola, 5000 gotas, es solo el nivel por defecto con congestión)",
-   "comision_mediana_cola_usd": 0.003668,
-   "comision_minima_usd": 7.34e-06,
-   "comision_usd": 7.34e-06,
-   "ledger": 109028260,
+   "comision_mediana_cola_usd": 0.0036428,
+   "comision_minima_usd": 7.29e-06,
+   "comision_usd": 7.29e-06,
+   "ledger": 109036166,
    "fuente": "s1.ripple.com:51234 (rippled; métodos ledger y fee)",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "XRPL"
   },
   "stellar": {
@@ -34,14 +34,14 @@
    "tiempo_bloque_mediano_s": 5.0,
    "muestra_bloques": 20,
    "ventana_s": 95.0,
-   "tps_medio": 77.21,
+   "tps_medio": 75.85,
    "finalidad_medida_s": 5.0,
    "finalidad_nota": "un ledger cerrado por el protocolo de consenso federado (SCP) es final; el tiempo medido es el intervalo de cierre",
-   "comision_nativa": "0.0000100 XLM (mediana cobrada, 100 stroops)",
-   "comision_usd": 1.15e-06,
-   "ledger": 66027163,
+   "comision_nativa": "0.0004618 XLM (mediana cobrada, 4618 stroops)",
+   "comision_usd": 5.209e-05,
+   "ledger": 66033276,
    "fuente": "horizon.stellar.org (ledgers y fee_stats)",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "Stellar"
   },
   "ethereum": {
@@ -49,48 +49,48 @@
    "tiempo_bloque_mediano_s": 12,
    "muestra_bloques": 20,
    "ventana_s": 228,
-   "tps_medio": 22.39,
-   "finalidad_medida_s": 864,
-   "finalidad_nota": "retraso medido entre el último bloque y el bloque «finalized» (Casper FFG); el bloque «safe» va 480 s detrás",
-   "bloques_hasta_finalizado": 72,
-   "comision_nativa": "0.00000348 ETH (transferencia simple de 21000 gas; base 0.154 gwei + propina mediana 0.011 gwei)",
-   "comision_usd": 0.004778,
-   "ledger": 26643137,
+   "tps_medio": 19.65,
+   "finalidad_medida_s": 1104,
+   "finalidad_nota": "retraso medido entre el último bloque y el bloque «finalized» (Casper FFG); el bloque «safe» va 720 s detrás",
+   "bloques_hasta_finalizado": 92,
+   "comision_nativa": "0.00000212 ETH (transferencia simple de 21000 gas; base 0.095 gwei + propina mediana 0.006 gwei)",
+   "comision_usd": 0.002856,
+   "ledger": 26645677,
    "fuente": "ethereum-rpc.publicnode.com (eth_getBlockByNumber latest/safe/finalized, eth_feeHistory)",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "Ethereum"
   },
   "solana": {
-   "tiempo_bloque_medio_s": 0.218,
+   "tiempo_bloque_medio_s": 0.215,
    "tiempo_bloque_mediano_s": null,
-   "muestra_bloques": 8275,
+   "muestra_bloques": 8387,
    "ventana_s": 1800,
-   "tps_medio": 1782.8,
-   "tps_sin_votos": 1782.8,
+   "tps_medio": 1997.0,
+   "tps_sin_votos": 1997.0,
    "tps_nota": "numTransactions del nodo público; en Solana las transacciones de voto de los validadores suelen contarse aparte o dentro: si tps_sin_votos coincide con tps_medio, no se puede separar con esta fuente [VERIFICAR]",
    "finalidad_medida_s": null,
    "finalidad_nota": "no medible con el RPC público (getSlot confirmed/finalized difiere en 0 slots, no es un retraso de finalidad real); la ficha de Solana indica slot de 200 ms tras Alpenglow (21-oct-2026) [VERIFICAR finalidad]",
    "comision_nativa": "5000 lamports (base 5000 por firma + prioridad mediana 0 µlamports/CU × ~450 CU)",
-   "comision_usd": 0.0002752,
-   "ledger": 482218944,
+   "comision_usd": 0.00027025,
+   "ledger": 482359358,
    "fuente": "api.mainnet-beta.solana.com (getRecentPerformanceSamples, getSlot, getRecentPrioritizationFees)",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "Solana"
   },
   "hedera": {
-   "tiempo_bloque_medio_s": 2.176,
-   "tiempo_bloque_mediano_s": 2.135148048400879,
+   "tiempo_bloque_medio_s": 2.146,
+   "tiempo_bloque_mediano_s": 2.1324820518493652,
    "muestra_bloques": 20,
-   "ventana_s": 41.3,
-   "tps_medio": 6.55,
-   "finalidad_medida_s": 2.176,
+   "ventana_s": 40.8,
+   "tps_medio": 9.17,
+   "finalidad_medida_s": 2.146,
    "finalidad_nota": "el mirror node publica registros por intervalos de pocos segundos; la finalidad aBFT es del orden de segundos según la documentación [VERIFICAR medida directa]",
    "comision_nativa": "tarifa documentada en USD (transferencia cripto ≈ 0,0001 USD) [VERIFICAR, no medida]",
    "comision_usd": 0.0001,
    "comision_es_medida": false,
-   "ledger": 103594249,
+   "ledger": 103608420,
    "fuente": "mainnet-public.mirrornode.hedera.com (blocks); tarifa: documentación de Hedera",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "Hedera"
   },
   "algorand": {
@@ -98,25 +98,25 @@
    "tiempo_bloque_mediano_s": 3,
    "muestra_bloques": 20,
    "ventana_s": 53,
-   "tps_medio": 10.49,
+   "tps_medio": 6.08,
    "finalidad_medida_s": 2.789,
    "finalidad_nota": "un bloque certificado es final (sin bifurcaciones); el tiempo medido es el intervalo entre bloques",
    "comision_nativa": "0.001000 ALGO (tarifa mínima, 1000 microALGO)",
-   "comision_usd": 9.234e-05,
-   "ledger": 67937201,
+   "comision_usd": 9.657e-05,
+   "ledger": 67948048,
    "fuente": "mainnet-api.algonode.cloud (nodo público; status, blocks, transactions/params)",
-   "medido_utc": "2026-12-16T13:18:48Z",
+   "medido_utc": "2026-12-16T21:48:17Z",
    "nombre": "Algorand"
   }
  },
  "activos_liquidacion": {
   "xrpl": {
-   "stablecoins_usd_defillama": 785872413.706975,
-   "fecha_dato": "2026-12-16T13:16Z",
+   "stablecoins_usd_defillama": 785238442.5913739,
+   "fecha_dato": "2026-12-16T21:46Z",
    "stablecoins_top": [
     {
      "simbolo": "RLUSD",
-     "emitido": 725634026,
+     "emitido": 710646393,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
@@ -128,44 +128,44 @@
     },
     {
      "simbolo": "EURCV",
-     "emitido": 10718357,
+     "emitido": 10698761,
      "unidad": "EUR",
      "mecanismo": "fiat-backed"
     },
     {
-     "simbolo": "AUDD",
-     "emitido": 2278199,
-     "unidad": "AUD",
-     "mecanismo": "fiat-backed"
-    },
-    {
      "simbolo": "USDC",
-     "emitido": 1764018,
+     "emitido": 1796715,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USDB",
-     "emitido": 657790,
+     "emitido": 658306,
      "unidad": "USD",
+     "mecanismo": "fiat-backed"
+    },
+    {
+     "simbolo": "EUROP",
+     "emitido": 387780,
+     "unidad": "EUR",
      "mecanismo": "fiat-backed"
     }
    ],
    "n_stablecoins": 10
   },
   "stellar": {
-   "stablecoins_usd_defillama": 547429769.1234848,
-   "fecha_dato": "2026-12-16T13:16Z",
+   "stablecoins_usd_defillama": 471993440.81410503,
+   "fecha_dato": "2026-12-16T21:46Z",
    "stablecoins_top": [
     {
      "simbolo": "USDC",
-     "emitido": 446502442,
+     "emitido": 426737306,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "PYUSD",
-     "emitido": 67922647,
+     "emitido": 67937257,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
@@ -177,19 +177,19 @@
     },
     {
      "simbolo": "YLDS",
-     "emitido": 25380453,
+     "emitido": 25379323,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "EURCV",
-     "emitido": 16110334,
+     "emitido": 16080880,
      "unidad": "EUR",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "EURC",
-     "emitido": 3235037,
+     "emitido": 4329713,
      "unidad": "EUR",
      "mecanismo": "fiat-backed"
     }
@@ -197,46 +197,46 @@
    "n_stablecoins": 17
   },
   "hedera": {
-   "stablecoins_usd_defillama": 25233110.95463869,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 25225015.575980864,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "ethereum": {
-   "stablecoins_usd_defillama": 128980974851.95442,
-   "fecha_dato": "2026-12-16T13:16Z",
+   "stablecoins_usd_defillama": 129068497464.65993,
+   "fecha_dato": "2026-12-16T21:46Z",
    "stablecoins_top": [
     {
      "simbolo": "USDT",
-     "emitido": 65042443491,
+     "emitido": 65055272117,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USDC",
-     "emitido": 43358462457,
+     "emitido": 43553249757,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USDS",
-     "emitido": 4368403485,
+     "emitido": 4370338399,
      "unidad": "USD",
      "mecanismo": "crypto-backed"
     },
     {
      "simbolo": "DAI",
-     "emitido": 3046302215,
+     "emitido": 3045818020,
      "unidad": "USD",
      "mecanismo": "crypto-backed"
     },
     {
      "simbolo": "USDe",
-     "emitido": 2660149603,
+     "emitido": 2660122679,
      "unidad": "USD",
      "mecanismo": "crypto-backed"
     },
     {
      "simbolo": "RLUSD",
-     "emitido": 2159668222,
+     "emitido": 2149702038,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     }
@@ -244,42 +244,42 @@
    "n_stablecoins": 238
   },
   "solana": {
-   "stablecoins_usd_defillama": 12672498068.286509,
-   "fecha_dato": "2026-12-16T13:16Z",
+   "stablecoins_usd_defillama": 12626083732.118647,
+   "fecha_dato": "2026-12-16T21:46Z",
    "stablecoins_top": [
     {
      "simbolo": "USDC",
-     "emitido": 6221815455,
+     "emitido": 6195039117,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USDT",
-     "emitido": 2087207529,
+     "emitido": 2087436471,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USDGO",
-     "emitido": 1175619647,
+     "emitido": 1201764785,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "PYUSD",
-     "emitido": 669223304,
+     "emitido": 669259319,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "SOFID",
-     "emitido": 610459901,
+     "emitido": 612031851,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     },
     {
      "simbolo": "USD1",
-     "emitido": 508296968,
+     "emitido": 506926186,
      "unidad": "USD",
      "mecanismo": "fiat-backed"
     }
@@ -287,50 +287,50 @@
    "n_stablecoins": 88
   },
   "bnb": {
-   "stablecoins_usd_defillama": 13001823319.678608,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 12996726651.609657,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "avalanche": {
-   "stablecoins_usd_defillama": 937651903.8837365,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 926048569.9076542,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "polygon": {
-   "stablecoins_usd_defillama": 2733790571.530713,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 2745565670.8938766,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "canton": {
    "stablecoins_usd_defillama": null,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "chainlink": {
    "stablecoins_usd_defillama": null,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "ondo": {
    "stablecoins_usd_defillama": null,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "algorand": {
-   "stablecoins_usd_defillama": 83646639.59145258,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 55747805.95768634,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "xdc": {
-   "stablecoins_usd_defillama": 107948956.95475332,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 107924101.21258852,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "quant": {
    "stablecoins_usd_defillama": null,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "iota": {
    "stablecoins_usd_defillama": 0,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "fecha_dato": "2026-12-16T21:46Z"
   },
   "plume": {
-   "stablecoins_usd_defillama": 9234478.535050811,
-   "fecha_dato": "2026-12-16T13:16Z"
+   "stablecoins_usd_defillama": 9209669.526438188,
+   "fecha_dato": "2026-12-16T21:46Z"
   },
-  "_fecha_profundidad": "2026-12-16T09:53Z"
+  "_fecha_profundidad": "2026-12-16T13:19Z"
  },
  "fallos": [],
  "liquidacion_t0_vs_tn": {

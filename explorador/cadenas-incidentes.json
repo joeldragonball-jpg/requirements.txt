@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-16 13:16 UTC",
+  "generado_utc": "2026-12-16 21:46 UTC",
   "nivel": "S",
   "ventana": "2025-12-16 a 2026-12-16",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1412,
-  "incidentes_sin_red_mapeada": 164,
+  "total_incidentes_en_fuente": 1414,
+  "incidentes_sin_red_mapeada": 165,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -578,10 +578,18 @@
     },
     "bnb": {
       "base": {
-        "n": 65,
-        "importe_usd": 99661394.24000001,
-        "ultimo": "2026-12-07",
+        "n": 66,
+        "importe_usd": 99730515.9,
+        "ultimo": "2026-12-15",
         "casos": [
+          {
+            "fecha": "2026-12-15",
+            "nombre": "YYDS",
+            "importe_usd": 69121.66,
+            "tecnica": "Spot Price Manipulation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-07",
             "nombre": "MSTFinance",
@@ -667,14 +675,6 @@
             "nombre": "TENDRIL",
             "importe_usd": 550000,
             "tecnica": "Swap Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-10-27",
-            "nombre": "Predict Fun",
-            "importe_usd": 400000,
-            "tecnica": "Frontend Compromise",
             "recuperado_usd": null,
             "otras_redes": []
           }
