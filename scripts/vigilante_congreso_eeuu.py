@@ -20,7 +20,7 @@ ESTADO = RAIZ / "alertas" / "estado_congreso_eeuu.json"
 SALIDA = RAIZ / "alertas" / "congreso_eeuu.json"
 API = "https://api.congress.gov/v3/bill"
 PATRON = re.compile(r"stablecoin|digital asset|crypto|blockchain|tokeniz|digital commodit|digital currenc|central bank digital|CBDC|"
-                    r"GENIUS Act|CLARITY Act|market structure|virtual currenc|distributed ledger|payment stablecoin|"
+                    r"GENIUS Act|Digital Asset Market Clarity|market structure|virtual currenc|distributed ledger|payment stablecoin|"
                     r"anti-CBDC|bitcoin|strategic reserve", re.I)
 TIPOS = {"HR": "Cámara (H.R.)", "S": "Senado (S.)", "HRES": "H.Res.", "SRES": "S.Res.", "HJRES": "H.J.Res.", "SJRES": "S.J.Res."}
 SLUG = {"HR": "house-bill", "S": "senate-bill", "HRES": "house-resolution", "SRES": "senate-resolution",
