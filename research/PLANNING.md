@@ -1,22 +1,22 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-15 22:09 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-16 05:47 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Macro y tipos
-**Periódicas (próxima):** W02 12-15 · W03 12-16 · W05 12-17 · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W08 12-23 · W04 12-24 · W07 01-02
+**Hoy (máx. 3):** R00 Apertura del día · W03 Países (huecos del radar) · Gemini Evento: Reunión del BCE
+**Periódicas (próxima):** W03 12-16 · W05 12-17 · W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W07 01-02
 **Bloqueadas (0):** ninguna
 **Parciales (5):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C472 (12-18) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 141 commits · 246 movimientos nuevos o reescritos · 252 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 145 commits · 246 movimientos nuevos o reescritos · 215 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
-## Hoy (mar 2026-12-15): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 38 días
+## Hoy (mié 2026-12-16): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 38 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
-- Gemini del día: toca **Macro y tipos** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
+- Gemini del día: toca **Evento: Reunión del BCE** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
 - Norma: 1 consulta ligera al día (unas 15 fuentes), sin repetirla. Rutina G (C20): una rotación por día; si Gemini avisa de límite o llegas al 80 %, se para por hoy y se anota en «parada». La cuota se comparte con NotebookLM.
 - Aviso de límite (antes del 2026-10-27): Una consulta de ~47 fuentes lanzada 2-3 veces agotó el límite; la cuota ya estaba gastada en NotebookLM.
 - Aviso de límite (2026-10-27): Tras W03 Sudáfrica+Indonesia, Deep Research queda desactivado hasta las 04:00 (hora de Madrid) del 27-oct, con el uso general en ~4 %. Hizo 200+ búsquedas web aunque el prompt pedía máx. 15 fuentes: el tope del prompt no se respeta. Límite oficial de Deep Research sin confirmar; de momento, 1 Deep Research por ventana (reinicio 04:00).
@@ -52,25 +52,27 @@ Hechas en este periodo: W01, W02, W04, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-15 (0 d) · Inflación mayorista más alta de lo esperado mantiene viva una subida de la Fed en enero.
-- [media] 2026-10-25 (51 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- [media] 2026-10-25 (51 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-25 (51 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
-- [media] 2026-10-25 (51 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
-- [media] 2026-10-25 (51 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
-- [media] 2026-10-25 (51 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
-- [media] 2026-10-25 (51 d) · Consulta DGT V0648-24 leída en petete
+- [alta] 2026-12-15 (1 d) · Inflación mayorista más alta de lo esperado mantiene viva una subida de la Fed en enero.
+- [media] 2026-10-25 (52 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
+- [media] 2026-10-25 (52 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-25 (52 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
+- [media] 2026-10-25 (52 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
+- [media] 2026-10-25 (52 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
+- [media] 2026-10-25 (52 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
+- [media] 2026-10-25 (52 d) · Consulta DGT V0648-24 leída en petete
 - … y 168 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (34) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 17 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (40) → rutina de cada tema (ver explorador/frescura.json) · verdes 59, amarillos 23, rojos 17, grises 0. Rojos: bancos-eba, espana-empleados
+- 🔴 Datos a mano: Liquidez de Japón y China (2) → W01 · JP (2026-10), CN (2026-10)
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (46) → rutina de cada tema (ver explorador/frescura.json) · verdes 54, amarillos 27, rojos 19, grises 0. Rojos: bancos-eba, conflictos-gdelt
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
+- 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Paneles de datos
+- Despertador de la app
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-07 · EE. UU.: el Senado vota si avanza el vehículo de la financiación tempo (medio) → ✓ revisado (hecho)
@@ -84,13 +86,12 @@ Hechas en este periodo: W01, W02, W04, W07
 - 2026-12-10 · EE. UU.: subasta de bonos del Tesoro a 30 años (reapertura) (medio) → ✓ revisado (hecho)
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → ✓ revisado (hecho)
 - 2026-12-11 · AIE: informe mensual de petróleo (medio) → ✓ revisado (hecho)
+- 2026-12-14 · Cumbre del G20 en Miami (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
 ## Calendario: próximos 14 días de impacto y qué los cubre
-- 2026-12-14→12-15 · Cumbre del G20 en Miami (medio) · EN CURSO → cubre W03 (Regulación por países)
-- 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → cubre W01 (Datos macro y tipos)
-- 2026-12-15 · EE. UU.: precios de producción (IPP de noviembre) (medio) → sin rutina: valorar research EV
 - 2026-12-16 · EE. UU.: ventas minoristas de noviembre (medio) → sin rutina: valorar research EV
 - 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → cubre W01 (Datos macro y tipos)
 - 2026-12-16 · India-UE: firma prevista del acuerdo de libre comercio en Br (medio) → sin rutina: valorar research EV
@@ -100,15 +101,18 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy (alto) → cubre W01 (Tipos de interés)
 - 2026-12-17→12-18 · Consejo Europeo (17-18 dic, Bruselas) (medio) → sin rutina: valorar research EV
 - 2026-12-17 · Noruega: decisión de tipos del Norges Bank (medio) → sin rutina: valorar research EV
+- 2026-12-17 · México: decisión de tipos de Banxico (medio) → sin rutina: valorar research EV
+- 2026-12-18 · Reunión del Banco de Japón (medio) → cubre W01 (Tipos de interés)
+- 2026-12-20 · FMI: aprobación prevista del Directorio de la tercera revisi (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
 - ninguna
 
 ## Próximas fechas clave
-- 2026-12-15 · España: IPC definitivo de noviembre (INE)
-- 2026-12-15 · EE. UU.: precios de producción (IPP de noviembre)
 - 2026-12-16 · EE. UU.: ventas minoristas de noviembre
 - 2026-12-16 · Reino Unido: inflación (IPC de noviembre)
 - 2026-12-16 · India-UE: firma prevista del acuerdo de libre comercio en Bruselas (visita de Modi)
 - 2026-12-16 · UE: trílogo del euro digital (posible acuerdo político antes de fin de año)
 - 2026-12-17 · Reunión del BCE
+- 2026-12-17 · Zona euro: IPCA definitivo de noviembre (Eurostat)
+- 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy 4,00 %)
