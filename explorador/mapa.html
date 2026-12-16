@@ -8,7 +8,9 @@ html,body{margin:0;overflow:hidden;background:transparent;color:var(--texto);fon
 #pest{display:flex;flex-wrap:nowrap;gap:4px;padding:4px 8px 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-behavior:smooth}
 #pest button{flex:0 0 auto;white-space:nowrap}
 /* 14-dic: las 16 pestañas a la vista. Ancho: varias filas; móvil: dos filas con desplazamiento lateral */
-@media (min-width:700px){#pest{flex-wrap:wrap;overflow-x:visible}}
+/* Tablet: una sola fila con scroll horizontal (pedido de Joel, 16-dic); solo en pantallas anchas de escritorio se parte en filas */
+@media (min-width:1500px){#pest{flex-wrap:wrap;overflow-x:visible}}
+@media (min-width:700px) and (max-width:1499px){#pest{flex-wrap:nowrap;overflow-x:auto}}
 @media (max-width:699px){#pest{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;justify-content:start}}
 #pest button{font:inherit;font-size:clamp(11.5px,.5vw + 8px,13px);color:var(--suave);background:rgba(15,23,42,.8);border:1px solid var(--linea);border-bottom:none;border-radius:8px 8px 0 0;padding:clamp(4px,.5vw,6px) clamp(8px,1vw,13px);cursor:pointer;transition:.15s}
 #pest button:hover{color:#fff;border-color:var(--oro)}
