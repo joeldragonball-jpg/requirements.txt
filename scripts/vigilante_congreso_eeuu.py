@@ -32,7 +32,7 @@ def pedir(url):
         return json.loads(r.read().decode("utf-8"))
 
 
-def traer(clave, desde, paginas=4):
+def traer(clave, desde, paginas=12):
     out = []
     for p in range(paginas):
         q = urllib.parse.urlencode({"format": "json", "limit": 250, "offset": p * 250, "sort": "updateDate+desc",
@@ -78,6 +78,9 @@ def main():
     desde = (datetime.now(timezone.utc) - timedelta(days=10)).strftime("%Y-%m-%dT00:00:00Z")
     todos = traer(clave, desde)
     rel = [b for b in todos if PATRON.search(b.get("title") or "")]
+    if todos:
+        fechas = sorted(b.get("updateDate", "") for b in todos)
+        print(f"Rango de actualización recibido: {fechas[0]} a {fechas[-1]}")
     nuevos = []
     for b in rel:
         k = f"{b.get('congress')}-{b.get('type')}-{b.get('number')}"
