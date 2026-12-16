@@ -904,6 +904,7 @@ def enviar_noticia(n):
              f"<b>{html.escape(n['titulo'])}</b>\n\n{html.escape(n['resumen'])}\n\n"
              f"💡 <i>{html.escape(n['por_que'])}</i>\n\n"
              + (f"🧠 <b>Tus apuntes:</b> {html.escape(n['actualiza_apuntes'])}\n\n" if n.get("actualiza_apuntes") else "")
+             + verificaciones_relacionadas(n["titulo"])
              + f"🔗 <a href=\"{html.escape(n['url'], quote=True)}\">{html.escape(n['fuente'])}</a>\n\n"
              f"<i>Valórala reaccionando con 👍 o 👎 (mantén pulsado el mensaje).</i>")
     res = telegram("sendMessage", chat_id=TG_CHAT, text=texto, parse_mode="HTML",
