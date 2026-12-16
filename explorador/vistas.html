@@ -328,7 +328,7 @@ ul.mand{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}ul.mand li{b
 ul.mand .hito{color:#f1d58a;font-size:var(--fs-xs);margin-top:3px}ul.mand .aviso-c{color:var(--tx2);font-size:var(--fs-xs);font-style:italic;margin-top:2px}
 /* C134 · Presupuesto: 3 cifras arriba en cada ministerio abierto */
 .kpis.min3{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:8px 0}
-#v-voces .item small{font-size:var(--fs-s);color:var(--tx2);display:block;margin-top:3px}.plazo-v{font-size:var(--fs-s);color:var(--tx2);margin:3px 0}
+#v-voces .item small{font-size:var(--fs-s);color:var(--tx2);display:block;margin-top:3px}.plazo-v{font-size:var(--fs-s);color:var(--tx2);margin:3px 0}#v-voces .voz-ctx{color:var(--tx2);margin:3px 0;padding-left:8px;border-left:2px solid var(--ac)}
 small.per{color:var(--tx2);font-size:var(--fs-xs);font-weight:400}
 .cc-g small.per{display:block}
 .sem{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1px solid rgba(255,255,255,.35)}
@@ -2485,7 +2485,7 @@ function pVoces0(){
     const it=el('div','item');
     const h=el('div');const bn=el('span','badge',V.niveles[v.nivel][0]),cn=V.niveles[v.nivel][1];bn.style.color=cn;bn.style.borderColor=cn;bn.style.background=cn+'24';const cf=V.confirmaciones[v.conf],bc=el('span','badge',cf?cf[0]:v.conf);if(cf){bc.style.color=cf[1];bc.style.borderColor=cf[1];bc.style.background=cf[1]+'24'}it.style.borderLeft='6px solid '+ACTOR[actorDe(v.quien)][1];const tp=TP[tipoDe(v)];const bt=el('span','badge',tp?tp[0]:tipoDe(v));if(tp){bt.style.color=tp[1];bt.style.borderColor=tp[1];bt.style.background=tp[1]+'24'}h.append(chipActor(v.quien),bt,bn,bc,el('b',null,v.quien));
     const fz=el('div','voz-fechas');fz.append(...chipsFecha(v));if(v.video&&v.video.fecha){fz.append(document.createTextNode(' comentado en el vídeo del '+fVoz(v.video.fecha)+(v.video.min?' (min '+v.video.min+')':'')+' '));if(v.video.url){const mm=/^(\d+):(\d\d)$/.exec(v.video.min||'');const a=el('a',null,'↗');a.href=v.video.url+(mm?'?t='+(+mm[1]*60+ +mm[2]):'');a.target='_blank';a.rel='noopener noreferrer';fz.append(a)}}else if(v.anadido)fz.append(document.createTextNode(' añadido el '+fVoz(v.anadido)));
-    it.append(h,fz,el('div',null,v.texto));
+    it.append(h,fz,el('div',null,v.texto));if(v.contexto)it.append(el('div','nota-v voz-ctx','En claro: '+v.contexto));
     if(v.sesgo){const SG={institucional:'Institución oficial',parte_interesada:'Parte interesada',canal:'Canal de opinión',partidista:'Cargo político',analista:'Analista o medio',propio:'Análisis propio',promocion:'Promoción',revisar:'Sin clasificar'};const sg=el('div','plazo-v');const bb=el('span','badge','Sesgo: '+(SG[v.sesgo.tipo]||v.sesgo.tipo));bb.title=v.sesgo.nota||'';sg.append(bb,document.createTextNode(' '+(v.sesgo.nota||'')));it.append(sg)}
     const m=el('small');
     const partes=[];if(v.usos&&v.usos.length)partes.push('Usos: '+v.usos.join(', '));if(v.redes&&v.redes.length)partes.push('Redes: '+v.redes.join(', '));
