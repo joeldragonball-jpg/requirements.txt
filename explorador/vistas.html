@@ -2404,18 +2404,30 @@ function bRutas(){
   const P=J.perfiles,mk=(v)=>{const s=el('select');P.forEach(p=>{const o=el('option',null,p.nombre);o.value=p.id;s.append(o)});s.value=v;return s};
   const de=mk('ar'),a=mk('cn'),bar=el('div','cad-sel'),out=el('div');
   const lab=(t,x)=>{const l=el('label',null,t+' ');l.append(x);return l};
-  bar.append(lab('Paga desde',de),lab('Cobra en',a));c.append(bar,out);
+  const giro=el('button',null,'⇄ Al revés');giro.type='button';giro.addEventListener('click',()=>{const v=de.value;de.value=a.value;a.value=v;pinta()});
+  bar.append(lab('Paga desde',de),giro,lab('Cobra en',a));c.append(bar,out);
+  const COL={ok:['#3fb950','✔'],cond:['#d29922','!'],gris:['#e8833a','?'],no:['#f85149','✘'],obra:['#58a6ff','…'],nd:['#8b949e','·']};
+  const marca=(k,t)=>{const s=el('span',null,COL[k][1]+' '+t);s.style.cssText='display:inline-block;font-weight:700;border-radius:999px;padding:3px 12px;border:2px solid '+COL[k][0]+';color:'+COL[k][0]+';background:'+COL[k][0]+'26';return s};
   const pinta=()=>{out.textContent='';const x=P.find(p=>p.id===de.value),y=P.find(p=>p.id===a.value);
     if(x===y){out.append(el('p',null,'Elige dos países distintos.'));return}
     const par=[x,y],hay=i=>par.some(p=>p.id===i),filas=[];
     const sanc=hay('ru')&&par.some(p=>['ue','eeuu','uk','ch','jp','kr'].includes(p.id));
-    filas.push(['Transferencia bancaria normal (Swift)',sanc?'Con restricciones':'Disponible',sanc?'Sanciones contra Rusia: muchos bancos están fuera o no la aceptan.':'La vía habitual, en dólares, euros u otra divisa. El banco convierte.']);
-    if(hay('cn'))filas.push(['En yuanes por la red china CIPS','Disponible vía bancos','Sirve si el banco del otro país participa en CIPS o usa un corresponsal que participe.']);
-    C.filter(k=>['mbridge','nexus','agora'].includes(k.id)&&par.every(p=>(k.pais_id||[]).includes(p.pais_id))).forEach(k=>filas.push([k.nombre,k.id==='mbridge'?'Operativo entre entidades':k.id==='nexus'?'En construcción':'Prototipo',k.estado]));
+    filas.push(['Transferencia bancaria normal (Swift)',sanc?'no':'ok',sanc?'Muy restringida':'Sí',sanc?'Sanciones contra Rusia: muchos bancos están fuera o no la aceptan.':'La vía habitual, en dólares, euros u otra divisa. El banco convierte.']);
+    if(hay('cn'))filas.push(['Yuanes por la red china CIPS','ok','Sí, vía bancos','Sirve si el banco del otro país participa en CIPS o usa un corresponsal que participe.']);
+    const MB=C.find(k=>k.id==='mbridge');
+    if(MB){const d=par.every(p=>(MB.pais_id||[]).includes(p.pais_id));if(d||hay('cn'))filas.push(['mBridge (monedas digitales entre bancos centrales)',d?'cond':'no',d?'Solo entre bancos autorizados':'No',(d?'':'Solo participan China, Hong Kong, Tailandia, Emiratos y Arabia Saudí. ')+'Admite cinco monedas digitales, pero cerca del 95 % del volumen es en yuan (dato de prensa [S]). No he encontrado una propuesta concreta para conectarlo con redes públicas como XRPL o Stellar.'])}
+    C.filter(k=>['nexus','agora'].includes(k.id)&&par.every(p=>(k.pais_id||[]).includes(p.pais_id))).forEach(k=>filas.push([k.nombre,'obra',k.id==='nexus'?'En construcción':'Prototipo',k.estado]));
     const no=par.filter(p=>p.st==='no'),nd=par.filter(p=>p.st==='nd'),co=par.filter(p=>p.st==='condiciones');
     const tx=l=>l.map(p=>p.nombre+': '+p.st_txt).join(' ');
-    if(sanc){filas.push(['Stablecoin y activo puente','Con restricciones','Las sanciones contra Rusia alcanzan también a proveedores y activos digitales: revisar los paquetes vigentes antes de nada.'])}else{filas.push(['Stablecoin',no.length?'No':nd.length?'Sin dato':co.length?'Con condiciones':'Posible',no.length?tx(no):nd.length?tx(nd):co.length?tx(co):'Con emisores y proveedores autorizados en los dos lados.']);
-    filas.push(['Activo puente (cripto)',hay('cn')?'No':'Depende de licencias',hay('cn')?'China no permite a sus entidades operar con criptoactivos.':'Requiere proveedores autorizados en los dos lados; hay servicios privados, sin volumen auditado.']);}
+    if(sanc)filas.push(['Stablecoin o cripto de puente','no','Muy restringido','Las sanciones contra Rusia alcanzan también a proveedores y activos digitales: revisar los paquetes vigentes antes de nada.']);
+    else{filas.push(['Stablecoin',no.length?'no':nd.length?'nd':co.length?'cond':'ok',no.length?'No':nd.length?'Sin dato':co.length?'Con condiciones':'Sí',no.length?tx(no):nd.length?tx(nd):co.length?tx(co):'Con emisores y proveedores autorizados en los dos lados.']);
+      filas.push(['Cripto de puente por dentro (nadie ve la ficha)',hay('cn')?'no':'cond',hay('cn')?'No en China':'Con licencias',hay('cn')?'Da igual que no se vea: cuenta quién la toca, y en China continental las entidades no pueden liquidar con criptomonedas (aviso 42 de 2026).':'Requiere proveedores autorizados en los dos lados; hay servicios privados, sin volumen auditado.']);}
+    if(!sanc&&hay('cn')&&!hay('hk'))filas.push(['Con escala en Hong Kong','gris','Zona gris','La parte digital se quedaría fuera de China continental y allí entraría dinero normal por banco. Falta comprobar si el proveedor puede hacerlo y si el banco chino acepta ese origen [VERIFICAR]. No hay dato que demuestre que salga más barato.']);
+    const rej=el('div');rej.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;margin:10px 0';
+    filas.forEach(f=>{const t=el('section');t.style.cssText='border:1px solid #2b3340;border-left:6px solid '+COL[f[1]][0]+';border-radius:10px;padding:10px 12px';const tit=el('h4',null,f[0]);tit.style.margin='0 0 6px';const p=el('p',null,f[3]);p.style.margin='8px 0 0';t.append(tit,marca(f[1],f[2]),p);rej.append(t)});
+    const cab=el('p');cab.style.cssText='font-size:1.15em;font-weight:700;margin:14px 0 6px';cab.textContent=x.nombre+' ('+x.moneda+')  →  '+y.nombre+' ('+y.moneda+')';
+    const res=el('div','cad-sel');[['ok','abiertas'],['cond','con condiciones'],['gris','zona gris'],['obra','aún no listas'],['nd','sin dato'],['no','cerradas']].forEach(([k,t])=>{const n=filas.filter(f=>f[1]===k).length;if(n)res.append(marca(k,n+' '+t))});
+    out.append(cab,res,rej);
     {const MM=J.monedas||{},peso=p=>p.cuota_fx?num(p.cuota_fx,p.cuota_fx%1?1:0)+' % del mercado de divisas':'fuera de las monedas principales';
     const TM={fuerte:'fuerte, se acepta casi en todas partes',media:'intermedia, se acepta según el socio',local:'se usa sobre todo en casa',debil:'débil o restringida, fuera casi no la quieren'};
     const bx=el('section','cad-usc');bx.append(el('h4',null,'¿En qué moneda querrá cobrar quien vende?'));
@@ -2424,7 +2436,9 @@ function bRutas(){
     bx.append(el('p',null,'En claro: '+txt+' '),el('p','nota-v','Que un pago sea digital no hace que la moneda guste más: cambia el tubo, no lo que va dentro.'));
     bx.append(scrollX(tabla([{t:'País',f:p=>p.nombre},{t:'Moneda',f:p=>p.moneda},{t:'Peso (BIS, abril 2025)',f:p=>peso(p)},{t:'Aceptación fuera [J]',f:p=>TM[p.tipo_moneda]}],par)));
     const nt=el('p','nota-v',(MM.que||'')+' '+(MM.aviso||'')+' Puede haber excepciones: comercio pactado en moneda local, acuerdos de canje entre bancos centrales o un vendedor con gastos en esa moneda. ');if(MM.fuente)nt.append(cxLk(MM.fuente,'fuente BIS ↗'));bx.append(nt);out.append(bx)}
-    out.append(scrollX(tabla([{t:'Vía',f:r=>r[0]},{t:'Entre '+x.nombre+' y '+y.nombre,f:r=>el('span','chip',r[1])},{t:'Por qué',f:r=>r[2]}],filas)));
+    {const dt=el('details','cad-mas');dt.append(el('summary',null,'El otro problema: quién se fía de quién (pagar antes o cobrar antes) · desplegar'),el('p',null,'En claro: un raíl más rápido acorta la espera, pero no garantiza que la mercancía llegue ni que el comprador pague. Para eso existen otras herramientas:'));
+      const u2=el('ul','cad-lst ap-ul');[['Carta de crédito','el banco del comprador se compromete a pagar si el vendedor presenta los documentos correctos. Da seguridad y cuesta comisiones.'],['Depósito de garantía (escrow)','un tercero guarda el dinero y lo libera cuando se cumple lo pactado.'],['Cobranza documentaria','el comprador recibe los documentos de la mercancía al pagar o al aceptar la deuda.'],['Anticipo parcial','una parte antes y el resto contra documentos; reparte el riesgo.']].forEach(([n,t])=>{const li=el('li','ap-li');li.append(el('b',null,n+': '),document.createTextNode(t));u2.append(li)});
+      dt.append(u2,el('p','nota-v','Que una blockchain libere el pago sola cuando llega la mercancía está en pruebas, no es lo habitual [ESPECULACIÓN sobre cuándo lo será]. Los plazos y permisos para pagar por adelantado desde cada país no los he comprobado [VERIFICAR].'));out.append(dt)}
     out.append(el('p','nota-v','Quien paga y quien cobra no tienen que usar lo mismo: un proveedor de pagos puede recibir una cosa y entregar otra, siempre que cada extremo sea legal en su país.'));
     const u=el('ul','cad-lst ap-ul');par.forEach(p=>{const li=el('li','ap-li');li.append(el('b',null,p.nombre+': '),document.createTextNode('stablecoins: '+p.st_txt+' Dinero digital: '+p.cbdc_txt+' '),cxNiv(p.nivel));u.append(li)});out.append(u)};
   de.addEventListener('change',pinta);a.addEventListener('change',pinta);pinta();
