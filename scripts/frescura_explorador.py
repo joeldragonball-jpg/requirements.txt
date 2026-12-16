@@ -96,7 +96,20 @@ def main():
             continue
         acc = {"meta": [], "ev": []}
         try:
-            recorre(json.loads(p.read_text(encoding="utf-8")), acc)
+            dato_json = json.loads(p.read_text(encoding="utf-8"))
+            if p.name == "bancos-centrales.json":
+                # Auditoría 15-dic: la fecha del dato es la más reciente NO futura de datos_vivos[].fecha, no una cita del calendario
+                for b_ in dato_json.get("bancos", []):
+                    for dv in b_.get("datos_vivos", []):
+                        f_ = parsea(dv.get("fecha"))
+                        if f_ is not None:
+                            acc["ev"].append(f_)
+                for k_ in META:
+                    f_ = parsea(dato_json.get(k_))
+                    if f_ is not None:
+                        acc["meta"].append(f_)
+            else:
+                recorre(dato_json, acc)
         except Exception as e:
             filas.append((p.name, None, "error", None)); continue
         meta = [x for x in acc["meta"] if x <= HOY]
