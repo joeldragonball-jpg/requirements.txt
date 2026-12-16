@@ -2423,11 +2423,22 @@ function bRutas(){
     else{filas.push(['Stablecoin',no.length?'no':nd.length?'nd':co.length?'cond':'ok',no.length?'No':nd.length?'Sin dato':co.length?'Con condiciones':'Sí',no.length?tx(no):nd.length?tx(nd):co.length?tx(co):'Con emisores y proveedores autorizados en los dos lados.']);
       filas.push(['Cripto de puente por dentro (nadie ve la ficha)',hay('cn')?'no':'cond',hay('cn')?'No en China':'Con licencias',hay('cn')?'Da igual que no se vea: cuenta quién la toca, y en China continental las entidades no pueden liquidar con criptomonedas (aviso 42 de 2026).':'Requiere proveedores autorizados en los dos lados; hay servicios privados, sin volumen auditado.']);}
     if(!sanc&&hay('cn')&&!hay('hk'))filas.push(['Con escala en Hong Kong','gris','Zona gris','La parte digital se quedaría fuera de China continental y allí entraría dinero normal por banco. Falta comprobar si el proveedor puede hacerlo y si el banco chino acepta ese origen [VERIFICAR]. No hay dato que demuestre que salga más barato.']);
-    const rej=el('div');rej.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;margin:10px 0';
-    filas.forEach(f=>{const t=el('section');t.style.cssText='border:1px solid #2b3340;border-left:6px solid '+COL[f[1]][0]+';border-radius:10px;padding:10px 12px';const tit=el('h4',null,f[0]);tit.style.margin='0 0 6px';const p=el('p',null,f[3]);p.style.margin='8px 0 0';t.append(tit,marca(f[1],f[2]),p);rej.append(t)});
+    const KF=((J.comparativa||{}).filas)||[];
+    const gp=n=>{const k=n.startsWith('Transferencia')?0:n.startsWith('mBridge')?2:/Agor/.test(n)?1:n==='Stablecoin'||n.startsWith('Stablecoin o')?3:n.startsWith('Cripto')?4:-1;if(k>=0)return KF[k];
+      if(n.startsWith('Yuanes'))return {gana:'Cobrar en yuanes sin pasar por el dólar.',pierde:'Depende de que los bancos participen o usen un corresponsal.',velocidad:'Sin dato comparable.',coste:'Comisiones de banco y, si toca, cambio de moneda.'};
+      if(/Hong Kong/.test(n))return {gana:'Posible acceso a vías digitales fuera de China continental.',pierde:'Un paso y un proveedor más; legalidad sin confirmar.',velocidad:'Sin dato.',coste:'Sin dato: no está demostrado que sea más barato.'};
+      if(/Nexus/.test(n))return {gana:'Uniría los pagos instantáneos de varios países, sin ficha nueva.',pierde:'Todavía no funciona.',velocidad:'Sin dato: no opera.',coste:'Sin tarifa publicada.'};return null};
+    const rej=el('div');rej.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;margin:10px 0;align-items:start';
+    const tarj=filas.map(f=>{const t=el('section');t.style.cssText='border:1px solid #2b3340;border-left:6px solid '+COL[f[1]][0]+';border-radius:10px;padding:10px 12px';const tit=el('h4',null,f[0]);tit.style.margin='0 0 6px';const p=el('p',null,f[3]);p.style.margin='8px 0 0';t.append(tit,marca(f[1],f[2]),p);
+      const g=gp(f[0]);let dt=null;if(g){dt=el('details','cad-mas');dt.append(el('summary',null,'Qué ganas y qué pierdes'));[['✔ Ganas: ',g.gana,'#3fb950'],['✘ Pierdes: ',g.pierde,'#f85149'],['Velocidad: ',g.velocidad],['Coste: ',g.coste]].forEach(([n,v,col])=>{const q=el('p'),b=el('b',null,n);if(col)b.style.color=col;q.style.margin='6px 0 0';q.append(b,document.createTextNode(v));dt.append(q)});t.append(dt)}
+      rej.append(t);return {k:f[1],t,dt}});
     const cab=el('p');cab.style.cssText='font-size:1.15em;font-weight:700;margin:14px 0 6px';cab.textContent=x.nombre+' ('+x.moneda+')  →  '+y.nombre+' ('+y.moneda+')';
-    const res=el('div','cad-sel');[['ok','abiertas'],['cond','con condiciones'],['gris','zona gris'],['obra','aún no listas'],['nd','sin dato'],['no','cerradas']].forEach(([k,t])=>{const n=filas.filter(f=>f[1]===k).length;if(n)res.append(marca(k,n+' '+t))});
-    out.append(cab,res,rej);
+    const res=el('div','cad-sel'),bts=[];let fil='';
+    const filtra=k=>{fil=k;tarj.forEach(o=>{o.t.style.display=!k||o.k===k?'':'none';if(o.dt)o.dt.open=!!k&&o.k===k});bts.forEach(b=>{b.el.style.outline=b.k===k?'3px solid #e6edf3':'none'})};
+    const boton=(k,col,txt)=>{const b=el('button',null,txt);b.type='button';b.style.cssText='font-weight:700;border-radius:999px;padding:5px 14px;cursor:pointer;border:2px solid '+col+';color:'+col+';background:'+col+'26';b.addEventListener('click',()=>filtra(fil===k?'':k));bts.push({k,el:b});res.append(b)};
+    [['ok','abiertas'],['cond','con condiciones'],['gris','zona gris'],['obra','aún no listas'],['nd','sin dato'],['no','cerradas']].forEach(([k,t])=>{const n=filas.filter(f=>f[1]===k).length;if(n)boton(k,COL[k][0],COL[k][1]+' '+n+' '+t)});
+    const todo=el('button',null,'Ver ganancias y pérdidas de todas');todo.type='button';todo.addEventListener('click',()=>{filtra('');const abrir=tarj.some(o=>o.dt&&!o.dt.open);tarj.forEach(o=>{if(o.dt)o.dt.open=abrir})});res.append(todo);
+    out.append(cab,res,el('p','nota-v','Pulsa un color para ver solo esas vías con lo que ganas y pierdes; púlsalo otra vez para verlas todas.'),rej);
     {const MM=J.monedas||{},peso=p=>p.cuota_fx?num(p.cuota_fx,p.cuota_fx%1?1:0)+' % del mercado de divisas':'fuera de las monedas principales';
     const TM={fuerte:'fuerte, se acepta casi en todas partes',media:'intermedia, se acepta según el socio',local:'se usa sobre todo en casa',debil:'débil o restringida, fuera casi no la quieren'};
     const bx=el('section','cad-usc');bx.append(el('h4',null,'¿En qué moneda querrá cobrar quien vende?'));
@@ -2488,8 +2499,12 @@ function pBancos(){
     if(NO.length){const u=el('ul');NO.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
   BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
   c.append(sel,host,...plegs,el('p','nota-v',BCE.como_se_usa||''));
-  {const r=bRutas();if(r)s.append(r)}
-  s.append(c);pinta()}
+  const r=bRutas();
+  if(r){const sub=el('div','cad-sel');const vistas=[['Bancos y sus normas',c],['Cómo se mueve el dinero entre países',r]];
+    const ve=i=>{vistas.forEach(([,v],n)=>{v.style.display=n===i?'':'none'});[...sub.children].forEach((b,n)=>b.classList.toggle('on',n===i))};
+    vistas.forEach(([t],i)=>{const b=el('button',null,t);b.type='button';b.addEventListener('click',()=>ve(i));sub.append(b)});
+    s.append(sub,c,r);ve(0)}else s.append(c);
+  pinta()}
 function compactaVoz(it,fz){
   const det=el('details','vz-mas cerrado-por-defecto'),caja=el('div'),pie=el('div','vz-pie');
   [...it.children].slice(3).forEach(x=>{if(x.tagName==='A'){x.textContent=x.textContent.replace(/^ · /,'')+' ↗';pie.append(x)}else if(x.textContent.trim()||x.querySelector('button'))caja.append(x);else x.remove()});
