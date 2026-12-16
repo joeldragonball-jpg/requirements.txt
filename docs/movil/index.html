@@ -33,7 +33,8 @@ header h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var
 header .fecha{font-size:24px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
 .btn-ico{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--linea);display:grid;place-items:center;color:var(--txt);cursor:pointer;transition:transform .15s}
 .btn-ico:active{transform:scale(.92)}
-main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 24px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:8px 16px 24px}
+html,body{max-width:100%;overflow-x:hidden}
 [data-c]{font-variant-numeric:tabular-nums;white-space:nowrap}
 main.quieto .card{animation:none;opacity:1}
 main.quieto .barra i,main.quieto .medidor i,main.quieto .anillo .prog{transition:none}
@@ -94,8 +95,8 @@ main::-webkit-scrollbar{display:none}
 .voz .en-claro{margin:8px 0 0;padding:6px 0 6px 10px;border-left:3px solid var(--ac,#6ea8ff);font-size:13px;color:var(--sub);line-height:1.4}
 .buscador{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:0 14px;margin-bottom:14px}
 .buscador input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:16px;padding:14px 0}
-.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px;border:1px solid var(--linea)}
-.seg button{flex:1;padding:10px 2px;border:0;border-radius:10px;background:none;color:var(--sub);font-weight:700;font-size:13px;cursor:pointer}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px;border:1px solid var(--linea)}
+.seg button{flex:1 1 auto;padding:10px 8px;border:0;border-radius:10px;background:none;color:var(--sub);font-weight:700;font-size:13px;cursor:pointer}
 .bd{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;background:#ffffff14;color:var(--sub);white-space:nowrap}
 .bd.ok{background:#4fe3a126;color:var(--sube)}.bd.mal{background:#ff6b7d26;color:var(--baja)}.bd.ya{background:#ffb15c26;color:var(--ambar)}
 .fil{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}.fil:first-of-type{border-top:0}.fil .t{flex:1;min-width:0;font-size:14px;line-height:1.3}
@@ -509,7 +510,7 @@ function vSeg(){
   return hero + g5 + frescuraN + verHtml + epHtml + `<details class="plegado"><summary>Más detalle: plan completo, rutinas, plazos, predicciones, bots e informes</summary>${resto}</details>`;   // la hora de la última lectura va en el botón «↻» de «Todo el plan»
 }
 function vCerebro(){
-  const cuerpo = segCer === 'seg' ? vSeg() : segCer === 'voces' ? `<div class="pie" style="margin:0 0 10px;text-align:left">${LEYENDA}. Máximo 3 voces por entidad; las críticas o de reguladores llevan «Contrapeso». Plazos prometidos = [ESPECULACIÓN]. Tipos: declaración, tesis, dato a recomprobar, a vigilar y evolución.</div><div class="seg" style="margin:0 0 10px">${[['', 'Todas'], ...Object.entries(D.tipos_voz || {}).map(([k, a]) => [k, a[0]])].map(([k, n]) => `<button class="${filtroTv === k ? 'on' : ''}" data-tv="${k}">${n}</button>`).join('')}</div><div class="seg" style="margin:0 0 10px">${[['', 'Toda confirmación'], ['confirmada', 'Confirmadas'], ['compatible', 'Compatibles'], ['sin_confirmar', 'Sin confirmar'], ['contradicha', 'Contradichas']].map(([k, n]) => `<button class="${filtroCf === k ? 'on' : ''}" data-cf="${k}">${n}</button>`).join('')}</div>` + D.voces.filter(v => (!filtroTv || (v.tipo || 'declaracion') === filtroTv) && (!filtroCf || v.conf === filtroCf)).map(vozHTML).join('') : segCer === 'videos' ? D.videos.map(mdHTML).join('') : [...D.informes, ...D.investigacion].map(mdHTML).join('');
+  const cuerpo = segCer === 'seg' ? vSeg() : segCer === 'voces' ? `<div class="pie" style="margin:0 0 10px;text-align:left">${LEYENDA}. Máximo 3 voces por entidad; las críticas o de reguladores llevan «Contrapeso». Plazos prometidos = [ESPECULACIÓN]. Tipos: declaración, tesis, dato a recomprobar, a vigilar y evolución.</div><div class="seg" style="margin:0 0 10px">${[['', 'Todas'], ...Object.entries(D.tipos_voz || {}).map(([k, a]) => [k, a[0]])].map(([k, n]) => `<button class="${filtroTv === k ? 'on' : ''}" data-tv="${k}">${n}</button>`).join('')}</div><div class="seg" style="margin:0 0 10px">${[['', 'Toda confirmación'], ['confirmada', 'Confirmadas'], ['compatible', 'Compatibles'], ['sin_confirmar', 'Sin confirmar'], ['contradicha', 'Contradichas']].map(([k, n]) => `<button class="${filtroCf === k ? 'on' : ''}" data-cf="${k}">${n}</button>`).join('')}</div>` + (() => { const L = D.voces.filter(v => (!filtroTv || (v.tipo || 'declaracion') === filtroTv) && (!filtroCf || v.conf === filtroCf)); return L.length ? `<div class="pie" style="margin:0 0 10px;text-align:left">${L.length} voces con estos filtros</div>` + L.map(vozHTML).join('') : `<div class="card" style="padding:16px;text-align:center">Ninguna voz con estos filtros.<br><button class="chip" data-vr="1" style="margin-top:10px">Quitar filtros</button></div>`; })() : segCer === 'videos' ? D.videos.map(mdHTML).join('') : [...D.informes, ...D.investigacion].map(mdHTML).join('');
   return `<div class="vista"><div class="buscador" id="abrebus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9aa7c2" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span style="color:var(--sub);padding:14px 0">Buscar en todo el Cerebro…</span></div>
   <div class="seg">${[['seg','Seguimiento'],['voces','Voces'],['videos','Vídeos'],['informes','Informes']].map(([k, n]) => `<button class="${segCer === k ? 'on' : ''}" data-sc="${k}">${n}</button>`).join('')}</div>${cuerpo}<div class="pie">Voces: nivel P = fuente primaria · D = declaración localizada · S = prensa</div></div>`;
 }
@@ -713,7 +714,7 @@ colorBarra();
 document.getElementById('btema').addEventListener('click', e => { e.stopPropagation(); const a = document.documentElement.dataset.t || 'oscuro', n = a === 'claro' ? 'oscuro' : 'claro'; fijarTema(n); try { localStorage.setItem('tema', n); } catch (x) {} });
 document.addEventListener('click', e => {
   if (e.target.closest('a')) return;
-  const t = e.target.closest('[data-act],[data-t],[data-ir],[data-ir2],[data-fa],[data-fn],[data-pf],[data-sc],[data-tv],[data-abre],[data-gt],[data-fpa],[data-rj],[data-cel],#abrebus,#bbus,#cerrar');
+  const t = e.target.closest('[data-act],[data-t],[data-ir],[data-ir2],[data-fa],[data-fn],[data-pf],[data-sc],[data-tv],[data-cf],[data-vr],[data-abre],[data-gt],[data-fpa],[data-rj],[data-cel],#abrebus,#bbus,#cerrar');
   if (!t) return;
   if (t.dataset.t) { tab = t.dataset.t; document.getElementById('main').scrollTo(0, 0); pintar(); }
   else if (t.dataset.ir2) { const [a, b] = t.dataset.ir2.split(':'); tab = a; if (b) segCer = b; document.getElementById('main').scrollTo(0, 0); pintar(); }
@@ -723,6 +724,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.act) { t.textContent = '↻ Actualizando…'; cargarSeg(); }
   else if (t.dataset.pf) { filtroPl = t.dataset.pf; pintar(`[data-pf="${filtroPl}"]`); }
   else if (t.dataset.tv !== undefined) { filtroTv = t.dataset.tv; pintar(`[data-tv="${filtroTv}"]`); }
+  else if (t.dataset.vr) { filtroTv = ''; filtroCf = ''; pintar(); }
   else if (t.dataset.cf !== undefined) { filtroCf = t.dataset.cf; pintar(`[data-cf="${filtroCf}"]`); }
   else if (t.dataset.sc) { segCer = t.dataset.sc; pintar(`[data-sc="${segCer}"]`); }
   else if (t.dataset.gt) { document.getElementById('gmtema').innerHTML = window.gmTemaHtml(t.dataset.gt); document.querySelectorAll('[data-gt]').forEach(c => c.classList.toggle('on', c === t)); }
