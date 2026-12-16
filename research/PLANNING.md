@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-16 22:08 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-16 22:49 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (5):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C261 (12-17) · C340 (12-17) · C341 (12-17) · C342 (12-17) · C68B (12-17) · C472 (12-18) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 171 commits · 271 movimientos nuevos o reescritos · 225 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 174 commits · 274 movimientos nuevos o reescritos · 225 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-16): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ✓ · racha 39 días
@@ -51,18 +51,18 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-16 (0 d) · Ataque a buques-tanque en el Estrecho de Ormuz.
-- [alta] 2026-12-16 (0 d) · El dólar marca nuevos máximos tras las proyecciones duras de la Fed.
 - [media] 2026-10-25 (52 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (52 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (52 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
 - [media] 2026-10-25 (52 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
 - [media] 2026-10-25 (52 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
 - [media] 2026-10-25 (52 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
-- … y 174 más en el Seguimiento
+- [media] 2026-10-25 (52 d) · Consulta DGT V0648-24 leída en petete
+- [media] 2026-10-25 (52 d) · Vigencia 2026 de la escala del ahorro
+- … y 173 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (33) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (32) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (33) → W06 · 17 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (2) → W01 · JP (2026-10), CN (2026-10)
@@ -86,7 +86,7 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - 2026-12-11 · AIE: informe mensual del petróleo (diciembre) (medio) → ✓ revisado (hecho)
 - 2026-12-11 · AIE: informe mensual de petróleo (medio) → ✓ revisado (hecho)
 - 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-16); dato sin marcar como leído
-- 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ✓ revisado (hecho)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
