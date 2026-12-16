@@ -862,6 +862,30 @@ def respaldo_sin_ia(candidatas, cupo):
             for c in ordenadas if puntos(c) > 0][:cupo]
 
 
+def verificaciones_relacionadas(titulo):
+    """Consulta gratuita a Google Fact Check Tools (sin IA). Devuelve una línea HTML con verificaciones ya publicadas por
+    verificadores (Maldita, AFP, Snopes…) sobre el titular, o "" si no hay clave, no hay resultados o falla la API."""
+    clave = os.environ.get("GOOGLE_FACTCHECK_API_KEY", "")
+    if not clave or not titulo:
+        return ""
+    try:
+        r = requests.get("https://factchecktools.googleapis.com/v1alpha1/claims:search",
+                         params={"query": titulo[:200], "pageSize": 2, "key": clave}, timeout=10)
+        if r.status_code != 200:
+            return ""
+        lineas = []
+        for c in (r.json().get("claims") or [])[:2]:
+            for rev in (c.get("claimReview") or [])[:1]:
+                if rev.get("url") and rev.get("textualRating"):
+                    lineas.append(f"<a href=\"{html.escape(rev['url'], quote=True)}\">"
+                                  f"{html.escape((rev.get('publisher') or {}).get('name', 'verificador'))}</a>: "
+                                  f"«{html.escape(rev['textualRating'][:60])}»")
+        return ("🔍 <b>Verificaciones relacionadas</b> (pueden tratar un tema parecido, no necesariamente este titular): "
+                + " · ".join(lineas) + "\n\n") if lineas else ""
+    except Exception:
+        return ""
+
+
 def enviar_noticia(n):
     if n.get("sin_ia"):
         texto = (f"📰 <b>{html.escape(n['titulo'])}</b>\n\n" + (f"{html.escape(n['resumen'])}\n\n" if n["resumen"] else "")
