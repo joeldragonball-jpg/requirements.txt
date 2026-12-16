@@ -248,7 +248,7 @@ if RUTA_VOC.exists():
             for k in ("dicho", "prometido"):
                 if k in pz and not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", str(pz[k])):
                     aviso(dv, f"plazo con {k} no válido: {pz[k]}")
-            if pz.get("estado") not in ("cumplido", "pendiente", "incumplido", "retrasado", "distinto"):
+            if pz.get("estado") not in ("cumplido", "pendiente", "incumplido", "retrasado", "distinto", "parcial"):
                 aviso(dv, f"estado de plazo desconocido: {pz.get('estado')}")
             if pz.get("dicho") and pz.get("prometido") and str(pz["dicho"]) > str(pz["prometido"]):
                 aviso(dv, "plazo: «dicho» es posterior a «prometido»")

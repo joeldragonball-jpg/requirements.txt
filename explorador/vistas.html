@@ -2460,6 +2460,11 @@ function pVoces0(){
   const l=V.voces.filter(v=>(!enHilo||enHilo.has(v.id))&&(!vTipo||tipoDe(v)===vTipo)&&(!vActor||actorDe(v.quien)===vActor)&&(!vNivel||v.nivel===vNivel)&&(!vConf||v.conf===vConf)&&(!vCapa||(v.capas||[]).includes(vCapa))&&(!vApl||aplicacion(v)===vApl)&&(!vBusca||(v.quien+' '+v.texto).toLowerCase().includes(vBusca.toLowerCase())));
   const cnt={};for(const v of l)cnt[v.conf]=(cnt[v.conf]||0)+1;
   c.append(el('div','nota-v',l.length+' voces · '+Object.keys(cnt).map(k=>V.confirmaciones[k][0]+' '+cnt[k]).join(' · ')));
+  {const pz=V.voces.filter(v=>v.plazo&&v.plazo.prometido),n={cumplido:0,pendiente:0,incumplido:0,retrasado:0,distinto:0};pz.forEach(v=>{n[v.plazo.estado]=(n[v.plazo.estado]||0)+1});
+   const fam=v=>/(BCE|Fed|BoJ|Banco|SEC|CFTC|Congreso|Senado|Comisi|ley|Ley|regla|MiCA|euro digital)/.test((v.quien||'')+' '+(v.texto||''))?'calendario institucional':/(lanz|mainnet|producto|ETF|activaci|enmienda|XLS)/i.test(v.texto||'')?'lanzamiento de producto':'predicción u otro';
+   const f={};pz.forEach(v=>{const k=fam(v);f[k]=f[k]||{c:0,v:0,p:0};if(v.plazo.estado==='cumplido')f[k].c++;else if(v.plazo.estado==='pendiente')f[k].p++;else f[k].v++});
+   const ret=pz.filter(v=>v.plazo.dicho&&v.plazo.prometido&&['incumplido','retrasado'].includes(v.plazo.estado));
+   c.append(el('div','nota-v','Plazos prometidos ('+pz.length+' de '+V.voces.length+' voces con plazo con fecha): '+n.cumplido+' a tiempo · '+(n.incumplido+n.retrasado)+' vencidos o retrasados · '+n.pendiente+' pendientes. Por familia: '+Object.keys(f).map(k=>k+' '+f[k].c+' a tiempo / '+f[k].v+' vencidos / '+f[k].p+' pendientes').join('; ')+'. Muestra pequeña: no es una tasa de acierto.'))}
   if(!l.length){const a=el('div','alt');a.append(el('h4',null,'Ninguna voz con estos filtros. Las más recientes de las '+V.voces.length+':'));
     for(const v of V.voces.slice().sort((a,b)=>a.cuando<b.cuando?1:-1).slice(0,3)){const d=el('div','hecho');d.append(el('b',null,v.quien+' · '+v.cuando+': '),document.createTextNode(v.texto));a.append(d)}c.append(a)}
   const ls=el('div','lista');
