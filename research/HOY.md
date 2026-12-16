@@ -22,6 +22,7 @@
 - **2026-12-17** · Cumbres: Banco de Inglaterra (MPC)
 - **2026-12-17** · Cumbres: Resultados de Nike y Micron
 - **2026-12-17** · Cumbres: Banco de Inglaterra: decisión del MPC de diciembre; Bank Rate actual 4 %
+- **2026-12-17** · Cumbres: EE. UU.: Lutnick comparece ante el Comité de Banca del Senado sobre los chips de Nvidia que llegaron a China
 - **2026-12-18** · Banco central · Banco de Rusia: Junta del tipo clave [P]
 - **2026-12-18** · Cumbres: Banco de Japon: decision (reunion 17-18 dic) — Tipos y yen
 - **2026-12-18** · Cumbres: Banco de Rusia, reunión de política monetaria
@@ -37,20 +38,11 @@
 - **2026-12-23** · Cumbres: PCE de noviembre y PIB del 3T (3.ª estimación) de EE. UU.
 - **2026-12-23** · Cumbres: HKMA: primera subasta semanal de liquidez en yuanes a 7 días (bolsa de 10.000 M de yuanes)
 
-## Citas pasadas sin cierre claro (25)
+## Citas pasadas sin cierre claro (3)
 
-- 2026-12-15 · Reunión del Banco Central de Chile (TPM 4,5 %)
-- 2026-12-15 · Vencimiento de los programas de Egipto con el FMI (pendiente del directorio)
-- 2026-12-15 · Canje de 3.404 prisioneros Rusia–Ucrania (15-16 dic)
 - 2026-12-15 · Primeras emisiones de NEU CP tokenizado (Pythagore) previstas «esta semana» con 8 emisores; esperar confirmación de la primera emisión liqu…
-- 2026-12-14 · Pleno del Parlamento Europeo (14-17 dic): voto consultivo sobre Hernández de Cos, Boone y Brunnermeier para el BCE
-- 2026-12-11 · ONU: 11.ª votación informal del Consejo de Seguridad para Secretario General
-- 2026-12-11 · Appia (Eurosistema): cierre de la primera tanda de solicitudes para experimentar (12:00 CET)
-- 2026-12-10 · OTAN y ONU: seguimiento de comunicados (Consejo de Seguridad, sucesión de Guterres, Junta del OIEA)
 - 2026-12-10 · Gira de Modi: Chequia, Canadá, EE. UU. (G20) y Bélgica (10-17 dic)
 - 2026-12-09 · Plazo del Gobierno de EE. UU. ante los importadores por devoluciones IEEPA
-- 2026-12-09 · Banco de Canadá y Banco de Nueva Zelanda
-- 2026-12-09 · Francia: el Senado termina el debate del presupuesto 2027 (PLF), rechazado antes por la Asamblea el 4-nov
 
 ## Titulares oficiales de las últimas 48 h (RSS sin IA; lee la página enlazada antes de dar nada por hecho)
 
@@ -68,12 +60,8 @@
 - FSB · noticias: [Global Monitoring Report on Nonbank Financial Intermediation 2026: Methodological note for report and dashboard](https://www.fsb.org/uploads/P151226-2.pdf) (15-12 08:00 UTC)
 - FSB · noticias: [FSB reports rise in nonbank financial intermediation to $298.1 trillion in 2025](https://www.fsb.org/2026/12/fsb-reports-rise-in-nonbank-financial-intermediation-to-298-1-trillion-in-2025/) (15-12 08:00 UTC)
 
-## Voces añadidas ayer y hoy (21)
+## Voces añadidas ayer y hoy (25)
 
-- v688 · Circle y tZERO (comunicados propios en … · compatible [P] · Circle: «We're collaborating with tZERO to explore USDC settlement for tokenized securities»; la colaboración respalda los planes…
-- v689 · Stellar Development Foundation (@Stella… · confirmada [P] · SDF dice que ha sido miembro, durante la presidencia estadounidense del G20, del Grupo de Trabajo de Activos Digitales del G20 de…
-- v690 · CFTC (@CFTC) – convocatoria de la mesa … · confirmada [P] · La CFTC anuncia que el 15-dic reunirá a expertos para debatir la viabilidad de que los mercados de derivados operen 24/7: fines d…
-- v691 · Swift (@swiftcommunity) · compatible [P] · Swift dice que su esquema de pagos transfronterizos se amplía: Nordea se ha sumado, lo que abre pagos transfronterizos «más rápid…
 - v692 · Comunidad XRPL en X (cuentas no oficial… · sin_confirmar [S] · Varias cuentas afirman que «rippled is officially retired» y que el software del servidor central ha completado su paso a xrpld (…
 - v693 · Cámara de Representantes de EE. UU. (pl… · confirmada [P] · El pleno rechazó por 212-216 la regla H.Res. 1699 para debatir el NDAA 2027 (H.R. 11244) y la enmienda del Senado a H.R. 2306: se…
 - v694 · Howard Lee (HKMA) · confirmada [P] · La HKMA y HKEX ponen en producción e-HKD mayorista (CBDC 24/7) para que los miembros compensadores depositen margen fuera del hor…
@@ -82,24 +70,28 @@
 - v697 · David Martínez (Despeja La X) · sin_confirmar [S] · Con los nuevos estándares de Basilea, en la primera mitad de 2027 los bancos tendrán el requisito de capital por cripto aliviado.
 - v698 · David Martínez (Despeja La X) · compatible [P] · Firman la declaración EE. UU., China, Rusia, la UE, Francia, Alemania «e incluso España».
 - v699 · David Martínez (Despeja La X) · sin_confirmar [S] · La mesa de la CFTC sobre trading 24/7 del 15-dic «coge el mismo camino» que el G20.
+- v700 · Ripple (RippleX) y XRPL Foundation · compatible [S] · RippleX publicó que Ripple retira sus votos de validador a las enmiendas del Protocolo de Préstamos y de bóvedas de activo único,…
+- v701 · Michael Selig (presidente de la CFTC) · confirmada [P] · En la mesa sobre 24/7 pide que reguladores y mercado se preparen para derivados que puedan negociarse sin pausa, sin una receta ú…
+- v702 · Michelle Bowman (vicepresidenta de Supe… · confirmada [P] · La semana pasada el FOMC subió 25 puntos básicos, hasta 4-4,25 %, con su apoyo; sigue más atenta a los riesgos al alza de la infl…
+- v703 · Paolo Ardoino (director ejecutivo de Te… · compatible [P] · Llama «propaganda» a la investigación del Financial Times y afirma que Tether ha congelado más de 3.700 M$ ligados a actividades …
 
-## Movimientos de ayer y hoy (32)
+## Movimientos de ayer y hoy (49)
 
-- 2026-12-15 · liquidez · Emitido frente a movido: Valor distribuido y transferido en 30 días (RWA.xyz, 15-dic, sin stablecoins): XRPL 3.210 M$ y 2.370 M$ (0,74 veces, pero ≈ 80 % … [S]
-- 2026-12-15 · reg · Solana (Solana 1.0 y 2.0): La página oficial solana.com/upgrades, leída el 15-dic: «Solana 1.0» figura como entregado en nov-2026 (clientes Agave v4.4.1 y F… [P]
-- 2026-12-15 · liquidez · Solana (ETF Bitwise BSOL): Bitwise Solana Staking ETF (BSOL): 9.842.867,80 SOL en el fideicomiso a 14-dic-2026, 0,14 SOL por acción, recompensa neta de stak… [P]
-- 2026-12-15 · custodia · WisdomTree (Connect): La página oficial de WisdomTree Connect lista las redes Arbitrum, Avalanche, Base, Ethereum, Optimism, Solana y Stellar; no nombr… [P]
-- 2026-12-15 · fondos · Evernorth (XRPN): Presentación a analistas adjunta a un 8-K (punto 7.01): la compañía dice mantener más de 500 M de XRP a 30-nov (501 M en Pathfind… [P]
-- 2026-12-15 · reg · NantX (Nant Global Finance): Nota de empresa: dice haber recibido la aprobación de FINRA para operar un NMS ATS de valores digitales cotizados en NYSE/Nasdaq … [P]
-- 2026-12-15 · token · Circle y tZERO: Circle y tZERO anuncian una colaboración para explorar la liquidación con USDC en valores tokenizados; tZERO planea usar la caden… [P]
-- 2026-12-15 · deposit · Swift: Nordea se suma al esquema de pagos transfronterizos de Swift, con pagos hacia Dinamarca y Noruega. Es el esquema de pagos, no el … [P]
-- 2026-12-15 · liquidez · Decrypt: Bitcoin cae a 44.000 $ con dólar fuerte y semana de bancos centrales. [S]
-- 2026-12-15 · liquidez · Google News · Mercados (EN): Inflación mayorista más alta de lo esperado mantiene viva una subida de la Fed en enero. [S]
-- 2026-12-15 · liquidez · Google News · Mercados (EN): BCE y Banco de Inglaterra seguirían la subida de la Fed, pero no su guía. [S]
-- 2026-12-15 · liquidez · Google News · Mercados (EN): Williams (Fed de Nueva York) apunta a más subidas de tipos y cita el impacto de la IA. [S]
-- 2026-12-15 · reg · CriptoNoticias: España debe crear un registro centralizado de titulares de cripto. [S]
-- 2026-12-15 · reg · Google News · SEC/MiCA/CFTC (EN): ESMA pide sacar los fondos de plataformas sin autorización MiCA. [S]
-- 2026-12-15 · reg · G20 (Declaración de Doral): Los líderes del G20 piden a los organismos de normas «apoyar la innovación liderada por el sector privado» y modernizar la superv… [P]
+- 2026-12-16 · fondos · Strategy (MSTR): 8-K: mantiene en el 12,00 % anual el dividendo de la preferente STRC para enero de 2027 y declara dividendos diarios en efectivo … [P]
+- 2026-12-15 · reg · CFTC (Selig): Mesa sobre negociación 24/7: sin decisión. El presidente pide prepararse para mercados de derivados continuos en todo el mundo, a… [P]
+- 2026-12-15 · reg · OCC (Gould): Testimonio ante la Comisión Bancaria del Senado: regla final de GENIUS, regla final de capital (componentes finales de Basilea II… [P]
+- 2026-12-16 · token · WisdomTree: Anuncia una carta de no acción del personal de la SEC para que las participaciones tokenizadas y tradicionales de un ETF convivan… [P]
+- 2026-12-16 · token · WisdomTree y Privy: El fondo monetario tokenizado WTGXX queda disponible en la API Earn de Privy, emitido en la red Tempo, la novena del fondo. [P]
+- 2026-12-16 · custodia · Robinhood: Busca una licencia de banco fiduciario nacional de la OCC para custodiar criptoactivos, según un portavoz; a 16-dic no figura en … [S]
+- 2026-12-16 · token · Coinbase: Lanza 11 acciones tokenizadas referenciadas a ETF iShares de BlackRock en Base, emitidas por su entidad con licencia en Abu Dabi … [P]
+- 2026-12-16 · token · Securitize e Injective: Securitize lleva tres fondos tokenizados a Injective (HINC, STAC y HLSCOPE), solo para inversores acreditados o cualificados. [P]
+- 2026-12-16 · liquidez · Riksbank (Suecia): Mantiene el tipo en 2 %; ve algo menor el riesgo de inflación demasiado alta y sitúa la próxima subida en algún momento de 2027. [P]
+- 2026-12-15 · liquidez · Banco Central de Chile: Sube la tasa de política monetaria 25 puntos básicos, hasta 4,75 %. [P]
+- 2026-12-15 · liquidez · China (Oficina Nacional de Estadística): Noviembre: producción industrial +4,6 % interanual y ventas minoristas +0,5 %; la inversión en activos fijos cae un 8,9 % entre e… [P]
+- 2026-12-16 · riesgos · ABE, EIOPA y ESMA: Designan 19 proveedores de TIC como críticos para el sector financiero de la UE en virtud de DORA (lista de 2026). [P]
+- 2026-12-15 · riesgos · FSB: Informe anual sobre intermediación financiera no bancaria: el sector llegó a 298,1 billones de dólares en 2025. [P]
+- 2026-12-15 · liquidez · FMI y Argentina: El Directorio completa la tercera revisión del programa y dispensa el incumplimiento del criterio de balance primario de fin de j… [P]
+- 2026-12-16 · politica · Rusia y Ucrania: Completan dos tandas de canje de unos 500 prisioneros por bando (15 y 16-dic) en la frontera bielorrusa, con enviados de EE. UU. [S]
 
 ## Qué está caducado (frescura roja: 19 de 100 archivos)
 
