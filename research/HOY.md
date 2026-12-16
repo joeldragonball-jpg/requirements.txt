@@ -59,6 +59,9 @@
 - FSB · noticias: [Global Monitoring Report on Nonbank Financial Intermediation 2026](https://www.fsb.org/2026/12/global-monitoring-report-on-nonbank-financial-intermediation-2026/) (15-12 08:00 UTC)
 - FSB · noticias: [Global Monitoring Report on Nonbank Financial Intermediation 2026: Methodological note for report and dashboard](https://www.fsb.org/uploads/P151226-2.pdf) (15-12 08:00 UTC)
 - FSB · noticias: [FSB reports rise in nonbank financial intermediation to $298.1 trillion in 2025](https://www.fsb.org/2026/12/fsb-reports-rise-in-nonbank-financial-intermediation-to-298-1-trillion-in-2025/) (15-12 08:00 UTC)
+- CFTC · comunicados: [Joint Readout of CFTC-SEC Examinations Summit with FINRA and NFA](https://www.cftc.gov/PressRoom/PressReleases/9337-26) (15-12 18:52 UTC)
+- Reserva Federal · discursos: [Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy](https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm) (16-12 14:00 UTC)
+- Reserva Federal · discursos: [Bowman, Introductory Remarks](https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm) (15-12 12:00 UTC)
 
 ## Voces añadidas ayer y hoy (25)
 
@@ -88,8 +91,8 @@
 - 2026-12-16 · liquidez · Riksbank (Suecia): Mantiene el tipo en 2 %; ve algo menor el riesgo de inflación demasiado alta y sitúa la próxima subida en algún momento de 2027. [P]
 - 2026-12-15 · liquidez · Banco Central de Chile: Sube la tasa de política monetaria 25 puntos básicos, hasta 4,75 %. [P]
 - 2026-12-15 · liquidez · China (Oficina Nacional de Estadística): Noviembre: producción industrial +4,6 % interanual y ventas minoristas +0,5 %; la inversión en activos fijos cae un 8,9 % entre e… [P]
-- 2026-12-16 · riesgos · ABE, EIOPA y ESMA: Designan 19 proveedores de TIC como críticos para el sector financiero de la UE en virtud de DORA (lista de 2026). [P]
-- 2026-12-15 · riesgos · FSB: Informe anual sobre intermediación financiera no bancaria: el sector llegó a 298,1 billones de dólares en 2025. [P]
+- 2026-12-16 · riesgos · ABE, EIOPA y ESMA: Designan 19 proveedores de TIC como críticos para el sector financiero de la UE en virtud de DORA (lista de 2026). En claro: DORA… [P]
+- 2026-12-15 · riesgos · FSB: Informe anual sobre intermediación financiera no bancaria: el sector llegó a 298,1 billones de dólares en 2025. En claro: el FSB … [P]
 - 2026-12-15 · liquidez · FMI y Argentina: El Directorio completa la tercera revisión del programa y dispensa el incumplimiento del criterio de balance primario de fin de j… [P]
 - 2026-12-16 · politica · Rusia y Ucrania: Completan dos tandas de canje de unos 500 prisioneros por bando (15 y 16-dic) en la frontera bielorrusa, con enviados de EE. UU. [S]
 

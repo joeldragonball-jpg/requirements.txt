@@ -26,6 +26,8 @@ FEEDS = [
     ("jp-boj", "Banco de Japón · novedades", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
     ("int-bis", "BIS · comunicados", "https://www.bis.org/doclist/all_pressrels.rss"),
     ("int-fsb", "FSB · noticias", "https://www.fsb.org/feed/"),
+    ("us-cftc", "CFTC · comunicados", "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"),
+    ("us-fed-discursos", "Reserva Federal · discursos", "https://www.federalreserve.gov/feeds/speeches.xml"),
 ]
 MAX_ITEMS = 15
 

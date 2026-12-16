@@ -259,7 +259,7 @@ def voces(n=120, max_entidad=3):
                        "tipo": x.get("tipo", "declaracion"), "vigilar": x.get("vigilar"), "revisar_en": x.get("revisar_en"),
                        "contra": "Contrapeso" in x.get("nota", ""),
                        "aplicacion": x.get("aplicacion"), "comprobado_el": x.get("comprobado_el"), "proxima_cita": x.get("proxima_cita"),
-                       "nota_verificacion": x.get("nota_verificacion", "")})
+                       "nota_verificacion": x.get("nota_verificacion", ""), "contexto": x.get("contexto", "")})
     contra = [x for x in salida if x["contra"]]
     return (salida[:n - len(contra)] + contra) if len(salida) > n else salida
 
