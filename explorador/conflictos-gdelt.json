@@ -1,32 +1,32 @@
 {
  "titulo": "Intensidad de cobertura de conflictos en prensa (GDELT DOC 2.0)",
  "nivel": "S",
- "unidad": "media_30d, media_90d y valores de «picos»: % de los artículos monitorizados por GDELT que casan con la consulta (escala 1, sin multiplicador); ratio_30_90: cociente sin unidad (>1 = más cobertura reciente); dias: número de días",
- "leido": "2026-11-15",
+ "leido": "2026-12-16",
  "fuente": "GDELT Project, DOC 2.0 API, modo timelinevol, ventana 90 días (https://api.gdeltproject.org/api/v2/doc/doc)",
  "aviso": "Nivel S: mide volumen de cobertura (% de artículos monitorizados que casan con la consulta), no hechos, víctimas ni gravedad. GDELT está sesgado hacia medios en inglés (y traducción automática), por lo que infrarrepresenta prensa local; un pico puede ser una noticia mediática y no una escalada. Consultas con palabras clave en inglés: país + (war OR conflict OR attack OR military OR sanctions); 'United States', 'China' o 'Russia' salen altos por aparecer como actores en muchas noticias. Interpretar solo el cambio 30d frente a 90d, no comparar niveles entre países.",
+ "unidad": "media_30d, media_90d y valores de «picos»: % de los artículos monitorizados por GDELT que casan con la consulta (escala 1, sin multiplicador); ratio_30_90: cociente sin unidad (>1 = más cobertura reciente); dias: número de días",
  "acled": "falta: sin cuenta/clave de ACLED",
  "metodo": "ratio_30_90 = media de los 30 días naturales finales / media de la ventana (días con dato, ver dias y nota_media; <90 si GDELT devuelve menos) (>1 = más cobertura reciente)",
  "temas": {
   "ucrania": {
-   "media_30d": 1.9743,
-   "media_90d": 1.9749,
+   "media_30d": 2.0528,
+   "media_90d": 2.0433,
    "ratio_30_90": 1.0,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
+    {
+     "fecha": "2026-12-16",
+     "valor": 3.4959
+    },
+    {
+     "fecha": "2026-11-19",
+     "valor": 3.4552
+    },
     {
      "fecha": "2026-10-10",
      "valor": 3.3769
-    },
-    {
-     "fecha": "2026-09-06",
-     "valor": 3.2054
-    },
-    {
-     "fecha": "2026-10-17",
-     "valor": 3.0974
     }
    ],
    "consulta": "Ukraine war"
@@ -54,12 +54,12 @@
    "conservado_sin_actualizar": "2026-11-15"
   },
   "taiwan": {
-   "media_30d": 0.2244,
-   "media_90d": 0.2461,
-   "ratio_30_90": 0.91,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.2161,
+   "media_90d": 0.2567,
+   "ratio_30_90": 0.84,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-09-25",
@@ -77,10 +77,12 @@
    "consulta": "Taiwan (military OR blockade OR invasion)"
   },
   "sanciones": {
-   "media_30d": 0.8982,
-   "media_90d": 0.9212,
-   "ratio_30_90": 0.98,
-   "dias": 68,
+   "media_30d": 0.5981,
+   "media_90d": 0.7743,
+   "ratio_30_90": 0.77,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-10-10",
@@ -91,12 +93,11 @@
      "valor": 2.1543
     },
     {
-     "fecha": "2026-08-24",
-     "valor": 1.8749
+     "fecha": "2026-10-18",
+     "valor": 1.5874
     }
    ],
-   "consulta": "sanctions (Russia OR Iran OR China)",
-   "conservado_sin_actualizar": "2026-11-15"
+   "consulta": "sanctions (Russia OR Iran OR China)"
   },
   "conflicto_global": {
    "media_30d": 11.8492,
@@ -119,18 +120,23 @@
      "valor": 13.7564
     }
    ],
-   "consulta": "(war OR armed conflict)"
+   "consulta": "(war OR armed conflict)",
+   "conservado_sin_actualizar": "2026-11-15"
   }
  },
  "paises": {
   "ES": {
-   "media_30d": 0.5347,
-   "media_90d": 0.5124,
-   "ratio_30_90": 1.04,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.473,
+   "media_90d": 0.4831,
+   "ratio_30_90": 0.98,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
+    {
+     "fecha": "2026-11-30",
+     "valor": 1.4361
+    },
     {
      "fecha": "2026-10-27",
      "valor": 1.1271
@@ -138,10 +144,6 @@
     {
      "fecha": "2026-10-25",
      "valor": 0.9558
-    },
-    {
-     "fecha": "2026-09-13",
-     "valor": 0.8047
     }
    ],
    "consulta": "Spain (war OR conflict OR attack OR military OR sanctions)",
@@ -194,12 +196,12 @@
    "conservado_sin_actualizar": "2026-11-15"
   },
   "IT": {
-   "media_30d": 0.7457,
-   "media_90d": 0.6406,
-   "ratio_30_90": 1.16,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.6371,
+   "media_90d": 0.6589,
+   "ratio_30_90": 0.97,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-11-14",
@@ -218,24 +220,24 @@
    "pais": "Italia"
   },
   "NL": {
-   "media_30d": 0.1949,
-   "media_90d": 0.2076,
-   "ratio_30_90": 0.94,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.1844,
+   "media_90d": 0.1981,
+   "ratio_30_90": 0.93,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-10-10",
      "valor": 0.5991
     },
     {
-     "fecha": "2026-11-03",
-     "valor": 0.5289
+     "fecha": "2026-11-19",
+     "valor": 0.5403
     },
     {
-     "fecha": "2026-11-09",
-     "valor": 0.3808
+     "fecha": "2026-11-03",
+     "valor": 0.5289
     }
    ],
    "consulta": "Netherlands (war OR conflict OR attack OR military OR sanctions)",
@@ -263,15 +265,16 @@
     }
    ],
    "consulta": "Poland (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Polonia"
+   "pais": "Polonia",
+   "conservado_sin_actualizar": "2026-11-15"
   },
   "US": {
-   "media_30d": 2.8709,
-   "media_90d": 2.8761,
-   "ratio_30_90": 1.0,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 2.4288,
+   "media_90d": 2.6929,
+   "ratio_30_90": 0.9,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-10-10",
@@ -290,24 +293,24 @@
    "pais": "EE. UU."
   },
   "CN": {
-   "media_30d": 1.5365,
-   "media_90d": 1.589,
-   "ratio_30_90": 0.97,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 1.8853,
+   "media_90d": 1.7237,
+   "ratio_30_90": 1.09,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
+    {
+     "fecha": "2026-11-19",
+     "valor": 3.0531
+    },
+    {
+     "fecha": "2026-11-20",
+     "valor": 2.9598
+    },
     {
      "fecha": "2026-09-25",
      "valor": 2.7291
-    },
-    {
-     "fecha": "2026-10-27",
-     "valor": 2.6601
-    },
-    {
-     "fecha": "2026-10-10",
-     "valor": 2.6144
     }
    ],
    "consulta": "China (war OR conflict OR attack OR military OR sanctions)",
@@ -360,12 +363,12 @@
    "conservado_sin_actualizar": "2026-11-15"
   },
   "GB": {
-   "media_30d": 1.2749,
-   "media_90d": 1.3351,
-   "ratio_30_90": 0.95,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 1.3608,
+   "media_90d": 1.3492,
+   "ratio_30_90": 1.01,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-11-08",
@@ -376,8 +379,8 @@
      "valor": 2.5998
     },
     {
-     "fecha": "2026-09-13",
-     "valor": 1.8868
+     "fecha": "2026-12-14",
+     "valor": 2.2404
     }
    ],
    "consulta": "\"United Kingdom\" (war OR conflict OR attack OR military OR sanctions)",
@@ -405,138 +408,137 @@
     }
    ],
    "consulta": "Russia (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Rusia"
+   "pais": "Rusia",
+   "conservado_sin_actualizar": "2026-11-15"
   },
   "BR": {
-   "media_30d": 0.3928,
-   "media_90d": 0.3388,
-   "ratio_30_90": 1.16,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.3011,
+   "media_90d": 0.3295,
+   "ratio_30_90": 0.91,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-10-26",
      "valor": 1.7399
     },
     {
-     "fecha": "2026-09-12",
-     "valor": 0.944
+     "fecha": "2026-12-07",
+     "valor": 0.6561
     },
     {
-     "fecha": "2026-09-13",
-     "valor": 0.839
+     "fecha": "2026-12-16",
+     "valor": 0.648
     }
    ],
    "consulta": "Brazil (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Brasil"
   },
   "ZA": {
-   "media_30d": 0.0834,
-   "media_90d": 0.1191,
-   "ratio_30_90": 0.7,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.1598,
+   "media_90d": 0.1307,
+   "ratio_30_90": 1.22,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
-    {
-     "fecha": "2026-09-12",
-     "valor": 0.6768
-    },
-    {
-     "fecha": "2026-09-13",
-     "valor": 0.5856
-    },
     {
      "fecha": "2026-10-10",
      "valor": 0.4902
+    },
+    {
+     "fecha": "2026-12-14",
+     "valor": 0.4623
+    },
+    {
+     "fecha": "2026-09-27",
+     "valor": 0.4354
     }
    ],
    "consulta": "\"South Africa\" (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Sudáfrica"
   },
   "ID": {
-   "media_30d": 0.1527,
-   "media_90d": 0.1538,
-   "ratio_30_90": 0.99,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.1665,
+   "media_90d": 0.1545,
+   "ratio_30_90": 1.08,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
-     "fecha": "2026-09-12",
-     "valor": 0.4187
-    },
-    {
-     "fecha": "2026-09-13",
-     "valor": 0.3972
+     "fecha": "2026-11-22",
+     "valor": 0.342
     },
     {
      "fecha": "2026-11-03",
      "valor": 0.3173
+    },
+    {
+     "fecha": "2026-12-07",
+     "valor": 0.3108
     }
    ],
    "consulta": "Indonesia (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Indonesia"
   },
   "EG": {
-   "media_30d": 0.2868,
-   "media_90d": 0.2829,
-   "ratio_30_90": 1.01,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.2319,
+   "media_90d": 0.2573,
+   "ratio_30_90": 0.9,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
-    {
-     "fecha": "2026-09-12",
-     "valor": 0.781
-    },
-    {
-     "fecha": "2026-09-13",
-     "valor": 0.678
-    },
     {
      "fecha": "2026-10-27",
      "valor": 0.6312
+    },
+    {
+     "fecha": "2026-11-18",
+     "valor": 0.6163
+    },
+    {
+     "fecha": "2026-10-10",
+     "valor": 0.4902
     }
    ],
    "consulta": "Egypt (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Egipto"
   },
   "ET": {
-   "media_30d": 0.0355,
-   "media_90d": 0.0576,
-   "ratio_30_90": 0.62,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.041,
+   "media_90d": 0.0504,
+   "ratio_30_90": 0.81,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
-    {
-     "fecha": "2026-09-12",
-     "valor": 0.3947
-    },
     {
      "fecha": "2026-10-08",
      "valor": 0.295
     },
     {
-     "fecha": "2026-09-13",
-     "valor": 0.2055
+     "fecha": "2026-09-24",
+     "valor": 0.2026
+    },
+    {
+     "fecha": "2026-10-02",
+     "valor": 0.1248
     }
    ],
    "consulta": "Ethiopia (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Etiopía"
   },
   "IR": {
-   "media_30d": 2.9845,
-   "media_90d": 3.0747,
-   "ratio_30_90": 0.97,
-   "dias": 68,
+   "media_30d": 1.7634,
+   "media_90d": 2.5306,
+   "ratio_30_90": 0.7,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
-    {
-     "fecha": "2026-11-14",
-     "valor": 4.7666
-    },
     {
      "fecha": "2026-11-04",
      "valor": 4.5495
@@ -544,42 +546,46 @@
     {
      "fecha": "2026-11-11",
      "valor": 4.3845
+    },
+    {
+     "fecha": "2026-11-10",
+     "valor": 4.3208
     }
    ],
    "consulta": "Iran (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Irán",
-   "conservado_sin_actualizar": "2026-11-15"
+   "pais": "Irán"
   },
   "AE": {
-   "media_30d": 0.1136,
-   "media_90d": 0.1371,
+   "media_30d": 0.0859,
+   "media_90d": 0.1032,
    "ratio_30_90": 0.83,
-   "dias": 68,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
+    {
+     "fecha": "2026-11-18",
+     "valor": 0.6163
+    },
     {
      "fecha": "2026-09-30",
      "valor": 0.4499
     },
     {
-     "fecha": "2026-08-31",
-     "valor": 0.386
-    },
-    {
-     "fecha": "2026-09-02",
-     "valor": 0.3447
+     "fecha": "2026-10-02",
+     "valor": 0.3338
     }
    ],
    "consulta": "\"United Arab Emirates\" (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Emiratos Árabes Unidos",
-   "conservado_sin_actualizar": "2026-11-15"
+   "pais": "Emiratos Árabes Unidos"
   },
   "SV": {
-   "media_30d": 0.0513,
-   "media_90d": 0.0285,
-   "ratio_30_90": 1.8,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.0439,
+   "media_90d": 0.0401,
+   "ratio_30_90": 1.1,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-10-27",
@@ -590,26 +596,28 @@
      "valor": 0.11
     },
     {
-     "fecha": "2026-10-22",
-     "valor": 0.088
+     "fecha": "2026-11-20",
+     "valor": 0.1069
     }
    ],
    "consulta": "\"El Salvador\" (war OR conflict OR attack OR military OR sanctions)",
    "pais": "El Salvador"
   },
   "AR": {
-   "media_30d": 0.2923,
-   "media_90d": 0.2977,
-   "ratio_30_90": 0.98,
-   "dias": 67,
+   "media_30d": 0.2331,
+   "media_90d": 0.2632,
+   "ratio_30_90": 0.89,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
-     "fecha": "2026-09-04",
-     "valor": 0.8838
+     "fecha": "2026-12-07",
+     "valor": 0.7597
     },
     {
-     "fecha": "2026-11-14",
-     "valor": 0.8441
+     "fecha": "2026-11-15",
+     "valor": 0.6047
     },
     {
      "fecha": "2026-10-08",
@@ -617,39 +625,44 @@
     }
    ],
    "consulta": "Argentina (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Argentina",
-   "conservado_sin_actualizar": "2026-11-15"
+   "pais": "Argentina"
   },
   "VE": {
-   "media_30d": 0.2813,
-   "media_90d": 0.2801,
-   "ratio_30_90": 1.0,
-   "dias": 68,
-   "dias_en_media_30d": 24,
-   "nota_media": "media_90d = media de los 68 dias con dato (GDELT no devuelve 90 completos); media_30d = 24 dias con dato en los 30 naturales finales",
+   "media_30d": 0.2209,
+   "media_90d": 0.2515,
+   "ratio_30_90": 0.88,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
     {
      "fecha": "2026-11-11",
      "valor": 1.2849
     },
     {
-     "fecha": "2026-08-29",
-     "valor": 1.1294
-    },
-    {
      "fecha": "2026-11-10",
      "valor": 0.8877
+    },
+    {
+     "fecha": "2026-12-15",
+     "valor": 0.8117
     }
    ],
    "consulta": "Venezuela (war OR conflict OR attack OR military OR sanctions)",
    "pais": "Venezuela"
   },
   "CU": {
-   "media_30d": 0.1175,
-   "media_90d": 0.1226,
-   "ratio_30_90": 0.96,
-   "dias": 68,
+   "media_30d": 0.1289,
+   "media_90d": 0.1256,
+   "ratio_30_90": 1.03,
+   "dias": 70,
+   "dias_en_media_30d": 28,
+   "nota_media": "media_90d = media de los 70 dias con dato (GDELT no devuelve 90 completos); media_30d = 28 dias con dato en los 30 naturales finales",
    "picos": [
+    {
+     "fecha": "2026-12-15",
+     "valor": 0.3571
+    },
     {
      "fecha": "2026-10-24",
      "valor": 0.3311
@@ -657,27 +670,20 @@
     {
      "fecha": "2026-09-22",
      "valor": 0.3016
-    },
-    {
-     "fecha": "2026-09-23",
-     "valor": 0.283
     }
    ],
    "consulta": "Cuba (war OR conflict OR attack OR military OR sanctions)",
-   "pais": "Cuba",
-   "conservado_sin_actualizar": "2026-11-15"
+   "pais": "Cuba"
   }
  },
  "fallos": [
   "ormuz: HTTP Error 429: Too Many Requests",
-  "sanciones: HTTP Error 429: Too Many Requests",
+  "conflicto_global: HTTP Error 429: Too Many Requests",
   "DE: HTTP Error 429: Too Many Requests",
   "FR: HTTP Error 429: Too Many Requests",
+  "PL: HTTP Error 429: Too Many Requests",
   "JP: HTTP Error 429: Too Many Requests",
   "IN: HTTP Error 429: Too Many Requests",
-  "IR: HTTP Error 429: Too Many Requests",
-  "AE: HTTP Error 429: Too Many Requests",
-  "AR: HTTP Error 429: Too Many Requests",
-  "CU: HTTP Error 429: Too Many Requests"
+  "RU: HTTP Error 429: Too Many Requests"
  ]
 }
