@@ -74,3 +74,5 @@ Resuelto por navegador: D04 China (ChinaBond, navegador integrado, 29-oct).
 - **congress.gov: sigue con verificación anti-bots de Cloudflare.** No se salta. Alternativa: govinfo.gov.
 - **cnmv.es/portal/inicio: página de error (ruta mala, no consta bloqueo).** canaryfunds.com/xrpc: no carga.
 - **X (x.com): legible con la sesión de Joel**; búsquedas `from:cuenta` con `javascript_tool`. Es nivel [S].
+
+- 16-dic-2026 (Chrome con sesión de Joel): FinCEN news-room y FDIC press-releases se leen bien (FinCEN con último 10-dic; FDIC con último 27-nov). IOSCO/news da «Access denied» (zona de miembros). Axios Pro crypto-deals da 404. congress.gov muestra «Verificación de seguridad» (detección de bots): no se esquiva; vía = clave api.data.gov o abrirlo Joel a mano.

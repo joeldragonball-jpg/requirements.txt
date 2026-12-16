@@ -93,7 +93,8 @@
 | X | [RepBryanSteil](https://x.com/RepBryanSteil) | Bryan Steil | Representante (Wisconsin); subcomité de activos digitales [VERIFICAR] | sí: perfil oficial, insignia verificada |  |
 | X | [GOPMajorityWhip](https://x.com/GOPMajorityWhip) | Tom Emmer | Jefe de disciplina de la mayoría (bio) | sí: perfil oficial, insignia verificada |  |
 | X | [FinancialCmte](https://x.com/FinancialCmte) | Servicios Financieros (republicanos) | Comité de la Cámara | sí: perfil oficial, insignia verificada |  |
-| X | [FSCDems](https://x.com/FSCDems) | Servicios Financieros (demócratas) | Comité de la Cámara | dudosa: insignia pero sin bio legible [VERIFICAR] |  |
+| X | [FSCDems](https://x.com/FSCDems) | Servicios Financieros (demócratas) | Comité de la Cámara | NO USAR: 0 posts, 58 seguidores, alta en enero de 2025; no es la cuenta oficial del comité (16-dic) [VERIFICAR cuál es] |  |
+| X | NO USAR: 0 posts, 58 seguidores, alta en enero de 2025; no es la cuenta oficial del comité (16-dic) [VERIFICAR cuál es]|  |
 
 ## Bancos centrales (9)
 
@@ -102,12 +103,12 @@
 | X | [ecb](https://x.com/ecb) | BCE | Banco central | sí: perfil oficial, insignia verificada |  |
 | X | [Lagarde](https://x.com/Lagarde) | Christine Lagarde | Presidenta del BCE | sí: perfil oficial, insignia verificada |  |
 | X | [bankofengland](https://x.com/bankofengland) | Banco de Inglaterra | Banco central | sí: perfil oficial, insignia verificada |  |
-| X | [TheFCA](https://x.com/TheFCA) | FCA | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
-| X | [BIS_org](https://x.com/BIS_org) | BIS | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
-| X | [IMFNews](https://x.com/IMFNews) | FMI | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
-| X | [swiftcommunity](https://x.com/swiftcommunity) | Swift | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
-| X | [MAS_sg](https://x.com/MAS_sg) | MAS | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
-| X | [FSB_Updates](https://x.com/FSB_Updates) | FSB | Institución | sin comprobar: X dio límite de ritmo («Algo salió mal») [VERIFICAR] |  |
+| X | [TheFCA](https://x.com/TheFCA) | FCA | Institución | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [BIS_org](https://x.com/BIS_org) | BIS | Institución | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [IMFNews](https://x.com/IMFNews) | FMI | Institución | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [swiftcommunity](https://x.com/swiftcommunity) | Swift | Institución | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [MAS_sg](https://x.com/MAS_sg) | MAS | Institución | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [FinStbBoard](https://x.com/FinStbBoard) | FSB | Institución | sí: perfil oficial con actividad (comprobada 16-dic en Chrome). Antes constaba @FSB_Updates, suspendida por X |  |
 
 ## Reguladores UE (2)
 
@@ -141,13 +142,13 @@
 
 | Plataforma | Cuenta | Quién | Rol | Comprobada 15-dic | Nota |
 |---|---|---|---|---|---|
-| X | [brian_armstrong](https://x.com/brian_armstrong) | Brian Armstrong | CEO de Coinbase | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [jerallaire](https://x.com/jerallaire) | Jeremy Allaire | CEO de Circle | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [paoloardoino](https://x.com/paoloardoino) | Paolo Ardoino | CEO de Tether | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [SergeyNazarov](https://x.com/SergeyNazarov) | Sergey Nazarov | Cofundador de Chainlink | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [Matt_Hougan](https://x.com/Matt_Hougan) | Matt Hougan | CIO de Bitwise (emisor de ETF de XRP) | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [laurashin](https://x.com/laurashin) | Laura Shin | Periodista (Unchained) | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
-| X | [CryptoAmerica_](https://x.com/CryptoAmerica_) | Crypto America | Programa de Terrett | sin comprobar hoy (límite de ritmo de X) [VERIFICAR] |  |
+| X | [brian_armstrong](https://x.com/brian_armstrong) | Brian Armstrong | CEO de Coinbase | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [jerallaire](https://x.com/jerallaire) | Jeremy Allaire | CEO de Circle | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [paoloardoino](https://x.com/paoloardoino) | Paolo Ardoino | CEO de Tether | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [SergeyNazarov](https://x.com/SergeyNazarov) | Sergey Nazarov | Cofundador de Chainlink | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [Matt_Hougan](https://x.com/Matt_Hougan) | Matt Hougan | CIO de Bitwise (emisor de ETF de XRP) | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [laurashin](https://x.com/laurashin) | Laura Shin | Periodista (Unchained) | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
+| X | [CryptoAmerica_](https://x.com/CryptoAmerica_) | Crypto America | Programa de Terrett | sí: perfil oficial con actividad reciente (comprobada 16-dic en Chrome con la sesión de Joel)|  |
 
 ## YouTube (21)
 
