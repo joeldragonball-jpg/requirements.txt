@@ -2423,8 +2423,14 @@ function bRutas(){
     else{filas.push(['Stablecoin',no.length?'no':nd.length?'nd':co.length?'cond':'ok',no.length?'No':nd.length?'Sin dato':co.length?'Con condiciones':'Sí',no.length?tx(no):nd.length?tx(nd):co.length?tx(co):'Con emisores y proveedores autorizados en los dos lados.']);
       filas.push(['Cripto de puente por dentro (nadie ve la ficha)',hay('cn')?'no':'cond',hay('cn')?'No en China':'Con licencias',hay('cn')?'Da igual que no se vea: cuenta quién la toca, y en China continental las entidades no pueden liquidar con criptomonedas (aviso 42 de 2026).':'Requiere proveedores autorizados en los dos lados; hay servicios privados, sin volumen auditado.']);}
     if(!sanc&&hay('cn')&&!hay('hk'))filas.push(['Con escala en Hong Kong','gris','Zona gris','La parte digital se quedaría fuera de China continental y allí entraría dinero normal por banco. Falta comprobar si el proveedor puede hacerlo y si el banco chino acepta ese origen [VERIFICAR]. No hay dato que demuestre que salga más barato.']);
+    const AT=J.activos;
+    if(AT){const n2='Oro o materia prima tokenizada (trueque)';
+      if(sanc)filas.push([n2,'no','Muy restringido','Las sanciones contra Rusia alcanzan a activos digitales y a muchas materias primas: no lo des por posible.']);
+      else if(hay('cn'))filas.push([n2,'no','No en China','China continental prohíbe tokenizar activos reales y dar servicios sobre ello salvo autorización expresa (Aviso 42). La materia prima física sí se puede comprar y vender por las vías normales.']);
+      else{const no2=par.some(p=>p.st==='no'),nd2=par.some(p=>p.st==='nd');
+        filas.push([n2,no2?'no':nd2?'nd':hay('ue')?'cond':'gris',no2?'No':nd2?'Sin dato':hay('ue')?'Con condiciones':'Posible, sin norma clara',no2?'Uno de los dos países no permite usar criptoactivos así.':nd2?'No tengo dato de la norma de uno de los dos.':hay('ue')?'En la UE, una ficha ligada al oro encaja como «ficha referenciada a activos» de MiCA [J]: solo puede ofrecerla un emisor autorizado. No he comprobado si PAXG o XAUt están autorizadas.':'Las dos partes pactan cobrar en el activo. Falta comprobar la norma de cambios, aduanas e impuestos de cada país.'])}}
     const KF=((J.comparativa||{}).filas)||[];
-    const gp=n=>{const k=n.startsWith('Transferencia')?0:n.startsWith('mBridge')?2:/Agor/.test(n)?1:n==='Stablecoin'||n.startsWith('Stablecoin o')?3:n.startsWith('Cripto')?4:-1;if(k>=0)return KF[k];
+    const gp=n=>{if(n.startsWith('Oro o materia'))return {gana:'Algo con valor propio, que se mueve a cualquier hora y sin usar la moneda del comprador.',pierde:'El precio se mueve, el vendedor tiene que quererlo y venderlo vuelve a costar. Dependes de que el emisor entregue lo que promete.',velocidad:'La ficha, en minutos; canjearla por el producto físico tarda más.',coste:'Comisiones del emisor, de la red y el cambio al venderla.'};const k=n.startsWith('Transferencia')?0:n.startsWith('mBridge')?2:/Agor/.test(n)?1:n==='Stablecoin'||n.startsWith('Stablecoin o')?3:n.startsWith('Cripto')?4:-1;if(k>=0)return KF[k];
       if(n.startsWith('Yuanes'))return {gana:'Cobrar en yuanes sin pasar por el dólar.',pierde:'Depende de que los bancos participen o usen un corresponsal.',velocidad:'Sin dato comparable.',coste:'Comisiones de banco y, si toca, cambio de moneda.'};
       if(/Hong Kong/.test(n))return {gana:'Posible acceso a vías digitales fuera de China continental.',pierde:'Un paso y un proveedor más; legalidad sin confirmar.',velocidad:'Sin dato.',coste:'Sin dato: no está demostrado que sea más barato.'};
       if(/Nexus/.test(n))return {gana:'Uniría los pagos instantáneos de varios países, sin ficha nueva.',pierde:'Todavía no funciona.',velocidad:'Sin dato: no opera.',coste:'Sin tarifa publicada.'};return null};
@@ -2453,6 +2459,9 @@ function bRutas(){
     out.append(el('p','nota-v','Quien paga y quien cobra no tienen que usar lo mismo: un proveedor de pagos puede recibir una cosa y entregar otra, siempre que cada extremo sea legal en su país.'));
     const u=el('ul','cad-lst ap-ul');par.forEach(p=>{const li=el('li','ap-li');li.append(el('b',null,p.nombre+': '),document.createTextNode('stablecoins: '+p.st_txt+' Dinero digital: '+p.cbdc_txt+' '),cxNiv(p.nivel));u.append(li)});out.append(u)};
   de.addEventListener('change',pinta);a.addEventListener('change',pinta);pinta();
+  const AT=J.activos;
+  if(AT){const d=el('details','cad-mas');const av=el('p',null,'En claro: '+AT.aviso+' ');av.append(cxLk(AT.china,'norma de China ↗'),document.createTextNode(' '),cxLk(AT.mica,'ley europea MiCA ↗'));
+    d.append(el('summary',null,'Pagar con oro, materias primas o acciones tokenizadas · desplegar'),av,scrollX(tabla([{t:'Qué',f:r=>r.que},{t:'Cuánto hay emitido',f:r=>r.hay},{t:'Qué tienes en la mano',f:r=>r.tienes},{t:'La pega',f:r=>r.pega},{t:'Fuente',f:r=>r.fuente?cxLk(r.fuente,'abrir ↗'):'—'}],AT.filas)));c.append(d)}
   const K=J.comparativa;
   if(K){const det=(t,...x)=>{const d=el('details','cad-mas');d.append(el('summary',null,t),...x);c.append(d)};
     const dos=(a,b)=>{const s=el('div');s.append(el('b',null,a),el('p','nota-v',b));return s};
