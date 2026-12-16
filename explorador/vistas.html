@@ -2395,6 +2395,36 @@ function pCumbres(){
   c.append(el('p','nota-v',CUM.como_se_usa));
   s.append(c);pinta()}
 /* 1-dic · Bancos centrales: dirigentes y relevos, leyes aplicadas, calendario y postura sobre tokenización (explorador/bancos-centrales.json). Todo texto con textContent. */
+/* Rutas de pago entre dos países (dinero-digital.json > rutas + corredores-liquidez.json) */
+function bRutas(){
+  const J=((D.pais_corredores||{}).rumbo||{}).rutas;if(!J)return null;
+  const C=((D.corredores_liquidez||{}).corredores)||[];
+  const c=cxCaja('Cómo se mueve el dinero entre dos países: qué raíles hay','bc-rutas');
+  c.append(el('p','nota-v','Elige quién paga y quién cobra. '+J.aviso));
+  const P=J.perfiles,mk=(v)=>{const s=el('select');P.forEach(p=>{const o=el('option',null,p.nombre);o.value=p.id;s.append(o)});s.value=v;return s};
+  const de=mk('ar'),a=mk('cn'),bar=el('div','cad-sel'),out=el('div');
+  const lab=(t,x)=>{const l=el('label',null,t+' ');l.append(x);return l};
+  bar.append(lab('Paga desde',de),lab('Cobra en',a));c.append(bar,out);
+  const pinta=()=>{out.textContent='';const x=P.find(p=>p.id===de.value),y=P.find(p=>p.id===a.value);
+    if(x===y){out.append(el('p',null,'Elige dos países distintos.'));return}
+    const par=[x,y],hay=i=>par.some(p=>p.id===i),filas=[];
+    const sanc=hay('ru')&&par.some(p=>['ue','eeuu','uk','ch','jp','kr'].includes(p.id));
+    filas.push(['Transferencia bancaria normal (Swift)',sanc?'Con restricciones':'Disponible',sanc?'Sanciones contra Rusia: muchos bancos están fuera o no la aceptan.':'La vía habitual, en dólares, euros u otra divisa. El banco convierte.']);
+    if(hay('cn'))filas.push(['En yuanes por la red china CIPS','Disponible vía bancos','Sirve si el banco del otro país participa en CIPS o usa un corresponsal que participe.']);
+    C.filter(k=>['mbridge','nexus','agora'].includes(k.id)&&par.every(p=>(k.pais_id||[]).includes(p.pais_id))).forEach(k=>filas.push([k.nombre,k.id==='mbridge'?'Operativo entre entidades':k.id==='nexus'?'En construcción':'Prototipo',k.estado]));
+    const no=par.filter(p=>p.st==='no'),nd=par.filter(p=>p.st==='nd'),co=par.filter(p=>p.st==='condiciones');
+    const tx=l=>l.map(p=>p.nombre+': '+p.st_txt).join(' ');
+    if(sanc){filas.push(['Stablecoin y activo puente','Con restricciones','Las sanciones contra Rusia alcanzan también a proveedores y activos digitales: revisar los paquetes vigentes antes de nada.'])}else{filas.push(['Stablecoin',no.length?'No':nd.length?'Sin dato':co.length?'Con condiciones':'Posible',no.length?tx(no):nd.length?tx(nd):co.length?tx(co):'Con emisores y proveedores autorizados en los dos lados.']);
+    filas.push(['Activo puente (cripto)',hay('cn')?'No':'Depende de licencias',hay('cn')?'China no permite a sus entidades operar con criptoactivos.':'Requiere proveedores autorizados en los dos lados; hay servicios privados, sin volumen auditado.']);}
+    out.append(scrollX(tabla([{t:'Vía',f:r=>r[0]},{t:'Entre '+x.nombre+' y '+y.nombre,f:r=>el('span','chip',r[1])},{t:'Por qué',f:r=>r[2]}],filas)));
+    out.append(el('p','nota-v','Quien paga y quien cobra no tienen que usar lo mismo: un proveedor de pagos puede recibir una cosa y entregar otra, siempre que cada extremo sea legal en su país.'));
+    const u=el('ul','cad-lst ap-ul');par.forEach(p=>{const li=el('li','ap-li');li.append(el('b',null,p.nombre+': '),document.createTextNode('stablecoins: '+p.st_txt+' Dinero digital: '+p.cbdc_txt+' '),cxNiv(p.nivel));u.append(li)});out.append(u)};
+  de.addEventListener('change',pinta);a.addEventListener('change',pinta);pinta();
+  const hoy=new Date().toISOString().slice(0,10),re=/euro digital|stablecoin|GENIUS|Pontes|CBDC|G20|tokeniz|Nexus|libra digital|e-HKD|FedNow|CLARITY/i;
+  const pr=((CUM&&CUM.proximas)||[]).filter(p=>p.fecha>=hoy&&re.test(p.que)&&!/Sin objeto|Cumplido|Ocurrida|Celebrada/.test(p.estado||'')).sort((m,n)=>m.fecha<n.fecha?-1:1);
+  if(pr.length){c.append(el('h4',null,'Próximas citas donde se mueve este tema'));c.append(tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Qué',f:r=>r.que},{t:'Fuente',f:r=>/^https?:/.test(r.fuente||'')?cxLk(r.fuente,'abrir ↗'):r.fuente||''}],pr,8,'citas'))}
+  return c}
+
 function pBancos(){
   const s=$('v-bancos');s.textContent='';
   if(!BCE||!(BCE.bancos||[]).length){s.textContent='No se pudo leer bancos-centrales.json';return}
@@ -2412,6 +2442,7 @@ function pBancos(){
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
+    {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
     if(b.id==='cbr'&&RU){const p=el('p','nota-v');p.append(document.createTextNode(RU.nombre+', '+RU.fecha+': '+Object.entries(RU.rublos_por).map(([m,v])=>'1 '+m+' = '+num(v,2)+' RUB').join(' · ')+'. '),lk(RU.fuente));host.append(p)}
     if((b.dirigentes||[]).length)host.append(el('h3',null,'Dirigentes y mandatos'),scrollX(tabla([{t:'Nombre',f:r=>r.nombre},{t:'Cargo',f:r=>r.cargo},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Nota',f:r=>r.nota||''}],b.dirigentes)));
@@ -2429,6 +2460,7 @@ function pBancos(){
     if(NO.length){const u=el('ul');NO.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
   BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
   c.append(sel,host,...plegs,el('p','nota-v',BCE.como_se_usa||''));
+  {const r=bRutas();if(r)s.append(r)}
   s.append(c);pinta()}
 function compactaVoz(it,fz){
   const det=el('details','vz-mas cerrado-por-defecto'),caja=el('div'),pie=el('div','vz-pie');
