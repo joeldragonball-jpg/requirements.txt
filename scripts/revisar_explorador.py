@@ -80,6 +80,13 @@ for m in d["movimientos"]:
         aviso(dn, "fecha no válida")
     if m["capa"] not in ids:
         aviso(dn, f"capa desconocida: {m['capa']}")
+    # Auditoría 15-dic: los movimientos escritos a mano desde el 16-dic llevan nivel y pais_id (el filtro por país de la Órbita lo necesita).
+    # Los de bots de noticias (origen «noticia») se quedan fuera: no se pueden rellenar sin IA.
+    if m["fecha"] >= "2026-12-16" and m.get("origen") != "noticia":
+        if m.get("nivel") not in ("P", "S", "R", "D"):
+            aviso(dn, "falta «nivel» (P/S/R/D) en un movimiento escrito a mano")
+        if not m.get("pais_id"):
+            aviso(dn, "falta «pais_id» (por ejemplo [\"INT\"] o [\"US\"]) en un movimiento escrito a mano")
     if m["estado"] not in d["estados"]:
         aviso(dn, f"estado desconocido: {m['estado']}")
     if not m.get("fuente") or m["fuente"].startswith("["):
