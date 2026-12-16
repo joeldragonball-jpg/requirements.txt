@@ -179,3 +179,4 @@ actualizado: 2026-10-07
 
 - Un banco que pide «reglas de banco» para cripto y un escéptico que defiende a las stablecoins: ambos tienen incentivo propio; separar lo que dicen de lo que acierten (W06, 27-nov).
 - «Alarma cuántica tumba a Bitcoin» (3-dic): titular que mezcla un texto oficial sobre IA con una caída que otros atribuyen al dólar; la causa es interpretación [ESPECULACIÓN] (W06, 4-dic).
+- «ICE acepta USDC como margen»: es opcional para cada intermediario, empieza el 21-dic y solo en futuros de cripto, con recorte del 2 %; leer la autocertificación antes de generalizar (W06, 11-dic).

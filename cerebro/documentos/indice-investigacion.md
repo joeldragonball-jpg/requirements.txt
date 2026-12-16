@@ -17,9 +17,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-09 · Verificación 9-dic-2026: SEC custodia cripto de brokers y norma DOL 401(k) (`informes/research/2026-12-09-verificacion-sec-custodia-dol-401k.md`): SEC: propuesta de responsabilidad financiera de broker dealers para cripto: CONFIRMADA (con matices) [P]
 
 ## Voces y predicciones
+- 2026-12-16 · Voces «En claro»: contexto añadido a `explorador/voces.json` (`informes/research/2026-12-16-voces-en-claro.md`): Añadidas en esta tarea: 651 (EE. UU., G20/BIS/FSB/FMI, UE y bancos centrales, y resto).
 - 2026-12-11 · W06 · Voces y predicciones (11-dic-2026) (`informes/research/2026-12-11-W06-voces-predicciones.md`): Rutina desatendida. Sin recomendaciones. [P] primaria leída · [D] documento de la propia parte · [S] prensa · [ESPECULACIÓN].
 - 2026-12-10 · Fuentes propias y novedades de XRPL, Stellar y Solana (3 a 10-dic-2026) (`informes/research/2026-12-10-fuentes-y-novedades-cadenas.md`): [P] fuente propia leída o consultada hoy · [S] prensa, agregador o resumen de buscador · [VERIFICAR]. Sin recomendaciones. Fuentes a vigilar:…
-- 2026-12-09 · Voces «sin_confirmar»: las 12 más antiguas por fecha (revisión 9-dic-2026) (`informes/research/2026-12-09-voces-sin-confirmar.md`): Origen: explorador/voces.json (46 voces con conf=sin confirmar al leer el archivo; el encargo decía 39). Orden por «cuando». Ninguna de las 12 tiene…
 
 ## Fiscal
 - 2026-12-09 · Actualidad UE y España en cripto (9-dic-2026): MiCA, DAC8, CNMV/BdE, euro digital, Basilea (`informes/research/2026-12-09-actualidad-ue-espana-cripto.md`): Research de solo lectura. Leído el 9 dic 2026. Etiquetas: [P] primaria leída en el texto oficial; [S] secundaria o resumen; [VERIFICAR] sin…
@@ -48,8 +48,8 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 
 ## Regulación por país
 - 2026-12-16 · W03 · 16-dic-2026 · Australia y México (huecos del radar) (`informes/research/2026-12-16-W03-australia-mexico.md`): Rutina desatendida. Elegidos por número de celdas solo [S]: Australia (ETF, custodia, tokenización) y México (fiscal, ETF, tokenización). De paso,…
+- 2026-12-16 · Chips e IA, salidas a bolsa, Strategy y conferencia económica de China (16-dic-2026) (`informes/research/2026-12-16-chips-opv-china.md`): Cobertura nueva para Órbita. No es recomendación. Niveles: [P] fuente primaria leída; [S] secundaria; [VERIFICAR] sin confirmar.
 - 2026-12-10 · EE. UU.: financiación, NDAA/CBDC, nominados, CLARITY (corte 10-dic-2026, mañana en España) (`informes/research/2026-12-10-EEUU-financiacion-senado.md`): Acceso: senate.gov, armed services.senate.gov y The Hill devolvieron 403 (no se insistió). Citas parafraseadas.
-- 2026-12-09 · W03 · 9-dic-2026 · Corea del Sur (fiscal) e Indonesia (huecos) (`informes/research/2026-12-09-W03-corea-indonesia.md`): Cabecera: rutina desatendida, Sonnet, coste <1 % semanal. Chrome no estaba conectado.
 
 ## Sesiones diarias (apertura y cierre)
 - 2026-12-16 · Informe de APERTURA — 2026-12-16 (miércoles) (`informes/2026-12-16-apertura.md`): Bloque: cierres de Asia del miércoles 16, apertura de Europa y futuros de EE. UU., y lo que pasó tras el cierre de Wall Street del martes 15 (el…
