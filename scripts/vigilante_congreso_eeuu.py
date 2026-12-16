@@ -32,7 +32,7 @@ def pedir(url):
         return json.loads(r.read().decode("utf-8"))
 
 
-def traer(clave, desde, paginas=12):
+def traer(clave, desde, paginas=40):
     out = []
     for p in range(paginas):
         q = urllib.parse.urlencode({"format": "json", "limit": 250, "offset": p * 250, "sort": "updateDate+desc",
@@ -75,7 +75,7 @@ def main():
         return
     primera = not ESTADO.exists()
     vistos = json.loads(ESTADO.read_text(encoding="utf-8")).get("vistos", {}) if not primera else {}
-    desde = (datetime.now(timezone.utc) - timedelta(days=10)).strftime("%Y-%m-%dT00:00:00Z")
+    desde = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00Z")
     todos = traer(clave, desde)
     rel = [b for b in todos if PATRON.search(b.get("title") or "")]
     if todos:
