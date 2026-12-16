@@ -310,6 +310,10 @@ def _html(conceptos, publico=False):
         datos["ormuz"] = json.loads((CARPETA / "ormuz-portwatch.json").read_text(encoding="utf-8"))
     except Exception:
         datos["ormuz"] = None
+    try:                              # índice de velas (scripts/leer_velas.py); cada serie se pide al abrir su gráfico
+        datos["velas"] = json.loads((RAIZ / "docs" / "orbita" / "velas" / "index.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["velas"] = None
     try:                              # voces: declaraciones de personas e instituciones (informes de vídeos y research)
         datos["voces"] = json.loads((CARPETA / "voces.json").read_text(encoding="utf-8"))
     except Exception:

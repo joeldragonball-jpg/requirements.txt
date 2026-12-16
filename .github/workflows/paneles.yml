@@ -62,6 +62,13 @@ jobs:
         continue-on-error: true
         run: python scripts/leer_bolsas.py
 
+      # 17-dic: velas y volumen para los gráficos de la Órbita (Yahoo). Sin IA ni claves; si un símbolo falla conserva el archivo anterior.
+      - name: Actualizar las velas
+        id: velas
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/leer_velas.py
+
       # Mercados hoy (6-dic, C222): une precios, bolsas, divisas y curva del Tesoro en explorador/mercados.json explorador/etf-comparativa.json. Sin IA, sin claves y sin red.
       - name: Construir Mercados hoy
         continue-on-error: true
@@ -220,14 +227,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add explorador/reservas-oficiales.json explorador/truth-trump.json explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/mercados.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md
+          git add explorador/reservas-oficiales.json explorador/truth-trump.json explorador/ofac-sdn.json explorador/ofac-estado.json explorador/tokenizado.json explorador/indicadores-manual.json explorador/tipos-manual.json explorador/paneles.json explorador/eeuu-fiscal.json explorador/indicadores-historia.json explorador/precios_historico.json explorador/valoracion.json explorador/bolsas.json explorador/mercados.json explorador/ormuz-portwatch.json explorador/rendimientos-defillama.json explorador/cadenas-incidentes.json explorador/cadenas-onchain.json explorador/cadenas-validadores.json explorador/cadenas-validadores-historial.jsonl explorador/ocde-bis.json explorador/liquidez-manual.json explorador/calendario-oficial.json explorador/espana-votaciones.json explorador/espana-politica.json explorador/seguridad-eurostat.json explorador/mica-registro.json explorador/cadenas-gobernanza.json explorador/cadenas-token.json explorador/espana-energia-vivienda.json explorador/espana-mortalidad.json explorador/comparativa-liquidacion.json explorador/profundidad-multidivisa.json explorador/profundidad-historial.jsonl explorador/espana-pagos.json explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html docs/orbita/velas research/PLANNING.md
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Paneles de datos: actualización automática (sin IA)"
           git checkout -- .   # descarta restos generados que no se guardan (evita «unstaged changes» al hacer pull --rebase)
           if ! git pull --rebase origin "${GITHUB_REF_NAME}"; then
             # Alguien subió archivos generados mientras corría el trabajo: se toma la versión de main y se reconstruyen encima
             # (durante un rebase, --ours es main). Si choca otro archivo, «rebase --continue» falla y el trabajo sale en rojo.
-            GENERADOS="explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html research/PLANNING.md"
+            GENERADOS="explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html docs/orbita/velas research/PLANNING.md"
             git checkout --ours -- $GENERADOS
             # «|| true»: estos scripts salen con error si una fuente no responde y eso no debe impedir el guardado
             python scripts/noticias_a_orbita.py || true

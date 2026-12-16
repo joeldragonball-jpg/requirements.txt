@@ -1,0 +1,110 @@
+"""Velas OHLCV para los gráficos de la Órbita: diarias (2 años) y semanales (10 años) en docs/orbita/velas/. Sin IA y sin claves.
+
+Símbolos: watchlist.toml, índices de bolsas.json, activos de actualizar_precios_historico.py, valoración sectorial y OPV recientes.
+Fuente: Yahoo Finance, chart API v8 (agregador, NO oficial) -> nivel [S]. Precios ajustados por splits, no por dividendos.
+Cada archivo se carga solo al abrir su gráfico, así la página no engorda. Si un símbolo falla se conserva el archivo anterior.
+
+Uso:  python scripts/leer_velas.py
+"""
+import json
+import re
+import sys
+import time
+import tomllib
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SALIDA = RAIZ / "docs" / "orbita" / "velas"
+URL = "https://query1.finance.yahoo.com/v8/finance/chart/{s}?range={r}&interval={i}"
+
+
+def _json(ruta):
+    try:
+        return json.loads((RAIZ / ruta).read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def simbolos():
+    """{símbolo de Yahoo: {nombre, grupo, alias}} sin repetidos; el primero que aparece manda el nombre y el grupo."""
+    out = {}
+
+    def add(s, nombre, grupo, alias=None):
+        if not s or not re.fullmatch(r"[A-Za-z0-9^=.\-]{1,24}", s):
+            return
+        e = out.setdefault(s, {"n": nombre or s, "g": grupo, "a": []})
+        if alias and alias != s and alias not in e["a"]:
+            e["a"].append(alias)
+
+    with open(RAIZ / "watchlist.toml", "rb") as fh:
+        for v in tomllib.load(fh).get("valores", []):
+            add(v.get("yahoo"), v.get("nombre"), "Seguimiento", v.get("ticker"))
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from actualizar_precios_historico import ACTIVOS, GRUPOS
+    for s, (nombre, grupo, *_) in ACTIVOS.items():
+        add(s, nombre, GRUPOS.get(grupo, grupo), s[:-4] if s.endswith("-USD") else None)
+    b = _json("explorador/bolsas.json")
+    for x in b.get("indices", []):
+        add(x.get("simbolo"), x.get("nombre"), "Índices")
+    for x in _json("explorador/valoracion.json").get("filas", []):
+        add(x.get("ticker"), x.get("empresa"), "Valoración sectorial")
+    for x in (b.get("ipos") or {}).get("recientes", []):
+        add(x.get("ticker"), x.get("empresa"), "OPV recientes")
+    return out
+
+
+def velas(simbolo, rango, intervalo):
+    peticion = urllib.request.Request(URL.format(s=urllib.parse.quote(simbolo, safe=""), r=rango, i=intervalo),
+                                      headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(peticion, timeout=40) as r:
+        d = json.loads(r.read().decode("utf-8", errors="replace"))["chart"]["result"][0]
+    desfase = max(int(d["meta"].get("gmtoffset") or 0), 0)
+    q = d["indicators"]["quote"][0]
+    filas = {}
+    for t, o, h, l, c, v in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"]):
+        if None in (o, h, l, c):
+            continue
+        red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
+        fecha = datetime.fromtimestamp(t + desfase, timezone.utc).date().isoformat()
+        filas[fecha] = [fecha, red(o), red(h), red(l), red(c), int(v or 0)]
+    return [filas[f] for f in sorted(filas)], d["meta"].get("currency") or ""
+
+
+def texto(cab, diarias, semanales):
+    """Una vela por línea: así git guarda solo lo que cambia cada día."""
+    lista = lambda f: "[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in f) + "\n]"
+    return json.dumps(cab, ensure_ascii=False)[:-1] + ',\n"d":' + lista(diarias) + ',\n"w":' + lista(semanales) + "}\n"
+
+
+def main():
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    indice, fallos = {}, []
+    previo = _json("docs/orbita/velas/index.json").get("simbolos", {})
+    for s, info in simbolos().items():
+        fichero = re.sub(r"[^A-Za-z0-9.\-]", "_", s) + ".json"
+        try:
+            diarias, moneda = velas(s, "2y", "1d")
+            semanales, _ = velas(s, "10y", "1wk")
+            if len(diarias) < 5:
+                raise ValueError(f"solo {len(diarias)} velas")
+            (SALIDA / fichero).write_text(texto({"s": s, "n": info["n"], "m": moneda}, diarias, semanales), encoding="utf-8", newline="\n")
+            indice[s] = {**info, "f": fichero, "u": diarias[-1][0]}
+        except Exception as e:
+            fallos.append(f"{s}: {type(e).__name__} {str(e)[:60]}")
+            if s in previo and (SALIDA / previo[s]["f"]).exists():
+                indice[s] = previo[s]
+        time.sleep(0.4)
+    (SALIDA / "index.json").write_text(json.dumps(
+        {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "fuente": "Yahoo Finance (agregador, no oficial)", "nivel": "S",
+         "simbolos": indice, "fallos": fallos}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print(f"velas: {len(indice)} símbolos, {len(fallos)} fallos")
+    for f in fallos:
+        print("  fallo", f)
+    return 1 if fallos and not indice else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

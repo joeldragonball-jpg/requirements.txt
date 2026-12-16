@@ -610,6 +610,67 @@ function pbar(v){const s=el('span','pb'),i=el('i');i.style.width=Math.min(100,Ma
 /* C134 · con más de 6 columnas, la columna «Nota» pasa al tooltip de la fila (marca ⓘ) y los textos de más de 120 caracteres se recortan (entero al pasar el ratón) */
 /* tabla con las primeras n filas a la vista y el resto plegado (para listas largas) */
 function tablaCorta(cols,filas,n,txt){const w=el('div');w.append(scrollX(tabla(cols,filas.slice(0,n))));if(filas.length>n+3){const dt=el('details','mas');dt.append(el('summary',null,'Ver las otras '+(filas.length-n)+' filas'+(txt?' ('+txt+')':'')),scrollX(tabla(cols,filas.slice(n))));w.append(dt)}else if(filas.length>n){w.textContent='';w.append(scrollX(tabla(cols,filas)))}return w}
+/* 17-dic · Velas y volumen de todo lo que cotiza. Índice en D.velas; cada serie se pide al abrir (velas/<archivo>.json). Todo el texto con textContent. */
+let VELAS_MAPA=null;
+function velaSim(x){
+  const S=(D.velas||{}).simbolos;if(!S||!x)return null;
+  if(!VELAS_MAPA){VELAS_MAPA={};for(const k in S)for(const a of (S[k].a||[]))VELAS_MAPA[a]=k;for(const k in S)VELAS_MAPA[k]=k;for(const k in S){const n=S[k].n;if(!(n in VELAS_MAPA))VELAS_MAPA[n]=k}const EXTRA={'Stellar Lumens':'XLM-USD','Ether':'ETH-USD','Bitcoin':'BTC-USD','XRP':'XRP-USD','VIX (volatilidad)':'^VIX'};for(const n in EXTRA)if(S[EXTRA[n]])VELAS_MAPA[n]=EXTRA[n]}
+  return VELAS_MAPA[x]||null}
+function velaBoton(sym,texto){const b=el('button','vela-bt',texto||'📊');b.type='button';b.title='Ver velas y volumen de '+((D.velas.simbolos[sym]||{}).n||sym);
+  b.setAttribute('aria-label',b.title);b.style.cssText='margin-left:6px;padding:1px 6px;cursor:pointer;background:#182238;border:1px solid #31405f;border-radius:6px;color:#d6dbe8;font:inherit;line-height:1.3';
+  b.addEventListener('click',e=>{e.stopPropagation();verVelas(sym)});return b}
+const VELAS_NOTICIA={'BTC-USD':/\bbtc\b|bitcoin/i,'ETH-USD':/\beth\b|ethereum|\bether\b/i,'XRP-USD':/\bxrp\b|ripple|xrpl|rlusd/i,'XLM-USD':/\bxlm\b|stellar/i,'SOL-USD':/\bsol\b|solana/i};
+let velaRango='6M';
+function verVelas(sym){
+  const S=D.velas.simbolos,NS='http://www.w3.org/2000/svg';
+  const sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
+  const viejo=document.getElementById('velas-capa');if(viejo)viejo.remove();
+  const capa=el('div');capa.id='velas-capa';capa.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(3,6,18,.82);display:flex;align-items:center;justify-content:center;padding:12px';
+  const caja=el('div');caja.style.cssText='background:#0b1020;border:1px solid #31405f;border-radius:12px;padding:12px;width:min(1200px,100%);max-height:100%;overflow:auto';
+  caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');caja.setAttribute('aria-label','Gráfico de velas');
+  const cerrar=()=>{capa.remove();document.removeEventListener('keydown',tecla)},tecla=e=>{if(e.key==='Escape')cerrar()};
+  document.addEventListener('keydown',tecla);capa.addEventListener('click',e=>{if(e.target===capa)cerrar()});
+  const bar=el('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px';
+  const sel=el('select');sel.setAttribute('aria-label','Elegir valor');sel.style.cssText='background:#182238;color:#d6dbe8;border:1px solid #31405f;border-radius:8px;padding:6px;font:inherit;max-width:100%';
+  const grupos={};for(const k in S)(grupos[S[k].g]=grupos[S[k].g]||[]).push(k);
+  for(const g in grupos){const og=document.createElement('optgroup');og.label=g;for(const k of grupos[g].sort((a,z)=>S[a].n.localeCompare(S[z].n))){const o=el('option',null,S[k].n+' ('+k+')');o.value=k;og.append(o)}sel.append(og)}
+  sel.value=sym;sel.onchange=()=>verVelas(sel.value);bar.append(sel);
+  const RANGOS={'3M':['d',66],'6M':['d',130],'1A':['d',260],'2A':['d',9999],'5A sem.':['w',260],'10A sem.':['w',9999]};
+  const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
+  const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
+  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');caja.append(bar,info,host,pie);capa.append(caja);document.body.append(capa);x.focus();
+  let J=null;
+  const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
+  const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4);
+  function pinta(){
+    for(const k in bts)bts[k].classList.toggle('on',k===velaRango);
+    const [serie,n]=RANGOS[velaRango],F=(J[serie]||[]).slice(-n);host.textContent='';
+    if(!F.length){info.textContent='Sin velas para este periodo.';return}
+    const hayVol=F.filter(r=>r[5]>0).length>F.length*.6;
+    const W=Math.max(340,Math.min(1170,host.clientWidth||1100)),H=Math.max(300,Math.min(520,Math.round(window.innerHeight*.58))),L=8,R=68,T=8,B=22,HV=hayVol?Math.round((H-T-B)*.22):0,HP=H-T-B-HV-(hayVol?10:0);
+    let mn=Math.min(...F.map(r=>r[3])),mx=Math.max(...F.map(r=>r[2]));if(mx===mn){mx+=1;mn-=1}
+    const m=(mx-mn)*.04;mn-=m;mx+=m;const vx=Math.max(1,...F.map(r=>r[5]));
+    const paso=(W-L-R)/F.length,an=Math.max(1,Math.min(14,paso*.7)),X=i=>L+(i+.5)*paso,Y=v=>T+(mx-v)/(mx-mn)*HP;
+    const g=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Velas'+(hayVol?' y volumen':'')+' de '+J.n});g.style.cssText='display:block;height:auto;touch-action:none';
+    for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);g.append(sv('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#1d2942','stroke-width':1}),sv('text',{x:W-R+6,y:y+4,fill:'#9aa6bf','font-size':11},n2(v)))}
+    const cada=Math.max(1,Math.floor(F.length/(W<600?3:7)));
+    F.forEach((r,i)=>{const [f,o,h,l,c,v]=r,col=c>=o?'#2fcf85':'#e0605a';
+      g.append(sv('line',{x1:X(i),x2:X(i),y1:Y(h),y2:Y(l),stroke:col,'stroke-width':1}),sv('rect',{x:X(i)-an/2,y:Y(Math.max(o,c)),width:an,height:Math.max(1,Math.abs(Y(o)-Y(c))),fill:col}));
+      if(hayVol){const hv=v/vx*HV;g.append(sv('rect',{x:X(i)-an/2,y:H-B-hv,width:an,height:hv,fill:col,opacity:.55}))}
+      if(i%cada===0&&X(i)<W-R-20)g.append(sv('text',{x:X(i),y:H-6,fill:'#9aa6bf','font-size':11,'text-anchor':i?'middle':'start'},fd(f)))});
+    if(hayVol)g.append(sv('text',{x:W-R+6,y:H-B-HV+10,fill:'#9aa6bf','font-size':11},'Volumen'),sv('text',{x:W-R+6,y:H-B-HV+24,fill:'#9aa6bf','font-size':11},nv(vx)));
+    /* marcas: noticias verificadas que nombran este activo (punto naranja bajo la vela) */
+    const re=VELAS_NOTICIA[sym],not={};
+    if(re&&serie==='d')for(const e of (D.verificados||[])){const f=String(e.fecha||'').slice(0,10);if(re.test(e.contiene||'')&&!String(e.contiene).startsWith('[VERIFICAR]'))(not[f]=not[f]||[]).push(e.estado+': '+e.contiene)}
+    let marcas=0;F.forEach((r,i)=>{if(not[r[0]]){marcas++;g.append(sv('circle',{cx:X(i),cy:Y(r[3])+9,r:3.5,fill:'#f0a53b'}))}});
+    const cur=sv('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#d6dbe8','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'});g.append(cur);
+    const dice=i=>{const [f,o,h,l,c,v]=F[i],ant=i?F[i-1][4]:o,d=(c/ant-1)*100;
+      info.textContent=fd(f)+(serie==='w'?' (semana)':'')+' · apertura '+n2(o)+' · máximo '+n2(h)+' · mínimo '+n2(l)+' · cierre '+n2(c)+' '+J.m+' ('+(d>=0?'+':'')+n2(d)+' %)'+(hayVol?' · volumen '+nv(v):'')+(not[f]?' · ● '+not[f].slice(0,2).join(' | '):'')};
+    const mover=e=>{const r=g.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(F.length-1,Math.floor((px-L)/paso)));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');dice(i)};
+    g.addEventListener('pointermove',mover);g.addEventListener('pointerdown',mover);host.append(g);dice(F.length-1);
+    const tot=(F[F.length-1][4]/F[0][1]-1)*100;
+    pie.textContent='En el periodo: '+(tot>=0?'+':'')+n2(tot)+' %. Verde: cierra por encima de la apertura; rojo: por debajo.'+(hayVol?'':' Este índice o tipo no tiene volumen en la fuente.')+(marcas?' Punto naranja: día con noticia verificada que nombra este activo (no implica que moviera el precio).':'')+' Fuente: '+D.velas.fuente+', nivel S, leído '+D.velas.leido+'. El volumen es el que recoge la fuente, no el de todo el mercado. Informativo, no es recomendación.'}
+  fetch('velas/'+S[sym].f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{J=j;pinta()}).catch(()=>{info.textContent='No se pudieron cargar las velas. Solo funcionan en la Órbita publicada (web o app instalada).'})}
 function tabla(cols,filas){
   const t=el('table');const h=el('tr');const ancha=cols.length>6;
   const tips=ancha?cols.filter(c=>c.t==='Nota'):[],vis=cols.filter(c=>!tips.includes(c));
@@ -624,6 +685,7 @@ function tabla(cols,filas){
       r.append(td)}
     if(tips.length){const nt=tips.map(c=>{const v=c.f?c.f(f):f[c.k];return v instanceof Node?v.textContent:v}).filter(x=>x&&String(x).trim()).join(' · ');
       if(nt){r.title=nt;r.firstChild.append(el('span','ntip','ⓘ'))}}
+    const vs=f&&!Array.isArray(f)?velaSim(f.simbolo||f.yahoo||f.ticker||f.nombre):null;if(vs&&r.firstChild)r.firstChild.append(velaBoton(vs));
     t.append(r)}
   return t}
 /* C247b · explicación llana (varias frases con título en negrita) y entradilla de tabla; las usan los bloques de contratación y subvenciones */
@@ -1054,7 +1116,8 @@ function calor(v,esc,d){const s=cambio(v,'%',d);if(v==null||isNaN(v))return s;
   const a=Math.min(.5,Math.abs(v)/esc*.44+.05),w=el('span','calor');
   w.style.background=(v>0?'rgba(47,207,133,':v<0?'rgba(224,96,90,':'rgba(148,163,184,')+a.toFixed(2)+')';w.append(s);return w}
 function nSeguimiento(){
-  const w=el('div'),todos=SEGDATOS(),cats=['Todas',...[...new Set(todos.map(r=>r.categoria))]];
+  const w=el('div');if(D.velas){const b=velaBoton(Object.keys(D.velas.simbolos)[0],'📊 Velas y volumen de cualquier valor ('+Object.keys(D.velas.simbolos).length+')');b.title='Abrir el gráfico de velas';b.style.margin='0 0 8px';b.onclick=()=>verVelas(velaSim('XRP-USD')||Object.keys(D.velas.simbolos)[0]);w.append(b)}
+  const todos=SEGDATOS(),cats=['Todas',...[...new Set(todos.map(r=>r.categoria))]];
   if(!cats.includes(SEGCAT))SEGCAT='Todas';
   const filas=todos.filter(r=>SEGCAT==='Todas'||r.categoria===SEGCAT);
   const sube=filas.filter(r=>r.cambio_1d>0).length,baja=filas.filter(r=>r.cambio_1d<0).length;
@@ -2799,6 +2862,7 @@ function nMercados(){
   const M=D.mercados,w=el('div');
   const lk=u=>{const a=el('a',null,'abrir ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
   if(!M||!(M.filas||[]).length){w.append(el('p','nota-v','Sin datos: ejecuta scripts/construir_mercados.py'));return w}
+  if(D.velas){const b=velaBoton(velaSim('XRP-USD'),'📊 Velas y volumen de cualquier valor ('+Object.keys(D.velas.simbolos).length+')');b.title='Abrir el gráfico de velas';b.style.margin='0 0 8px';w.append(b)}
   w.append(el('p','nota-v',M.aviso));
   const ox=el('p','nota-v','Leído '+(M.leido||'')+'. «Cierre» = último cierre de su sesión; «intradía» = precio en vivo en el momento de la lectura. Las horas se dan en UTC y en Madrid; si el dato no guarda la hora, se dice.');w.append(ox);
   const fm=(x,d)=>x==null?'—':num(x,d==null?(Math.abs(x)<10?3:Math.abs(x)<1000?2:0):d);
