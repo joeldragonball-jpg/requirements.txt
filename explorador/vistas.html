@@ -2616,15 +2616,57 @@ function pPistas(){
   ['todos',...Object.keys(est)].forEach(k=>{const bt=el('button','cad-bt',(k==='todos'?'Todos':k.replace(/_/g,' '))+' ('+(k==='todos'?PI.pistas.length:cnt(k))+')');bt.type='button';bt.dataset.k=k;if(est[k])bt.title=est[k];bt.addEventListener('click',()=>{ev.estado=k;pinta()});bar.append(bt)});
   redes.forEach(k=>{const bt=el('button','cad-bt',k);bt.type='button';bt.dataset.k=k;bt.addEventListener('click',()=>{ev.red=k;pinta()});bar2.append(bt)});
   b.append(el('p','nota-v','Estado: '+Object.entries(est).map(([k,v])=>k.replace(/_/g,' ')+' = '+v).join(' · ')+'. Nivel: '+Object.entries(PI.niveles||{}).map(([k,v])=>k+' = '+v).join(' · ')+'.'),bar,bar2,host);pinta();S.append(b);return S}
+/* 17-dic · Las tres bandejas (hechos, voces, señales) y marcador por fuente. Datos: explorador/senales.json + voces.json > plazo. Los hechos, las voces y las señales no se mezclan. */
+function pSenales(){
+  const S=D.senales,w=el('div');w.id='voces-senales';
+  if(!S||!S.senales){w.append(el('p','nota-v','No se pudo leer senales.json'));return w}
+  const hoy=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),EST=S.estados||{};
+  const lk=(u,t)=>{if(!u)return el('span','igual',t||'—');const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
+  const abiertas=S.senales.filter(x=>x.estado==='abierta');
+  const hechos=(D.verificados||[]).filter(x=>x.estado==='confirmado').length;
+  const b=el('div','caja');b.append(el('h2',null,'Las tres bandejas: no se mezclan'));
+  b.append(kpis([[hechos+'','Hechos: noticias confirmadas con fuente'],[((V&&V.voces)||[]).length+'','Voces: quién dijo qué (una opinión no es un hecho)'],[abiertas.length+'','Señales abiertas: vistas en redes, sin cumplir [S]']]));
+  b.append(el('p','nota-v',S.aviso||''));
+  b.append(el('h3',null,'Señales ('+S.senales.length+')'));
+  const orden=[...S.senales].sort((a,z)=>(a.estado==='abierta'?0:1)-(z.estado==='abierta'?0:1)||String(a.vence).localeCompare(String(z.vence)));
+  b.append(scrollX(tabla([
+    {t:'Fuente',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.fuente),el('small',null,r.cuenta||''));return s}},
+    {t:'Qué anuncia',f:r=>r.que},
+    {t:'Qué habría que ver',f:r=>r.como},
+    {t:'Vista',f:r=>r.visto},
+    {t:'Caduca',f:r=>r.vence},
+    {t:'Estado',f:r=>el('span','chip',r.estado==='abierta'?(r.vence<hoy?'vencida: por revisar':'abierta'):(EST[r.estado]||r.estado).toLowerCase())},
+    {t:'Enlace',f:r=>lk(r.con_url||r.url,'abrir ↗')}
+  ],orden)));
+  /* marcador: promesas de las voces con fecha (plazo) + señales */
+  const AL=S.alias||{},nom=q=>{const n=String(q||'').split('(')[0].split(',')[0].trim();return AL[n]||n};
+  const casos=[];
+  for(const v of ((V&&V.voces)||[])){const p=v.plazo;if(!p)continue;
+    let e=p.estado;if(e==='cumplido')e=/^cumplido en parte/i.test(p.resultado||'')?'en_parte':'cumplida';else if(e==='incumplido')e='no_cumplida';else if(e==='retrasado')e='retrasada';else e='abierta';
+    casos.push({fuente:nom(v.quien),e,txt:v.texto,res:p.resultado||'',para:p.prometido})}
+  for(const s of S.senales)casos.push({fuente:nom(s.fuente),e:s.estado,txt:s.que,res:s.resultado||'',para:s.vence});
+  const M={};for(const c of casos){const m=M[c.fuente]=M[c.fuente]||{fuente:c.fuente,abierta:0,cumplida:0,en_parte:0,no_cumplida:0,retrasada:0,no_comprobable:0};m[c.e]=(m[c.e]||0)+1}
+  const res=m=>m.cumplida+m.en_parte+m.no_cumplida;
+  const filas=Object.values(M).sort((a,z)=>res(z)-res(a)||z.abierta-a.abierta||a.fuente.localeCompare(z.fuente)),minimo=S.minimo_para_porcentaje||3;
+  b.append(el('h3',null,'Marcador por fuente'));
+  b.append(el('p','nota-v','Cuenta promesas y anuncios con fecha, no opiniones. El porcentaje solo aparece con '+minimo+' o más casos resueltos; con menos no dice nada de la fuente. Quien repite la fecha de un tercero carga con ella: mira los casos.'));
+  b.append(scrollX(tabla([
+    {t:'Fuente',f:r=>r.fuente},{t:'Abiertas',n:1,f:r=>r.abierta},{t:'Cumplidas',n:1,f:r=>r.cumplida},{t:'En parte',n:1,f:r=>r.en_parte},{t:'No cumplidas',n:1,f:r=>r.no_cumplida},{t:'Con retraso, aún abiertas',n:1,f:r=>r.retrasada},
+    {t:'Cumplidas de las resueltas',n:1,f:r=>res(r)<minimo?(res(r)?r.cumplida+' de '+res(r):'sin historial'):Math.round(100*r.cumplida/res(r))+' % ('+r.cumplida+' de '+res(r)+')'}
+  ],filas)));
+  const hechas=casos.filter(c=>c.e!=='abierta');
+  b.append(el('h3',null,'Casos ya resueltos o con retraso ('+hechas.length+')'));
+  b.append(scrollX(tabla([{t:'Fuente',f:r=>r.fuente},{t:'Qué dijo',f:r=>r.txt},{t:'Para',f:r=>r.para},{t:'Resultado',f:r=>el('span','chip',r.e.replace(/_/g,' '))},{t:'Qué pasó',f:r=>r.res||'—'}],hechas)));
+  w.append(b);return w}
 function pVoces(){
   pVoces0();const s=$('v-voces');if(!s)return;
   const main=el('div');main.id='voces-main';[...s.children].forEach(k=>main.append(k));
-  const pis=pPistas();
+  const pis=pPistas(),sen=pSenales();
   const bar=el('div','pills cad-subbar');bar.setAttribute('role','tablist');
-  const SUB=[['voces','Voces ('+(V?V.voces.length:0)+')'],['pistas','Pistas de cadenas ('+(((D.cadenas_pistas||{}).pistas)||[]).length+')']];
-  const act=k=>{vSub=k;main.hidden=k!=='voces';pis.hidden=k!=='pistas';bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
+  const SUB=[['voces','Voces ('+(V?V.voces.length:0)+')'],['pistas','Pistas de cadenas ('+(((D.cadenas_pistas||{}).pistas)||[]).length+')'],['senales','Señales y marcador ('+(((D.senales||{}).senales)||[]).filter(x=>x.estado==='abierta').length+' abiertas)']];
+  const act=k=>{vSub=k;main.hidden=k!=='voces';pis.hidden=k!=='pistas';sen.hidden=k!=='senales';bar.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)})};
   SUB.forEach(([k,n])=>{const b=el('button','cad-bt',n);b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>act(k);bar.append(b)});
-  s.textContent='';s.append(bar,main,pis);act(vSub);
+  s.textContent='';s.append(bar,main,pis,sen);act(vSub);
 }
 
 /* 22-nov · Bolsas: índices con rentabilidades (explorador/bolsas.json, scripts/leer_bolsas.py), OPV y altas del S&P 500 */
