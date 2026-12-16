@@ -37,26 +37,30 @@
 - **2026-12-23** · Cumbres: PCE de noviembre y PIB del 3T (3.ª estimación) de EE. UU.
 - **2026-12-23** · Cumbres: HKMA: primera subasta semanal de liquidez en yuanes a 7 días (bolsa de 10.000 M de yuanes)
 
-## Citas pasadas sin cierre claro (37)
+## Citas pasadas sin cierre claro (25)
 
 - 2026-12-15 · Reunión del Banco Central de Chile (TPM 4,5 %)
 - 2026-12-15 · Vencimiento de los programas de Egipto con el FMI (pendiente del directorio)
 - 2026-12-15 · Canje de 3.404 prisioneros Rusia–Ucrania (15-16 dic)
-- 2026-12-15 · Parlamento Europeo: voto del Reglamento y la Directiva de servicios de pago (PSR/PSD3), 12:30-13:30 hora de España
-- 2026-12-15 · Mesa de la CFTC sobre 24/7 (13:00-16:00 hora de Washington): leer luego declaraciones de Selig y las notas de participantes.
 - 2026-12-15 · Primeras emisiones de NEU CP tokenizado (Pythagore) previstas «esta semana» con 8 emisores; esperar confirmación de la primera emisión liqu…
-- 2026-12-15 · CFTC: mesa redonda sobre derivados 24/7 (tokenización, margen, infraestructura). Leer resultado y materiales en cftc.gov.
-- 2026-12-14 · G20 en Trump National Doral (Miami), 14-15 dic; asistencia de Xi sin confirmar (solo expectativas); Putin invitado (sería su primer G20 pre…
 - 2026-12-14 · Pleno del Parlamento Europeo (14-17 dic): voto consultivo sobre Hernández de Cos, Boone y Brunnermeier para el BCE
-- 2026-12-11 · Vence la financiación federal de EE. UU. (resolución continuada)
 - 2026-12-11 · ONU: 11.ª votación informal del Consejo de Seguridad para Secretario General
 - 2026-12-11 · Appia (Eurosistema): cierre de la primera tanda de solicitudes para experimentar (12:00 CET)
+- 2026-12-10 · OTAN y ONU: seguimiento de comunicados (Consejo de Seguridad, sucesión de Guterres, Junta del OIEA)
+- 2026-12-10 · Gira de Modi: Chequia, Canadá, EE. UU. (G20) y Bélgica (10-17 dic)
+- 2026-12-09 · Plazo del Gobierno de EE. UU. ante los importadores por devoluciones IEEPA
+- 2026-12-09 · Banco de Canadá y Banco de Nueva Zelanda
+- 2026-12-09 · Francia: el Senado termina el debate del presupuesto 2027 (PLF), rechazado antes por la Asamblea el 4-nov
 
 ## Titulares oficiales de las últimas 48 h (RSS sin IA; lee la página enlazada antes de dar nada por hecho)
 
 - Casa Blanca · acciones presidenciales: [Doral Declaration](https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/) (15-12 19:34 UTC)
 - Casa Blanca · acciones presidenciales: [The Trump Route for International Peace and Prosperity Accords Declaration](https://www.whitehouse.gov/presidential-actions/2026/12/the-trump-route-for-international-peace-and-prosperity-accords-declaration/) (15-12 16:07 UTC)
+- SEC · comunicados: [SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election](https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested) (16-12 09:30 UTC)
 - SEC · comunicados: [SEC Hosts Examinations Summit With CFTC, FINRA and NFA](https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa) (15-12 13:00 UTC)
+- Banco de Inglaterra · noticias: [Index-linked Treasury Stock](https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026) (16-12 14:30 UTC)
+- Banco de Inglaterra · noticias: [Announcement of the publication of the Governor's interview transcript](https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview) (16-12 10:00 UTC)
+- Banco de Japón · novedades: [BOJ Current Account Balances by Sector (Nov.)](http://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx) (16-12 17:00 UTC)
 - Banco de Japón · novedades: [Tankan (Dec.): Comprehensive Data Set](http://www.boj.or.jp/en/statistics/tk/tankan12b.htm) (15-12 08:50 UTC)
 - BIS · comunicados: [Basel Committee finds Hong Kong SAR compliant with the Basel III credit and operational risk weighted asset standards](https://www.bis.org/media-releases/20261215-basel-committee-finds-hong-kong-sar-compliant-basel-iii-credit-and-operational-risk-weighted) (15-12 00:00 UTC)
 - FSB · noticias: [Introductory remarks by Michelle W. Bowman at the FSB virtual outreach event on the consultation report for regulatory and superv…](https://www.fsb.org/2026/12/introductory-remarks-by-michelle-w-bowman-at-the-fsb-virtual-outreach-event-on-the-consultation-report-for-regulatory-and-supervisory-modernisation/) (15-12 12:01 UTC)

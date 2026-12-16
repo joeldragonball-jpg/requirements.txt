@@ -54,7 +54,7 @@ if not rows:
 L.append("")
 
 # 2. Citas vencidas sin cerrar
-venc = [p for p in cum.get("proximas", []) if (f := fecha(p.get("fecha"))) and f < hoy and not re.search(r"Ocurrida|Cumplid|Sin objeto|Cerrad|Resuelt", str(p.get("estado", "")))]
+venc = [p for p in cum.get("proximas", []) if (f := fecha(p.get("fecha"))) and f < hoy and not re.search(r"Ocurrida|Cumplid|Sin objeto|Cerrad|Resuelt|Aprobad|Celebrad|Adoptad|Concluid|Firmad|Pospuest|Aplazad", str(p.get("estado", "")))]
 L += [f"## Citas pasadas sin cierre claro ({len(venc)})", ""]
 for p in sorted(venc, key=lambda x: x["fecha"], reverse=True)[:12]:
     L.append(f"- {p['fecha']} · {corto(p.get('que'), 140)}")
