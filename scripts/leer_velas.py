@@ -84,7 +84,8 @@ def main():
     indice, fallos = {}, []
     previo = _json("docs/orbita/velas/index.json").get("simbolos", {})
     for s, info in simbolos().items():
-        fichero = re.sub(r"[^A-Za-z0-9.\-]", "_", s) + ".json"
+        # ojo: GitHub Pages (Jekyll) NO publica archivos que empiezan por «_» o «.», y los índices empiezan por «^»
+        fichero = re.sub(r"[^A-Za-z0-9.\-]", "_", re.sub(r"^\^", "idx-", s)) + ".json"
         try:
             diarias, moneda = velas(s, "2y", "1d")
             semanales, _ = velas(s, "10y", "1wk")

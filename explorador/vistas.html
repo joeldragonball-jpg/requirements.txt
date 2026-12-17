@@ -670,7 +670,9 @@ function verVelas(sym){
     g.addEventListener('pointermove',mover);g.addEventListener('pointerdown',mover);host.append(g);dice(F.length-1);
     const tot=(F[F.length-1][4]/F[0][1]-1)*100;
     pie.textContent='En el periodo: '+(tot>=0?'+':'')+n2(tot)+' %. Verde: cierra por encima de la apertura; rojo: por debajo.'+(hayVol?'':' Este índice o tipo no tiene volumen en la fuente.')+(marcas?' Punto naranja: día con noticia verificada que nombra este activo (no implica que moviera el precio).':'')+' Fuente: '+D.velas.fuente+', nivel S, leído '+D.velas.leido+'. El volumen es el que recoge la fuente, no el de todo el mercado. Informativo, no es recomendación.'}
-  fetch('velas/'+S[sym].f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{J=j;pinta()}).catch(()=>{info.textContent='No se pudieron cargar las velas. Solo funcionan en la Órbita publicada (web o app instalada).'})}
+  /* primero la carpeta de al lado (web publicada); si no la hay (app de Streamlit, archivo abierto en el PC), la publicada en GitHub Pages */
+  const pide=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  pide('velas/'+S[sym].f).catch(()=>pide('https://joeldragonball-jpg.github.io/requirements.txt/orbita/velas/'+S[sym].f)).then(j=>{J=j;pinta()}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
 function tabla(cols,filas){
   const t=el('table');const h=el('tr');const ancha=cols.length>6;
   const tips=ancha?cols.filter(c=>c.t==='Nota'):[],vis=cols.filter(c=>!tips.includes(c));
