@@ -1017,6 +1017,18 @@ function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:d
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
 /* Resumen de 2-3 líneas al principio de cada pestaña: se calcula con los datos cargados (sin IA) */
+/* Las tablas largas de Leyes se muestran como tarjetas: cada fila una tarjeta, primera celda como título y el resto como «campo: valor» */
+function tablasATarjetas(raiz){
+  if(!raiz||raiz.dataset.tt==='1')return;raiz.dataset.tt='1';
+  const hecho=()=>{raiz.dataset.tt='0'};
+  raiz.querySelectorAll('table').forEach(t=>{if(t.dataset.tj||t.closest('.mx-heat,.heat'))return;const filas=[...t.rows];if(filas.length<3)return;const ths=[...filas[0].cells].map(c=>c.textContent.trim());if(ths.length<3||ths.length>8)return;
+    const hs=filas.slice(1).filter(r=>r.cells.length===ths.length);if(hs.length<2)return;t.dataset.tj='1';
+    const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin:8px 0';
+    hs.forEach(r=>{const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:11px 13px;background:var(--bg);display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere';
+      [...r.cells].forEach((c,i)=>{if(!c.textContent.trim())return;const d=el('div');if(i===0){d.style.cssText='font-weight:700;font-size:1.05em';d.append(...c.childNodes)}else{const l=el('small',null,ths[i]);l.style.cssText='display:block;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em;font-size:.72em';d.append(l,...c.childNodes)}k.append(d)});gr.append(k)});
+    t.replaceWith(gr)});
+  raiz.dataset.tt='';}
+function vigilaTarjetas(id){const r=$(id);if(!r||r.dataset.obs)return;r.dataset.obs='1';let tm=null;new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>tablasATarjetas(r),120)}).observe(r,{childList:true,subtree:true});tablasATarjetas(r)}
 function resumenPestana(id){
   const sec=$('v-'+id);if(!sec||sec.querySelector(':scope > .resu'))return;
   const M=(D.movimientos||[]),cn=(arr,k)=>{const c={};arr.forEach(m=>{const v=k(m);c[v]=(c[v]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
@@ -1043,7 +1055,7 @@ function resumenPestana(id){
   }catch(e){t=null}
   if(!t)return;
   const p=el('p','resu',t);const prim=sec.firstElementChild;sec.insertBefore(p,prim)}
-function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,metodo:pMetodo})[tab]();resumenPestana(tab);if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
+function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,metodo:pMetodo})[tab]();resumenPestana(tab);if(tab==='leyes'||tab==='cumbres')vigilaTarjetas('v-'+tab);if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
   if(tab==='espana'||(tab==='paneles'&&innerWidth<700))[...$('v-'+tab).querySelectorAll('details:not(.mas):not(.cerrado-por-defecto)')].filter(d=>!d.parentElement.closest('details')).forEach((d,iD)=>{d.dataset.auto='1';let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=(tab==='paneles'?'pan:':'')+((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);const movil=innerWidth<700;d.open=cer[k]!==undefined?!cer[k]:!(d.dataset.cerr||(movil&&iD>0));const sm=d.querySelector(':scope>summary');if(sm)sm.addEventListener('click',()=>setTimeout(()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');c2[k]=d.open?0:1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}},0))});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
