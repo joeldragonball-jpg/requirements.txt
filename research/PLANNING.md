@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-17 18:15 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-17 18:45 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -66,7 +66,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · EEUU/ley_marco
 - 🔴 Voces: Voces sin confirmar (33) → W06 · 18 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (2) → W01 · JP (2026-10), CN (2026-10)
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (48) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 30, rojos 17, grises 1. Rojos: bancos-eba, espana-empleados
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (48) → rutina de cada tema (ver explorador/frescura.json) · verdes 58, amarillos 30, rojos 17, grises 1. Rojos: bancos-eba, espana-empleados
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (6) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
