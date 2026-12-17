@@ -290,3 +290,30 @@ Niveles: [P] primaria leída hoy · [S] prensa o agregador · [VERIFICAR]. Sin r
 **Conteo:** 18 revisados · 11 ✔ · 4 ✎ · 2 ◐ · 1 ✘.
 
 **Tareas vigiladas (vencían hoy):** C340 sigue (sin mayoría, [P]); C342 sigue (sin nueva votación, [P]); C341 sigue (no re-buscado hoy: las cifras siguen [S]); C68B sigue (sin respuesta de transparencia registrada); C261 sigue (sin aviso real comprobable desde la sesión). Todas, nueva revisión el 17-dic.
+
+## Rutina W05 · 17-dic-2026
+
+Niveles: [P] primaria leída hoy · [D] base de datos de terceros (Farside, xrpscan) · [S] prensa · [VERIFICAR]. Sin recomendaciones. Resultado: ✔ confirmado · ✎ corregido · ◐ parcial · ✘ sigue sin verificar. Rutina desatendida (semana ISO 51, impar: sin W04).
+
+| ID | Afirmación | Origen | Resultado | Fuente y fecha |
+|---|---|---|---|---|
+| W05-1712-01 | Firma de H.R. 1520 (no localizada el 12-dic de madrugada) | apertura 12-dic | ✔ [P] firmada el sábado 12-dic. Financia todo el año fiscal 2027 el poder legislativo, construcción militar y veteranos; el resto de agencias, con prórroga hasta el 19-mar-2027. En claro: es la ley que evita el cierre del Gobierno federal | whitehouse.gov, «Congressional Bill H.R. 1520 Signed into Law», 12-dic |
+| W05-1712-02 | Voto del Senado sobre la financiación (hora pendiente) | apertura 11 y 12-dic | ✔ [P] 11-dic: cierre del debate 85-14 (votación 303), dispensa presupuestaria 70-25 (304) y aprobación del texto de la Cámara 82-14 (305). La hora no figura en la lista [VERIFICAR] | senate.gov, lista de votaciones 119-2 (leída 17-dic) |
+| W05-1712-03 | La Cámara aprobó una resolución para poner fin a las hostilidades con Irán; falta el Senado y el posible veto | apertura 11 y 14-dic | ✔ [P] H.Con.Res. 126, 10-dic, aprobada 213-208 (11 sin votar). El Senado no la ha votado (lista hasta la votación 314, del 16-dic). En claro: es una resolución «concurrente» de la Ley de Poderes de Guerra: no se envía al presidente, así que no hay veto; su fuerza obligatoria se discute desde la sentencia del Supremo INS v. Chadha (1983) [contexto, no dato del día] | clerk.house.gov, votación 354 de 2026 |
+| W05-1712-04 | Ley de defensa (NDAA 2027) y su regla H.Res. 1699 | voces / cierre 15-16-dic | ✔ [P] la regla H.Res. 1699 se rechazó el 15-dic, 212-216 (votación 359). El 16-dic la ley H.R. 11244 no logró los dos tercios por vía rápida: 205-216 (votación 366). En claro: la «regla» fija cómo se debate la ley; sin ella, la ley de defensa sigue atascada | clerk.house.gov, votaciones 359 y 366 |
+| W05-1712-05 | FDIC: norma final para que bancos emitan stablecoins mediante filiales, en vigor el 18-ene-2027 | apertura 14-dic | ✔ [P] aprobada el 10-dic; en vigor el 18-ene-2027, a la vez que la ley GENIUS. Añade que las reservas depositadas en bancos no tienen seguro de depósitos «de paso» para el tenedor de la stablecoin y que los depósitos tokenizados se tratan como depósitos | fdic.gov, nota de prensa 10-dic |
+| W05-1712-06 | IPC mayorista (PPI) de noviembre: general −0,1 %, subyacente +0,4 % | apertura 16-dic | ✔ [P] −0,1 % mensual; sin alimentos, energía ni comercio +0,4 % (4,9 % interanual); general +5,7 % interanual sin desestacionalizar. Publicado el martes 15-dic | bls.gov, USDL 26-1858 |
+| W05-1712-07 | Ventas minoristas de noviembre planas; octubre +0,3 % | apertura 17-dic | ◐ [P] 0,0 % (748.700 M$) y octubre revisado +0,3 %; el Census avisa de que el intervalo de confianza incluye el cero. «Sin autos 0,0 %» y «grupo de control +0,7 %» siguen [S]: no leí las tablas | census.gov, CB26-203, 16-dic |
+| W05-1712-08 | Cifra del IPC de noviembre en fuente oficial | apertura 12-dic | ✔ [P] −0,1 % mensual; 3,7 % interanual; la gasolina −8,6 %. Publicado el 10-dic | bls.gov, USDL-26-1764 |
+| W05-1712-09 | ETF de BTC al contado: ~251 M$ de salidas el martes, cuarta sesión seguida | apertura 17-dic | ✔ [D] 15-dic −250,8 M$; cuarta seguida (10: −40,8; 11: −197,2; 14: −289,0). El 16-dic añadió −281,6 M$ (quinta) | farside.co.uk (leído 17-dic) |
+| W05-1712-10 | Curva oficial del Tesoro a mediados de diciembre | cierres 15-16-dic | ✔ [P] 16-dic: 2 años 4,71 %, 10 años 4,90 %, 30 años 5,30 %; 15-dic: 10 años 4,84 % | home.treasury.gov, curva diaria 2026 |
+| W05-1712-11 | Préstamos y bóvedas del XRPL sin mayoría (C340) | tareas vigiladas | ✔ [P] ninguna activada (`feature` en xrplcluster). Votos [D] de 35 (umbral 28): Vault 11, Lending 10, V1_1 10; fixCleanup3_5_0 25, a 3 del umbral (ya anotado el 16-dic en en-curso.json) | xrplcluster.com; api.xrpscan.com (17-dic) |
+| W05-1712-12 | CLARITY: sin nueva votación de cierre (C342) | tareas vigiladas | ✔ [P] ninguna votación sobre H.R. 3633 hasta la 314 (16-dic) | senate.gov |
+| W05-1712-13 | Euro digital: resultado del trílogo | W05 10-dic | ◐ [P] OEIL sigue en «Awaiting Parliament's position in 1st reading»; no hay acuerdo publicado en la ficha | oeil.secure.europarl.europa.eu, 2023/0212(COD) |
+| W05-1712-14 | Acuerdo comercial EE. UU.–India firmado en el G20 de Miami | apertura 15-dic | ✘ no aparece en las notas de la Casa Blanca (página 1). La web de USTR no respondió desde el script. Sigue [S] (AP) | whitehouse.gov (17-dic) |
+
+**Conteo:** 14 revisados · 11 ✔ · 0 ✎ · 2 ◐ · 1 ✘.
+
+**Tareas vigiladas (vencían hoy):** C340 y C342 siguen (comprobadas arriba, [P]). C341 sigue (no re-buscado: cifras del COO de Jupiter, [S]). C68B sigue (sin respuesta de transparencia registrada). C261 sigue (sin aviso real comprobable desde la sesión). Todas, nueva revisión el 24-dic.
+
+**Siguen abiertos de esta semana (no revisados hoy):** fuente primaria china de la frase Xi-Trump sobre chips; ataques a petroleros (UKMTO no se lee sin JavaScript); cierres oficiales de Asia; contrato del futuro del S&P en `precios_vivos.py` (tarea C486).
