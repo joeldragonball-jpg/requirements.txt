@@ -1,4 +1,4 @@
-"""Velas OHLCV para los gráficos de la Órbita: diarias (2 años) y semanales (10 años) en docs/orbita/velas/. Sin IA y sin claves.
+"""Velas OHLCV para los gráficos de la Órbita: diarias (2 años), semanales (10 años) y mensuales (20 años) en docs/orbita/velas/. Sin IA y sin claves.
 
 Símbolos: watchlist.toml, índices de bolsas.json, activos de actualizar_precios_historico.py, valoración sectorial y OPV recientes.
 Fuente: Yahoo Finance, chart API v8 (agregador, NO oficial) -> nivel [S]. Precios ajustados por splits, no por dividendos.
@@ -53,6 +53,10 @@ def simbolos():
         add(x.get("ticker"), x.get("empresa"), "Valoración sectorial")
     for x in (b.get("ipos") or {}).get("recientes", []):
         add(x.get("ticker"), x.get("empresa"), "OPV recientes")
+    # contexto macro y de cripto que se cruza con las noticias (yen y carry, bonos, cobre, Strategy, ETF de bitcoin)
+    for s, n in (("MSTR", "Strategy (MicroStrategy)"), ("IBIT", "iShares Bitcoin Trust ETF"), ("USDJPY=X", "Dólar/yen (USD/JPY)"),
+                 ("EURUSD=X", "Euro/dólar (EUR/USD)"), ("^FVX", "Bono 5 años EE. UU."), ("HG=F", "Cobre (futuro)")):
+        add(s, n, "Macro y contexto")
     return out
 
 
@@ -73,10 +77,10 @@ def velas(simbolo, rango, intervalo):
     return [filas[f] for f in sorted(filas)], d["meta"].get("currency") or ""
 
 
-def texto(cab, diarias, semanales):
+def texto(cab, diarias, semanales, mensuales):
     """Una vela por línea: así git guarda solo lo que cambia cada día."""
     lista = lambda f: "[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in f) + "\n]"
-    return json.dumps(cab, ensure_ascii=False)[:-1] + ',\n"d":' + lista(diarias) + ',\n"w":' + lista(semanales) + "}\n"
+    return json.dumps(cab, ensure_ascii=False)[:-1] + ',\n"d":' + lista(diarias) + ',\n"w":' + lista(semanales) + ',\n"mes":' + lista(mensuales) + "}\n"
 
 
 def main():
@@ -89,9 +93,13 @@ def main():
         try:
             diarias, moneda = velas(s, "2y", "1d")
             semanales, _ = velas(s, "10y", "1wk")
+            try:
+                mensuales, _ = velas(s, "20y", "1mo")
+            except Exception:
+                mensuales = []
             if len(diarias) < 5:
                 raise ValueError(f"solo {len(diarias)} velas")
-            (SALIDA / fichero).write_text(texto({"s": s, "n": info["n"], "m": moneda}, diarias, semanales), encoding="utf-8", newline="\n")
+            (SALIDA / fichero).write_text(texto({"s": s, "n": info["n"], "m": moneda}, diarias, semanales, mensuales), encoding="utf-8", newline="\n")
             indice[s] = {**info, "f": fichero, "u": diarias[-1][0]}
         except Exception as e:
             fallos.append(f"{s}: {type(e).__name__} {str(e)[:60]}")
