@@ -1027,6 +1027,7 @@ function tablasATarjetas(raiz){
     const hs=filas.slice(1).filter(r=>r.cells.length===ths.length);if(hs.length<2)return;t.dataset.tj='1';
     const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px;margin:8px 0';
     hs.forEach(r=>{const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:11px 13px;background:var(--bg);display:flex;flex-direction:column;gap:5px;min-width:0;overflow-wrap:anywhere';
+      {const bn=bannerEntidad([...r.cells].slice(0,2).map(c=>c.textContent).join(' ').slice(0,260),80);if(bn)k.append(bn)}
       [...r.cells].forEach((c,i)=>{if(!c.textContent.trim())return;const d=el('div');if(i===0){d.style.cssText='font-weight:700;font-size:1.05em';d.append(...c.childNodes)}else{const l=el('small',null,ths[i]);l.style.cssText='display:block;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em;font-size:.72em';d.append(l,...c.childNodes)}k.append(d)});gr.append(k)});
     t.replaceWith(gr)});
   raiz.dataset.tt='';}
@@ -2655,7 +2656,7 @@ function pPaises(){
   /* 17-dic · en vez de la mediana del bloque: una tarjeta por país del grupo con sus 4 cifras y la flecha de cambio */
   {const gt=el('div');gt.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:8px 0 14px';
    lista.forEach(f=>{const ind=((IN.find(i=>i.id===f.id)||{}).indicadores)||{};const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:10px 12px;background:var(--bg);cursor:pointer';k.onclick=()=>{paisSel=f.id;pPaises()};
-     const h=el('div');h.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:6px';const fl=document.createElement('img');fl.src='https://flagcdn.com/w40/'+f.id.toLowerCase()+'.png';fl.alt='';fl.style.cssText='width:28px;height:19px;object-fit:cover;border-radius:2px';fl.onerror=()=>fl.remove();h.append(fl,el('b',null,f.pais));k.append(h);
+     const h=el('div');h.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:6px';const fl=document.createElement('img');fl.src='https://flagcdn.com/w40/'+f.id.toLowerCase()+'.png';fl.alt='';fl.style.cssText='width:28px;height:19px;object-fit:cover;border-radius:2px';fl.onerror=()=>fl.remove();h.append(fl,el('b',null,f.pais));{const jn=String(f.jefe_gobierno||'').replace(/\s*[\(\[,].*$/,'').trim();if(jn.split(/\s+/).length>=2&&jn.length<40){const cj=cara(jn,34,f.pais);cj.style.marginLeft='auto';cj.title=jn;h.append(cj)}}k.append(h);
      ['ipc','paro','pib','deuda'].forEach(kk=>{const x=ind[kk];if(!x||x.valor==null)return;const t=tendGen(NOMI[kk],x.valor,x.anterior,x.anterior_fecha,kk);const r=el('div');r.style.cssText='display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--lin);padding:3px 0;font-size:.92em';const v=el('b',null,cortaUnid(x.valor,x.unidad)+(t?' '+t.f:''));if(t)v.style.color=t.c;r.append(el('span','nota-v',NOMI[kk]),v);k.append(r)});
      gt.append(k)});S0.appendChild(gt)}
   s.appendChild(el('p','nota-v',String(D.paises_fichas.nota||'').replace(/\bnull\b/g,'vacío')+' Sin puntuaciones propias ni ranking. Cada cifra: valor (arriba), año o mes (debajo) y «antes» con el dato anterior de la misma fuente. Verde = mejora, rojo = empeora, gris = sin juicio o sin cambio; sin color = no hay dato anterior. Pasa el ratón para ver fuente, nivel y definición.'));
@@ -2697,7 +2698,7 @@ function pPaises(){
   const chs=el('div','');chs.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:10px 0';
   lista.forEach(f=>{const b=el('button','chip',f.pais);b.style.cssText='cursor:pointer;padding:5px 12px';if(f.id===paisSel){b.style.background='var(--s2)';b.style.color='var(--tx)';b.style.borderColor='var(--tx2)'}b.onclick=()=>{paisSel=f.id;pPaises()};chs.appendChild(b)});
   const fp=lista.find(f=>f.id===paisSel),ind=((IN.find(i=>i.id===paisSel)||{}).indicadores)||{},es1=ES.find(x=>x.id===paisSel)||{},pe=fp.proxima_eleccion||{};
-  const caja=el('div','caja');caja.appendChild(el('h2','',fp.pais));
+  const caja=el('div','caja');{const h2=el('h2','',fp.pais);h2.style.cssText='display:flex;gap:10px;align-items:center';const jn=String(fp.jefe_gobierno||'').replace(/\s*[\(\[,].*$/,'').trim();const fl2=document.createElement('img');fl2.src='https://flagcdn.com/w40/'+fp.id.toLowerCase()+'.png';fl2.alt='';fl2.style.cssText='width:34px;height:23px;object-fit:cover;border-radius:2px';fl2.onerror=()=>fl2.remove();h2.prepend(fl2);if(jn.split(/\s+/).length>=2&&jn.length<40)h2.append(cara(jn,44,fp.pais));caja.appendChild(h2)}
   {const en=el('div');if(R.jurisdicciones.some(x=>{const a=x.nombre.toLowerCase(),q=fp.pais.toLowerCase();return a===q||a.includes(q)||q.includes(a)}))en.append(enlace('Hechos de '+fp.pais+' en la línea de tiempo',()=>irTiempoPais(fp.pais)));en.append(enlace('Voces sobre '+fp.pais,()=>irVoces(fp.pais)));caja.appendChild(en)}
   caja.appendChild(el('div','nota-v',[fp.jefe_gobierno,fp.familia,pe.fecha?(pe.fecha.length===10&&dias(pe.fecha)>0?'Elección celebrada: ':'Próxima elección: ')+pe.fecha+(pe.tipo?' · '+pe.tipo:''):''].filter(Boolean).join(' · ')));
   const kk=['ipc','paro','pib','deuda'].filter(k=>ind[k]).map(k=>{const x=ind[k],t=tendGen(NOMI[k],x.valor,x.anterior,x.anterior_fecha,k);let a=null;if(t){a=el('div','',t.f+' antes '+cortaUnid(x.anterior,x.unidad));a.style.cssText='font-size:.85rem;color:'+t.c}/* C135 · mini-serie de los últimos 5 años bajo la cifra grande (explorador/indicadores-historia.json) */
@@ -2913,6 +2914,7 @@ function pBancos0(){
   if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
+    {const bb=bannerEntidad(b.nombre+' '+(b.pais||''),130);if(bb)host.append(bb)}
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
     {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
