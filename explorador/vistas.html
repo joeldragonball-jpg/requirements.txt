@@ -769,10 +769,28 @@ function verVelas(sym){
       if(i>=0)(not[i]=not[i]||[]).push(e)}
     let marcas=0;for(const i in not){marcas++;const mx2=Math.max(...not[i].map(e=>e.x||0)),fuerte=mx2>=2;g.append(sv('circle',{cx:X(+i),cy:Y(F[i][3])+9,r:fuerte?5:3.5,fill:fuerte?'#ff6b3b':'#f0a53b'}))}
     const cur=sv('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#d6dbe8','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'});g.append(cur);
-    const dice=i=>{const [f,o,h,l,c,v]=F[i],ant=i?F[i-1][4]:o,d=(c/ant-1)*100;
-      info.textContent=fd(f)+(serie==='w'?' (semana)':serie==='mes'?' (mes)':'')+' · apertura '+n2(o)+' · máximo '+n2(h)+' · mínimo '+n2(l)+' · cierre '+n2(c)+' '+J.m+' ('+(d>=0?'+':'')+n2(d)+' %)'+(hayVol?' · volumen '+nv(v):'')+(not[i]?' · ● '+not[i].slice(0,2).map(e=>e.estado+': '+e.txt+(e.mt?' → '+e.mt:'')).join(' | '):'')};
-    const mover=e=>{const r=g.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(F.length-1,Math.floor((px-L)/paso)));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');dice(i)};
-    g.addEventListener('pointermove',mover);g.addEventListener('pointerdown',mover);host.append(g);dice(F.length-1);
+    /* viñeta flotante junto a la vela: fecha, apertura/máximo/mínimo/cierre, volumen y noticias; la línea de arriba queda con un resumen corto */
+    host.style.position='relative';
+    const tip=el('div');tip.style.cssText='position:absolute;display:none;z-index:5;pointer-events:none;max-width:min(320px,86%);background:#0d1424;color:#d6dbe8;border:1px solid #3a4a73;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.5)';
+    const dice=i=>{const [f,o,h,l,c,v]=F[i],ant=i?F[i-1][4]:o,d=(c/ant-1)*100,sg=(d>=0?'+':'')+d.toFixed(2).replace('.',',')+' %';
+      info.textContent=fd(f)+(serie==='w'?' (semana)':serie==='mes'?' (mes)':'')+' · cierre '+n2(c)+' '+J.m+' ('+sg+')'+(not[i]?' · ● '+not[i].length+(not[i].length>1?' noticias':' noticia'):'')+' · pasa el ratón o el dedo por una vela para ver el detalle';
+      tip.textContent='';
+      const t1=el('div');t1.style.cssText='font-weight:600;margin-bottom:3px';t1.textContent=fd(f)+(serie==='w'?' (semana)':serie==='mes'?' (mes)':'');tip.append(t1);
+      const fila=(k,x,col)=>{const r=el('div');const a=el('span');a.style.color='#9aa6bf';a.textContent=k+' ';const b=el('span');if(col)b.style.color=col;b.textContent=x;r.append(a,b);return r};
+      tip.append(fila('Apertura',n2(o)),fila('Máximo',n2(h)),fila('Mínimo',n2(l)),fila('Cierre',n2(c)+' '+J.m+' ('+sg+')',d>=0?'#2fcf85':'#e0605a'));
+      if(hayVol)tip.append(fila('Volumen',nv(v)));
+      if(not[i]){const n=el('div');n.style.cssText='margin-top:5px;padding-top:5px;border-top:1px solid #2a3350';
+        not[i].slice(0,2).forEach(e=>{const q=el('div');q.style.marginBottom='3px';q.textContent='● '+e.estado+': '+(e.txt.length>100?e.txt.slice(0,97)+'…':e.txt)+(e.mt?' → '+e.mt.replace(/ lo normal/g,'').replace(/ \d d /g,m=>m):'');n.append(q)});
+        if(not[i].length>2){const q=el('div');q.style.color='#9aa6bf';q.textContent='y '+(not[i].length-2)+' más (tabla de abajo)';n.append(q)}
+        tip.append(n)}};
+    const coloca=i=>{const gr=g.getBoundingClientRect(),hr=host.getBoundingClientRect(),k=gr.width/W,cx=gr.left-hr.left+X(i)*k;
+      tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight,top=gr.top-hr.top+Y(F[i][2])*k,bot=gr.top-hr.top+Y(F[i][3])*k;
+      let x=cx+16;if(x+tw>hr.width)x=cx-16-tw;x=Math.max(0,Math.min(hr.width-tw,x));
+      let y=top-th-8;if(y<gr.top-hr.top)y=bot+14;if(y+th>gr.top-hr.top+gr.height)y=Math.max(gr.top-hr.top,gr.top-hr.top+gr.height-th);
+      tip.style.left=x+'px';tip.style.top=y+'px'};
+    const mover=e=>{const r=g.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(F.length-1,Math.floor((px-L)/paso)));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('visibility','visible');dice(i);coloca(i)};
+    g.addEventListener('pointermove',mover);g.addEventListener('pointerdown',mover);
+    g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){tip.style.display='none';cur.setAttribute('visibility','hidden')}});host.append(g,tip);dice(F.length-1);
     const lis=[];for(const i in not)for(const e of not[i])lis.push(e);lis.sort((a,z)=>(z.x||0)-(a.x||0));
     if(lis.length){const w=el('div');w.append(el('h4',null,'Noticias verificadas en este gráfico ('+lis.length+'), de mayor a menor reacción del precio'));
       const t=el('table'),h=el('tr');for(const c of ['Fecha','Estado','Noticia','Precio después (frente a lo normal de este valor)'])h.append(el('th',null,c));t.append(h);
