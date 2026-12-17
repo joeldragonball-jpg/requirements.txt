@@ -27,9 +27,25 @@ for e in man["empresas"]:
                 h.append({"dato": d, "valor": None, "unidad": u, "fecha": f, "nivel": "V", "fuente": "[VERIFICAR] no calculable: " + "; ".join(v.get("notas", []))})
         b2 = v.get("base")
         if b2:
-            g = lambda x: f"{x/1e9:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
-            h.append({"dato": "Beneficio neto", "valor": g(b2["ni"]), "unidad": "miles de millones USD", "fecha": v["periodo"][-10:], "nivel": "P", "fuente": "SEC companyfacts (" + v["periodo"] + ")"})
+            g = lambda x: "sin dato" if x is None else f"{x/1e9:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            if b2.get("ni") is not None: h.append({"dato": "Beneficio neto", "valor": g(b2["ni"]), "unidad": "miles de millones USD", "fecha": v["periodo"][-10:], "nivel": "P", "fuente": "SEC companyfacts (" + v["periodo"] + ")"})
             h.append({"dato": "Flujo de caja operativo / inversión en activos (capex)", "valor": g(b2["ocf"]) + " / " + g(b2["capex"]), "unidad": "miles de millones USD", "fecha": v["periodo"][-10:], "nivel": "P", "fuente": "SEC companyfacts (" + v["periodo"] + ")"})
+    vf = (simb.get(e.get("velas", t)) or {}).get("f") if t else None
+    if vf and (R / "docs/orbita/velas" / vf).exists():
+        d = json.loads((R / "docs/orbita/velas" / vf).read_text(encoding="utf-8")).get("d", [])
+        if len(d) > 130:
+            from datetime import date, timedelta
+            u = d[-1]; fu = date.fromisoformat(u[0])
+            def ref(dias):
+                lim = (fu - timedelta(days=dias)).isoformat()
+                return next((x for x in d if x[0] >= lim), None)
+            for nom_, dias in (("Rentabilidad a 1 mes", 30), ("Rentabilidad a 6 meses", 182), ("Rentabilidad a 1 año", 365)):
+                r0 = ref(dias)
+                if r0 and r0[0] != u[0] and (dias < 365 or r0[0] <= (fu - timedelta(days=350)).isoformat()):
+                    h.append({"dato": nom_ + " (desde " + r0[0] + ")", "valor": f"{(u[4]/r0[4]-1)*100:+.1f}".replace(".", ","), "unidad": "% (solo precio, sin dividendos)", "fecha": u[0], "nivel": "S", "fuente": "Yahoo Finance, cierres diarios (agregador)"})
+            ytd = next((x for x in d if x[0] >= str(fu.year) + "-01-01"), None)
+            if ytd and ytd[0] != u[0]:
+                h.append({"dato": "Rentabilidad en el año (desde " + ytd[0] + ")", "valor": f"{(u[4]/ytd[4]-1)*100:+.1f}".replace(".", ","), "unidad": "% (solo precio, sin dividendos)", "fecha": u[0], "nivel": "S", "fuente": "Yahoo Finance, cierres diarios (agregador)"})
     pw = (per.get("pesos") or {}).get(e.get("velas", t), {}) if t else {}
     if pw:
         top = sorted(pw.items(), key=lambda x: -x[1])[:8]
