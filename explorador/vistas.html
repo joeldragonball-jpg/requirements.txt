@@ -673,6 +673,12 @@ function verVelas(sym){
   /* primero la carpeta de al lado (web publicada); si no la hay (app de Streamlit, archivo abierto en el PC), la publicada en GitHub Pages */
   const pide=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
   pide('velas/'+S[sym].f).catch(()=>pide('https://joeldragonball-jpg.github.io/requirements.txt/orbita/velas/'+S[sym].f)).then(j=>{J=j;pinta()}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
+/* 17-dic · abrir un gráfico desde la dirección: ?velas=XRP (lo usa orbita.bat). Acepta símbolo, ticker o parte del nombre. */
+setTimeout(()=>{try{
+  const q=(new URLSearchParams(window.parent.location.search).get('velas')||'').trim();if(!q||!(D.velas||{}).simbolos)return;
+  const S=D.velas.simbolos,m=q.toLowerCase(),sym=velaSim(q)||velaSim(q.toUpperCase())||Object.keys(S).find(k=>S[k].n.toLowerCase().includes(m));
+  if(sym)verVelas(sym);
+}catch(e){}},900);
 function tabla(cols,filas){
   const t=el('table');const h=el('tr');const ancha=cols.length>6;
   const tips=ancha?cols.filter(c=>c.t==='Nota'):[],vis=cols.filter(c=>!tips.includes(c));
