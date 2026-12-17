@@ -648,7 +648,7 @@ function velaNoticias(sym,J){
     out.push({f,estado:e.estado,txt:t,mt,x})}
   return out}
 /* Peso de cada empresa en el S&P 500 / Nasdaq-100 y cuánto explicó de cada movimiento (explorador/composicion.json; scripts/leer_composicion.py y medir_composicion.py) */
-const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ','^990100-USD-STRD':'URTH','IWDA.AS':'URTH','URTH':'URTH','^STOXX50E':'FEZ','FEZ':'FEZ','XLK':'XLK','XLF':'XLF','XLE':'XLE','XLV':'XLV','XLY':'XLY','XLP':'XLP','XLI':'XLI','XLU':'XLU','XLB':'XLB','XLRE':'XLRE','XLC':'XLC'};let velaPerComp='3 meses';
+const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ','^990100-USD-STRD':'URTH','IWDA.AS':'URTH','URTH':'URTH','^STOXX50E':'FEZ','FEZ':'FEZ','XLK':'XLK','XLF':'XLF','XLE':'XLE','XLV':'XLV','XLY':'XLY','XLP':'XLP','XLI':'XLI','XLU':'XLU','XLB':'XLB','XLRE':'XLRE','XLC':'XLC','^N225':'EWJ','EWJ':'EWJ','^KS11':'EWY','EWY':'EWY','^TWII':'EWT','EWT':'EWT','^GDAXI':'EWG','EWG':'EWG','^FCHI':'EWQ','EWQ':'EWQ','^FTSE':'EWU','EWU':'EWU','^IBEX':'EWP','EWP':'EWP','^HSI':'EWH','EWH':'EWH','^NSEI':'INDY','INDY':'INDY','^BVSP':'EWZ','EWZ':'EWZ','^AXJO':'EWA','EWA':'EWA','^RUT':'IWM','IWM':'IWM','^MID':'IJH','IJH':'IJH','SOXX':'SOXX','EEM':'EEM','^892400-USD-STRD':'ACWI','ACWI':'ACWI','^DJI':'DIA','DIA':'DIA'};let velaPerComp='3 meses';
 function velaComposicion(sym){
   const C=D.composicion;if(!C||!C.fondos)return null;const fm=(v,d=2)=>v==null?'—':(v>=0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:d}),n1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
   const clave=VELAS_FONDO[sym],w=el('div');
@@ -660,12 +660,12 @@ function velaComposicion(sym){
     if(!lin.length)return null;w.append(el('p','nota-v','Peso en índices: '+lin.join(' · ')+'. Datos de los ETF SPY, QQQ y URTH (MSCI World, iShares) a '+(C.fondos.SPY||{}).fecha+'; el MSCI World es del '+((C.fondos.URTH||{}).fecha||'—')+'.'));return w}
   const f=C.fondos[clave];if(!f)return null;const a=f.atribucion;
   w.append(el('h4',null,'¿Qué empresas pesan y cuáles explican el movimiento? · '+f.nombre));
-  w.append(el('p','nota-v','Las 5 mayores suman el '+n1(f.concentracion.top5)+' % del índice, las 10 mayores el '+n1(f.concentracion.top10)+' % y solo '+f.concentracion.empresas_para_la_mitad+' de '+f.n+' empresas llegan a la mitad. Pesos a '+f.fecha+' (ETF '+clave+', '+f.gestor+').'));
+  w.append(el('p','nota-v','Las 5 mayores suman el '+n1(f.concentracion.top5)+' % del índice, las 10 mayores el '+n1(f.concentracion.top10)+' % y solo '+f.concentracion.empresas_para_la_mitad+' de '+f.n+' empresas llegan a la mitad. Pesos a '+f.fecha+' (ETF '+clave+', '+f.gestor+'). '+(f.nota||'')));
   if(!a||!a.periodos){return w}
   const bar=el('div');bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:4px 0';const cont=el('div');
   const pinta=()=>{cont.textContent='';for(const b of bar.children)b.classList.toggle('on',b.textContent===velaPerComp);const p=a.periodos[velaPerComp];if(!p){return}
     const mayor=p.filas[0];let fr='En '+velaPerComp+' ('+p.desde+' a '+p.hasta+') el '+f.nombre+' '+fm(p.indice_pct,1)+' %. Las 20 mayores empresas ('+n1(a.cubre_pct)+' % del peso) aportan '+fm(p.suma_top)+' puntos y el resto de empresas '+fm(p.resto)+'.';
-    if(mayor&&Math.abs(p.indice_pct)>0.5)fr+=' La que más pesa en el movimiento es '+mayor.t+' con '+fm(mayor.contrib)+' puntos'+(Math.sign(mayor.contrib)===Math.sign(p.indice_pct)?' ('+Math.round(100*mayor.contrib/p.indice_pct)+' % del total).':' (en sentido contrario).');
+    if(mayor&&Math.abs(p.indice_pct)>0.5)fr+=' La que más pesa en el movimiento es '+(mayor.n||mayor.t)+' ('+mayor.t+') con '+fm(mayor.contrib)+' puntos'+(Math.sign(mayor.contrib)===Math.sign(p.indice_pct)?' ('+Math.round(100*mayor.contrib/p.indice_pct)+' % del total).':' (en sentido contrario).');
     cont.append(el('p',null,fr));
     const t=el('table'),h=el('tr');for(const c of ['Empresa','Peso al inicio','Movimiento','Aporta al índice (puntos)'])h.append(el('th',null,c));t.append(h);
     for(const r of p.filas){const tr=el('tr'),td=(x,al)=>{const e=el('td',null,x);if(al)e.style.textAlign='right';return e};
