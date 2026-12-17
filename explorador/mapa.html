@@ -5,11 +5,11 @@
 html[data-tema=b]{--linea:#1f3138;--texto:#e6eeee;--suave:#8fa9ad;--oro:#3fb5a8;--bg:#0a1216;--panel:#111d23;--s1:#0f1b21}
 html[data-tema=l]{--linea:#dcdcd8;--texto:#161616;--suave:#5c5c60;--oro:#161616;--bg:#f6f6f4;--panel:#ffffff;--s1:#efefec;color-scheme:light}
 html[data-tema=c]{--linea:#262628;--texto:#ededed;--suave:#9a9a9f;--oro:#e8e8e8;--bg:#0b0b0c;--panel:#141415;--s1:#121213}
-#tema{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--suave)}#tema button{all:unset;cursor:pointer;padding:2px 9px;border:1px solid var(--linea);border-radius:10px}#sub #tema button.on{background:var(--oro);color:var(--bg);border-color:var(--oro);font-weight:700}
+#tema{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--suave)}#tema button{all:unset;cursor:pointer;padding:2px 9px;border:1px solid var(--linea);border-radius:10px}#sub #tema button.on{color:var(--texto);border-color:var(--suave);font-weight:700}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:rgba(226,232,240,.22) transparent}
 *::-webkit-scrollbar{width:3px;height:3px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(226,232,240,.22);border-radius:2px}*::-webkit-scrollbar-thumb:hover{background:rgba(241,213,138,.7)}
-html,body{margin:0;overflow:hidden;background:transparent;color:var(--texto);font:clamp(12.5px,.8vw + 8px,14px)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#pest{display:flex;flex-wrap:nowrap;gap:4px;padding:4px 8px 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-behavior:smooth}
+html,body{margin:0;overflow:hidden;background:var(--bg);color:var(--texto);font:clamp(12.5px,.8vw + 8px,14px)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#pest{display:flex;flex-wrap:nowrap;gap:4px;padding:2px 8px 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scroll-behavior:smooth}
 #pest button{flex:0 0 auto;white-space:nowrap}
 /* 14-dic: las 16 pestañas a la vista. Ancho: varias filas; móvil: dos filas con desplazamiento lateral */
 /* Tablet: una sola fila con scroll horizontal (pedido de Joel, 16-dic); solo en pantallas anchas de escritorio se parte en filas */
@@ -19,7 +19,7 @@ html,body{margin:0;overflow:hidden;background:transparent;color:var(--texto);fon
 #pest button{font:inherit;font-size:clamp(11.5px,.5vw + 8px,13px);color:var(--suave);background:var(--s1);border:1px solid var(--linea);border-bottom:none;border-radius:8px 8px 0 0;padding:clamp(4px,.5vw,6px) clamp(8px,1vw,13px);cursor:pointer;transition:.15s}
 #sub{display:flex;gap:18px;padding:8px 14px;border:1px solid var(--linea);border-top:none;margin:0 6px;overflow-x:auto;background:var(--panel)}#sub[hidden]{display:none}#sub button{all:unset;cursor:pointer;color:var(--suave);font-size:clamp(12px,.5vw + 8px,13.5px);white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}#sub button:hover{color:var(--texto)}#sub button.on{color:var(--oro);border-bottom-color:var(--oro)}
 #pest button:hover{color:var(--texto);border-color:var(--oro)}
-#pest button.on{background:var(--oro);color:var(--bg);font-weight:600;border-color:var(--oro)}
+#pest button.on{background:var(--panel);color:var(--texto);font-weight:600;border-color:var(--linea);box-shadow:inset 0 2px 0 var(--oro)}
 @media (hover:none),(max-width:1100px){#pest button{min-height:40px}}
 .marco{margin:0 6px;border:1px solid var(--linea);border-radius:0 8px 8px 8px;overflow:hidden;background:var(--bg)}
 .marco[hidden]{display:none}
@@ -37,10 +37,10 @@ html,body{margin:0;overflow:hidden;background:transparent;color:var(--texto);fon
 const $ = id => document.getElementById(id);
 window.DATOS = JSON.parse($('datos').textContent);
 const pest = $('pest');
-const VISTAS = [['resumen', 'Resumen'], ['capas', 'Capas'], ['fondos', 'Fondos y bolsa'], ['tiempo', 'Línea de tiempo'], ['calendario', 'Calendario'],
-  ['matriz', 'Matriz país × tema'], ['noticias', 'Noticias'], ['leyes', 'Leyes y EE. UU.'], ['voces', 'Voces'], ['cumbres', 'Cumbres'], ['geo', 'Geopolítica'], ['bancos', 'Bancos centrales'], ['paises', 'Países'], ['espana', 'España'], ['paneles', 'Paneles de datos'], ['cadenas', 'Cadenas'], ['empresas', 'Empresas'], ['activos', 'Cripto, oro y ETF'], ['metodo', 'Método']];
+const VISTAS = [['resumen', 'Resumen'], ['capas', 'Capas'], ['fondos', 'Velas, índices y ETF'], ['tiempo', 'Línea de tiempo'], ['calendario', 'Calendario'],
+  ['matriz', 'Matriz país × tema'], ['noticias', 'Noticias'], ['leyes', 'Leyes y EE. UU.'], ['voces', 'Voces'], ['cumbres', 'Cumbres'], ['geo', 'Geopolítica'], ['bancos', 'Bancos centrales'], ['paises', 'Países'], ['espana', 'España'], ['paneles', 'Otros datos'], ['cadenas', 'Cadenas'], ['deuda', 'Bonos y deuda'], ['empresas', 'Empresas por índice'], ['activos', 'Cripto, oro y ETF'], ['metodo', 'Método']];
 // Ocho secciones (17-dic-2026); cada una agrupa las vistas que ya existían
-const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'bancos', 'paneles', 'activos']], ['Empresas', ['empresas']], ['Dinero y redes', ['cadenas']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises', 'matriz', 'capas']], ['Voces', ['voces']], ['Método', ['metodo']]];
+const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'empresas', 'activos', 'paneles']], ['Deuda y bancos', ['deuda', 'bancos']], ['Dinero y redes', ['cadenas']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises', 'matriz', 'capas']], ['Voces', ['voces']], ['Método', ['metodo']]];
 const NOM = Object.fromEntries(VISTAS);
 const sub = document.getElementById('sub');
 function setTema(t){ if (!['c','l'].includes(t)) t = 'c'; document.documentElement.dataset.tema = t; try { localStorage.setItem('orbita-tema', t); } catch (e) {}

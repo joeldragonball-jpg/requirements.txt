@@ -12,10 +12,10 @@ h1{font-size:clamp(17px,.6vw + 10px,21px);margin:0 0 2px}h2{font-size:clamp(16px
 .aviso{color:#e8b64a;font-size:14px}
 nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px var(--pad) 0;background:var(--panel);border-bottom:1px solid var(--lin)}
 nav button{border:1px solid var(--lin);border-bottom:none;border-radius:8px 8px 0 0;background:var(--bg);color:var(--tx2);padding:clamp(4px,.5vw,7px) clamp(8px,1vw,14px);font:inherit;cursor:pointer}
-nav button.on{background:var(--ac);color:#0a0a0b;font-weight:600}
+nav button.on{background:var(--s2);color:var(--tx);font-weight:600}
 .barra{display:flex;gap:clamp(6px,1vw,14px);flex-wrap:wrap;align-items:center;padding:clamp(4px,.5vw,7px) var(--pad);background:var(--panel);border-bottom:1px solid var(--lin);font-size:var(--fs-s);color:var(--tx2)}
 select,button,input[type=text]{background:var(--bg);color:var(--tx);border:1px solid var(--lin);border-radius:6px;padding:4px 8px;font:inherit}
-button.on{background:var(--ac);color:#0a0a0b}
+button.on{background:var(--s2);color:var(--tx);border-color:var(--tx2)}
 main{padding:var(--gap) var(--pad);max-width:2400px;margin:0 auto}
 section.vista{display:none}section.vista.on{display:block}
 .calor{display:block;text-align:right;padding:3px 8px;border-radius:6px;white-space:nowrap}
@@ -129,7 +129,7 @@ a{color:var(--ac)}
 .cad-top{display:flex;flex-wrap:wrap;gap:0 var(--gap)}.cad-top>.caja{flex:1 1 320px;min-width:0;margin-bottom:var(--gap)}
 .cad-h{font-size:var(--fs-s);margin:3px 0 6px;line-height:1.4}.cad-f{display:block;color:var(--tx2);font-size:var(--fs-xs)}.cad-f a{color:var(--ac)}
 .cad-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cad-bt{font:inherit;font-size:var(--fs-xs);background:var(--bg);color:var(--tx2);border:1px solid var(--lin);border-radius:14px;padding:4px 12px;cursor:pointer}.cad-bt:hover,.cad-bt.on{color:var(--tx);border-color:var(--ac)}.cad-bt.on{color:#0a0a0b;font-weight:600}
+.cad-bt{font:inherit;font-size:var(--fs-xs);background:var(--bg);color:var(--tx2);border:1px solid var(--lin);border-radius:14px;padding:4px 12px;cursor:pointer}.cad-bt:hover,.cad-bt.on{color:var(--tx);border-color:var(--ac)}.cad-bt.on{background:var(--s2);color:var(--tx);font-weight:600;border-color:var(--tx2)}
 .cad-env{overflow-x:auto;max-width:100%}
 .cad-ta th{hyphens:none;word-break:normal;overflow-wrap:normal}.cad-ta .cad-v{font-weight:700;white-space:nowrap}.cad-ta .cad-bar{height:6px;background:var(--acc,#9a9a9a);border-radius:3px;margin:3px auto}.cad-ta .cad-k{font-size:11px;opacity:.75}.cad-ta td.cad-ts{font-size:12px;text-align:left}table.cad-mat.cad-ta{min-width:780px;table-layout:auto}@media (max-width:1180px){table.cad-mat.cad-ta{min-width:0;table-layout:auto}.cad-ta th{font-size:12px;padding:2px 3px;overflow-wrap:anywhere}.cad-ta td{padding:4px 3px}.cad-ta td.cad-ts{min-width:0;font-size:11px;overflow-wrap:anywhere}table.cad-mat.cad-ta{width:100%}.cad-ta .cad-v{white-space:normal}}
 
@@ -402,7 +402,7 @@ small.per{color:var(--tx2);font-size:var(--fs-xs);font-weight:400}
 .ap-pie{font-size:var(--fs-xs);color:var(--tx2)}.ap-ul{margin-left:16px}.ap-li{margin:6px 0;overflow-wrap:anywhere}.ap-li>.nota-v{margin:2px 0}
 .ap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:var(--fs-xs);color:var(--tx2)}.ap-lg{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .ap-ojo{font-weight:700;border:1px dashed #e8b64a;color:#e8b64a;border-radius:6px;padding:6px 10px;margin:8px 0;font-size:var(--fs-s)}
-.ap-fil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ap-fb{background:var(--bg);color:var(--tx);border:1px solid var(--lin);border-radius:999px;padding:6px 14px;min-height:36px;font-size:var(--fs-xs);cursor:pointer}.ap-fb.on{border-color:var(--ac);color:var(--ac);background:rgba(90,169,230,.12)}
+.ap-fil{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ap-fb{background:var(--bg);color:var(--tx);border:1px solid var(--lin);border-radius:999px;padding:6px 14px;min-height:36px;font-size:var(--fs-xs);cursor:pointer}.ap-fb.on{border-color:var(--ac);color:var(--ac);background:var(--s2)}
 .ap-tw{width:100%;max-width:100%;box-sizing:border-box}.ap-m tr.ap-sel>*{background:rgba(90,169,230,.25);border-top:2px solid var(--ac);border-bottom:2px solid var(--ac)}.ap-m tr.ap-sel .ap-capb{font-weight:700;color:#fff}.ap-m tr.ap-sel>:first-child{border-left:2px solid var(--ac)}.ap-m tr.ap-sel>:last-child{border-right:2px solid var(--ac)}
 td.cad-go{cursor:pointer}td.cad-go:hover,td.cad-go:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
 .cad-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.cad-sel .cad-bt{padding:7px 14px;min-height:38px}
@@ -422,7 +422,7 @@ td.cad-go{cursor:pointer}td.cad-go:hover,td.cad-go:focus-visible{outline:2px sol
 .flash{animation:cadflash 1.8s ease-out}@keyframes cadflash{0%,55%{background:rgba(90,169,230,.40)}100%{background:transparent}}
 table.cad-emt{border-collapse:collapse;width:100%;min-width:980px;table-layout:auto}.cad-emt th{font-size:var(--fs-xs);color:var(--ac);text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:6px 10px;border-bottom:2px solid var(--lin);white-space:nowrap}
 .cad-emt td{vertical-align:top;font-size:var(--fs-s);line-height:1.45;padding:8px 10px;border-top:1px solid var(--lin);overflow-wrap:anywhere}.cad-emt td:first-child,.cad-emt th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);font-weight:700;white-space:nowrap}.cad-emt .cad-f{margin-top:3px}.cad-emt .cad-f .badge{margin-right:6px}.cad-emt tr:nth-child(even) td{background:rgba(255,255,255,.025)}.cad-emt tr:nth-child(even) td:first-child{background:var(--panel)}
-.esc-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.esc-sel button.on{background:var(--acc,#2fe08f);color:#06130d}
+.esc-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.esc-sel button.on{background:var(--s2);color:var(--tx);border-color:var(--tx2)}
 .esc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:8px 0}
 .esc-flujo{margin:8px 0;padding:8px 12px;border:1px solid var(--lin);border-radius:8px;background:var(--bg)}
 .esc-pasos{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:stretch;margin:6px 0;padding:0;list-style:none}
@@ -571,6 +571,10 @@ h2,h3.ph,.hoy-h1{font-family:var(--serif)}
 .hoy-fila{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--lin);font-size:var(--fs-s)}.hoy-fila time{min-width:64px;color:var(--ac);font-variant-numeric:tabular-nums}.hoy-fila em{font-style:normal;color:var(--tx2);font-size:var(--fs-xs);display:block}
 .hoy-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.hoy-temas button{all:unset;cursor:pointer;display:block;padding:12px 16px 12px 0;border-top:2px solid var(--lin)}.hoy-temas button:hover{border-color:var(--ac)}
 .hoy-temas b{font:600 17px var(--serif);display:block;margin-bottom:3px}.hoy-temas span{font-size:var(--fs-s);color:var(--tx2)}
+.hoy-dos{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:28px;align-items:start}@media(max-width:860px){.hoy-dos{grid-template-columns:1fr}}
+.hoy-n{padding:11px 0;border-top:1px solid var(--lin)}.hoy-n p{margin:4px 0 3px;font-size:var(--fs-s);line-height:1.45}.hn-t{display:flex;gap:10px;align-items:center;font-size:var(--fs-xs);color:var(--tx2)}.hn-c{margin-left:auto}.hn-f{font-size:var(--fs-xs);color:var(--tx2);display:flex;gap:12px}
+.hoy-mas{all:unset;cursor:pointer;margin-top:10px;color:var(--tx2);text-decoration:underline;font-size:var(--fs-s)}.hoy-mas:hover{color:var(--tx)}
+.t-mov{width:100%;border-collapse:collapse}.t-mov td{padding:8px 4px;border-top:1px solid var(--lin);font-size:var(--fs-s)}.t-mov td.num{text-align:right;font-variant-numeric:tabular-nums}.t-mov td.pz{color:var(--tx2);font-size:var(--fs-xs);width:34px}.t-mov tr.clic{cursor:pointer}.t-mov tr.clic:hover{background:var(--s2)}
 .emp-t td,.emp-t th{white-space:nowrap}.emp-t td:first-child{white-space:normal}
 @media(max-width:820px){.hoy-hero{grid-template-columns:1fr}}
 </style></head><body>
@@ -601,6 +605,7 @@ h2,h3.ph,.hoy-h1{font-family:var(--serif)}
 <section class="vista" id="v-paises"></section>
 <section class="vista" id="v-espana"></section>
 <section class="vista" id="v-paneles"></section>
+<section class="vista" id="v-deuda"></section>
 <section class="vista" id="v-activos"></section>
 <section class="vista" id="v-cadenas"></section>
 <section class="vista" id="v-empresas"></section>
@@ -623,7 +628,7 @@ const num=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-ES',{max
 const usd=x=>x==null?'—':'$'+(Math.abs(x)>=1e12?num(x/1e12,2)+' billones':Math.abs(x)>=1e9?num(x/1e9,1)+' mil M':Math.abs(x)>=1e6?num(x/1e6,0)+' M':num(x,0));
 /* C164 · separador de miles también en números de 4 cifras (es-ES no agrupa 1234) */
 const miles=t=>typeof t!=='string'?t:t.replace(/(?<![\d.,])\d{4,}(?=,\d|[^\d.,]|$)/g,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
-const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['leyes','Leyes y EE. UU.'],['voces','Voces'],['cumbres','Cumbres'],['geo','Geopolítica'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['cadenas','Cadenas'],['empresas','Empresas'],['activos','Cripto, oro y ETF'],['metodo','Método']];
+const TABS=[['resumen','Resumen'],['capas','Capas'],['fondos','Fondos y bolsa'],['tiempo','Línea de tiempo'],['calendario','Calendario'],['matriz','Matriz país × tema'],['noticias','Noticias'],['leyes','Leyes y EE. UU.'],['voces','Voces'],['cumbres','Cumbres'],['geo','Geopolítica'],['bancos','Bancos centrales'],['paises','Países'],['espana','España'],['paneles','Paneles de datos'],['deuda','Bonos y deuda'],['cadenas','Cadenas'],['empresas','Empresas'],['activos','Cripto, oro y ETF'],['metodo','Método']];
 let R,D,V,CUM,BCE,ENC,P,CAL,FMI,VAL,BAN,RES,X,modo='sem',selMov=null,selCapa=null,selCelda=null,tab='resumen',listo=false;
 
 /* ---------- utilidades de pintado ---------- */
@@ -984,7 +989,7 @@ function contar(sec){
 function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:document.querySelectorAll('table:not(.mat),.mis .cols2>div,details.bl,.grp,.mcol>.grp');
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
-function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,metodo:pMetodo})[tab]();if(['paneles','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
+function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,metodo:pMetodo})[tab]();if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
   if(tab==='espana'||(tab==='paneles'&&innerWidth<700))[...$('v-'+tab).querySelectorAll('details:not(.mas):not(.cerrado-por-defecto)')].filter(d=>!d.parentElement.closest('details')).forEach((d,iD)=>{d.dataset.auto='1';let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=(tab==='paneles'?'pan:':'')+((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);const movil=innerWidth<700;d.open=cer[k]!==undefined?!cer[k]:!(d.dataset.cerr||(movil&&iD>0));const sm=d.querySelector(':scope>summary');if(sm)sm.addEventListener('click',()=>setTimeout(()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');c2[k]=d.open?0:1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}},0))});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
@@ -1270,8 +1275,9 @@ function pieComun(){const vp=$('vp-med');if(vp){const f=()=>{vp.textContent='Pan
   const e=$('pie-comun');if(!e)return;e.textContent='';
   e.append(el('b',null,'Niveles de certeza (para todo el tablero): '),document.createTextNode('P = fuente primaria leída · S = secundaria (prensa o agregador) · V = sin verificar [VERIFICAR] (ESP = [ESPECULACIÓN], opinión o previsión) · en Voces cada declaración tiene su propia leyenda de niveles. Semáforo de frescura de Paneles: verde ≤ 7 días · ámbar ≤ 14 · rojo > 14.'))}
 /* C164 · filtros de la barra: solo se ven en las pestañas donde actúan (P = país, T = tema, C = certeza, M = solo cambios/densidad de la matriz) */
+const BUSCA=new Set(['noticias','tiempo','leyes','voces','matriz','empresas','activos','fondos','capas','paises','geo','espana','cumbres']);
 const FILTROS={resumen:'',capas:'PC',tiempo:'P',noticias:'P',leyes:'P',matriz:'PTCM'};
-function ajustarFiltros(id){const f=FILTROS[id]||'';
+function ajustarFiltros(id){const f=FILTROS[id]||'';const gb=document.querySelector('.barra .gb');if(gb)gb.style.display=BUSCA.has(id)?'':'none';
   const mostrar=(el_,ok)=>{if(el_)el_.style.display=ok?'':'none'};
   mostrar($('fpais').closest('label'),f.includes('P'));mostrar($('ftema').closest('label'),f.includes('T'));mostrar($('fcert').closest('label'),f.includes('C'));
   mostrar($('fcambio').closest('label'),f.includes('M'));mostrar($('dsem').parentNode,f.includes('M'))}
@@ -2047,7 +2053,7 @@ const isoMas=n=>{const d=new Date(HOYS+'T12:00:00Z');d.setUTCDate(d.getUTCDate()
 let foco=false;try{foco=localStorage.getItem('orbita-foco')==='1'}catch(e){}
 function pResumen(){
   const s=$('v-resumen');
-  if(!foco){pResumenCompleto();const ec=cajaEnCurso('res-encurso',()=>true,'En curso ahora: lo que se vota, se aprueba o se aplica');if(ec){const ck=[...s.children].find(x=>{const h=x.querySelector&&x.querySelector('h2');return h&&h.textContent==='Cifras clave'});if(ck)ck.after(ec);else s.append(ec)}{const ph=portadaHoy(),dt=document.createElement('details');dt.className='hoy-old';const sm=el('summary',null,'Resumen completo: cifras clave, en curso ahora, cambios y calendario');dt.append(sm);[...s.children].forEach(x=>dt.append(x));s.append(ph,dt);s.insertBefore(barraFoco(),dt)}marcarGlosario();return}
+  if(!foco){s.textContent='';s.append(portadaHoy(),barraFoco());marcarGlosario();return}
   s.textContent='';s.append(barraFoco(),focoPanel());marcarGlosario()}
 function barraFoco(){
   const b=el('div','caja foco-b');const bt=el('button','foco-bt'+(foco?' act':''),foco?'Modo foco: activado (ver todo el Resumen)':'Activar modo foco: solo lo que cambió y lo que caduca');bt.type='button';bt.setAttribute('aria-pressed',foco?'true':'false');
@@ -3130,18 +3136,31 @@ function pActivos(dest,pred){
 /* ---------- Empresas: tabla comparativa y fichas (emp-*) ---------- */
 function pEmpresas(){
   const s=$('v-empresas');s.textContent='';const A=D.fichas_activos||{},F=(A.fichas||[]).filter(f=>/^emp-/.test(f.id));
-  const c=el('div','caja');c.append(el('h2',null,'Empresas: cifras, peso en los índices y rentabilidad'),el('p','nota-v','Información general; no es una recomendación. Cifras de la SEC [P] y de Yahoo [S] con periodos distintos: cada ficha dice la fecha de cada dato. Haz clic en una columna para ordenar.'));
+  const c=el('div','caja');c.append(el('p','nota-v','Información general; no es una recomendación. Cifras de la SEC [P] y de Yahoo [S] con periodos distintos: cada ficha dice la fecha de cada dato. Haz clic en una columna para ordenar.'));
   const g=(f,pref)=>{const h=(f.hechos||[]).find(x=>x.dato.startsWith(pref));return h&&h.valor!=null&&h.valor!==''?h.valor:null};
   const n=v=>{if(v==null)return null;const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(x)?null:x};
   const filas=F.map(f=>{const sec=(f.tipo||'').split('·').pop().trim();const pw=g(f,'Peso en');const sp=pw&&/S&P 500\s*(?:[^;\d]*)?([\d,]+)/.exec(pw);
     return{f,nom:f.nombre,sec:sec,precio:n(g(f,'Precio')),cap:n(g(f,'Capitalizaci')),per:n(g(f,'PER')),r1m:n(g(f,'Rentabilidad a 1 mes')),r6m:n(g(f,'Rentabilidad a 6')),r1a:n(g(f,'Rentabilidad a 1 a')),ytd:n(g(f,'Rentabilidad en el a')),fcf:n(g(f,'Rentabilidad por flujo'))}});
   let ord='cap',dir=-1;const host=el('div');
-  const col=(t,k,fm)=>({t,k,fm});const COLS=[col('Empresa','nom'),col('Sector','sec'),col('Cap. (miles M$)','cap',v=>num(v,0)),col('PER','per',v=>num(v,1)),col('1 mes %','r1m',v=>num(v,1)),col('6 meses %','r6m',v=>num(v,1)),col('1 año %','r1a',v=>num(v,1)),col('En el año %','ytd',v=>num(v,1))];
+  const col=(t,k,fm)=>({t,k,fm});const COLS=[col('Empresa','nom'),col('Qué hace','sec'),col('Capitalización','cap',v=>num(v,0)+' mil M$'),col('PER','per',v=>num(v,1)),col('1 mes %','r1m',v=>num(v,1)),col('6 meses %','r6m',v=>num(v,1)),col('1 año %','r1a',v=>num(v,1)),col('En el año %','ytd',v=>num(v,1))];
   const pintaT=()=>{host.textContent='';const t=el('table','emp-t'),h=el('tr');
     COLS.forEach(cl=>{const th=el('th',null,cl.t+(ord===cl.k?(dir<0?' ▼':' ▲'):''));th.style.cursor='pointer';th.onclick=()=>{if(ord===cl.k)dir=-dir;else{ord=cl.k;dir=cl.k==='nom'||cl.k==='sec'?1:-1}pintaT()};h.append(th)});t.append(h);
     const L=filas.slice().sort((a,b)=>{const x=a[ord],y=b[ord];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y,'es'):x-y)*dir});
     L.forEach(r=>{const tr=el('tr');COLS.forEach(cl=>{const v=r[cl.k],td=el('td',null,cl.fm?(v==null?'—':cl.fm(v)):(v||'—'));if(cl.k!=='nom'&&cl.k!=='sec')td.style.textAlign='right';if(/^r|^ytd/.test(cl.k)&&v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';if(cl.k==='nom'){td.style.cursor='pointer';td.style.textDecoration='underline dotted';td.onclick=()=>{const d=document.getElementById('ficha-'+r.f.id);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}}tr.append(td)});t.append(tr)});
     host.append(scrollX(t))};
+  // mayores empresas por índice (pesos del ETF que lo replica, composicion.json)
+  const CO=((D.composicion||{}).fondos)||null;
+  if(CO){const top=el('div','caja');top.append(el('h2',null,'Las mayores de cada índice'),el('p','nota-v','Peso en el ETF que replica cada índice (no el índice oficial) y cuánto ha subido o bajado cada empresa en cada plazo (solo precio). Fuente: gestoras de los ETF [S].'));
+    const ORD=['SPY','QQQ','FEZ','EWJ','EWY','EWG','EWU','EWQ','EWP','EWH','EWT','INDY','DIA','IWM','SOXX'].filter(k=>CO[k]&&CO[k].atribucion);let ak=ORD[0];const bar=el('div','ap-fil'),tb=el('div');
+    const PZ=['1 día','5 días','1 mes','3 meses','6 meses','1 año'];
+    const pinta=()=>{bar.textContent='';ORD.forEach(k=>{const b=el('button','ap-fb'+(k===ak?' on':''),CO[k].nombre);b.type='button';b.onclick=()=>{ak=k;pinta()};bar.append(b)});
+      tb.textContent='';const F0=CO[ak],pers=F0.atribucion.periodos,M={};PZ.forEach(z=>{(pers[z]&&pers[z].filas||[]).forEach(r=>{(M[r.t]=M[r.t]||{t:r.t,n:r.n,pes:r.peso_inicio})[z]=r.mov_pct;if(z==='1 día')M[r.t].pes=r.peso_inicio})});
+      const L=Object.values(M).sort((a,b)=>(b.pes||0)-(a.pes||0)).slice(0,20);const t=el('table','emp-t'),h=el('tr');['Empresa','Peso en el ETF'].concat(PZ.map(z=>z+' %')).forEach((x,i)=>{const th=el('th',null,x);if(i)th.style.textAlign='right';h.append(th)});t.append(h);
+      L.forEach(r=>{const tr=el('tr'),td0=el('td',null,r.n.replace(/\b(INC|CORP|CORPORATION|CLASS A|CL A|PLC|SA|AG|NV|SE)\b\.?/gi,'').replace(/\s+/g,' ').trim()+' ');td0.append(el('small',null,r.t));td0.style.cursor='pointer';td0.title='Ver velas';td0.onclick=()=>{try{verVelas(velaSim(r.t)||r.t)}catch(e){}};tr.append(td0);const tp=el('td',null,num(r.pes,2)+' %');tp.style.textAlign='right';tr.append(tp);
+        PZ.forEach(z=>{const v=r[z],td=el('td',null,v==null?'—':(v>0?'+':'')+num(v,1));td.style.textAlign='right';if(v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';tr.append(td)});t.append(tr)});
+      tb.append(scrollX(t),el('p','nota-v','Las 20 mayores por peso a '+F0.fecha+' ('+F0.gestor+'). Las 5 mayores suman '+num(F0.concentracion.top5,1)+' % del ETF y las 10 mayores, '+num(F0.concentracion.top10,1)+' %. Pulsa una empresa para ver sus velas si está en el visor.'))};
+    pinta();top.append(bar,tb);s.append(top)}
+  const sec2=el('h2',null,'Mis fichas: cifras de la SEC, peso en los índices y rentabilidad');sec2.style.margin='18px 0 6px';c.prepend(sec2);
   pintaT();c.append(host);s.append(c);
   const fo=el('div');s.append(fo);pActivos(fo,f=>/^emp-/.test(f.id))}
 function pMetodo(){
@@ -3155,6 +3174,7 @@ function pMetodo(){
    bl('Correcciones','Si al releer algo cambia, queda anotado. Las fichas indican la fecha de cada cifra.'));
   s.append(c)}
 /* ---------- Portada «Hoy» (17-dic-2026): titular editorial, tres cosas, cinta de mercado, velas y calendario ---------- */
+const sumaDiasH=(f,k)=>{const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
 function portadaHoy(){
   const irT=id=>{try{if(window.parent&&window.parent.irVista)return window.parent.irVista(id)}catch(e){}ir(id)};
   const w=el('div','hoy'),PO=D.portada||{};
@@ -3199,6 +3219,20 @@ function portadaHoy(){
   const K=D.calendario_oficial,ev=K?(K.eventos||[]).filter(e=>e.fecha>=HOYS&&e.nivel==='P').sort((a,b)=>(a.fecha+(a.hora||'')).localeCompare(b.fecha+(b.hora||''))).slice(0,6):[];
   if(ev.length){const sc=el('section','hoy-sec');sc.append(el('h2',null,'Próximas citas'),el('p','sub','Calendario oficial de cada organismo; la hora es la de su país si no se indica otra.'));
     ev.forEach(e=>{const r=el('div','hoy-fila'),t=el('time',null,(e.fecha===HOYS?'hoy':e.fecha.slice(5))+(e.hora?' '+e.hora:''));const d=el('div',null,e.evento);d.append(el('em',null,(e.organismo||'')+(e.zona_horaria?' · '+e.zona_horaria.split('/').pop().replace('_',' '):'')));r.append(t,d);sc.append(r)});w.append(sc)}
+  // últimas 48 h: noticias y mayores movimientos de mercado
+  {const desde=sumaDiasH(HOYS,-2);let nt=(D.movimientos||[]).filter(m=>m.origen==='noticia'&&m.fecha>=desde&&m.fecha<=HOYS).sort((a,b)=>(a.fecha<b.fecha?1:-1)||((b.nota_bot||0)-(a.nota_bot||0)));if(nt.length<6)nt=(D.movimientos||[]).filter(m=>m.origen==='noticia'&&m.fecha<=HOYS).sort((a,b)=>(a.fecha<b.fecha?1:-1)||((b.nota_bot||0)-(a.nota_bot||0)));
+    const so=el('section','hoy-sec');so.append(el('h2',null,'Últimas 48 horas'),el('p','sub','Noticias recogidas por los lectores automáticos, de la más reciente a la más antigua; el nivel indica si la fuente es primaria [P], secundaria [S] o sin verificar [V].'));
+    const g2=el('div','hoy-dos'),izq=el('div','hoy-noti'),der=el('div','hoy-mov');
+    nt.slice(0,9).forEach(m=>{const r=el('article','hoy-n');const h=el('div','hn-t');h.append(nivelBadge(m.nivel||(/\[P/.test(m.fuente||'')?'P':/\[S/.test(m.fuente||'')?'S':'V')));h.append(el('time',null,m.fecha.slice(5)),el('span','hn-c',capaNom(m.capa)));r.append(h);
+      const tt=el('p',null,m.texto.length>230?m.texto.slice(0,230)+'…':m.texto);r.append(tt);const pie=el('div','hn-f');pie.append(el('span',null,(m.fuente||m.actor||'').replace(/\s*\[[A-Z]+\]\s*$/,'')));if(m.url){const a2=el('a',null,'leer ↗');a2.href=m.url;a2.target='_blank';a2.rel='noopener';pie.append(a2)}r.append(pie);izq.append(r)});
+    if(!nt.length)izq.append(el('p','nota-v','Sin noticias recientes.'));
+    const mb=el('button','hoy-mas','Todas las noticias y la línea de tiempo →');mb.onclick=()=>irT('noticias');izq.append(mb);
+    // mayores movimientos
+    const L=[];if(P){((P.indices||{}).indices||[]).forEach(x=>L.push([x.nombre,x.valor,x.cambio_1d,x.simbolo,'1 d']));((P.materias||{}).materias||[]).forEach(x=>L.push([x.nombre,x.valor,x.cambio_1d,x.simbolo,'1 d']));((P.mercado||{}).activos||[]).forEach(x=>L.push([x.nombre||x.simbolo,x.precio,x.cambio_24h,({BTC:'BTC-USD',XRP:'XRP-USD',XLM:'XLM-USD',ETH:'ETH-USD'})[x.simbolo]||x.simbolo,'24 h']))}
+    const top=L.filter(x=>x[2]!=null&&isFinite(x[2])).sort((a,b)=>Math.abs(b[2])-Math.abs(a[2])).slice(0,10);
+    der.append(el('h3','ph','Mayores movimientos'));const tb=el('table','t-mov');top.forEach(([n,v,c,sy,pz])=>{const tr=el('tr');if(D.velas&&D.velas.simbolos[sy]){tr.className='clic';tr.title='Ver velas y volumen';tr.onclick=()=>verVelas(sy)}tr.append(el('td',null,n),el('td','num',v==null?'':num(v,v<10?3:0)));const tc=el('td','num',(c>0?'+':'')+num(c,2)+' %');tc.style.color='var(--'+(c<0?'baja':'sube')+')';tr.append(tc,el('td','pz',pz));tb.append(tr)});
+    der.append(tb,el('p','nota-v','Pulsa una fila para ver sus velas. Variación en el último día de datos (cripto, 24 h).'));
+    g2.append(izq,der);so.append(g2);w.append(so)}
   // temas
   const st=el('section','hoy-sec');st.append(el('h2',null,'Entra por tema'));const gt=el('div','hoy-temas');
   [['fondos','Mercados','Índices, ETF y cuánto pesa cada empresa en cada uno.'],['empresas','Empresas','Fichas con cifras de la SEC, peso en índices y rentabilidad.'],['cadenas','Dinero y redes','Redes de pago, stablecoins y qué dice la regulación.'],['leyes','Leyes y política','EE. UU., UE y España; cumbres y votaciones.'],['geo','Mundo','Geopolítica, países y sanciones contrastadas.'],['voces','Voces','Declaraciones con su fuente y su fecha.'],['calendario','Agenda','Lo que viene y lo que ya pasó.'],['metodo','Método','Cómo se verifica cada dato.']].forEach(([id,t,x])=>{const b=el('button');b.type='button';b.append(el('b',null,t),el('span',null,x));b.onclick=()=>irT(id);gt.append(b)});
@@ -4766,12 +4800,16 @@ function bStableJur(){
   const cas=()=>{const g=el('div','cx-grid');[['Caso alcista',S.caso_alcista],['Caso bajista',S.caso_bajista],['Sesgos',S.sesgos],['Informe',S.informe]].forEach(([t,x])=>{const d=el('div','cx-card');d.append(el('b',null,t),el('div','nota-v',x||'vacío'));g.append(d)});return g};
   c.append(cxPest([['Total y por moneda',tot],[(S.jurisdicciones||[]).length+' jurisdicciones',jur],['Emisores (incl. EMT de ESMA)',emi],['Alcista · bajista · sesgos',cas]]));
   return c}
-function pPaneles(){
-  const s=$('v-paneles');s.textContent='';
-  const c=el('div','caja');c.append(el('h2',null,'Paneles de datos: cada bloque dice qué mide, en qué unidad, de dónde sale y cuándo se leyó'));
+const DEUDA_RX=/^(Bonos del|Tipos oficiales|Tipos de otros|Deuda de EE|Brasil|Liquidez|Fed y Euro|Deuda y d[ée]ficit|OCDE y BIS|CBDC)/;
+let PAN_MODO='otros';
+function pDeuda(){PAN_MODO='deuda';try{pPaneles('v-deuda')}finally{PAN_MODO='otros'}}
+function pPaneles(dest){
+  const modo=dest==='v-deuda'?'deuda':'otros';
+  const s=$(dest&&typeof dest==='string'?dest:'v-paneles');s.textContent='';
+  const c=el('div','caja');c.append(el('h2',null,modo==='deuda'?'Bonos, tipos y deuda: lo que cuesta el dinero y quién lo debe':'Otros datos de mercado: cada bloque dice qué mide, en qué unidad, de dónde sale y cuándo se leyó'));
   const pie=(b,t)=>{b=b||{};return {nivel:b.nivel,t:t+' · leído '+(b.leido||(P&&P.leido))}};   // un bloque ausente de paneles.json no debe tumbar toda la pestaña
   const mz=masonry();
-  const add=b=>{if(/^(Bonos|Cartera|Seguimiento|Valoraci|Bancos europeos|Reservas|Deuda p|Calificaciones|Gasto)/.test(b.firstChild.textContent))b.classList.add('ancho');semBloque(b);mz.append(b)};
+  const add=b=>{const tt=b.firstChild?b.firstChild.textContent:'';if(DEUDA_RX.test(tt)!==(modo==='deuda'))return;if(/^(Bonos|Cartera|Seguimiento|Valoraci|Bancos europeos|Reservas|Deuda p|Calificaciones|Gasto)/.test(b.firstChild.textContent))b.classList.add('ancho');semBloque(b);mz.append(b)};
   if(P){
     add(bloque('Bonos del Estado: rendimiento a cada plazo','Es el % anual que paga cada bono según su vencimiento (3 meses, 1 año, 10 años…). Si el rendimiento sube, el precio del bono baja. En pequeño, el cambio frente al día anterior en puntos básicos (100 pb = 1 punto). Las curvas no se calculan igual en cada país.',{nivel:'P',t:'Tesoro de EE. UU., Banco de Japón, BCE, Tesoro de España, AFT de Francia · leído '+P.bonos.leido},nBonos()));
     add(bloque('Tipos oficiales de los bancos centrales','El tipo con el que cada banco central presta al sistema: lo que más mueve el coste del dinero. «pb» = puntos básicos (25 pb = 0,25 puntos).',pie(P.tipos_vivos,'Bancos centrales'),nTipos()));
