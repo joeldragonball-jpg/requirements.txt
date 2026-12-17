@@ -3,11 +3,13 @@
 Fuentes (datos del propio gestor del fondo, nivel [P] para la composición; el índice real lo calcula S&P / Nasdaq):
   - SPY (State Street, réplica del S&P 500): holdings-daily-us-en-spy.xlsx
   - QQQ (Invesco, réplica del Nasdaq-100): dng-api.invesco.com
-Pendiente: MSCI World (iShares/Vanguard bloquean la descarga automática; ver tareas.csv).
+  - URTH (iShares, réplica del MSCI World): enlace latest-holdings.csv de la ficha del fondo (las URL .ajax devuelven HTML)
+Pendiente: Euro Stoxx 50, Ibex y ETF sectoriales (ver tareas.csv).
 Guarda las 25 mayores posiciones y la concentración (cuántas empresas suman la mitad). La contribución a cada caída la calcula medir_composicion.py.
 
 Uso:  python scripts/leer_composicion.py
 """
+import csv
 import json
 import sys
 import urllib.request
@@ -25,6 +27,8 @@ FONDOS = {
             "url": "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx"},
     "QQQ": {"nombre": "Nasdaq-100", "indice": "^NDX", "gestor": "Invesco (QQQ)",
             "url": "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/holdings/fund?idType=ticker&productType=ETF"},
+    "URTH": {"nombre": "MSCI World", "indice": "^990100-USD-STRD", "gestor": "iShares (URTH)",
+             "url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv"},
 }
 
 
@@ -74,6 +78,30 @@ def qqq():
     return d.get("effectiveBusinessDate") or d.get("effectiveDate"), out
 
 
+def urth():
+    texto = descarga(FONDOS["URTH"]["url"]).decode("utf-8-sig", errors="replace")
+    lineas = texto.splitlines()
+    fecha = ""
+    for ln in lineas[:6]:
+        if ln.startswith("Fund Holdings as of"):
+            fecha = ln.split(",", 1)[1].strip().strip('"')
+    cab = next(i for i, ln in enumerate(lineas) if ln.startswith("Ticker,"))
+    out = []
+    for f in csv.DictReader(lineas[cab:]):
+        if (f.get("Asset Class") or "") != "Equity" or not f.get("Ticker") or f["Ticker"] == "-":
+            continue
+        try:
+            out.append({"t": f["Ticker"], "n": f.get("Name") or f["Ticker"], "w": float(f["Weight (%)"].replace(",", "")),
+                        "us": (f.get("Location") or "") == "United States"})
+        except ValueError:
+            continue
+    try:
+        fecha = datetime.strptime(fecha, "%b %d, %Y").date().isoformat()
+    except Exception:
+        pass
+    return fecha, out
+
+
 def yahoo(t):
     return t.replace(".", "-").replace(" ", "-")
 
@@ -86,7 +114,7 @@ def main():
         pass
     fondos = previo.get("fondos", {})
     fallos = []
-    for clave, fn in (("SPY", spy), ("QQQ", qqq)):
+    for clave, fn in (("SPY", spy), ("QQQ", qqq), ("URTH", urth)):
         try:
             fecha, filas = fn()
             filas = [f for f in filas if f["w"] > 0]

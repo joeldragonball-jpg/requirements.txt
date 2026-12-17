@@ -648,7 +648,7 @@ function velaNoticias(sym,J){
     out.push({f,estado:e.estado,txt:t,mt,x})}
   return out}
 /* Peso de cada empresa en el S&P 500 / Nasdaq-100 y cuánto explicó de cada movimiento (explorador/composicion.json; scripts/leer_composicion.py y medir_composicion.py) */
-const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ'};let velaPerComp='3 meses';
+const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ','^990100-USD-STRD':'URTH','IWDA.AS':'URTH','URTH':'URTH'};let velaPerComp='3 meses';
 function velaComposicion(sym){
   const C=D.composicion;if(!C||!C.fondos)return null;const fm=(v,d=2)=>v==null?'—':(v>=0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:d}),n1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
   const clave=VELAS_FONDO[sym],w=el('div');
@@ -657,7 +657,7 @@ function velaComposicion(sym){
     for(const k in C.fondos){const f=C.fondos[k],it=(f.top||[]).find(x=>x.y===sym);if(!it)continue;
       let tx=it.w.toLocaleString('es-ES',{maximumFractionDigits:2})+' % del '+f.nombre;const p=(f.atribucion||{}).periodos&&f.atribucion.periodos[velaPerComp],fila=p&&p.filas.find(x=>x.t===it.t);
       if(fila&&p.indice_pct)tx+=' (en '+velaPerComp+' el índice '+fm(p.indice_pct,1)+' % y esta empresa aportó '+fm(fila.contrib)+' puntos'+(Math.abs(p.indice_pct)>0.5&&Math.sign(fila.contrib)===Math.sign(p.indice_pct)?', un '+Math.round(100*fila.contrib/p.indice_pct)+' % del movimiento':'')+')';lin.push(tx)}
-    if(!lin.length)return null;w.append(el('p','nota-v','Peso en índices: '+lin.join(' · ')+'. Datos de los ETF SPY y QQQ a '+(C.fondos.SPY||{}).fecha+'.'));return w}
+    if(!lin.length)return null;w.append(el('p','nota-v','Peso en índices: '+lin.join(' · ')+'. Datos de los ETF SPY, QQQ y URTH (MSCI World, iShares) a '+(C.fondos.SPY||{}).fecha+'; el MSCI World es del '+((C.fondos.URTH||{}).fecha||'—')+'.'));return w}
   const f=C.fondos[clave];if(!f)return null;const a=f.atribucion;
   w.append(el('h4',null,'¿Qué empresas pesan y cuáles explican el movimiento? · '+f.nombre));
   w.append(el('p','nota-v','Las 5 mayores suman el '+n1(f.concentracion.top5)+' % del índice, las 10 mayores el '+n1(f.concentracion.top10)+' % y solo '+f.concentracion.empresas_para_la_mitad+' de '+f.n+' empresas llegan a la mitad. Pesos a '+f.fecha+' (ETF '+clave+', '+f.gestor+').'));
