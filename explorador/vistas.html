@@ -647,6 +647,38 @@ function velaNoticias(sym,J){
     if(k>0){const base=d[k-1][4],ms=[];let xm=0;for(const h of [1,3,7]){const q=d[k+h-1];if(!q)continue;const mv=(q[4]/base-1)*100,mul=Math.abs(Math.log(q[4]/base))/(sd*Math.sqrt(h));ms.push(h+' d '+(mv>=0?'+':'')+fm(mv)+' % ('+fm(mul)+'× lo normal)');xm=Math.max(xm,mul)}if(ms.length){mt=ms.join(' · ');x=xm}}
     out.push({f,estado:e.estado,txt:t,mt,x})}
   return out}
+/* Peso de cada empresa en el S&P 500 / Nasdaq-100 y cuánto explicó de cada movimiento (explorador/composicion.json; scripts/leer_composicion.py y medir_composicion.py) */
+const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ'};let velaPerComp='3 meses';
+function velaComposicion(sym){
+  const C=D.composicion;if(!C||!C.fondos)return null;const fm=(v,d=2)=>v==null?'—':(v>=0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:d}),n1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
+  const clave=VELAS_FONDO[sym],w=el('div');
+  if(!clave){/* una empresa: su peso en cada índice y cuánto explicó en el periodo */
+    const t=(((D.velas||{}).simbolos||{})[sym]||{}),lin=[];
+    for(const k in C.fondos){const f=C.fondos[k],it=(f.top||[]).find(x=>x.y===sym);if(!it)continue;
+      let tx=it.w.toLocaleString('es-ES',{maximumFractionDigits:2})+' % del '+f.nombre;const p=(f.atribucion||{}).periodos&&f.atribucion.periodos[velaPerComp],fila=p&&p.filas.find(x=>x.t===it.t);
+      if(fila&&p.indice_pct)tx+=' (en '+velaPerComp+' el índice '+fm(p.indice_pct,1)+' % y esta empresa aportó '+fm(fila.contrib)+' puntos'+(Math.abs(p.indice_pct)>0.5&&Math.sign(fila.contrib)===Math.sign(p.indice_pct)?', un '+Math.round(100*fila.contrib/p.indice_pct)+' % del movimiento':'')+')';lin.push(tx)}
+    if(!lin.length)return null;w.append(el('p','nota-v','Peso en índices: '+lin.join(' · ')+'. Datos de los ETF SPY y QQQ a '+(C.fondos.SPY||{}).fecha+'.'));return w}
+  const f=C.fondos[clave];if(!f)return null;const a=f.atribucion;
+  w.append(el('h4',null,'¿Qué empresas pesan y cuáles explican el movimiento? · '+f.nombre));
+  w.append(el('p','nota-v','Las 5 mayores suman el '+n1(f.concentracion.top5)+' % del índice, las 10 mayores el '+n1(f.concentracion.top10)+' % y solo '+f.concentracion.empresas_para_la_mitad+' de '+f.n+' empresas llegan a la mitad. Pesos a '+f.fecha+' (ETF '+clave+', '+f.gestor+').'));
+  if(!a||!a.periodos){return w}
+  const bar=el('div');bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin:4px 0';const cont=el('div');
+  const pinta=()=>{cont.textContent='';for(const b of bar.children)b.classList.toggle('on',b.textContent===velaPerComp);const p=a.periodos[velaPerComp];if(!p){return}
+    const mayor=p.filas[0];let fr='En '+velaPerComp+' ('+p.desde+' a '+p.hasta+') el '+f.nombre+' '+fm(p.indice_pct,1)+' %. Las 20 mayores empresas ('+n1(a.cubre_pct)+' % del peso) aportan '+fm(p.suma_top)+' puntos y el resto de empresas '+fm(p.resto)+'.';
+    if(mayor&&Math.abs(p.indice_pct)>0.5)fr+=' La que más pesa en el movimiento es '+mayor.t+' con '+fm(mayor.contrib)+' puntos'+(Math.sign(mayor.contrib)===Math.sign(p.indice_pct)?' ('+Math.round(100*mayor.contrib/p.indice_pct)+' % del total).':' (en sentido contrario).');
+    cont.append(el('p',null,fr));
+    const t=el('table'),h=el('tr');for(const c of ['Empresa','Peso al inicio','Movimiento','Aporta al índice (puntos)'])h.append(el('th',null,c));t.append(h);
+    for(const r of p.filas){const tr=el('tr'),td=(x,al)=>{const e=el('td',null,x);if(al)e.style.textAlign='right';return e};
+      const c4=td(fm(r.contrib),1);c4.style.color=r.contrib<0?'#e0605a':'#2fcf85';const c3=td(fm(r.mov_pct,1)+' %',1);c3.style.color=r.mov_pct<0?'#e0605a':'#2fcf85';
+      tr.append(td(r.n+' ('+r.t+')'),td(n1(r.peso_inicio)+' %',1),c3,c4);t.append(tr)}
+    cont.append(scrollX(t))};
+  for(const k in a.periodos){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaPerComp=k;pinta()};bar.append(b)}
+  w.append(bar,cont);pinta();
+  if((a.peores_dias||[]).length){const d=el('details','mas');d.append(el('summary',null,'Los '+a.peores_dias.length+' peores días del índice en 2 años y quién los explicó'));
+    const t=el('table'),h=el('tr');for(const c of ['Día','Índice','Las 20 mayores','Quién más pesó'])h.append(el('th',null,c));t.append(h);
+    for(const r of a.peores_dias){const tr=el('tr');tr.append(el('td',null,r.fecha),el('td',null,fm(r.indice_pct,1)+' %'),el('td',null,fm(r.suma_top)+' pts'),el('td',null,r.filas.slice(0,4).map(x=>x.t+' '+fm(x.contrib)).join(' · ')));t.append(tr)}
+    d.append(scrollX(t));w.append(d)}
+  w.append(el('p','nota-v','Estimación con los pesos actuales del ETF ajustados por lo que subió o bajó cada empresa desde entonces; no incluye entradas y salidas del índice ni recompras, y solo cubre las 20 mayores. Una empresa que explica mucho una caída no implica que ella la causara. Informativo, no es recomendación.'));return w}
 /* Relaciones entre valores (explorador/relaciones.json): mecanismo y fuente a mano, «medida» calculada con las velas diarias */
 function velaRelaciones(sym){
   const R=(D.relaciones||{}).relaciones||[],S=(D.velas||{}).simbolos||{},nom=s=>(S[s]||{}).n||s,fm=(v,d=1)=>v==null?'—':(v>=0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:d}),
@@ -704,7 +736,7 @@ function verVelas(sym){
   const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
   const rel=el('div');let todas=false;const br=el('button','cad-bt','🔗 Relaciones de todos los valores');br.type='button';br.onclick=()=>{todas=!todas;br.classList.toggle('on',todas);pintaRel()};bar.append(br);
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
-  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');const ctx=el('div');caja.append(bar,info,host,ctx,rel,pie);function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');const ctx=el('div'),comp=el('div');caja.append(bar,info,host,comp,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
   let J=null;
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
   const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4);
