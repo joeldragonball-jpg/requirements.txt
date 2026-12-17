@@ -313,7 +313,7 @@ nav button{transition:background-color .15s,color .15s}nav button:hover:not(.on)
 /* C134 · tablas anchas: la nota va al pasar el ratón (ⓘ) y los textos muy largos se recortan con el texto entero en el tooltip */
 .ntip{color:var(--ac);cursor:help;font-size:max(13px,.85em);margin-left:4px}td.recorta{cursor:help}
 /* C134 · curva de bonos: una línea por país */
-.curva{width:100%;max-width:1100px;height:auto;display:block;margin:4px 0 2px}.curva text{fill:var(--tx2);font-size:13px}.curva .eje{stroke:var(--lin)}.curva .rej{stroke:var(--lin);stroke-dasharray:2 4;opacity:.6}
+.curva{width:100%;max-width:none;height:auto;display:block;margin:4px 0 2px}.curva text{fill:var(--tx2);font-size:13px}.curva .eje{stroke:var(--lin)}.curva .rej{stroke:var(--lin);stroke-dasharray:2 4;opacity:.6}
 .curva circle{cursor:help}.curva circle:hover{r:6}.leyc{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--fs-xs);color:var(--tx2);margin:2px 0 6px}.leyc i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}.leyc b{color:var(--tx);font-weight:600}
 /* C134 · Capas: fechas y hechos como tarjetas (fecha grande + una línea) */
 .evl{display:grid;gap:5px}.evl .ev{display:grid;grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:2px 10px;align-items:baseline}
@@ -588,6 +588,8 @@ p.resu{font:17px/1.5 var(--serif);color:var(--tx);margin:2px 4px 14px;max-width:
 .nota .cab{margin-bottom:6px}
 .nota .ver-b{margin:4px 0 6px;padding:6px 9px;border-left:3px solid var(--lin2);background:var(--bg);border-radius:0 4px 4px 0;font-size:var(--fs-xs)}
 .nota .ver-b.ok{border-left-color:#5fae86}.nota .ver-b.mal{border-left-color:#c98a82}.nota .ver-b.alerta{border-left-color:#c9a766}
+.nota .ver-b{padding:8px 11px;border-left-width:5px}.nota .ver-b.ok{border-left-color:#2fbf71;background:rgba(47,191,113,.14)}.nota .ver-b.mal{border-left-color:#e5484d;background:rgba(229,72,77,.14)}.nota .ver-b.alerta{border-left-color:#f0a020;background:rgba(240,160,32,.14)}
+.nota .ver.ok{color:#2fbf71;font-weight:700}.nota .ver.mal{color:#ff6b72;font-weight:700}.nota .ver.alerta{color:#f0a020;font-weight:700}
 .noticias .nota{margin-bottom:16px!important;padding:12px 14px!important;border:1px solid var(--lin2)!important;border-radius:8px!important;background:var(--panel)!important;box-shadow:0 1px 0 var(--lin)}
 .hoy-ctx{margin:10px 0 16px;padding:12px 16px;border:1px solid var(--lin2);border-radius:8px;background:var(--panel)}.hoy-ctx h3{margin:0 0 6px}.hoy-ctx ul{margin:0;padding-left:18px}.hoy-ctx li{margin:5px 0}
 .hoy-tres li.tres-i{cursor:pointer;list-style:none}.hoy-tres .tres-c{display:flex;flex-direction:column;gap:2px}.hoy-tres .tres-m{font-style:normal;font-size:var(--fs-xs);color:var(--tx2)}.hoy-tres .tres-x{margin-top:6px;padding:8px 10px;border-left:3px solid var(--lin2);background:var(--bg);font-size:var(--fs-xs)}.hoy-tres .tres-x p{margin:0 0 4px}.hoy-tres .tres-b{margin-top:6px;cursor:pointer;background:var(--s2);color:var(--tx);border:1px solid var(--tx2);border-radius:6px;padding:3px 10px}
@@ -1063,7 +1065,7 @@ const PL=['3M','6M','1A','2A','3A','5A','10A','15A','20A','30A'];
 const plazo=k=>{const n=parseInt(k);return k.endsWith('M')?n+' meses':n===1?'1 año':n+' años'};
 /* C134 · curva de rendimientos: eje X = plazos (equiespaciados), eje Y = % anual; cada punto dice país, plazo, valor y cambio del día */
 const COLC=['#d6d6da','#e8b64a','#4fe3a1','#ff6b7d','#a4a4a4','#f58ad3','#a3a3a3','#d0d0d4','#ff9f43','#9bd75a'];
-function curvaBonos(ps,usados){
+function curvaBonosPaises(ps,usados){
   const ns='http://www.w3.org/2000/svg',W=900,H=290,mi=44,md=118,ar=14,ab=30;
   const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
   const vals=ps.flatMap(p=>usados.map(k=>p.plazos&&p.plazos[k]).filter(v=>v!=null));
@@ -1081,7 +1083,7 @@ function curvaBonos(ps,usados){
       const d=p.prev&&p.prev[k]!=null?Math.round((p.plazos[k]-p.prev[k])*100):null;
       tt.textContent=p.nombre+' · '+plazo(k)+': '+num(p.plazos[k],2)+' %'+(d!=null?' ('+(d>0?'▲ +':d<0?'▼ ':'= ')+d+' pb en el día)':'')+' · dato de '+p.fecha;c.append(tt);s.append(c)}
     const u=pts[pts.length-1];etq.push({y:u[1],x:u[0],t:p.nombre,col});
-    const li=el('span');const i=el('i');i.style.background=col;li.append(i,el('b',null,p.nombre),document.createTextNode(' '+p.fecha+' '),nivelBadge(p.nivel));ley.append(li)});
+    const li=el('span');const i=el('i');i.style.background=col;li.append(i,el('b',null,p.nombre),document.createTextNode(' '+p.fecha+' '),nivelBadge(p.nivel));if(dias(p.fecha)>30){const av=el('b',null,' ⚠ dato de hace '+dias(p.fecha)+' días');av.style.color='#f0a020';li.append(av)}ley.append(li)});
   /* nombre al final de cada línea, separando las etiquetas que se pisan */
   etq.sort((a,b)=>a.y-b.y);for(let i=1;i<etq.length;i++)if(etq[i].y-etq[i-1].y<14)etq[i].y=etq[i-1].y+14;
   for(const e of etq){const t=mk('text',{x:e.x+8,y:e.y+4});t.style.fill=e.col;t.textContent=e.t.length>15?e.t.slice(0,14)+'…':e.t;s.append(t)}
@@ -1093,7 +1095,7 @@ function nBonos(ids){
   for(const k of usados)cols.push({t:plazo(k),n:1,f:p=>{if(p.plazos[k]==null)return '—';const s=el('span');s.append(document.createTextNode(num(p.plazos[k],2)+' %'));
     if(p.prev&&p.prev[k]!=null){const d=(p.plazos[k]-p.prev[k])*100;const c=cambio(d,'pb',0);c.classList.add('cambio');s.append(c)}return s}});
   cols.push({t:'A 10 años, últimas semanas',f:p=>p.hist10&&p.hist10.length>1?spark(p.hist10.map(x=>x[1]),110,26):'—'});
-  const w=el('div');w.append(curvaBonos(ps,usados));
+  const w=el('div');w.append(curvaBonosPaises(ps,usados));if(!ids){const us=curvaBonos();if(us)w.append(us)}
   const dt=el('details');dt.append(el('summary',null,'Tabla con cada plazo y el cambio del día (pb) · '+ps.length+' países × '+usados.length+' plazos'),tabla(cols,ps));w.append(dt);
   const m=P.bonos.mensual10;
   if(m&&m.DE&&!ids){
@@ -1399,23 +1401,85 @@ function nReservas(){
 
 /* ---------- 1 · Resumen ---------- */
 /* 1-dic · «En curso ahora»: lo que se vota, aprueba o aplica y toca blockchain, rendimientos, stablecoins y tokenización (explorador/en-curso.json). Todo con textContent. */
+/* ===== 17-dic: imágenes, lector de noticias, tarjetas de redes ===== */
+const IMGW={};
+function imagenWiki(q,cb){if(IMGW[q]!==undefined){cb(IMGW[q]);return}
+  const f=l=>fetch('https://'+l+'.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*').then(r=>r.json()).then(j=>{const ws=normT(q).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!/^\d+$/.test(w));const p=Object.values((j.query||{}).pages||{}).filter(x=>x.thumbnail&&ws.some(w=>normT(x.title).includes(w))).sort((a,b)=>a.index-b.index)[0];return p?p.thumbnail.source:null}).catch(()=>null);
+  f('en').then(u=>u||f('es')).then(u=>{IMGW[q]=u;cb(u)})}
+function conImagen(caja,q,alto){const im=document.createElement('img');im.alt='';im.loading='lazy';im.style.cssText='width:100%!important;height:'+(alto||120)+'px!important;max-height:'+(alto||120)+'px!important;object-fit:cover!important;border-radius:6px;display:none;margin-bottom:8px';caja.prepend(im);imagenWiki(q,u=>{if(u){im.onload=()=>{im.style.setProperty('display','block','important')};im.src=u}});return im}
+let OGN=0;const OGC=(()=>{try{return JSON.parse(localStorage.getItem('orbita-og')||'{}')}catch(e){return{}}})();
+function ogImagen(url,cb){if(OGC[url]!==undefined){cb(OGC[url]);return}if(OGN>=14){cb(null);return}OGN++;
+  fetch('https://api.microlink.io/?url='+encodeURIComponent(url)).then(r=>r.json()).then(j=>{const u=j&&j.data&&j.data.image&&j.data.image.url||null;OGC[url]=u;try{localStorage.setItem('orbita-og',JSON.stringify(OGC))}catch(e){}cb(u)}).catch(()=>cb(null))}
+function miniNoticia(url){let host='';try{host=new URL(url).hostname}catch(e){}
+  const im=document.createElement('img');im.alt='';im.loading='lazy';im.style.cssText='width:96px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 96px;background:var(--s2);border:1px solid var(--lin2)';
+  im.src='https://www.google.com/s2/favicons?domain='+host+'&sz=64';im.style.objectFit='contain';im.style.padding='14px';
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();ogImagen(url,u=>{if(u){const t=new Image();t.onload=()=>{im.src=u;im.style.objectFit='cover';im.style.padding='0'};t.src=u}})}});io.observe(im)}
+  return im}
+function abrirLector(url,titulo){
+  let o=document.getElementById('lector');if(o)o.remove();
+  o=document.createElement('div');o.id='lector';o.style.cssText='position:fixed;top:0;right:0;bottom:0;width:min(740px,96vw);background:var(--bg);border-left:2px solid var(--lin2);box-shadow:-10px 0 40px #000a;z-index:9999;display:flex;flex-direction:column';
+  const hd=el('div');hd.style.cssText='display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--lin2)';
+  const tt=el('b',null,titulo||url);tt.style.cssText='flex:1;line-height:1.3;max-height:3.9em;overflow:hidden';
+  const ab=el('a',null,'Abrir original ↗');ab.href=url;ab.target='_blank';ab.rel='noopener noreferrer';ab.style.whiteSpace='nowrap';
+  const cx=el('button',null,'✕ Cerrar');cx.type='button';cx.onclick=()=>o.remove();
+  hd.append(tt,ab,cx);
+  const cu=el('div');cu.style.cssText='flex:1;overflow:auto;padding:14px 18px;line-height:1.6;max-width:70ch';
+  cu.append(el('p','nota-v','Cargando el texto de la noticia…'));
+  o.append(hd,cu);document.body.append(o);
+  ogImagen(url,u=>{if(u&&cu.isConnected){const im=document.createElement('img');im.src=u;im.alt='';im.style.cssText='width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-bottom:12px';cu.prepend(im)}});
+  fetch('https://r.jina.ai/'+url,{headers:{'Accept':'text/plain'}}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(tx=>{
+    cu.querySelectorAll('p.nota-v').forEach(x=>x.remove());
+    tx=tx.replace(/^Title:.*\n/m,'').replace(/^URL Source:.*\n/m,'').replace(/^Published Time:.*\n/m,'').replace(/^Markdown Content:\s*/m,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/^#+\s*/gm,'');
+    const ps=tx.split(/\n{2,}/).map(x=>x.trim()).filter(x=>x.length>40).slice(0,60);
+    if(!ps.length)throw 0;ps.forEach(x=>{const p=el('p',null,x);p.style.margin='0 0 .9em';cu.append(p)});
+    cu.append(el('p','nota-v','Texto leído automáticamente de la página (puede faltar algo o traer restos del menú). Para el artículo completo y con formato: «Abrir original ↗».'))
+  }).catch(()=>{cu.querySelectorAll('p.nota-v').forEach(x=>x.remove());cu.append(el('p',null,'Esta web no deja leer su texto desde aquí. Ábrela con «Abrir original ↗».'))})}
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=e.target.closest&&e.target.closest('.nota a[href^="http"], .tres-i a[href^="http"], .lec-n a[href^="http"]');if(!a)return;
+  const tt=a.closest('.nota,.tres-i,.lec-n');e.preventDefault();abrirLector(a.href,(tt&&(tt.querySelector('.tit-n,b')||{}).textContent)||a.href)});
+function pilaEstado(t,col){const x=el('span','chip',t);x.style.cssText='font-weight:700;border:1px solid '+col+';color:'+col+';background:'+col+'22';return x}
+const COLDICHO={cumplido:'#2fbf71',no_cumplido:'#e5484d','no cumplido':'#e5484d',pendiente:'#f0a020',cambiado:'#a78bfa','por confirmar':'#8b949e'};
+function traducirLink(tx){const a=el('a',null,'Traducir ↗');a.href='https://translate.google.com/?sl=auto&tl=es&op=translate&text='+encodeURIComponent((tx||'').slice(0,1800));a.target='_blank';a.rel='noopener noreferrer';return a}
+function tarjetaPost(o){/* o: quien, canal, fecha, extra[], texto, original, nivel, url, estado, seg */
+  const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-left:5px solid #f08c2a;border-radius:8px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:7px';
+  const h=el('div');h.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+  h.append(cara((o.quien||'').replace(/\s*\(.*\)/,''),38,'persona'));
+  const nm=el('b',null,o.quien||'');nm.style.cssText='color:#f08c2a;font-size:1.1em';
+  const sb=el('div');sb.style.cssText='display:flex;flex-direction:column';sb.append(nm,el('small','nota-v',[o.canal,o.fecha].filter(Boolean).join(' · ')));h.append(sb);
+  if(o.nivel)h.append(nivelBadge(o.nivel));if(o.estado)h.append(pilaEstado(String(o.estado).toUpperCase(),COLDICHO[o.estado]||'#8b949e'));
+  (o.extra||[]).forEach(t=>h.append(el('span','chip',t)));k.append(h);
+  const t=el('div',null,o.texto||'(sin traducir todavía)');t.style.cssText='font-size:1.05em;line-height:1.5';k.append(t);
+  if(o.original&&o.original!==o.texto){const d=document.createElement('details');d.append(el('summary',null,'Ver original en inglés'),el('div','nota-v',o.original));k.append(d)}
+  if(o.seg)k.append(el('div','nota-v','Dicho → hecho: '+o.seg));
+  const f=el('div','nota-v');if(o.url){const a=el('a',null,'abrir el post ↗');a.href=o.url;a.target='_blank';a.rel='noopener noreferrer';f.append(a,document.createTextNode(' · '))}f.append(traducirLink(o.original||o.texto));k.append(f);return k}
+function gridTarjetas(arr,min){const g=el('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,'+(min||380)+'px),1fr));gap:12px;margin:10px 0';arr.forEach(x=>g.append(x));return g}
 function cajaEnCurso(id,filtro,titulo){
   if(!ENC||!(ENC.en_curso||[]).length)return null;
   const hoy=new Date().toISOString().slice(0,10);
   const NV=(CUM&&CUM.niveles)||{};
-  const l=ENC.en_curso.filter(filtro).slice().sort((a,b)=>(a.hito||'9999')<(b.hito||'9999')?-1:1);if(!l.length)return null;
+  const l=ENC.en_curso.filter(filtro).slice();if(!l.length)return null;
   const c=el('div','caja');c.id=id;c.append(el('h2',null,titulo),el('p','nota-v',ENC.aviso||''));
   const dias=f=>f&&/^\d{4}-\d{2}-\d{2}$/.test(f)?Math.round((new Date(f+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5):null;
   const recorte=(tx,lim)=>{tx=tx||'';if(tx.length<=lim+30)return el('div',null,tx);let i=tx.lastIndexOf(' ',lim);if(i<40)i=lim;const w=el('div',null,tx.slice(0,i).trim()+'…');const d=el('details','mas');d.append(el('summary',null,'Ver completo'),el('div',null,tx));w.append(d);return w};
+  const VER='#2fbf71',AMB='#f0a020',ROJ='#e5484d',GRI='#8b949e';
+  const pil=(t,col)=>{const x=el('span','chip',t);x.style.cssText='font-weight:700;border:1px solid '+col+';color:'+col+';background:'+col+'22';return x};
+  /* orden: primero lo que llega (del más cercano al más lejano), luego lo sin fecha, al final lo que ya pasó y toca revisar */
+  const g1=[],g2=[],g3=[];l.forEach(r=>{const n=dias(r.hito);(n==null?g2:n>=0?g1:g3).push(r)});
+  g1.sort((a,b)=>a.hito<b.hito?-1:1);g3.sort((a,b)=>a.hito<b.hito?1:-1);
   const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;margin-top:10px';
-  l.forEach(r=>{const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px';
-    const n=dias(r.hito),cu=n==null?'Sin fecha fijada':(n<0?'Hace '+(-n)+' días':n===0?'Hoy':'En '+n+' días');
-    const h=el('div');h.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';const ch=el('span','chip',r.red);ch.style.fontWeight='700';const cc=el('span','chip',cu);h.append(ch,cc);if(r.ambito)h.append(el('small','nota-v',r.ambito));k.append(h);
+  const tarjeta=r=>{const n=dias(r.hito),nc=dias(r.comprobado);
+    const col=n==null?GRI:n<0?ROJ:n<=7?AMB:VER;
+    const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-left:5px solid '+col+';border-radius:8px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px';
+    const h=el('div');h.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap';
+    const ch=el('span','chip',r.red);ch.style.fontWeight='700';h.append(ch);
+    h.append(pil(n==null?'Sin fecha fijada':n<0?'Hito pasado hace '+(-n)+' d: revisar':n===0?'Hito hoy':'Hito en '+n+' días',col));
+    if(nc!=null){const a=-nc;h.append(pil(a<=0?'Comprobado hoy':'Comprobado hace '+a+' d',a<=3?VER:a<=10?AMB:ROJ))}else h.append(pil('Sin comprobar',ROJ));
+    if(r.ambito)h.append(el('small','nota-v',r.ambito));k.append(h);
     const t=el('b',null,r.titulo);t.style.cssText='font-size:1.05em;line-height:1.35';k.append(t);
     if(r.estado){const e=el('div',null,'Dónde está: '+r.estado);e.style.color='var(--tx2)';k.append(e)}
     if(r.hito_txt){const d=document.createElement('details');d.append(el('summary',null,'Cuándo y qué falta'),el('div','nota-v',r.hito_txt));k.append(d)}
     const d2=document.createElement('details');d2.append(el('summary',null,'Dato leído'),el('div','nota-v',r.dato+(r.nota?' · '+r.nota:'')));k.append(d2);
-    const f=el('div','nota-v');const a=el('a',null,r.fuente||'abrir fuente');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';f.append(a,document.createTextNode(' · '+(NV[r.nivel]?NV[r.nivel][0]:(r.nivel||''))+(r.comprobado?' · comprobado '+r.comprobado:'')));k.append(f);gr.append(k)});
+    const f=el('div','nota-v');const a=el('a',null,r.fuente||'abrir fuente');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';f.append(a,document.createTextNode(' · '+(NV[r.nivel]?NV[r.nivel][0]:(r.nivel||''))));k.append(f);return k};
+  [['Lo que llega: del hito más cercano al más lejano',g1],['Sin fecha fijada',g2],['Hito ya pasado: toca comprobar el resultado',g3]].forEach(([tt,arr])=>{if(!arr.length)return;const hh=el('h3',null,tt+' ('+arr.length+')');hh.style.cssText='grid-column:1/-1;margin:8px 0 0';gr.append(hh);arr.forEach(r=>gr.append(tarjeta(r)))});
   c.append(gr);
   return c}
 function cajaEntradas(id,titulo){
@@ -2379,7 +2443,8 @@ function pNoticias(){
       const vb=el('div','ver-b '+vf.cl);vb.append(el('span','ver '+vf.cl,vf.t));
       const pie=el('div','pie');pie.append(document.createTextNode(m.actor));
       if(m.url){pie.append(document.createTextNode(' · '));const a=el('a',null,'abrir noticia');a.href=m.url;a.target='_blank';pie.append(a)}
-      n.append(el('div','txt tit-n',m.texto),cab,vb,pie);
+      const tn=el('div','txt tit-n',m.texto);if(m.url){const fila=el('div');fila.style.cssText='display:flex;gap:12px;align-items:flex-start';tn.style.flex='1';tn.style.cursor='pointer';tn.title='Leer aquí';tn.onclick=()=>abrirLector(m.url,m.texto);fila.append(tn,miniNoticia(m.url));n.append(fila)}else n.append(tn);
+      n.append(cab,vb,pie);
       col.append(n);if(col.querySelectorAll(':scope>.nota').length>tanda){n.hidden=true;ocultas.push(n)}}
     if(ocultas.length){const b=el('button','mas-b');b.type='button';const rot=()=>{b.textContent='Ver '+Math.min(tanda,ocultas.length)+' más (quedan '+ocultas.length+' noticias)'};rot();
       b.onclick=()=>{ocultas.splice(0,tanda).forEach(x=>x.hidden=false);if(ocultas.length){rot();col.append(b)}else b.remove()};col.append(b)}
@@ -2562,13 +2627,12 @@ function pPaises(){
   {const be=el('button','chip','España → su pestaña');be.style.cssText='cursor:pointer;padding:4px 14px;margin-right:6px';be.onclick=()=>{try{if(window.parent&&window.parent.irVista)return window.parent.irVista('espana')}catch(e){}ir('espana')};sel.append(be)}
   ['UE','Potencias','BRICS','Latinoamérica'].forEach(g=>{const b=el('button','chip',g);b.style.cursor='pointer';b.style.padding='4px 14px';if(g===grupoPa){b.style.background='var(--s2)';b.style.color='var(--tx)';b.style.borderColor='var(--tx2)'}b.onclick=()=>{grupoPa=g;pPaises()};sel.appendChild(b)});
   S0.appendChild(sel);
-  /* C138 · «Cómo va cada bloque»: mediana del último dato de los países de cada grupo con dato; sin ranking ni recomendación */
-  {const md=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?(a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2):null};
-   const dt=document.createElement('details');dt.style.margin='8px 0';dt.append(el('summary','','Cómo va cada bloque: mediana del último dato de sus países'));
-   const cols=Object.keys(GRUPOS_PA),ks=['ipc','paro','pib','deuda','deficit'];
-   const valsG=(g,k)=>{const vs=[];F.filter(GRUPOS_PA[g]).forEach(f=>{const x=((IN.find(i=>i.id===f.id)||{}).indicadores||{})[k];if(x&&x.valor!=null&&typeof x.valor==='number')vs.push(x.valor)});return vs};
-   const tb=tabla([{t:'Indicador',f:k=>NOMI[k]||k},...cols.map(g=>({t:g,n:1,f:k=>{const vs=valsG(g,k);const m=md(vs);const c=el('span'),b=el('b',null,m==null?'—':num(m,1)+' %');const todos=cols.map(x=>md(valsG(x,k))).filter(x=>x!=null);if(m!=null&&todos.length>1){const mejor=BUENO_SUBE[k]?Math.max(...todos):Math.min(...todos),peor=BUENO_SUBE[k]?Math.min(...todos):Math.max(...todos);if(m===mejor)b.style.color='#4fe3a1';else if(m===peor)b.style.color='#ff6b7d'}c.append(b,el('div','nota-v',vs.length+' de '+F.filter(GRUPOS_PA[g]).length+' países'));return c}}))],ks);
-   const env=el('div');env.style.overflowX='auto';env.append(tb);dt.append(env,el('p','nota-v','Verde = el bloque mejor situado en esa fila; rojo = el peor. Mediana de los países de cada grupo que tienen dato: los periodos pueden diferir (el IPC de Venezuela es de 2016; Cuba casi no publica). Brasil cuenta en BRICS y en Latinoamérica. No es un ranking ni una recomendación; cifras de China, Rusia, Venezuela, Cuba, Irán y Etiopía con reservas [S].'));S0.appendChild(dt)}
+  /* 17-dic · en vez de la mediana del bloque: una tarjeta por país del grupo con sus 4 cifras y la flecha de cambio */
+  {const gt=el('div');gt.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:8px 0 14px';
+   lista.forEach(f=>{const ind=((IN.find(i=>i.id===f.id)||{}).indicadores)||{};const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:10px 12px;background:var(--bg);cursor:pointer';k.onclick=()=>{paisSel=f.id;pPaises()};
+     const h=el('div');h.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:6px';const fl=document.createElement('img');fl.src='https://flagcdn.com/w40/'+f.id.toLowerCase()+'.png';fl.alt='';fl.style.cssText='width:28px;height:19px;object-fit:cover;border-radius:2px';fl.onerror=()=>fl.remove();h.append(fl,el('b',null,f.pais));k.append(h);
+     ['ipc','paro','pib','deuda'].forEach(kk=>{const x=ind[kk];if(!x||x.valor==null)return;const t=tendGen(NOMI[kk],x.valor,x.anterior,x.anterior_fecha,kk);const r=el('div');r.style.cssText='display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--lin);padding:3px 0;font-size:.92em';const v=el('b',null,cortaUnid(x.valor,x.unidad)+(t?' '+t.f:''));if(t)v.style.color=t.c;r.append(el('span','nota-v',NOMI[kk]),v);k.append(r)});
+     gt.append(k)});S0.appendChild(gt)}
   s.appendChild(el('p','nota-v',String(D.paises_fichas.nota||'').replace(/\bnull\b/g,'vacío')+' Sin puntuaciones propias ni ranking. Cada cifra: valor (arriba), año o mes (debajo) y «antes» con el dato anterior de la misma fuente. Verde = mejora, rojo = empeora, gris = sin juicio o sin cambio; sin color = no hay dato anterior. Pasa el ratón para ver fuente, nivel y definición.'));
   const tabla0=()=>{const t=el('table','pega1');const h=el('tr','');h.appendChild(el('th','',''));lista.forEach(f=>h.appendChild(el('th','n',f.pais)));t.appendChild(h);return t};
   const env=(t)=>{const x=el('div','');x.style.overflowX='auto';x.appendChild(t);return x};
@@ -2667,8 +2731,9 @@ function pGeo(){
   try{const cum=((typeof CUM!=='undefined'&&CUM&&CUM.proximas)||[]).map(x=>({fecha:x.fecha||x.desde,titulo:x.que||x.nombre||x.titulo,detalle:x.estado||x.detalle||x.nota||''}));
     const L=[...(G.proximas||[]),...cum].filter(x=>x.fecha&&x.fecha>hoy).sort((x,y)=>x.fecha<y.fecha?-1:1).slice(0,8);
     if(L.length){const pc=el('div','caja');pc.append(el('h2',null,'Lo que viene: citas, plazos y vencimientos'));const gx=el('div');gx.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px';
-      L.forEach(x=>{const n=Math.round((new Date(x.fecha.slice(0,10)+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5),k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:10px 12px;background:var(--bg)';
-        const nn=el('b',null,n===0?'Hoy':n===1?'Mañana':'En '+n+' días');nn.style.cssText='font-size:1.3em;display:block';k.append(nn,el('small','nota-v',x.fecha),el('div',null,x.titulo||''));if(x.detalle){const d=el('div','nota-v',x.detalle.length>140?x.detalle.slice(0,140)+'…':x.detalle);k.append(d)}gx.append(k)});pc.append(gx);s.append(pc)}}catch(e){}
+      L.forEach(x=>{const n=Math.round((new Date(x.fecha.slice(0,10)+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5),col=n<=2?'#e5484d':n<=7?'#f0a020':n<=30?'#2fbf71':'#5b9bd5',k=el('div');k.style.cssText='border:1px solid var(--lin2);border-top:5px solid '+col+';border-radius:8px;padding:10px 12px;background:var(--bg);overflow:hidden';
+        const nn=el('b',null,n===0?'Hoy':n===1?'Mañana':'En '+n+' días');nn.style.cssText='font-size:1.5em;display:block;color:'+col;k.append(nn,el('small','nota-v',x.fecha),el('div',null,x.titulo||''));if(x.detalle){const d=el('div','nota-v',x.detalle.length>140?x.detalle.slice(0,140)+'…':x.detalle);k.append(d)}
+        conImagen(k,String(x.titulo||'').replace(/\(.*?\)/g,'').split(/[:·—-]/)[0].trim(),110);gx.append(k)});pc.append(gx);s.append(pc)}}catch(e){}
   s.append(c);pinta()}
 /* 24-nov · Cumbres: reuniones de líderes con impacto en mercado (explorador/cumbres.json). Todo texto con textContent. */
 function pCumbres(){
@@ -2685,7 +2750,7 @@ function pCumbres(){
   const pasC=CUM.cumbres.filter(k=>(k.fecha||'')<hoyC).sort((x,y)=>x.fecha<y.fecha?1:-1);
   const sel=el('div');let cur=(hoyL[0]||pasC[0]||futC[0]).id;const host=el('div');
   function pinta(){host.textContent='';const k=CUM.cumbres.find(x=>x.id===cur);
-    host.append(el('h3',null,k.titulo),el('p','nota-v',[k.fecha,k.lugar,(k.participantes||[]).join(', ')].filter(Boolean).join(' · ')));
+    {const hero=el('div');hero.style.cssText='border:1px solid var(--lin2);border-radius:10px;padding:12px;margin:8px 0;background:var(--bg);display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap';const iw=el('div');iw.style.cssText='flex:0 0 260px;max-width:100%';const tx=el('div');tx.style.cssText='flex:1;min-width:240px';tx.append(el('h3',null,k.titulo),el('p','nota-v',[k.fecha,k.lugar,(k.participantes||[]).join(', ')].filter(Boolean).join(' · ')));hero.append(iw,tx);conImagen(iw,String(k.titulo||'').replace(/\(.*?\)/g,'').split(/[:·]/)[0].trim()+' '+String(k.fecha||'').slice(0,4),150);host.append(hero)}
     if(k.horario)host.append(el('p','nota-v','Horario (hora local → hora de España): '+k.horario));
     const ti=el('div','alt');ti.append(el('h4',null,'En una línea'),el('p',null,k.titular||''),el('p','nota-v',k.formato||''));host.append(ti);
     if((k.firmado||[]).length){host.append(el('h3',null,'Lo firmado o adoptado, y cuánto concreta'));
@@ -2693,7 +2758,7 @@ function pCumbres(){
     host.append(lista('Lo que NO hay en el documento',k.no_hay));
     if((k.bilaterales||[]).length){host.append(el('h3',null,'Las reuniones bilaterales de ese día'));for(const b of k.bilaterales){const it=el('div','item');const hd=el('div');hd.append(nv(b.nivel),el('b',null,' '+b.reunion+' · '+b.duracion));const m=el('small');m.append(document.createTextNode('Fuente: '+b.fuente+' · '),lk('abrir',b.url));it.append(hd,el('div',null,b.que_se_dijo),el('div','nota-v',b.que_no),m);host.append(it)}}
     if((k.declaraciones||[]).length)host.append(el('h3',null,'Declaraciones (quién dijo qué, cuándo y dónde se recoge)'));
-    for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append(b2,el('b',null,' '+d.quien+' · '+d.cuando+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');m.append(document.createTextNode('Fuente: '+d.fuente+' · '),lk('abrir',d.url));it.append(m);host.append(it)}
+    for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append(cara(String(d.quien||'').replace(/\s*\(.*\)/,''),34,'persona'),b2,el('b',null,' '+d.quien+' · '+d.cuando+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');m.append(document.createTextNode('Fuente: '+d.fuente+' · '),lk('abrir',d.url));it.append(m);host.append(it)}
     if((k.hipotesis||[]).length)host.append(el('h3',null,'Hipótesis frente a los hechos'));
     for(const q of (k.hipotesis||[])){const it=el('div','item');const hd=el('div');hd.append(nv(q.nivel),el('b',null,' '+q.estado));it.append(hd,el('div',null,'«'+q.afirmacion+'»'),el('div','nota-v',q.porque));host.append(it)}
     if(k.lecturas){host.append(el('h3',null,'Caso alcista y caso bajista (mercado)'));
@@ -3276,6 +3341,9 @@ function portadaHoy(){
   const hero=el('div','hoy-hero'),art=el('article');
   art.append(el('div','hoy-kick',(PO.kicker&&vigente)?PO.kicker:'Lo último'),el('h1','hoy-h1',ti));if(en)art.append(el('p','hoy-lede',en));
   const fl=el('div','hoy-fu');fu.forEach(([n,t])=>{fl.append(nivelBadge(n),document.createTextNode(' '+t+'  '))});art.append(fl);
+  /* 17-dic · el titular no se queda vacío: noticia que mejor lo respalda, su verificación, imagen y lector */
+  try{const SW=['los','las','del','que','una','por','con','sus','para','este','esta','hoy','mas','como'],tk=x=>normT(x).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!SW.includes(w));const pw0=new Set(tk(ti));let mj=null,mk=0;(D.movimientos||[]).filter(m=>m.fecha<=HOYS&&dias(m.fecha)<=6).forEach(m=>{const k=tk(m.texto).filter(q=>pw0.has(q)).length;if(k>mk){mk=k;mj=m}});
+    if(mj&&mk>=2){const bx=el('div');bx.style.cssText='margin:10px 0;padding:10px 12px;border:1px solid var(--lin2);border-radius:8px;background:var(--bg);display:flex;gap:12px;align-items:flex-start';const tx=el('div');tx.style.flex='1';tx.append(el('div',null,mj.texto));const vf=verifNoticia(mj);const vb=el('div','nota');const v2=el('div','ver-b '+vf.cl);v2.append(el('span','ver '+vf.cl,vf.t));v2.style.marginTop='8px';tx.append(v2);const ft=el('small','nota-v',mj.fecha+' · '+mj.actor+' · '+capaNom(mj.capa)+' · ');if(mj.url){const a=el('a',null,'leer aquí');a.href=mj.url;a.target='_blank';a.rel='noopener noreferrer';a.onclick=e=>{e.preventDefault();abrirLector(mj.url,mj.texto)};ft.append(a)}tx.append(ft);bx.append(tx);if(mj.url){const im=miniNoticia(mj.url);im.style.width='150px';im.style.height='100px';im.style.flexBasis='150px';bx.append(im)}art.append(bx)}}catch(e){}
   const as=el('aside','hoy-tres');as.append(el('h3',null,'Tres cosas para seguir'));const ol=el('ol');
   const pal=t=>normT(t).split(/[^a-z0-9]+/).filter(x=>x.length>4);
   const noti=(D.movimientos||[]).filter(m=>m.fecha<=HOYS&&dias(m.fecha)<=5);
@@ -4836,9 +4904,9 @@ function bLeyesPais(fp){
     if((P.dichos||[]).length)defs.push(['Redes y dicho → hecho ('+P.dichos.length+')',()=>{const w=el('div');
       w.append(el('p','nota-v','Lo que dicen en redes (Truth Social, X) y en entrevistas, a menudo antes que la prensa. Cada dicho lleva su estado: pendiente, cumplido, no cumplido, cambiado o por confirmar. Un post vale como declaración (D) de quien lo firma, no como hecho: se vigila si luego pasa.'));
       const ds=P.dichos.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
-      w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+(r.hora_es?' · '+r.hora_es:'')},{t:'Quién y dónde',f:r=>r.quien+' · '+(r.canal||'')+' · '+(r.bando||'')},{t:'Qué dijo',f:r=>{const x=el('div',null,r.texto);if(r.original){const o=el('div','nota-v','Original: «'+r.original+'»');o.style.fontSize='max(12px,.82em)';x.append(o)}return x}},{t:'Nivel',f:r=>r.nivel},{t:'Dicho → hecho',f:r=>(r.estado||'pendiente').toUpperCase()+': '+(r.seguimiento||'')+((r.repercute||[]).length?' · Puede repercutir en: '+r.repercute.join(', '):'')},{t:'Fuente',f:r=>cxLk(r.url,'post ↗')}],ds)));
+      w.append(gridTarjetas(ds.map(r=>tarjetaPost({quien:r.quien,canal:(r.canal||'')+(r.bando?' · '+r.bando:''),fecha:r.fecha+(r.hora_es?' · '+r.hora_es:''),extra:r.repercute||[],texto:r.texto,original:r.original,nivel:r.nivel,url:r.url,estado:r.estado||'pendiente',seg:r.seguimiento}))));
       if(id==='eeuu'&&TT.length){w.append(el('h3',null,'Truth Social de Trump, lectura automática sin IA ('+TT.length+')'),el('p','nota-v',(D.truth_trump.aviso||'')+' Fuente: '+(D.truth_trump.fuente||'')+' Actualizado: '+(D.truth_trump._actualizado||'—')+'.'));
-        w.append(scrollX(tabla([{t:'Fecha y hora de España',f:r=>r.fecha+' · '+r.hora_es},{t:'Temas',f:r=>r.temas.join(', ')+(r.tipo!=='original'?' · '+r.tipo:'')+(r.borrado?' · BORRADO':'')},{t:'Qué dijo (en español; debajo, el original en inglés)',f:r=>{const x=el('div',null,r.texto_es||'(sin traducir todavía)');const o=el('div','nota-v','Original: '+r.texto);o.style.fontSize='max(12px,.82em)';x.append(o);return x}},{t:'Post',f:r=>cxLk(r.url||r.url_archivo,'abrir ↗')}],TT.slice(0,50))))}
+        w.append(gridTarjetas(TT.slice(0,50).map(r=>tarjetaPost({quien:'Donald Trump',canal:'Truth Social'+(r.tipo!=='original'?' · '+r.tipo:'')+(r.borrado?' · BORRADO':''),fecha:r.fecha+' · '+r.hora_es+' (hora de España)',extra:r.temas,texto:r.texto_es,original:r.texto,nivel:'D',url:r.url||r.url_archivo}))))}
       return w}]);
     if((P.fuentes_rapidas||[]).length)defs.push(['Fuentes rápidas',()=>{const w=el('div');
       w.append(el('p','nota-v','Dónde sale primero cada cosa en '+nomJ(id)+'. No se saltan bloqueos (403, Cloudflare): si una web oficial bloquea, se lee con Chrome o en un archivo público y se coteja.'));
@@ -4930,10 +4998,11 @@ function pPaneles(dest){
   const s=$(dest&&typeof dest==='string'?dest:'v-paneles');s.textContent='';
   const c=el('div','caja');c.append(el('h2',null,modo==='deuda'?'Bonos, tipos y deuda: lo que cuesta el dinero y quién lo debe':'Otros datos de mercado: cada bloque dice qué mide, en qué unidad, de dónde sale y cuándo se leyó'));
   const pie=(b,t)=>{b=b||{};return {nivel:b.nivel,t:t+' · leído '+(b.leido||(P&&P.leido))}};   // un bloque ausente de paneles.json no debe tumbar toda la pestaña
+  const ancho=b=>{b.classList.add('ancho');return b};
   const mz=masonry();
   const add=b=>{const tt=b.firstChild?b.firstChild.textContent:'';if(DEUDA_RX.test(tt)!==(modo==='deuda'))return;if(/^(Bonos|Cartera|Seguimiento|Valoraci|Bancos europeos|Reservas|Deuda p|Calificaciones|Gasto)/.test(b.firstChild.textContent))b.classList.add('ancho');semBloque(b);mz.append(b)};
   if(P){
-    add(bloque('Bonos del Estado: rendimiento a cada plazo','Es el % anual que paga cada bono según su vencimiento (3 meses, 1 año, 10 años…). Si el rendimiento sube, el precio del bono baja. En pequeño, el cambio frente al día anterior en puntos básicos (100 pb = 1 punto). Las curvas no se calculan igual en cada país.',{nivel:'P',t:'Tesoro de EE. UU., Banco de Japón, BCE, Tesoro de España, AFT de Francia · leído '+P.bonos.leido},nBonos()));
+    add(ancho(bloque('Bonos del Estado: rendimiento a cada plazo','Es el % anual que paga cada bono según su vencimiento (3 meses, 1 año, 10 años…). Si el rendimiento sube, el precio del bono baja. En pequeño, el cambio frente al día anterior en puntos básicos (100 pb = 1 punto). Las curvas no se calculan igual en cada país.',{nivel:'P',t:'Tesoro de EE. UU., Banco de Japón, BCE, Tesoro de España, AFT de Francia · leído '+P.bonos.leido},nBonos())));
     add(bloque('Tipos oficiales de los bancos centrales','El tipo con el que cada banco central presta al sistema: lo que más mueve el coste del dinero. «pb» = puntos básicos (25 pb = 0,25 puntos).',pie(P.tipos_vivos,'Bancos centrales'),nTipos()));
     add(bloque('Tipos de otros bancos centrales (BIS)',null,pie(P.tipos_bis,'BIS'),tabla([{t:'País',f:r=>r.pais},{t:'Banco central',f:r=>r.banco},{t:'Tipo oficial (% anual)',n:1,f:r=>r.valor},{t:'Dato de',f:r=>r.dato_de}],P.tipos_bis.paises)));
     add(bloque('Deuda de EE. UU. en manos extranjeras','Cuánta deuda del Tesoro de EE. UU. custodia cada país (no es el propietario final, e incluye cambios de valor: una bajada no es necesariamente una venta). Miles de millones de dólares.',pie(P.tic,'Tesoro de EE. UU., tabla TIC'),nTic()));
