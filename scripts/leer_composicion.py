@@ -54,7 +54,7 @@ for _t, (_id, _n, _i, _nota) in {
     "EWG": (239650, "Alemania (MSCI Germany)", "^GDAXI", "Pesos del ETF iShares MSCI Germany (no el DAX 40): aproximación."),
     "EWQ": (239648, "Francia (MSCI France)", "^FCHI", "Pesos del ETF iShares MSCI France (no el CAC 40): aproximación."),
     "EWU": (239690, "Reino Unido (MSCI UK)", "^FTSE", "Pesos del ETF iShares MSCI United Kingdom (no el FTSE 100): aproximación."),
-    "EWP": (239683, "España (MSCI Spain)", "^IBEX", "Pesos del ETF iShares MSCI Spain (no el Ibex 35, cuya ponderación oficial no pude leer): aproximación."),
+    "EWP": (239683, "España (MSCI Spain)", "^IBEX", "Pesos del ETF iShares MSCI Spain (22 valores; no el Ibex 35 de 35): aproximación. Referencia oficial (ficha de BME, datos a 19-dic-2025, un año antiguos): Santander 17,0 %, Iberdrola 13,9 %, BBVA 13,1 %, Inditex 11,9 %, CaixaBank 6,7 %, Ferrovial 4,7 %."),
     "EWH": (239657, "Hong Kong (MSCI Hong Kong)", "^HSI", "Pesos del ETF iShares MSCI Hong Kong (no el Hang Seng): aproximación."),
     "INDY": (239758, "India (Nifty 50)", "^NSEI", "ETF iShares India 50, que replica el Nifty 50."),
     "EWZ": (239612, "Brasil (MSCI Brazil)", "^BVSP", "Pesos del ETF iShares MSCI Brazil (no el Bovespa): aproximación."),
