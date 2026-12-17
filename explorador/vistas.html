@@ -3174,7 +3174,7 @@ function pFondos(){
   const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
   if(B&&B.ipos&&(B.ipos.recientes||[]).length)sec.push({id:'opv',nom:'Salidas a bolsa',fn:nOpv,pie:pb,tit:'Salidas a bolsa: las de los últimos 120 días y las próximas'});
   if(B&&(B.sp500_altas||[]).length)sec.push({id:'altas',nom:'Entradas en el S&P 500',fn:nAltas,pie:pb,tit:'Empresas que han entrado en el S&P 500 en los últimos 6 meses'});
-  pn('seg','Mi seguimiento',/^Seguimiento/);
+  pn('seg','Seguimiento: ETF, acciones y cripto',/^Seguimiento/);
   pn('tenedores','Quién los tiene',/^Quién tiene/);
   if(!sec.some(x=>x.id===fbSub))fbSub=sec[0].id;
   const cab=el('div','caja cab-capa');
