@@ -1,7 +1,7 @@
 ---
 tema: Índice de la investigación (autogenerado)
 etiquetas: [indice, informes, research]
-actualizado: 2026-12-16
+actualizado: 2026-12-17
 ---
 # Índice de la investigación
 
@@ -52,9 +52,9 @@ Por tema, los 3 informes más recientes (fecha · título · ruta · una frase d
 - 2026-12-10 · EE. UU.: financiación, NDAA/CBDC, nominados, CLARITY (corte 10-dic-2026, mañana en España) (`informes/research/2026-12-10-EEUU-financiacion-senado.md`): Acceso: senate.gov, armed services.senate.gov y The Hill devolvieron 403 (no se insistió). Citas parafraseadas.
 
 ## Sesiones diarias (apertura y cierre)
+- 2026-12-17 · Informe de APERTURA — 2026-12-17 (jueves) (`informes/2026-12-17-apertura.md`): Bloque: cierres de Asia del jueves 17, apertura de Europa y futuros de EE. UU., y lo que pasó tras el cierre de Wall Street del miércoles 16 (el…
 - 2026-12-16 · R00 cierre — 2026-12-16 (miércoles) (`informes/2026-12-16-cierre.md`): Bloque: solo el cierre de América (Wall Street, Tesoro, cripto del día). No incluye Asia (ver informes/2026 12 16 apertura.md ). Rutina desatendida;…
 - 2026-12-16 · Informe de APERTURA — 2026-12-16 (miércoles) (`informes/2026-12-16-apertura.md`): Bloque: cierres de Asia del miércoles 16, apertura de Europa y futuros de EE. UU., y lo que pasó tras el cierre de Wall Street del martes 15 (el…
-- 2026-12-15 · R00 cierre — 2026-12-15 (martes) (`informes/2026-12-15-cierre.md`): Bloque: solo el cierre de América (Wall Street, Tesoro, cripto del día). No incluye Asia (ver informes/2026 12 15 apertura.md ). Rutina desatendida;…
 
 ## Otros
 - 2026-12-16 · EV 16-dic-2026: IPC de España, acuerdo UE-India y ataques en el Golfo (`informes/research/2026-12-16-EV-ipc-espana-india-ue-golfo.md`): Eventos leídos: 2026 12 15 España: IPC definitivo de noviembre (INE)
