@@ -584,6 +584,13 @@ h2,h3.ph,.hoy-h1{font-family:var(--serif)}
 .voz-lim.ok,.voz-lim.dist{background:transparent}
 p.resu{font:17px/1.5 var(--serif);color:var(--tx);margin:2px 4px 14px;max-width:110ch;padding:0 2px}
 #v-espana nav.idx,#v-paises nav.idx{display:none}
+.nota .tit-n{font-size:1.08em;font-weight:700;line-height:1.35;margin:2px 0 6px;color:var(--tx)}
+.nota .cab{margin-bottom:6px}
+.nota .ver-b{margin:4px 0 6px;padding:6px 9px;border-left:3px solid var(--lin2);background:var(--bg);border-radius:0 4px 4px 0;font-size:var(--fs-xs)}
+.nota .ver-b.ok{border-left-color:#5fae86}.nota .ver-b.mal{border-left-color:#c98a82}.nota .ver-b.alerta{border-left-color:#c9a766}
+.noticias .nota{margin-bottom:16px!important;padding:12px 14px!important;border:1px solid var(--lin2)!important;border-radius:8px!important;background:var(--panel)!important;box-shadow:0 1px 0 var(--lin)}
+.hoy-ctx{margin:10px 0 16px;padding:12px 16px;border:1px solid var(--lin2);border-radius:8px;background:var(--panel)}.hoy-ctx h3{margin:0 0 6px}.hoy-ctx ul{margin:0;padding-left:18px}.hoy-ctx li{margin:5px 0}
+.hoy-tres li.tres-i{cursor:pointer;list-style:none}.hoy-tres .tres-c{display:flex;flex-direction:column;gap:2px}.hoy-tres .tres-m{font-style:normal;font-size:var(--fs-xs);color:var(--tx2)}.hoy-tres .tres-x{margin-top:6px;padding:8px 10px;border-left:3px solid var(--lin2);background:var(--bg);font-size:var(--fs-xs)}.hoy-tres .tres-x p{margin:0 0 4px}.hoy-tres .tres-b{margin-top:6px;cursor:pointer;background:var(--s2);color:var(--tx);border:1px solid var(--tx2);border-radius:6px;padding:3px 10px}
 .emp-t td,.emp-t th{white-space:nowrap}.emp-t td:first-child{white-space:normal}
 @media(max-width:820px){.hoy-hero{grid-template-columns:1fr}}
 </style></head><body>
@@ -2335,12 +2342,13 @@ function pNoticias(){
       const n=el('div','nota '+k);
       const cab=el('div','cab');cab.append(el('b',null,m.fecha),el('span','hace',dias(m.fecha)<=0?'hoy':dias(m.fecha)===1?'ayer':'hace '+dias(m.fecha)+' días'),el('span','capa-tag',capaNom(m.capa)));
       cab.append(el('span','tipo-f','Fuente: '+(m.nivel==='P'?'primaria':m.nivel==='S'?'prensa':'sin clasificar')));
-      const vf=verifNoticia(m);cab.append(el('span','ver '+vf.cl,vf.t));
       if(m.caduca)cab.append(el('span',null,'caduca '+m.caduca));
-      n.append(cab,el('div','txt',m.texto));
+      const vf=verifNoticia(m);
+      const vb=el('div','ver-b '+vf.cl);vb.append(el('span','ver '+vf.cl,vf.t));
       const pie=el('div','pie');pie.append(document.createTextNode(m.actor));
       if(m.url){pie.append(document.createTextNode(' · '));const a=el('a',null,'abrir noticia');a.href=m.url;a.target='_blank';pie.append(a)}
-      n.append(pie);col.append(n);if(col.querySelectorAll(':scope>.nota').length>tanda){n.hidden=true;ocultas.push(n)}}
+      n.append(el('div','txt tit-n',m.texto),cab,vb,pie);
+      col.append(n);if(col.querySelectorAll(':scope>.nota').length>tanda){n.hidden=true;ocultas.push(n)}}
     if(ocultas.length){const b=el('button','mas-b');b.type='button';const rot=()=>{b.textContent='Ver '+Math.min(tanda,ocultas.length)+' más (quedan '+ocultas.length+' noticias)'};rot();
       b.onclick=()=>{ocultas.splice(0,tanda).forEach(x=>x.hidden=false);if(ocultas.length){rot();col.append(b)}else b.remove()};col.append(b)}
     cols.append(col)}
@@ -2981,7 +2989,7 @@ function nBolsas(){
   return w}
 function nOpv(){
   const B=D.bolsas,O=B.ipos||{},w=el('div');
-  const rec=O.recientes||[],con=rec.filter(x=>x.retorno_pct!=null);
+  const rec=(O.recientes||[]).filter(x=>!x.fecha||dias(x.fecha)<=120),con=rec.filter(x=>x.retorno_pct!=null);
   const mej=[...con].sort((a,b)=>b.retorno_pct-a.retorno_pct)[0],peo=[...con].sort((a,b)=>a.retorno_pct-b.retorno_pct)[0],ar=con.filter(x=>x.retorno_pct>0).length;
   w.append(kpis([[rec.length+'','OPV recientes en la lista'],con.length?[ar+' de '+con.length,'Por encima de su precio de salida']:null,mej?[mej.ticker,'Mejor desde su salida',cambio(mej.retorno_pct,'%',1)]:null,peo?[peo.ticker,'Peor desde su salida',cambio(peo.retorno_pct,'%',1)]:null].filter(Boolean)));
   w.append(el('h3',null,'Recién salidas a bolsa (precio de colocación → precio actual)'));
@@ -2993,9 +3001,9 @@ function nOpv(){
   w.append(el('p','nota-v','«M$» = millones de dólares. Es una lista de colocaciones en EE. UU.; una OPV con éxito el primer día no predice su evolución posterior. Informativo, no es recomendación. Pendiente: OPV de Europa y Asia (Euronext, Londres, Hong Kong) y bolsas españolas.'));
   return w}
 function nAltas(){
-  const B=D.bolsas,w=el('div'),A=B.sp500_altas||[];
-  w.append(el('p','nota-v','Altas recientes en el S&P 500 según la «fecha de alta» de la lista pública de componentes (Wikipedia, nivel S). La fuente abierta no recoge de forma fiable quién ha salido ni los cambios del MSCI o del Nasdaq-100: queda pendiente [VERIFICAR] con el comunicado de S&P Dow Jones Indices.'));
-  w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de alta',f:r=>r.fecha_alta}],A)));
+  const B=D.bolsas,w=el('div'),A=(B.sp500_altas||[]).filter(x=>!x.fecha_alta||dias(x.fecha_alta)<=183);
+  w.append(el('p','nota-v','Se muestran las de los últimos 6 meses; después caducan de la lista. Altas en el S&P 500 según la «fecha de alta» de la lista pública de componentes (Wikipedia, nivel S). La fuente abierta no recoge de forma fiable quién ha salido ni los cambios del MSCI o del Nasdaq-100: queda pendiente [VERIFICAR] con el comunicado de S&P Dow Jones Indices.'));
+  w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de alta',f:r=>r.fecha_alta},{t:'Gráfico',f:r=>velaBoton(velaSim(r.ticker),'Ver velas')}],A)));
   return w}
 /* 6-dic · Mercados (C222): datos de explorador/mercados.json (scripts/construir_mercados.py, sin IA). Dato frente a lectura: aquí solo el dato. */
 /* 7-dic · ETF cripto comparados: BTC, ETH, XRP y SOL (explorador/etf-comparativa.json; scripts/construir_etf_comparativa.py, sin IA). Dato y lectura separados. Todo texto con textContent. */
@@ -3082,15 +3090,15 @@ function nEtfComp(){
   const o=el('p','nota-v');o.append(document.createTextNode('Dónde mirarlo tú: '),lk('https://sosovalue.com/es/assets/etf/us-crypto-spot','SoSoValue (todos los ETF)'),document.createTextNode(' · '),lk('https://farside.co.uk/btc/','Farside (BTC, ETH)'),document.createTextNode(' · '),lk('https://xrp-insights.com/xrp-radar','XRP Radar de xrp-insights (dónde están los XRP)'),document.createTextNode(' · '),lk('https://xrpscan.com/','XRPScan (explorador del XRPL)'));w.append(o);
   return w}
 
-function nMercados(){
+function nMercados(fam){
   const M=D.mercados,w=el('div');
   const lk=u=>{const a=el('a',null,'abrir ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
   if(!M||!(M.filas||[]).length){w.append(el('p','nota-v','Sin datos: ejecuta scripts/construir_mercados.py'));return w}
   if(D.velas){const b=velaBoton(velaSim('XRP-USD'),'Velas y volumen de cualquier valor ('+Object.keys(D.velas.simbolos).length+')');b.title='Abrir el gráfico de velas';b.style.margin='0 0 8px';w.append(b)}
-  w.append(el('p','nota-v',M.aviso));
-  const ox=el('p','nota-v','Leído '+(M.leido||'')+'. «Cierre» = último cierre de su sesión; «intradía» = precio en vivo en el momento de la lectura. Las horas se dan en UTC y en Madrid; si el dato no guarda la hora, se dice.');w.append(ox);
+  const dm=document.createElement('details');dm.append(el('summary',null,'Cómo leer estos datos (fuentes, cierre frente a intradía, horas)'),el('p','nota-v',M.aviso),el('p','nota-v','Leído '+(M.leido||'')+'. «Cierre» = último cierre de su sesión; «intradía» = precio en vivo en el momento de la lectura. Las horas se dan en UTC y en Madrid.'));w.append(dm);
   const fm=(x,d)=>x==null?'—':num(x,d==null?(Math.abs(x)<10?3:Math.abs(x)<1000?2:0):d);
   for(const bl of M.bloques){
+    if(fam&&!fam.some(x=>bl.indexOf(x)===0))continue;
     const filas=M.filas.filter(f=>f.bloque===bl);
     w.append(el('h3',null,bl));
     const tm=tabla([
@@ -3103,7 +3111,7 @@ function nMercados(){
   const e=el('p','nota-v');e.append(document.createTextNode('Lectura (no dato): '));const a=el('span','pill','Noticias →');a.onclick=()=>ir('noticias');const c=el('span','pill','Voces →');c.onclick=()=>ir('voces');const k=el('span','pill','Calendario (FOMC, BCE, datos) →');k.onclick=()=>ir('calendario');e.append(a,document.createTextNode(' '),c,document.createTextNode(' '),k);w.append(e);
   return w}
 /* ---------- 22-nov · Fondos y bolsa: pestaña propia con los datos de ETF, 13F, bolsas, cripto y seguimiento que antes estaban dentro de Capas › Tokenización y fondos ---------- */
-let fbSub='mercados';
+let fbSub='m-bolsas';
 function pFondos(){
   const s=$('v-fondos');s.textContent='';
   const cap=D.capas.find(c=>c.id==='fondos');
@@ -3111,24 +3119,28 @@ function pFondos(){
   const B=D.bolsas;
   const pb=B?{nivel:'S',t:'Yahoo Finance, Renaissance Capital y Wikipedia · leído '+(B.leido||'')}:null;
   const sec=[];
-  if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercados',nom:'Mercados hoy',fn:nMercados,pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit:'Mercados: índices, bonos, divisas, materias primas, cripto y estrés de liquidez (dato, hora y fuente)'});
-  if(D.etf_comparativa&&D.etf_comparativa.activos)sec.push({id:'etfcomp',nom:'ETF: flujos comparados',fn:nEtfComp,pie:{nivel:'S',t:'SoSoValue (ETF de BTC, ETH, XRP y SOL de EE. UU.), Yahoo Finance y xrp-insights.com · leído '+(D.etf_comparativa.leido||'')},tit:'ETF de BTC, ETH, XRP y SOL: quién entra y quién sale, sobre todo en los días de caída'});
-  const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
-  pn('etf','Fondos cripto (ETF)',/^Fondos cripto/);pn('tenedores','Quién los tiene (13F)',/^Quién tiene/);
-  if(B&&(B.indices||[]).length)sec.push({id:'indices',nom:'Índices y rentabilidades',fn:nBolsas,pie:pb,tit:'Índices del mundo: rentabilidad a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'});
-  if(B&&B.ipos&&(B.ipos.recientes||[]).length)sec.push({id:'opv',nom:'Salidas a bolsa (OPV)',fn:nOpv,pie:pb,tit:'Salidas a bolsa: las más recientes y las próximas'});
-  if(B&&(B.sp500_altas||[]).length)sec.push({id:'altas',nom:'Entradas en el S&P 500',fn:nAltas,pie:pb,tit:'Empresas que han entrado en el S&P 500 en los últimos meses'});
-  pn('seg','Mi seguimiento',/^Seguimiento/);
+  const MP=(id,nom,fam,tit)=>{if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id,nom,fn:()=>nMercados(fam),pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit})};
+  MP('m-bolsas','Bolsas e índices',['Índices','Volatilidad'],'Bolsas del mundo y volatilidad: valor, variación y velas');
+  MP('m-mat','Materias primas',['Materias'],'Petróleo, oro, plata, cobre y otras materias primas');
+  MP('m-cripto','Cripto',['Cripto','Sentimiento'],'Criptomonedas: precio en vivo y sentimiento');
+  const pEtf=paneles.find(x=>/^Fondos cripto/.test(x.tit));
   const hechos=D.movimientos.filter(m=>m.capa==='fondos'&&paisOk(m)).sort((a,b)=>a.fecha<b.fecha?1:-1);
-  sec.push({id:'hechos',nom:'Hechos y novedades ('+hechos.length+')'});
+  if(D.etf_comparativa&&D.etf_comparativa.activos)sec.push({id:'etfcomp',nom:'ETF y fondos cripto',tit:'ETF de BTC, ETH, XRP y SOL: quién entra y quién sale, tenencias y últimas novedades',pie:{nivel:'S',t:'SoSoValue, Yahoo Finance y xrp-insights.com · leído '+(D.etf_comparativa.leido||'')},fn:()=>{const w=el('div');w.append(nEtfComp());
+    if(pEtf){const bq=bloque(pEtf.tit,null,pEtf.pie,pEtf.fn(),true);bq.open=true;const sm=bq.querySelector('summary');if(sm)sm.style.display='none';w.append(el('h3',null,pEtf.tit),bq)}
+    if(hechos.length){w.append(el('h3',null,'Últimas novedades de ETF y fondos'));const u=el('ul','nov');hechos.slice(0,8).forEach(m=>{const li=el('li');li.append(el('b',null,m.fecha+' · '+m.actor+': '),document.createTextNode(m.texto+' '),el('span','nota-v','('+(m.fuente||'')+')'));u.append(li)});w.append(u)}
+    return w}});
+  const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
+  pn('tenedores','Quién los tiene',/^Quién tiene/);
+  if(B&&(B.indices||[]).length)sec.push({id:'indices',nom:'Rentabilidades por índice',fn:nBolsas,pie:pb,tit:'Índices del mundo: rentabilidad a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'});
+  if(B&&B.ipos&&(B.ipos.recientes||[]).length)sec.push({id:'opv',nom:'Salidas a bolsa',fn:nOpv,pie:pb,tit:'Salidas a bolsa: las de los últimos 120 días y las próximas'});
+  if(B&&(B.sp500_altas||[]).length)sec.push({id:'altas',nom:'Entradas en el S&P 500',fn:nAltas,pie:pb,tit:'Empresas que han entrado en el S&P 500 en los últimos 6 meses'});
+  pn('seg','Mi seguimiento',/^Seguimiento/);
+  MP('m-otros','Divisas y liquidez',['Dólar','Estrés','Correlaciones'],'Dólar, divisas, estrés de liquidez y correlaciones');
   if(!sec.some(x=>x.id===fbSub))fbSub=sec[0].id;
   const cab=el('div','caja cab-capa');
-  cab.append(el('h2',null,'Fondos y bolsa: ETF, fideicomisos, bolsas y seguimiento'));
-  cab.append(el('div','que','Los vehículos para invertir en cripto (ETF y fideicomisos: acciones, tenencia, flujos y quién los tiene), las bolsas del mundo y la cartera de seguimiento, juntos y a un clic. La tokenización (activos reales llevados a una cadena) sigue en Capas › Tokenización y fondos. Información de fuentes públicas; no es recomendación de compra ni de venta. [P] fuente primaria · [S] prensa o agregador; los emisores de los ETF son parte interesada.'));
-  const bs=el('div','pills');bs.style.margin='8px 0 0';
-  const b1=el('span','pill','Capa «Fondos, ETF y tesorerías» en Capas →');b1.onclick=()=>{selGrupo='tokens';selSub='fondos';saltar('capas')};bs.append(b1);
-  const b2=el('span','pill','Tokenización (RWA) →');b2.onclick=()=>{selGrupo='tokens';selSub='token';saltar('capas')};bs.append(b2);
-  cab.append(bs);s.append(cab);
+  cab.append(el('h2',null,'Mercados: bolsas, materias primas, cripto y ETF'));
+  cab.append(el('div','que','Pulsa «Ver velas» en cualquier fila para abrir su gráfico. Datos de fuentes públicas; informativo, no es recomendación.'));
+  s.append(cab);
   const pills=el('div','pills');
   for(const x of sec){const p=el('div','pill'+(x.id===fbSub?' on':''),x.nom);p.onclick=()=>{fbSub=x.id;pFondos();s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};pills.append(p)}
   s.append(pills);
@@ -3224,7 +3236,26 @@ function portadaHoy(){
   art.append(el('div','hoy-kick',(PO.kicker&&vigente)?PO.kicker:'Lo último'),el('h1','hoy-h1',ti));if(en)art.append(el('p','hoy-lede',en));
   const fl=el('div','hoy-fu');fu.forEach(([n,t])=>{fl.append(nivelBadge(n),document.createTextNode(' '+t+'  '))});art.append(fl);
   const as=el('aside','hoy-tres');as.append(el('h3',null,'Tres cosas para seguir'));const ol=el('ol');
-  tres.forEach(x=>{const li=el('li');li.append(el('b',null,x.t),el('span',null,x.d||''));ol.append(li)});as.append(ol);hero.append(art,as);w.append(hero);
+  const pal=t=>normT(t).split(/[^a-z0-9]+/).filter(x=>x.length>4);
+  const noti=(D.movimientos||[]).filter(m=>m.fecha<=HOYS&&dias(m.fecha)<=5);
+  tres.forEach(x=>{const li=el('li','tres-i');li.tabIndex=0;const cab=el('div','tres-c');cab.append(el('b',null,x.t),el('span',null,x.d||''),el('em','tres-m','Ampliar ▾'));li.append(cab);
+    const ex=el('div','tres-x');ex.hidden=true;
+    const pw=new Set(pal(x.t+' '+(x.d||'')));let mejor=null,mp=0;noti.forEach(m=>{const k=pal(m.texto).filter(q=>pw.has(q)).length;if(k>mp){mp=k;mejor=m}});
+    if(mejor&&mp>=2){ex.append(el('p',null,mejor.texto));const f=el('small',null,mejor.fecha+' · '+mejor.actor+' · '+capaNom(mejor.capa)+' ');ex.append(f);if(mejor.url){const a=el('a',null,'leer la fuente ↗');a.href=mejor.url;a.target='_blank';a.rel='noopener noreferrer';f.append(a)}}
+    else ex.append(el('p',null,'Sin detalle más largo guardado para este punto. Búscalo en Noticias o en Voces.'));
+    const bt=el('button','tres-b','Ver todas las noticias →');bt.type='button';bt.onclick=e=>{e.stopPropagation();irT('noticias')};ex.append(bt);li.append(ex);
+    const tg=()=>{ex.hidden=!ex.hidden;cab.querySelector('.tres-m').textContent=ex.hidden?'Ampliar ▾':'Cerrar ▴'};li.onclick=tg;li.onkeydown=e=>{if(e.key==='Enter')tg()};ol.append(li)});
+  as.append(ol);hero.append(art,as);w.append(hero);
+  // contexto del día: qué han hecho las bolsas y otros titulares
+  try{const cx=el('section','hoy-ctx');cx.append(el('h3',null,'Para situarse hoy'));const ul=el('ul');
+    if(P){const ix=((P.indices||{}).indices||[]),mt=((P.materias||{}).materias||[]),cr=((P.mercado||{}).activos||[]);const g=(a,f)=>a.find(f);const fm=(n,v)=>v==null?null:n+' '+(v>0?'+':'')+num(v,2)+' %';
+      const bo=[fm('S&P 500',(g(ix,x=>x.simbolo==='^GSPC')||{}).cambio_1d),fm('Nasdaq',(g(ix,x=>x.simbolo==='^IXIC')||{}).cambio_1d),fm('Euro Stoxx 50',(g(ix,x=>x.simbolo==='^STOXX50E')||{}).cambio_1d),fm('Ibex 35',(g(ix,x=>x.simbolo==='^IBEX')||{}).cambio_1d),fm('Nikkei',(g(ix,x=>/N225/.test(x.simbolo))||{}).cambio_1d)].filter(Boolean);
+      const ma=[fm('Brent',(g(mt,x=>/Brent/i.test(x.nombre))||{}).cambio_1d),fm('Oro',(g(mt,x=>/^Oro/i.test(x.nombre))||{}).cambio_1d)].filter(Boolean);
+      const cp=[fm('Bitcoin',(g(cr,x=>x.simbolo==='BTC')||{}).cambio_24h),fm('XRP',(g(cr,x=>x.simbolo==='XRP')||{}).cambio_24h)].filter(Boolean);
+      [['Bolsas',bo,'fondos'],['Materias primas',ma,'fondos'],['Cripto (24 h)',cp,'fondos']].forEach(([n,a,v])=>{if(!a.length)return;const li=el('li');li.append(el('b',null,n+': '),document.createTextNode(a.join(' · ')+' '));const k=el('a',null,'ver velas →');k.href='#';k.onclick=e=>{e.preventDefault();irT(v)};li.append(k);ul.append(li)})}
+    const usados=new Set([ti,...tres.map(x=>x.t)]);
+    noti.filter(m=>m.origen==='noticia'&&!usados.has(m.texto)).sort((a,b)=>(b.nota_bot||0)-(a.nota_bot||0)||(a.fecha<b.fecha?1:-1)).filter((m,i,arr)=>arr.findIndex(q=>q.capa===m.capa)===i).slice(0,3).forEach(m=>{const li=el('li');li.append(el('b',null,capaNom(m.capa)+': '),document.createTextNode(m.texto+' '),el('small',null,'('+(m.fuente||m.actor)+', '+m.fecha.slice(5)+')'));ul.append(li)});
+    if(ul.children.length){cx.append(ul);w.append(cx)}}catch(e){}
   // cinta de mercado
   const cinta=el('div','hoy-cinta'),it=[];
   if(P){const ix=((P.indices||{}).indices||[]),mt=((P.materias||{}).materias||[]),cr=((P.mercado||{}).activos||[]);
@@ -4837,7 +4868,7 @@ function bStableJur(){
   return c}
 const DEUDA_RX=/^(Bonos del|Tipos oficiales|Tipos de otros|Deuda de EE|Brasil|Liquidez|Fed y Euro|Deuda y d[ée]ficit|OCDE y BIS|CBDC)/;
 let PAN_MODO='otros';
-function pDeuda(){PAN_MODO='deuda';try{pPaneles('v-deuda')}finally{PAN_MODO='otros'}}
+function pDeuda(){PAN_MODO='deuda';try{pPaneles('v-deuda')}finally{PAN_MODO='otros'}try{if(D.mercados){const c=el('div','caja');c.append(el('h2',null,'Rendimiento de los bonos de cada plazo (lectura de hoy)'),nMercados(['Bonos']));const s=$('v-deuda');s.insertBefore(c,s.querySelector(':scope > .resu')?s.querySelector(':scope > .resu').nextSibling:s.firstChild)}}catch(e){}}
 function pPaneles(dest){
   const modo=dest==='v-deuda'?'deuda':'otros';
   const s=$(dest&&typeof dest==='string'?dest:'v-paneles');s.textContent='';

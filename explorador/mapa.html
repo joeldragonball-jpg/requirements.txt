@@ -21,14 +21,27 @@ html,body{margin:0;overflow:hidden;background:var(--bg);color:var(--texto);font:
 #pest button:hover{color:var(--texto);border-color:var(--oro)}
 #pest button.on{background:var(--panel);color:var(--texto);font-weight:600;border-color:var(--linea);box-shadow:inset 0 2px 0 var(--oro)}
 @media (hover:none),(max-width:1100px){#pest button{min-height:40px}}
+#cuerpo{display:flex;align-items:flex-start}#cen{flex:1;min-width:0}
+#lat{display:none;flex:0 0 164px;margin:2px 0 0 6px;padding:8px 6px;border:1px solid var(--linea);border-radius:8px;background:var(--panel);overflow-y:auto}
+#lat .sc>button{all:unset;display:block;width:calc(100% - 16px);cursor:pointer;padding:7px 8px;margin:1px 0;border-radius:6px;color:var(--suave);font-size:13.5px;font-weight:600}
+#lat .sc>button:hover{color:var(--texto);background:var(--s1)}
+#lat .sc.on>button{color:var(--texto);background:var(--s1);box-shadow:inset 3px 0 0 var(--oro)}
+#lat .sb{display:none;padding:2px 0 6px 12px}#lat .sc.on .sb{display:block}
+#lat .sb button{all:unset;display:block;width:calc(100% - 10px);cursor:pointer;padding:4px 8px;color:var(--suave);font-size:12.5px;border-radius:4px}
+#lat .sb button:hover{color:var(--texto)}#lat .sb button.on{color:var(--texto);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#lat .md{margin-top:10px;padding:8px 8px 2px;border-top:1px solid var(--linea);font-size:12px;color:var(--suave)}#lat .md button{all:unset;cursor:pointer;margin:2px 4px 2px 0;padding:2px 8px;border:1px solid var(--linea);border-radius:10px}#lat .md button.on{color:var(--texto);border-color:var(--suave);font-weight:700}
+#sub .mn{display:none}#lat .cl{all:unset;cursor:pointer;display:block;margin:0 0 6px 8px;padding:3px 8px;border:1px solid var(--linea);border-radius:10px;font-size:12px;color:var(--suave)}#lat .cl:hover{color:var(--texto)}
+@media (min-width:900px){#lat{display:block}#pest{display:none!important}#sub{display:none!important}body.cerrado #lat{display:none}body.cerrado #sub{display:flex!important}#sub .mn{display:inline-block;margin-right:6px;padding:2px 10px!important;border:1px solid var(--linea)!important;border-radius:10px;color:var(--texto)!important;font-weight:600}#sub .sn{font-weight:700;color:var(--texto);margin-right:4px;align-self:center}}
+@media (min-width:900px) and (max-width:1399px){#lat{flex-basis:146px}#lat .sc>button{font-size:13px}}
 .marco{margin:0 6px;border:1px solid var(--linea);border-radius:0 8px 8px 8px;overflow:hidden;background:var(--bg)}
 .marco[hidden]{display:none}
 .marco iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
+<div id="cuerpo"><nav id="lat" aria-label="Menú de la Órbita"></nav><div id="cen">
 <nav id="pest" aria-label="Secciones de la Órbita"></nav>
 <nav id="sub" aria-label="Vistas de la sección"></nav>
-<div class="marco" id="vistasWrap"><iframe id="vistasMarco" title="Vistas de datos de la Órbita"></iframe></div>
+<div class="marco" id="vistasWrap"><iframe id="vistasMarco" title="Vistas de datos de la Órbita"></iframe></div></div></div>
 <script id="vistasHtml" type="application/json">__VISTAS__</script>
 <script id="datos" type="application/json">__DATOS__</script>
 <script>
@@ -40,12 +53,12 @@ const pest = $('pest');
 const VISTAS = [['resumen', 'Resumen'], ['capas', 'Capas'], ['fondos', 'Velas, índices y ETF'], ['tiempo', 'Línea de tiempo'], ['calendario', 'Calendario'],
   ['matriz', 'Matriz país × tema'], ['noticias', 'Noticias'], ['leyes', 'Leyes y EE. UU.'], ['voces', 'Voces'], ['cumbres', 'Cumbres'], ['geo', 'Geopolítica'], ['bancos', 'Bancos centrales'], ['paises', 'Países'], ['espana', 'España'], ['paneles', 'Otros datos'], ['cadenas', 'Cadenas'], ['deuda', 'Bonos y deuda'], ['empresas', 'Empresas por índice'], ['activos', 'Cripto, oro y ETF'], ['metodo', 'Método']];
 // Ocho secciones (17-dic-2026); cada una agrupa las vistas que ya existían
-const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'empresas', 'activos', 'paneles']], ['Deuda y bancos', ['deuda', 'bancos']], ['Dinero y redes', ['cadenas']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises', 'matriz', 'capas']], ['Voces', ['voces']], ['Método', ['metodo']]];
+const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'empresas', 'activos', 'paneles']], ['Deuda y bancos', ['deuda', 'bancos']], ['Finanzas y blockchain', ['cadenas']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises', 'matriz']], ['Voces', ['voces']], ['Método', ['metodo']]];
 const NOM = Object.fromEntries(VISTAS);
 const sub = document.getElementById('sub');
 function setTema(t){ if (!['c','l'].includes(t)) t = 'c'; document.documentElement.dataset.tema = t; try { localStorage.setItem('orbita-tema', t); } catch (e) {}
   try { document.getElementById('vistasMarco').contentDocument.documentElement.dataset.tema = t; } catch (e) {}
-  document.querySelectorAll('#tema button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
+  document.querySelectorAll('#tema button,#lat .md button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
 window.setTema = setTema;
 let tema0 = 'c'; try { tema0 = new URLSearchParams(location.search).get('tema') || localStorage.getItem('orbita-tema') || 'c'; } catch (e) {}
 document.documentElement.dataset.tema = ['c','l'].includes(tema0) ? tema0 : 'c';
@@ -59,17 +72,27 @@ function tamano(){
     const fe0 = window.frameElement; if (fe0) arriba = Math.max(0, fe0.getBoundingClientRect().top);
     const bar = window.parent.document.querySelector('.st-key-seccion'); if (bar) abajo = bar.getBoundingClientRect().height + 22;
   } catch (e) { abajo = 84; }
-  const h = Math.max(420, Math.min(ih - arriba - abajo, 1300)), hb = pest.offsetHeight + (sub.hidden ? 0 : sub.offsetHeight);
+  const h = Math.max(420, Math.min(ih - arriba - abajo, 1300)), hb = pest.offsetHeight + (sub.hidden ? 0 : sub.offsetHeight); const lat = $('lat'); if (lat) lat.style.maxHeight = (h - 4) + 'px';
   Object.values(MARCOS).forEach(m => { m[0].style.height = (h - hb - 4) + 'px'; });
   try { const fe = window.frameElement; if (fe){ fe.style.height = h + 'px'; const p = fe.parentElement; if (p){ p.style.height = h + 'px'; p.style.minHeight = h + 'px'; } } } catch (e) {}
 }
+function ponMenu(cerrar){ document.body.classList.toggle('cerrado', cerrar); try { localStorage.setItem('orbita-menu', cerrar ? '0' : '1'); } catch (e) {} tamano(); }
+try { if ((new URLSearchParams(location.search).get('menu') || localStorage.getItem('orbita-menu')) === '0') document.body.classList.add('cerrado'); } catch (e) {}
 function irVista(id){
   actual = id;
   const sec = SECC.find(x => x[1].includes(id)) || SECC[0];
   pest.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.s === sec[0]));
-  sub.textContent = ''; sub.hidden = sec[1].length < 2;
+  sub.textContent = ''; sub.hidden = false;
+  const mn = document.createElement('button'); mn.className = 'mn'; mn.textContent = '☰ Menú'; mn.addEventListener('click', () => ponMenu(false)); sub.appendChild(mn);
+  const sn = document.createElement('span'); sn.className = 'sn'; sn.textContent = sec[0]; sub.appendChild(sn);
   sec[1].forEach(i => { const b = document.createElement('button'); b.textContent = NOM[i] || i; b.dataset.v = i; b.className = i === id ? 'on' : ''; b.addEventListener('click', () => irVista(i)); sub.appendChild(b); });
   const tm = document.createElement('span'); tm.id = 'tema'; tm.append('Modo: '); [['c','Oscuro'],['l','Claro']].forEach(([t, n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.t = t; b.title = n; b.className = document.documentElement.dataset.tema === t ? 'on' : ''; b.addEventListener('click', () => setTema(t)); tm.appendChild(b); }); sub.appendChild(tm); sub.hidden = false;
+  const lat = $('lat'); lat.textContent = '';
+  const cl = document.createElement('button'); cl.className = 'cl'; cl.textContent = '◀ Cerrar menú'; cl.addEventListener('click', () => ponMenu(true)); lat.appendChild(cl);
+  SECC.forEach(([nombre, ids]) => { const d = document.createElement('div'); d.className = 'sc' + (nombre === sec[0] ? ' on' : ''); const b = document.createElement('button'); b.textContent = nombre; b.addEventListener('click', () => irVista(ids[0])); d.appendChild(b);
+    if (ids.length > 1){ const sb = document.createElement('div'); sb.className = 'sb'; ids.forEach(i => { const c = document.createElement('button'); c.textContent = NOM[i] || i; c.className = i === id ? 'on' : ''; c.addEventListener('click', () => irVista(i)); sb.appendChild(c); }); d.appendChild(sb); }
+    lat.appendChild(d); });
+  const md = document.createElement('div'); md.className = 'md'; md.append('Modo: '); [['c','Oscuro'],['l','Claro']].forEach(([t, n]) => { const b = document.createElement('button'); b.textContent = n; b.dataset.t = t; b.className = document.documentElement.dataset.tema === t ? 'on' : ''; b.addEventListener('click', () => setTema(t)); md.appendChild(b); }); lat.appendChild(md);
   try { const on = pest.querySelector('button.on'); if (on) on.scrollIntoView({inline: 'nearest', block: 'nearest'}); } catch (e) {}
   const clave = 'vistas';
   for (const k in MARCOS) MARCOS[k][0].hidden = k !== clave;
