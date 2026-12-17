@@ -1,15 +1,15 @@
 {
- "generado": "2026-12-16T21:47:12+00:00",
+ "generado": "2026-12-17T02:03:21+00:00",
  "periodo": {
-  "desde": "2026-12-16",
-  "hasta": "2027-03-16"
+  "desde": "2026-12-17",
+  "hasta": "2027-03-17"
  },
  "aviso": "Fechas y horas de calendarios oficiales de cada organismo (nivel P). Horas en la zona indicada; null = el calendario no la da. Sin IA.",
  "fuentes": {
   "BLS": {
    "ok": true,
    "via": "copia leida con Chrome (calendario-oficial-bls.ics): curl recibe 403",
-   "en_periodo": 5,
+   "en_periodo": 3,
    "leidos": 22
   },
   "BEA": {
@@ -21,95 +21,29 @@
   "Eurostat": {
    "ok": true,
    "via": "descarga directa (iCal oficial; solo «Euro indicators»; el iCal no trae hora)",
-   "en_periodo": 38,
+   "en_periodo": 37,
    "leidos": 463
   },
   "INE": {
    "ok": true,
    "via": "descarga directa (calendario 2026; la web del INE aun no publica 2027)",
-   "en_periodo": 22,
+   "en_periodo": 21,
    "leidos": 502
   },
   "Fed": {
    "ok": true,
    "via": "descarga directa (2026 y 2027; la hora 14:00 ET es la habitual de la decision, no viene en la tabla)",
-   "en_periodo": 1,
+   "en_periodo": 2,
    "leidos": 53
   },
   "BCE": {
    "ok": true,
    "via": "descarga directa (hora de la rueda de prensa no figura en la tabla)",
    "en_periodo": 4,
-   "leidos": 34
+   "leidos": 33
   }
  },
  "eventos": [
-  {
-   "fecha": "2026-12-16",
-   "hora": "10:00",
-   "zona_horaria": "America/New_York",
-   "organismo": "BLS (EE. UU.)",
-   "evento": "Census of Fatal Occupational Injuries",
-   "url": "https://www.bls.gov/schedule/news_release/",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": false
-  },
-  {
-   "fecha": "2026-12-16",
-   "hora": "10:00",
-   "zona_horaria": "America/New_York",
-   "organismo": "BLS (EE. UU.)",
-   "evento": "Employer Costs for Employee Compensation",
-   "url": "https://www.bls.gov/schedule/news_release/",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": false
-  },
-  {
-   "fecha": "2026-12-16",
-   "hora": null,
-   "zona_horaria": "Europe/Berlin",
-   "organismo": "BCE (zona euro)",
-   "evento": "Governing Council of the ECB: monetary policy meeting in Frankfurt (Day 1)",
-   "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": true
-  },
-  {
-   "fecha": "2026-12-16",
-   "hora": null,
-   "zona_horaria": "Europe/Luxembourg",
-   "organismo": "Eurostat (UE)",
-   "evento": "International trade in goods",
-   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": false
-  },
-  {
-   "fecha": "2026-12-16",
-   "hora": null,
-   "zona_horaria": "Europe/Luxembourg",
-   "organismo": "Eurostat (UE)",
-   "evento": "Job vacancy",
-   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": false
-  },
-  {
-   "fecha": "2026-12-16",
-   "hora": null,
-   "zona_horaria": "Europe/Madrid",
-   "organismo": "INE (España)",
-   "evento": "Estadística de Transmisiones de Derechos de la Propiedad (Octubre 2026)",
-   "url": "https://www.ine.es/dynt3/Calendario/calenHTML.htm",
-   "nivel": "P",
-   "aproximado": false,
-   "clave": false
-  },
   {
    "fecha": "2026-12-17",
    "hora": "08:30",
@@ -862,11 +796,45 @@
    "nivel": "P",
    "aproximado": false,
    "clave": false
+  },
+  {
+   "fecha": "2027-03-17",
+   "hora": "14:00",
+   "zona_horaria": "America/New_York",
+   "organismo": "Fed (EE. UU.)",
+   "evento": "Reunion FOMC (16-17 March): decision de tipos y proyecciones (SEP)",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+   "nivel": "P",
+   "aproximado": true,
+   "desde": "2027-03-16",
+   "clave": true
+  },
+  {
+   "fecha": "2027-03-17",
+   "hora": null,
+   "zona_horaria": "Europe/Berlin",
+   "organismo": "BCE (zona euro)",
+   "evento": "Governing Council of the ECB: monetary policy meeting in Frankfurt (Day 1)",
+   "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "nivel": "P",
+   "aproximado": false,
+   "clave": true
+  },
+  {
+   "fecha": "2027-03-17",
+   "hora": null,
+   "zona_horaria": "Europe/Luxembourg",
+   "organismo": "Eurostat (UE)",
+   "evento": "Inflation (HICP)",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/release-calendar",
+   "nivel": "P",
+   "aproximado": false,
+   "clave": true
   }
  ],
  "comparacion": {
-  "eventos_en_data_json": 134,
-  "coinciden": 8,
+  "eventos_en_data_json": 128,
+  "coinciden": 9,
   "faltantes": [
    {
     "tema": "IPCA zona euro (flash)",
@@ -879,6 +847,12 @@
     "organismo": "Eurostat (UE)",
     "fecha_oficial": "2027-03-02",
     "evento_oficial": "Flash estimate inflation euro area"
+   },
+   {
+    "tema": "IPCA zona euro (flash)",
+    "organismo": "Eurostat (UE)",
+    "fecha_oficial": "2027-03-17",
+    "evento_oficial": "Inflation (HICP)"
    }
   ],
   "fechas_distintas": [],
