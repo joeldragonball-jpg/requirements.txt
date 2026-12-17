@@ -1,0 +1,316 @@
+{
+ "version": 1,
+ "nota": "Texto de contexto de las fichas «Empresas fuertes»; las cifras las genera scripts/construir_empresas_fuertes.py",
+ "empresas": [
+  {
+   "id": "nvidia",
+   "nombre": "NVIDIA",
+   "ticker": "NVDA",
+   "tipo": "Cotizada en EE. UU. · chips de IA (GPU)",
+   "resumen": "Fabricante de procesadores gráficos que son la base del entrenamiento y uso de la IA; su beneficio depende de lo que gasten en centros de datos las demás grandes tecnológicas.",
+   "alcista": [
+    "Beneficio neto muy alto frente a su capitalización: el PER del cuadro es bajo para el sector.",
+    "Sus clientes (nube y laboratorios de IA) están aumentando la inversión en centros de datos (ver el capex de Microsoft, Amazon y Oracle en sus fichas)."
+   ],
+   "bajista": [
+    "Dependencia de pocos clientes que a la vez desarrollan chips propios [VERIFICAR: peso de cada cliente en su 10-K].",
+    "Si el gasto en centros de datos se frena, el beneficio cae con él: es el mismo gasto visto desde el otro lado."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "nombre": "Microsoft",
+   "ticker": "MSFT",
+   "tipo": "Cotizada en EE. UU. · software, nube (Azure) e IA",
+   "resumen": "Software de empresa, nube Azure y gran inversor en OpenAI; su capex absorbe gran parte de su flujo de caja operativo.",
+   "alcista": [
+    "Beneficio neto y flujo de caja operativo muy altos y recurrentes (suscripciones y nube)."
+   ],
+   "bajista": [
+    "Capex muy alto frente al flujo de caja: el FCF yield del cuadro es bajo.",
+    "Parte de la historia de IA depende de OpenAI, empresa privada con pérdidas [VERIFICAR en sus cuentas]."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [
+    "Participación exacta en OpenAI tras su última ronda: [VERIFICAR] en comunicados oficiales de ambas."
+   ],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "alphabet",
+   "nombre": "Alphabet (Google)",
+   "ticker": "GOOGL",
+   "tipo": "Cotizada en EE. UU. · buscador, YouTube, nube e IA (Gemini)",
+   "resumen": "Matriz de Google: publicidad en buscador y YouTube, Google Cloud y modelos de IA propios (Gemini).",
+   "alcista": [
+    "Negocio publicitario muy rentable que financia la inversión en IA y chips propios (TPU)."
+   ],
+   "bajista": [
+    "La IA conversacional puede cambiar cómo se busca y se anuncia [ESPECULACIÓN sobre el alcance].",
+    "Procesos antimonopolio en EE. UU. y la UE [VERIFICAR estado actual en tribunales/Comisión]."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [
+    "El cuadro no calcula PER ni EV/EBITDA porque la SEC publica las acciones por clase (A, B y C): falta el recuento total. [VERIFICAR]"
+   ],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "apple",
+   "nombre": "Apple",
+   "ticker": "AAPL",
+   "tipo": "Cotizada en EE. UU. · iPhone, servicios y dispositivos",
+   "resumen": "Vende iPhone, Mac, wearables y servicios (App Store, iCloud, pagos); es de las mayores empresas del mundo por capitalización.",
+   "alcista": [
+    "Servicios recurrentes y mucha caja; el capex es pequeño frente al flujo operativo."
+   ],
+   "bajista": [
+    "PER alto frente a Microsoft o Amazon: ya descuenta mucho.",
+    "Dependencia del iPhone y de los acuerdos con buscadores [VERIFICAR el peso en el 10-K]."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "amazon",
+   "nombre": "Amazon",
+   "ticker": "AMZN",
+   "tipo": "Cotizada en EE. UU. · comercio electrónico y nube (AWS)",
+   "resumen": "Comercio electrónico, logística y AWS, la mayor nube; ha elevado el capex en centros de datos por encima del flujo de caja operativo.",
+   "alcista": [
+    "AWS y publicidad aportan la mayor parte del beneficio operativo [VERIFICAR el desglose en el 10-K]."
+   ],
+   "bajista": [
+    "El capex supera al flujo de caja operativo: el FCF del cuadro es negativo (consecuencia del gasto en IA).",
+    "Deuda a largo plazo de unos 181.000 M$ frente a 56.000 M$ de caja (SEC, sept-2026)."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "meta",
+   "nombre": "Meta Platforms",
+   "ticker": "META",
+   "tipo": "Cotizada en EE. UU. · Facebook, Instagram, WhatsApp e IA (Llama)",
+   "resumen": "Redes sociales con publicidad como casi todo el ingreso; invierte mucho en IA y centros de datos.",
+   "alcista": [
+    "Publicidad muy rentable con miles de millones de usuarios."
+   ],
+   "bajista": [
+    "Gasto en IA y en realidad virtual sin ingreso claro todavía [VERIFICAR en las cuentas].",
+    "Regulación de datos y menores en la UE y EE. UU."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [
+    "Como Alphabet, el cuadro no calcula PER porque la SEC publica las acciones por clase. [VERIFICAR]"
+   ],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "broadcom",
+   "nombre": "Broadcom",
+   "ticker": "AVGO",
+   "tipo": "Cotizada en EE. UU. · chips a medida para IA, redes y software",
+   "resumen": "Diseña chips a medida (para nubes) y equipos de red, y tiene un negocio de software por adquisiciones (VMware).",
+   "alcista": [
+    "Beneficiaria del gasto en IA sin depender de una sola GPU: chips propios de sus clientes."
+   ],
+   "bajista": [
+    "Pocos clientes grandes concentran los chips a medida [VERIFICAR]."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "tesla",
+   "nombre": "Tesla",
+   "ticker": "TSLA",
+   "tipo": "Cotizada en EE. UU. · coches eléctricos, energía y robótica",
+   "resumen": "Coches eléctricos, baterías de almacenamiento y apuestas en conducción autónoma y robots.",
+   "alcista": [
+    "Opciones de futuro (autonomía, robots) que el mercado valora."
+   ],
+   "bajista": [
+    "PER y EV/EBITDA extremos del cuadro: precio sostenido por expectativas, no por el beneficio actual.",
+    "Competencia de fabricantes chinos y europeos."
+   ],
+   "sesgos": [
+    "Gran parte de la conversación en redes es de aficionados y de la propia empresa: separar hecho (cuentas) de promesa (autonomía, robots)."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "oracle",
+   "nombre": "Oracle",
+   "ticker": "ORCL",
+   "tipo": "Cotizada en EE. UU. · bases de datos y nube para IA",
+   "resumen": "Bases de datos y nube; ha firmado grandes contratos de capacidad para IA y gasta mucho para construirla.",
+   "alcista": [
+    "Contratos pendientes de ejecutar muy grandes [VERIFICAR la cifra de obligaciones de rendimiento restantes en el 10-K]."
+   ],
+   "bajista": [
+    "El capex supera con holgura al flujo operativo: FCF negativo en el cuadro.",
+    "Depende de pocos clientes de IA para llenar esa capacidad."
+   ],
+   "sesgos": [
+    "Prensa y analistas de bolsa tienden a seguir el titular del trimestre; la cifra buena o mala de un solo periodo no es tendencia.",
+    "Los datos de esta ficha vienen de la SEC (P) y de Yahoo (S): periodos y fechas distintas, mira cada fila."
+   ],
+   "verificar": [
+    "El cuadro da deuda 0 porque no encuentra el concepto en la SEC; la deuda real es mucho mayor: no usar su EV/EBITDA sin revisarlo. [VERIFICAR]"
+   ],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  },
+  {
+   "id": "openai",
+   "nombre": "OpenAI (ChatGPT)",
+   "ticker": null,
+   "tipo": "Privada · modelos de IA y ChatGPT",
+   "resumen": "No cotiza. Desarrolla ChatGPT y los modelos GPT; Microsoft es socio y accionista. Prensa financiera cita una ronda de 122.000 M$ a 852.000 M$ de valoración (31-mar-2026) y apunta a una salida a bolsa en el primer semestre de 2027.",
+   "alcista": [
+    "Producto de consumo con una enorme base de usuarios y financiación récord."
+   ],
+   "bajista": [
+    "Pérdidas y gasto en cómputo enormes [VERIFICAR con cifras oficiales]; sin cuentas públicas auditadas.",
+    "La valoración es la de una ronda privada, no un precio de mercado."
+   ],
+   "sesgos": [
+    "Casi toda la información viene de prensa y de filtraciones (nivel S/V), con intereses de los propios inversores."
+   ],
+   "verificar": [
+    "Ronda posterior de unos 1,25 billones de $ citada por un agregador: sin confirmar en otra fuente.",
+    "Fecha y mercado de la salida a bolsa: sin folleto ni anuncio oficial."
+   ],
+   "especulacion": [],
+   "hechos": [
+    {
+     "dato": "Última ronda cerrada: importe y valoración posterior",
+     "valor": "122.000 / 852.000",
+     "unidad": "millones USD",
+     "fecha": "2026-03-31",
+     "nivel": "S",
+     "fuente": "Yahoo Finance, TechCrunch (prensa); no hay comunicado leído"
+    },
+    {
+     "dato": "Salida a bolsa prevista",
+     "valor": "1.er semestre de 2027",
+     "unidad": "",
+     "fecha": "2026-12-11",
+     "nivel": "V",
+     "fuente": "[VERIFICAR] Business Insider vía prensa; OpenAI no comentó"
+    }
+   ],
+   "fuentes": [
+    "https://finance.yahoo.com/markets/stocks/articles/openai-closes-122-billion-funding-010940572.html",
+    "https://stockanalysis.com/news/openai-aims-ipo-first-half-2027"
+   ]
+  },
+  {
+   "id": "anthropic",
+   "nombre": "Anthropic",
+   "ticker": "ANT",
+   "tipo": "Cotizada en EE. UU. · modelos de IA (Claude) · salida a bolsa reciente",
+   "resumen": "Desarrolladora de los modelos Claude; aparece en Fondos y bolsa › Seguimiento › salidas a bolsa. Sus pesos en índices vienen de las carteras diarias de los fondos.",
+   "alcista": [
+    "Ingresos ligados a empresas que usan sus modelos."
+   ],
+   "bajista": [
+    "Cotiza desde hace poco: poco historial de precios y de cuentas públicas [VERIFICAR en su folleto/10-Q].",
+    "Compite con OpenAI, Google y Meta, que financian la IA con otros negocios."
+   ],
+   "sesgos": [
+    "Conflicto de interés a tener en cuenta: el asistente que redacta esta ficha es un producto de esta empresa; contrasta con su folleto y con la SEC."
+   ],
+   "verificar": [],
+   "especulacion": [],
+   "hechos": [],
+   "fuentes": [
+    "SEC EDGAR companyfacts (data.sec.gov)",
+    "Yahoo Finance (chart API)",
+    "SSGA / Invesco / iShares (carteras diarias)"
+   ]
+  }
+ ]
+}

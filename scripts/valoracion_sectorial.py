@@ -23,6 +23,8 @@ VALORES = [
     ("Ciberseguridad", "PANW", 1327567), ("Ciberseguridad", "CRWD", 1535527), ("Ciberseguridad", "FTNT", 1262039), ("Ciberseguridad", "ZS", 1713683),
     ("Semiconductores", "NVDA", 1045810), ("Semiconductores", "AVGO", 1730168), ("Semiconductores", "AMD", 2488),
     ("Semiconductores", "TXN", 97476), ("Semiconductores", "QCOM", 804328),
+    ("Empresas fuertes", "MSFT", 789019), ("Empresas fuertes", "GOOGL", 1652044), ("Empresas fuertes", "AAPL", 320193),
+    ("Empresas fuertes", "AMZN", 1018724), ("Empresas fuertes", "META", 1326801), ("Empresas fuertes", "TSLA", 1318605), ("Empresas fuertes", "ORCL", 1341439),
 ]
 FLUJOS = {   # conceptos us-gaap alternativos, por orden de preferencia
     "ni": ["NetIncomeLoss", "ProfitLoss"],
