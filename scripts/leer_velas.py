@@ -55,7 +55,8 @@ def simbolos():
         add(x.get("ticker"), x.get("empresa"), "OPV recientes")
     # mayores pesos de los índices de referencia (explorador/composicion.json, scripts/leer_composicion.py) para repartir cada caída entre empresas
     for f in (_json("explorador/composicion.json").get("fondos") or {}).values():
-        for t in f.get("top", [])[:20]:
+        add(f.get("indice"), f.get("nombre"), "Índices con pesos")
+        for t in f.get("top", [])[:f.get("n_atrib", 20)]:
             add(t.get("y"), t.get("n"), "Mayores pesos de índices")
     # contexto macro y de cripto que se cruza con las noticias (yen y carry, bonos, cobre, Strategy, ETF de bitcoin)
     for s, n in (("MSTR", "Strategy (MicroStrategy)"), ("IBIT", "iShares Bitcoin Trust ETF"), ("USDJPY=X", "Dólar/yen (USD/JPY)"),

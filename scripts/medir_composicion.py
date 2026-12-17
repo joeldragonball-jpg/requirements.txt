@@ -64,7 +64,7 @@ def main():
             fondo["atribucion"] = None
             continue
         fechas = sorted(idx)
-        top = fondo["top"][:N_TOP]
+        top = fondo["top"][:fondo.get("n_atrib", N_TOP)]
         series = {t["y"]: cierres(indice, t["y"]) for t in top}
         ult = fechas[-1]
         cubre = sum(t["w"] for t in top if series.get(t["y"]))

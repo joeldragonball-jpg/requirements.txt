@@ -648,7 +648,7 @@ function velaNoticias(sym,J){
     out.push({f,estado:e.estado,txt:t,mt,x})}
   return out}
 /* Peso de cada empresa en el S&P 500 / Nasdaq-100 y cuánto explicó de cada movimiento (explorador/composicion.json; scripts/leer_composicion.py y medir_composicion.py) */
-const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ','^990100-USD-STRD':'URTH','IWDA.AS':'URTH','URTH':'URTH'};let velaPerComp='3 meses';
+const VELAS_FONDO={'^GSPC':'SPY','SPY':'SPY','VUSA.AS':'SPY','^NDX':'QQQ','QQQ':'QQQ','^990100-USD-STRD':'URTH','IWDA.AS':'URTH','URTH':'URTH','^STOXX50E':'FEZ','FEZ':'FEZ','XLK':'XLK','XLF':'XLF','XLE':'XLE','XLV':'XLV','XLY':'XLY','XLP':'XLP','XLI':'XLI','XLU':'XLU','XLB':'XLB','XLRE':'XLRE','XLC':'XLC'};let velaPerComp='3 meses';
 function velaComposicion(sym){
   const C=D.composicion;if(!C||!C.fondos)return null;const fm=(v,d=2)=>v==null?'—':(v>=0?'+':'')+v.toLocaleString('es-ES',{maximumFractionDigits:d}),n1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1});
   const clave=VELAS_FONDO[sym],w=el('div');

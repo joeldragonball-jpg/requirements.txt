@@ -4,7 +4,8 @@ Fuentes (datos del propio gestor del fondo, nivel [P] para la composición; el �
   - SPY (State Street, réplica del S&P 500): holdings-daily-us-en-spy.xlsx
   - QQQ (Invesco, réplica del Nasdaq-100): dng-api.invesco.com
   - URTH (iShares, réplica del MSCI World): enlace latest-holdings.csv de la ficha del fondo (las URL .ajax devuelven HTML)
-Pendiente: Euro Stoxx 50, Ibex y ETF sectoriales (ver tareas.csv).
+  - FEZ (State Street, réplica del Euro Stoxx 50) y los 11 SPDR sectoriales (XLK, XLF…): mismo xlsx que SPY.
+Pendiente: Ibex 35 (sin fuente gratuita y legible hallada) y VWCE (ver tareas.csv).
 Guarda las 25 mayores posiciones y la concentración (cuántas empresas suman la mitad). La contribución a cada caída la calcula medir_composicion.py.
 
 Uso:  python scripts/leer_composicion.py
@@ -30,6 +31,24 @@ FONDOS = {
     "URTH": {"nombre": "MSCI World", "indice": "^990100-USD-STRD", "gestor": "iShares (URTH)",
              "url": "https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv"},
 }
+SSGA = "https://www.ssga.com/library-content/products/fund-data/etfs/us/holdings-daily-us-en-%s.xlsx"
+SECTORES = {"XLK": "Tecnología", "XLF": "Financiero", "XLE": "Energía", "XLV": "Salud", "XLY": "Consumo discrecional",
+            "XLP": "Consumo básico", "XLI": "Industria", "XLU": "Servicios públicos", "XLB": "Materiales",
+            "XLRE": "Inmobiliario", "XLC": "Comunicaciones"}
+for _t, _n in SECTORES.items():
+    FONDOS[_t] = {"nombre": "S&P 500 · " + _n, "indice": _t, "gestor": "State Street (Select Sector SPDR " + _t + ")",
+                  "url": SSGA % _t.lower(), "n_atrib": 10}
+FONDOS["FEZ"] = {"nombre": "Euro Stoxx 50", "indice": "^STOXX50E", "gestor": "State Street (SPDR Euro Stoxx 50 ETF)",
+                 "url": SSGA % "fez", "n_atrib": 20}
+# El xlsx de FEZ trae el ticker local sin bolsa (hay dos «SAN»): se traduce a Yahoo por el nombre.
+YAHOO_FEZ = {"ASML HOLDING NV": "ASML.AS", "SIEMENS AG REG": "SIE.DE", "SAP SE": "SAP.DE", "ALLIANZ SE REG": "ALV.DE",
+             "TOTALENERGIES SE": "TTE.PA", "BANCO SANTANDER SA": "SAN.MC", "IBERDROLA SA": "IBE.MC",
+             "SCHNEIDER ELECTRIC SE": "SU.PA", "AIR LIQUIDE SA": "AI.PA", "AIRBUS SE": "AIR.PA", "UNICREDIT SPA": "UCG.MI",
+             "BANCO BILBAO VIZCAYA ARGENTA": "BBVA.MC", "SAFRAN SA": "SAF.PA", "SANOFI": "SAN.PA", "L OREAL": "OR.PA",
+             "SIEMENS ENERGY AG": "ENR.DE", "DEUTSCHE TELEKOM AG REG": "DTE.DE", "BNP PARIBAS": "BNP.PA",
+             "LVMH MOET HENNESSY LOUIS VUI": "MC.PA", "INTESA SANPAOLO": "ISP.MI", "AXA SA": "CS.PA", "ENEL SPA": "ENEL.MI",
+             "ING GROEP NV": "INGA.AS", "ANHEUSER BUSCH INBEV SA/NV": "ABI.BR", "MUENCHENER RUECKVER AG REG": "MUV2.DE",
+             "INDUSTRIA DE DISENO TEXTIL": "ITX.MC"}
 
 
 def descarga(url):
@@ -52,8 +71,8 @@ def filas_xlsx(datos):
     return filas
 
 
-def spy():
-    filas = filas_xlsx(descarga(FONDOS["SPY"]["url"]))
+def ssga(clave):
+    filas = filas_xlsx(descarga(FONDOS[clave]["url"]))
     fecha = next((f[1].replace("As of", "").strip() for f in filas if f and f[0].startswith("Holdings")), "")
     cab = next(i for i, f in enumerate(filas) if f and f[0] == "Name")
     out = []
@@ -61,7 +80,10 @@ def spy():
         if len(f) < 5 or not f[1] or f[1] in ("-", "USD") or not f[4]:
             continue
         try:
-            out.append({"t": f[1], "n": f[0], "w": float(f[4])})
+            fila = {"t": f[1], "n": f[0], "w": float(f[4])}
+            if clave == "FEZ":
+                fila["y"] = YAHOO_FEZ.get(f[0])
+            out.append(fila)
         except ValueError:
             continue
     try:
@@ -69,6 +91,10 @@ def spy():
     except Exception:
         pass
     return fecha, out
+
+
+def spy():
+    return ssga("SPY")
 
 
 def qqq():
@@ -114,7 +140,7 @@ def main():
         pass
     fondos = previo.get("fondos", {})
     fallos = []
-    for clave, fn in (("SPY", spy), ("QQQ", qqq), ("URTH", urth)):
+    for clave, fn in [("SPY", spy), ("QQQ", qqq), ("URTH", urth), ("FEZ", lambda: ssga("FEZ"))] + [(t, (lambda t=t: ssga(t))) for t in SECTORES]:
         try:
             fecha, filas = fn()
             filas = [f for f in filas if f["w"] > 0]
@@ -132,7 +158,8 @@ def main():
             fondos[clave] = {"nombre": info["nombre"], "indice": info["indice"], "gestor": info["gestor"], "url": info["url"], "fecha": fecha,
                              "n": len(filas), "suma_pesos": round(tot, 2),
                              "concentracion": {"top5": tope(5), "top10": tope(10), "top25": tope(25), "empresas_para_la_mitad": para50},
-                             "top": [{"t": f["t"], "y": yahoo(f["t"]), "n": f["n"], "w": round(f["w"], 4)} for f in filas[:25]]}
+                             "n_atrib": info.get("n_atrib", 20),
+                             "top": [{"t": f["t"], "y": f.get("y") or yahoo(f["t"]), "n": f["n"], "w": round(f["w"], 4)} for f in filas[:25]]}
         except Exception as e:
             fallos.append(f"{clave}: {type(e).__name__} {str(e)[:80]}")
     RUTA.write_text(json.dumps({
