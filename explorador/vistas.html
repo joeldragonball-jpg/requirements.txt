@@ -1277,7 +1277,7 @@ function pieComun(){const vp=$('vp-med');if(vp){const f=()=>{vp.textContent='Pan
 /* C164 · filtros de la barra: solo se ven en las pestañas donde actúan (P = país, T = tema, C = certeza, M = solo cambios/densidad de la matriz) */
 const BUSCA=new Set(['noticias','tiempo','leyes','voces','matriz','empresas','activos','fondos','capas','paises','geo','espana','cumbres']);
 const FILTROS={resumen:'',capas:'PC',tiempo:'P',noticias:'P',leyes:'P',matriz:'PTCM'};
-function ajustarFiltros(id){const f=FILTROS[id]||'';const gb=document.querySelector('.barra .gb');if(gb)gb.style.display=BUSCA.has(id)?'':'none';
+function ajustarFiltros(id){const f=FILTROS[id]||'';const gb=document.querySelector('.barra .gb');if(gb)gb.style.display=BUSCA.has(id)?'':'none';['fact','estado'].forEach(k=>{const e=$(k);if(e)e.style.display=['resumen','fondos','empresas','activos','paneles','deuda','bancos'].includes(id)?'':'none'});
   const mostrar=(el_,ok)=>{if(el_)el_.style.display=ok?'':'none'};
   mostrar($('fpais').closest('label'),f.includes('P'));mostrar($('ftema').closest('label'),f.includes('T'));mostrar($('fcert').closest('label'),f.includes('C'));
   mostrar($('fcambio').closest('label'),f.includes('M'));mostrar($('dsem').parentNode,f.includes('M'))}
@@ -2558,7 +2558,7 @@ function pGeo(){
   const lk=(t,u)=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
   const lista=(tit,arr)=>{const d=el('div','alt');d.append(el('h4',null,tit));const u=el('ul');(arr||[]).forEach(t=>u.append(el('li',null,t)));d.append(u);return d};
   const c=el('div','caja');c.append(el('h2',null,'Geopolítica: frentes abiertos y su efecto en la economía'),el('p','nota-v',(G.aviso||'')+' Actualizado: '+(G.actualizado||'sin dato')+'.'));
-  const barra=el('div','cad-sel cum-sel'),host=el('div');let cur=G.frentes[0].id;
+  const barra=el('div','cad-sel'),host=el('div');let cur=G.frentes[0].id;
   function pinta(){host.textContent='';const f=G.frentes.find(x=>x.id===cur);
     [...barra.children].forEach(b=>b.classList.toggle('on',b.dataset.id===cur));
     const ti=el('div','alt');ti.append(el('h4',null,f.nombre+' · en una línea'),el('p',null,f.estado));host.append(ti);
@@ -2570,12 +2570,12 @@ function pGeo(){
     if((f.en_contra||[]).length)host.append(lista('Lectura que preocupa',f.en_contra));
     if((f.vigilar||[]).length)host.append(lista('Qué vigilar',f.vigilar));
     if((f.sin_verificar||[]).length)host.append(lista('Sin verificar [VERIFICAR]',f.sin_verificar))}
-  G.frentes.forEach(f=>{const b=el('button','cad-bt',f.nombre);b.type='button';b.dataset.id=f.id;b.onclick=()=>{cur=f.id;pinta()};barra.append(b)});
+  G.frentes.forEach(f=>{const b=el('button','cad-bt',f.nombre);const uf=(f.hechos||[]).map(h=>h.fecha).sort().pop();if(uf){const sm=el('small',null,' · '+uf.slice(5));sm.style.opacity='.65';b.append(sm)}b.type='button';b.dataset.id=f.id;b.onclick=()=>{cur=f.id;pinta()};barra.append(b)});
   const vF=el('div'),vO=el('div');vF.append(barra,host);
   const orgs=G.organismos||[];
-  if(orgs.length){const modo=el('div','cad-sel cum-sel');const ver=m=>{vF.style.display=m==='f'?'':'none';vO.style.display=m==='o'?'':'none';[...modo.children].forEach(b=>b.classList.toggle('on',b.dataset.id===m))};
+  if(orgs.length){const modo=el('div','cad-sel');const ver=m=>{vF.style.display=m==='f'?'':'none';vO.style.display=m==='o'?'':'none';[...modo.children].forEach(b=>b.classList.toggle('on',b.dataset.id===m))};
     for(const [id,t] of [['f','Frentes abiertos'],['o','Organismos ('+orgs.length+')']]){const b=el('button','cad-bt',t);b.type='button';b.dataset.id=id;b.onclick=()=>ver(id);modo.append(b)}
-    const grupos=[...new Set(orgs.map(o=>o.grupo))];let gc=grupos[0];const bg=el('div','cad-sel cum-sel'),hg=el('div');hg.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px;align-items:start;margin-top:10px';
+    const grupos=[...new Set(orgs.map(o=>o.grupo))];let gc=grupos[0];const bg=el('div','cad-sel'),hg=el('div');hg.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px;align-items:start;margin-top:10px';
     function pintaO(){hg.textContent='';[...bg.children].forEach(b=>b.classList.toggle('on',b.dataset.id===gc));
       for(const o of orgs.filter(x=>x.grupo===gc)){const it=el('div','alt');it.style.margin='0';it.append(el('h4',null,o.nombre),el('p',null,o.que_es));
         const dato=(t,v)=>{if(!v)return;const p=el('p','nota-v');p.append(el('b',null,t+': '),document.createTextNode(v));it.append(p)};
@@ -3158,7 +3158,7 @@ function pEmpresas(){
       const L=Object.values(M).sort((a,b)=>(b.pes||0)-(a.pes||0)).slice(0,20);const t=el('table','emp-t'),h=el('tr');['Empresa','Peso en el ETF'].concat(PZ.map(z=>z+' %')).forEach((x,i)=>{const th=el('th',null,x);if(i)th.style.textAlign='right';h.append(th)});t.append(h);
       L.forEach(r=>{const tr=el('tr'),td0=el('td',null,r.n.replace(/\b(INC|CORP|CORPORATION|CLASS A|CL A|PLC|SA|AG|NV|SE)\b\.?/gi,'').replace(/\s+/g,' ').trim()+' ');td0.append(el('small',null,r.t));td0.style.cursor='pointer';td0.title='Ver velas';td0.onclick=()=>{try{verVelas(velaSim(r.t)||r.t)}catch(e){}};tr.append(td0);const tp=el('td',null,num(r.pes,2)+' %');tp.style.textAlign='right';tr.append(tp);
         PZ.forEach(z=>{const v=r[z],td=el('td',null,v==null?'—':(v>0?'+':'')+num(v,1));td.style.textAlign='right';if(v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';tr.append(td)});t.append(tr)});
-      tb.append(scrollX(t),el('p','nota-v','Las 20 mayores por peso a '+F0.fecha+' ('+F0.gestor+'). Las 5 mayores suman '+num(F0.concentracion.top5,1)+' % del ETF y las 10 mayores, '+num(F0.concentracion.top10,1)+' %. Pulsa una empresa para ver sus velas si está en el visor.'))};
+      tb.append(scrollX(t),el('p','nota-v','Las 20 mayores por peso a '+F0.fecha+' ('+F0.gestor+'). Las 5 mayores suman '+num(F0.concentracion.top5,1)+' % del ETF y las 10 mayores, '+num(F0.concentracion.top10,1)+' %. «—» = esa empresa no figura entre las que más explicaron el movimiento en ese plazo (no es que no haya dato). Pulsa una empresa para ver sus velas si está en el visor.'))};
     pinta();top.append(bar,tb);s.append(top)}
   const sec2=el('h2',null,'Mis fichas: cifras de la SEC, peso en los índices y rentabilidad');sec2.style.margin='18px 0 6px';c.prepend(sec2);
   pintaT();c.append(host);s.append(c);
@@ -3741,8 +3741,7 @@ function pCadenas0(){
   const deCal=c=>(X&&X.calendario?X.calendario.eventos:[]).filter(e=>e.fin>=HOYS&&c.busca.some(b=>new RegExp('\\b'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b',b===b.toUpperCase()?'':'i').test(e.titulo+' '+e.detalle)));
   const enTL=c=>D.movimientos.filter(m=>(m.actor+' '+m.texto+' '+(m.act||[]).join(' ')+' '+(m.ent||[]).join(' ')).toLowerCase().includes(c.busca[0].toLowerCase())).length;
   // cabecera y cifras
-  const cab=el('div','caja');cab.append(el('h2',null,'Cadenas'));
-  {const d=el('details','mas');d.append(el('summary',null,'En qué se basa'),el('p','nota-v',C.aviso||''),el('p','nota-v',(C.leyenda||'')+' Actualizado: '+(C._actualizado||'—')+'.'));cab.append(d)}
+  const cab=el('div','caja');cab.append(el('h2',null,'Cadenas: qué hace cada red y qué está pasando'),el('p','nota-v',(C.aviso||'')+' Actualizado: '+(C._actualizado||'—')+'.'));
   const celdas=L.flatMap(c=>CAPS.map(k=>c.matriz[k.id])),con=celdas.filter(Boolean);
   const SERV=new Set(['chainlink','ondo','quant']);
   const diasDe=d=>{const q=Date.parse(String(d||'').slice(0,10));return isNaN(q)?null:Math.floor((Date.parse(HOYS)-q)/864e5)};
