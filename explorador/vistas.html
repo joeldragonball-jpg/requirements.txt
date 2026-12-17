@@ -2557,8 +2557,9 @@ function pPaises(){
   if(!F.length){S0.appendChild(el('p','','Sin datos de países (explorador/paises.json).'));return}
   /* C138-C139: cuatro grupos; BRICS y Latinoamérica por lista de ids (Brasil está en los dos) */
   const GRUPOS_PA={UE:f=>f.bloque==='UE',Potencias:f=>f.bloque==='Potencias',BRICS:f=>['BR','RU','IN','CN','ZA','ID','EG','ET','IR','AE'].includes(f.id),'Latinoamérica':f=>['SV','AR','VE','CU','BR'].includes(f.id)};
-  const lista=F.filter(GRUPOS_PA[grupoPa]||GRUPOS_PA.UE);
+  const lista=F.filter(GRUPOS_PA[grupoPa]||GRUPOS_PA.UE).filter(f=>f.id!=='ES');
   const sel=el('div','');sel.style.margin='6px 0';
+  {const be=el('button','chip','España → su pestaña');be.style.cssText='cursor:pointer;padding:4px 14px;margin-right:6px';be.onclick=()=>{try{if(window.parent&&window.parent.irVista)return window.parent.irVista('espana')}catch(e){}ir('espana')};sel.append(be)}
   ['UE','Potencias','BRICS','Latinoamérica'].forEach(g=>{const b=el('button','chip',g);b.style.cursor='pointer';b.style.padding='4px 14px';if(g===grupoPa){b.style.background='var(--s2)';b.style.color='var(--tx)';b.style.borderColor='var(--tx2)'}b.onclick=()=>{grupoPa=g;pPaises()};sel.appendChild(b)});
   S0.appendChild(sel);
   /* C138 · «Cómo va cada bloque»: mediana del último dato de los países de cada grupo con dato; sin ranking ni recomendación */
