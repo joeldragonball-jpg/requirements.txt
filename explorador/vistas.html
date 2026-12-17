@@ -701,6 +701,18 @@ function velaRelaciones(sym){
 const VELAS_PARES_CRIPTO=['BTC-USD','ETH-USD','XRP-USD','SOL-USD','XLM-USD'],VELAS_PARES_CHIPS=['NVDA','TSM','AMD','AVGO','^SOX','^TWII','^KS11'],
  VELAS_PARES_MACRO=['^GSPC','^IXIC','^KS11','^N225','^TWII','^HSI','^STOXX50E','^VIX','^TNX','DX-Y.NYB','USDJPY=X','GC=F'],VELAS_NO_RIESGO=['^VIX','^TNX','^FVX','DX-Y.NYB','USDJPY=X','EURUSD=X','GC=F','CL=F','BZ=F','NG=F','HG=F'];
 function velaPide(f){const u=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});return u('velas/'+f).catch(()=>u('https://joeldragonball-jpg.github.io/requirements.txt/orbita/velas/'+f))}
+/* Inversa de la composición: en qué índices y ETF está una empresa y cuánto pesa (docs/orbita/velas/pertenencia.json, todas las posiciones de los fondos leídos) */
+function velaPertenencia(sym,host,J){
+  host.textContent='';const S=(D.velas||{}).simbolos||{},bolsa=(J&&J.x)||(S[sym]||{}).x;
+  velaPide('pertenencia.json').then(P=>{
+    const pe=(P.pesos||{})[sym],F=P.fondos||{};if(!pe&&!bolsa)return;
+    const ks=pe?Object.keys(pe).sort((a,b)=>pe[b]-pe[a]):[],fm=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<1?3:2});
+    host.append(el('h4',null,'¿En qué bolsa e índices está? Peso en cada uno'));
+    host.append(el('p','nota-v',(bolsa?'Cotiza en: '+bolsa+'. ':'')+(ks.length?'Aparece en '+ks.length+' de los '+Object.keys(F).length+' fondos leídos (los que replican índices o grupos de empresas).':'No aparece en ninguno de los '+Object.keys(F).length+' fondos leídos (S&P 500, Nasdaq-100, MSCI World, ACWI, sectores, países…). Puede que todavía no haya entrado: cada índice tiene sus reglas y fechas de revisión [VERIFICAR en el proveedor del índice].')));
+    if(ks.length){const t=el('table'),h=el('tr');for(const c of ['Fondo o índice','Peso en él (%)','Cómo leerlo'])h.append(el('th',null,c));t.append(h);
+      for(const k of ks){const f=F[k]||{},tr=el('tr');const td=el('td',null,(f.nombre||k)+' ('+k+')');tr.append(td,el('td',null,fm(pe[k])),el('td',null,(f.nota||'Peso del ETF '+k+' a '+(f.fecha||'—'))));t.append(tr)}
+      host.append(scrollX(t));host.append(el('p','nota-v','Peso = lo que supone esta empresa dentro del fondo a '+((F.SPY||{}).fecha||P.leido)+'; no es el peso oficial del índice. Una empresa que pesa poco en un fondo y mucho en otro se mueve más con el segundo. Informativo, no es recomendación.'))}
+  }).catch(()=>{})}
 /* ¿se mueve solo o con el resto? cambio a 7/30/90 días y distancia al máximo de 2 años de los valores comparables */
 function velaContexto(sym,ctx){
   const S=D.velas.simbolos;let pares=VELAS_PARES_MACRO;if(VELAS_PARES_CRIPTO.includes(sym))pares=VELAS_PARES_CRIPTO;else if(VELAS_PARES_CHIPS.includes(sym)||['AMD','AVGO','QCOM','TXN','SMCI','SMH','SOXX'].includes(sym))pares=VELAS_PARES_CHIPS;
@@ -736,7 +748,7 @@ function verVelas(sym){
   const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
   const rel=el('div');let todas=false;const br=el('button','cad-bt','🔗 Relaciones de todos los valores');br.type='button';br.onclick=()=>{todas=!todas;br.classList.toggle('on',todas);pintaRel()};bar.append(br);
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
-  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');const ctx=el('div'),comp=el('div');caja.append(bar,info,host,comp,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');const ctx=el('div'),comp=el('div'),per=el('div');caja.append(bar,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
   let J=null;
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
   const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4);
@@ -799,7 +811,7 @@ function verVelas(sym){
     const tot=(F[F.length-1][4]/F[0][1]-1)*100;
     pie.textContent='En el periodo: '+(tot>=0?'+':'')+n2(tot)+' %. Verde: cierra por encima de la apertura; rojo: por debajo.'+(hayVol?'':' Este índice o tipo no tiene volumen en la fuente.')+(marcas?' Punto naranja: día con noticia verificada que nombra este activo o su sector; rojizo y grande si el precio se movió 2 o más veces lo normal en 1, 3 o 7 días (se elige el mayor de los tres, así que es un indicio, no una prueba). Coincidir en el tiempo no demuestra causa.':'')+' Barras azules a la derecha: volumen negociado a cada precio en el periodo (perfil de volumen); la más clara marca el precio con más volumen, que suele actuar como zona de referencia, sin garantía. Fuente: '+D.velas.fuente+', nivel S, leído '+D.velas.leido+'. El volumen es el que recoge la fuente, no el de todo el mercado. Informativo, no es recomendación.'}
   /* primero la carpeta de al lado (web publicada); si no la hay (app de Streamlit, archivo abierto en el PC), la publicada en GitHub Pages */
-  velaPide(S[sym].f).then(j=>{J=j;J.__not=velaNoticias(sym,J);pinta();velaContexto(sym,ctx)}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
+  velaPide(S[sym].f).then(j=>{J=j;J.__not=velaNoticias(sym,J);pinta();velaContexto(sym,ctx);if(!VELAS_FONDO[sym])velaPertenencia(sym,per,J)}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
 /* 17-dic · abrir un gráfico desde la dirección: ?velas=XRP (lo usa orbita.bat). Acepta símbolo, ticker o parte del nombre. */
 setTimeout(()=>{try{
   const q=(new URLSearchParams(window.parent.location.search).get('velas')||'').trim();if(!q||!(D.velas||{}).simbolos)return;
@@ -2896,7 +2908,7 @@ function nOpv(){
   const mej=[...con].sort((a,b)=>b.retorno_pct-a.retorno_pct)[0],peo=[...con].sort((a,b)=>a.retorno_pct-b.retorno_pct)[0],ar=con.filter(x=>x.retorno_pct>0).length;
   w.append(kpis([[rec.length+'','OPV recientes en la lista'],con.length?[ar+' de '+con.length,'Por encima de su precio de salida']:null,mej?[mej.ticker,'Mejor desde su salida',cambio(mej.retorno_pct,'%',1)]:null,peo?[peo.ticker,'Peor desde su salida',cambio(peo.retorno_pct,'%',1)]:null].filter(Boolean)));
   w.append(el('h3',null,'Recién salidas a bolsa (precio de colocación → precio actual)'));
-  w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de la OPV',f:r=>r.fecha},{t:'Tamaño (M$)',n:1,f:r=>r.tamano_musd==null?'—':miles(num(r.tamano_musd,0))},{t:'Precio actual ($)',n:1,f:r=>r.precio==null?'—':num(r.precio,2)},{t:'Desde la salida',n:1,f:r=>calor(r.retorno_pct,60,1)}],rec)));
+  w.append(scrollX(tabla([{t:'Empresa',f:r=>{const s=el('span','seg-v');s.append(el('b',null,r.ticker),el('small',null,r.empresa));return s}},{t:'Fecha de la OPV',f:r=>r.fecha},{t:'Bolsa',f:r=>{const sy=velaSim(r.ticker);return sy&&(D.velas.simbolos[sy]||{}).x?D.velas.simbolos[sy].x:'—'}},{t:'Tamaño (M$)',n:1,f:r=>r.tamano_musd==null?'—':miles(num(r.tamano_musd,0))},{t:'Precio actual ($)',n:1,f:r=>r.precio==null?'—':num(r.precio,2)},{t:'Desde la salida',n:1,f:r=>calor(r.retorno_pct,60,1)}],rec)));
   const pro=O.proximas||[];
   w.append(el('h3',null,'Próximas (fecha prevista no incluida: la fuente la reserva a suscriptores)'));
   if(!pro.length)w.append(el('p','nota-v','Sin salidas próximas en la lista de esta semana.'));

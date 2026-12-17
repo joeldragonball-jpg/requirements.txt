@@ -79,7 +79,7 @@ def velas(simbolo, rango, intervalo):
         red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
         fecha = datetime.fromtimestamp(t + desfase, timezone.utc).date().isoformat()
         filas[fecha] = [fecha, red(o), red(h), red(l), red(c), int(v or 0)]
-    return [filas[f] for f in sorted(filas)], d["meta"].get("currency") or ""
+    return [filas[f] for f in sorted(filas)], d["meta"].get("currency") or "", d["meta"].get("fullExchangeName") or ""
 
 
 def texto(cab, diarias, semanales, mensuales):
@@ -96,16 +96,16 @@ def main():
         # ojo: GitHub Pages (Jekyll) NO publica archivos que empiezan por «_» o «.», y los índices empiezan por «^»
         fichero = re.sub(r"[^A-Za-z0-9.\-]", "_", re.sub(r"^\^", "idx-", s)) + ".json"
         try:
-            diarias, moneda = velas(s, "2y", "1d")
-            semanales, _ = velas(s, "10y", "1wk")
+            diarias, moneda, bolsa = velas(s, "2y", "1d")
+            semanales = velas(s, "10y", "1wk")[0]
             try:
-                mensuales, _ = velas(s, "20y", "1mo")
+                mensuales = velas(s, "20y", "1mo")[0]
             except Exception:
                 mensuales = []
             if len(diarias) < 5:
                 raise ValueError(f"solo {len(diarias)} velas")
-            (SALIDA / fichero).write_text(texto({"s": s, "n": info["n"], "m": moneda}, diarias, semanales, mensuales), encoding="utf-8", newline="\n")
-            indice[s] = {**info, "f": fichero, "u": diarias[-1][0]}
+            (SALIDA / fichero).write_text(texto({"s": s, "n": info["n"], "m": moneda, "x": bolsa}, diarias, semanales, mensuales), encoding="utf-8", newline="\n")
+            indice[s] = {**info, "f": fichero, "u": diarias[-1][0], "x": bolsa}
         except Exception as e:
             fallos.append(f"{s}: {type(e).__name__} {str(e)[:60]}")
             if s in previo and (SALIDA / previo[s]["f"]).exists():

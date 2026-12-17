@@ -22,6 +22,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA = RAIZ / "explorador" / "composicion.json"
+PERT = RAIZ / "docs" / "orbita" / "velas" / "pertenencia.json"  # todas las posiciones (no solo las 25 mayores): en qué fondos está cada empresa
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 FONDOS = {
     "SPY": {"nombre": "S&P 500", "indice": "^GSPC", "gestor": "State Street (SPDR S&P 500 ETF)",
@@ -187,6 +188,7 @@ def main():
         pass
     fondos = previo.get("fondos", {})
     fallos = []
+    pert = {"fondos": {}, "pesos": {}}
     for clave, fn in [("SPY", spy), ("QQQ", qqq), ("URTH", urth), ("FEZ", lambda: ssga("FEZ"))] + [(t, (lambda t=t: ssga(t))) for t in list(SECTORES) + ["DIA"]] + [(t, (lambda t=t: urth(t))) for t, v in FONDOS.items() if v.get("ish")]:
         try:
             fecha, filas = fn()
@@ -202,6 +204,11 @@ def main():
                     para50 = i
             tope = lambda n: round(sum(f["w"] for f in filas[:n]), 2)
             info = FONDOS[clave]
+            pert["fondos"][clave] = {"nombre": info["nombre"], "indice": info["indice"], "nota": info.get("nota", ""), "fecha": fecha, "n": len(filas)}
+            for f in filas:
+                y = f.get("y") or (None if clave == "FEZ" or f.get("us") is False else yahoo(f["t"]))
+                if y and f["w"] >= 0.01:
+                    pert["pesos"].setdefault(y, {})[clave] = round(f["w"], 3)
             fondos[clave] = {"nombre": info["nombre"], "indice": info["indice"], "gestor": info["gestor"], "url": info["url"], "fecha": fecha,
                              "n": len(filas), "suma_pesos": round(tot, 2),
                              "concentracion": {"top5": tope(5), "top10": tope(10), "top25": tope(25), "empresas_para_la_mitad": para50},
@@ -213,6 +220,8 @@ def main():
         "version": 1, "leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "aviso": "Pesos actuales del fondo que replica cada índice (no del índice oficial) y solo las 25 mayores posiciones. La contribución a una caída pasada se estima con esos pesos ajustados por lo que subió o bajó cada empresa desde entonces; no incluye entradas/salidas del índice ni recompras.",
         "fondos": fondos, "fallos": fallos}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    PERT.parent.mkdir(parents=True, exist_ok=True)
+    PERT.write_text(json.dumps({"version": 1, "leido": datetime.now(timezone.utc).strftime("%Y-%m-%d"), **pert}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     print(f"composición: {len(fondos)} fondos, {len(fallos)} fallos")
     for f in fallos:
         print("  fallo", f)
