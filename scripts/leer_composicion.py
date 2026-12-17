@@ -46,7 +46,10 @@ ISH = "https://www.ishares.com/us/products/%d/x/latest-holdings.csv"
 SUFIJO = {"Tokyo Stock Exchange": ".T", "Korea Exchange (Stock Market)": ".KS", "Korea Exchange (Kosdaq)": ".KQ",
           "Taiwan Stock Exchange": ".TW", "Xetra": ".DE", "Nyse Euronext - Euronext Paris": ".PA",
           "London Stock Exchange": ".L", "Bolsa De Madrid": ".MC", "Hong Kong Exchanges And Clearing Ltd": ".HK",
-          "National Stock Exchange Of India": ".NS", "XBSP": ".SA", "Asx - All Markets": ".AX"}
+          "National Stock Exchange Of India": ".NS", "XBSP": ".SA", "Asx - All Markets": ".AX", "SIX Swiss Exchange": ".SW", "Euronext Amsterdam": ".AS",
+          "Borsa Italiana": ".MI", "Deutsche Boerse Xetra": ".DE", "Nyse Euronext - Euronext Brussels": ".BR",
+          "Nyse Euronext - Euronext Lisbon": ".LS", "Nasdaq Omx Helsinki Ltd.": ".HE", "Omx Nordic Exchange Copenhagen A/S": ".CO",
+          "Nasdaq Omx Nordic": ".ST", "Oslo Bors Asa": ".OL", "Wiener Boerse Ag": ".VI", "Irish Stock Exchange - All Market": ".IR"}
 for _t, (_id, _n, _i, _nota) in {
     "EWJ": (239665, "Japón (MSCI Japan)", "^N225", "Pesos del ETF iShares MSCI Japan; el Nikkei 225 pondera distinto (por precio), así que es una aproximación."),
     "EWY": (239681, "Corea del Sur (MSCI Korea)", "^KS11", "Pesos del ETF iShares MSCI South Korea; el Kospi se pondera distinto, es una aproximación."),
@@ -63,6 +66,7 @@ for _t, (_id, _n, _i, _nota) in {
     "IJH": (239763, "S&P 400 (medianas)", "^MID", "ETF iShares Core S&P Mid-Cap, que replica el S&P 400."),
     "SOXX": (239705, "Semiconductores (SOXX)", "SOXX", "ETF iShares Semiconductor (índice NYSE Semiconductor, no el PHLX SOX): aproximación."),
     "EEM": (239637, "Emergentes (MSCI EM)", "EEM", "ETF iShares MSCI Emerging Markets."),
+    "IEUR": (264617, "Europa (MSCI Europe)", "^STOXX", "Pesos del ETF iShares Core MSCI Europe (~420 valores; no el STOXX Europe 600): aproximación."),
     "ACWI": (239600, "MSCI ACWI (todo el mundo)", "^892400-USD-STRD", "ETF iShares MSCI ACWI."),
 }.items():
     FONDOS[_t] = {"nombre": _n, "indice": _i, "gestor": "iShares (" + _t + ")", "url": ISH % _id, "n_atrib": 10, "nota": _nota, "ish": True}
@@ -159,7 +163,7 @@ def urth(clave="URTH"):
                     "us": (f.get("Location") or "") == "United States"}
             suf = SUFIJO.get(f.get("Exchange") or "")
             if FONDOS[clave].get("ish") and suf:
-                t = f["Ticker"].rstrip(".")
+                t = {"ROP": "RO"}.get(f["Ticker"], f["Ticker"]).rstrip(".").replace(" ", "-")
                 fila["y"] = (t.zfill(4) if suf == ".HK" else t) + suf
             out.append(fila)
         except ValueError:
