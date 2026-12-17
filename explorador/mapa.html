@@ -50,10 +50,10 @@ html,body{margin:0;overflow:hidden;background:var(--bg);color:var(--texto);font:
 const $ = id => document.getElementById(id);
 window.DATOS = JSON.parse($('datos').textContent);
 const pest = $('pest');
-const VISTAS = [['resumen', 'Resumen'], ['capas', 'Capas'], ['fondos', 'Velas, índices y ETF'], ['tiempo', 'Línea de tiempo'], ['calendario', 'Calendario'],
-  ['matriz', 'Matriz país × tema'], ['noticias', 'Noticias'], ['leyes', 'Leyes y EE. UU.'], ['voces', 'Voces'], ['cumbres', 'Cumbres'], ['geo', 'Geopolítica'], ['bancos', 'Bancos centrales'], ['paises', 'Países'], ['espana', 'España'], ['paneles', 'Otros datos'], ['cadenas', 'Cadenas'], ['deuda', 'Bonos y deuda'], ['empresas', 'Empresas por índice'], ['activos', 'Cripto, oro y ETF'], ['metodo', 'Método']];
+const VISTAS = [['resumen', 'Resumen'], ['capas', 'Capas'], ['fondos', 'Mercados y ETF'], ['tiempo', 'Línea de tiempo'], ['calendario', 'Calendario'],
+  ['matriz', 'Leyes y estructura por país'], ['noticias', 'Noticias'], ['leyes', 'Leyes y EE. UU.'], ['voces', 'Voces'], ['cumbres', 'Cumbres'], ['geo', 'Geopolítica'], ['bancos', 'Bancos centrales'], ['paises', 'Países'], ['espana', 'España'], ['paneles', 'Stablecoins y otros datos'], ['cadenas', 'Cadenas'], ['deuda', 'Bonos y deuda'], ['empresas', 'Empresas por índice'], ['activos', 'Cripto, oro y ETF'], ['metodo', 'Método']];
 // Ocho secciones (17-dic-2026); cada una agrupa las vistas que ya existían
-const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'empresas', 'activos', 'paneles']], ['Deuda y bancos', ['deuda', 'bancos']], ['Finanzas y blockchain', ['cadenas']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises', 'matriz']], ['Voces', ['voces']], ['Método', ['metodo']]];
+const SECC = [['Hoy', ['resumen', 'noticias', 'calendario', 'tiempo']], ['Mercados', ['fondos', 'empresas']], ['Deuda y bancos', ['deuda', 'bancos']], ['Finanzas y blockchain', ['cadenas', 'matriz', 'paneles']], ['Leyes y política', ['leyes', 'cumbres', 'espana']], ['Mundo', ['geo', 'paises']], ['Voces', ['voces']], ['Método', ['metodo']]];
 const NOM = Object.fromEntries(VISTAS);
 const sub = document.getElementById('sub');
 function setTema(t){ if (!['c','l'].includes(t)) t = 'c'; document.documentElement.dataset.tema = t; try { localStorage.setItem('orbita-tema', t); } catch (e) {}

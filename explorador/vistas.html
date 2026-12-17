@@ -756,6 +756,17 @@ function velaRelaciones(sym){
   w.append(scrollX(t),el('p','nota-v','Niveles: A = estructural (fuente primaria), B = mecánica del producto, C = macro razonada. La medida sale solo de precios: una correlación no prueba causa ni el sentido, y días extremos hay pocos. Informativo, no es recomendación.'));return w}
 const VELAS_PARES_CRIPTO=['BTC-USD','ETH-USD','XRP-USD','SOL-USD','XLM-USD'],VELAS_PARES_CHIPS=['NVDA','TSM','AMD','AVGO','^SOX','^TWII','^KS11'],
  VELAS_PARES_MACRO=['^GSPC','^IXIC','^KS11','^N225','^TWII','^HSI','^STOXX50E','^VIX','^TNX','DX-Y.NYB','USDJPY=X','GC=F'],VELAS_NO_RIESGO=['^VIX','^TNX','^FVX','DX-Y.NYB','USDJPY=X','EURUSD=X','GC=F','CL=F','BZ=F','NG=F','HG=F'];
+const CARAS={};
+function cara(nombre,px,pista){px=px||56;const w=el('span','cara');w.style.cssText='display:inline-block;flex:0 0 '+px+'px;width:'+px+'px;height:'+px+'px;border-radius:50%;background:var(--s2);overflow:hidden;border:1px solid var(--lin2)';
+  const ini=(nombre||'?').split(/\s+/).filter(x=>/^[A-ZÁÉÍÓÚ]/.test(x)).slice(0,2).map(x=>x[0]).join('');w.textContent=ini;w.style.cssText+=';display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--tx2);font-size:'+Math.round(px/3)+'px';
+  const pon=u=>{w.textContent='';const i=document.createElement('img');i.src=u;i.alt=nombre;i.loading='lazy';i.style.cssText='width:100%;height:100%;object-fit:cover';w.append(i)};
+  const last=nombre.split(/\s+/).pop().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),key=nombre+'|'+(pista||'');
+  const fin=u=>{CARAS[key]=u||'';if(u)pon(u)};
+  if(CARAS[key]!==undefined){if(CARAS[key])pon(CARAS[key]);return w}
+  const q=u=>fetch(u).then(r=>r.json()).then(j=>{const pg=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).find(x=>x.thumbnail&&x.title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(last));return pg?pg.thumbnail.source:''}).catch(()=>'');
+  const U=l=>'https://'+l+'.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=160&format=json&origin=*&gsrsearch='+encodeURIComponent(nombre+(pista?' '+pista:''));
+  q(U('en')).then(u=>u||q(U('es'))).then(fin);
+  return w}
 function velaPide(f){const u=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});return u('velas/'+f).catch(()=>u('https://joeldragonball-jpg.github.io/requirements.txt/orbita/velas/'+f))}
 /* Inversa de la composición: en qué índices y ETF está una empresa y cuánto pesa (docs/orbita/velas/pertenencia.json, todas las posiciones de los fondos leídos) */
 function velaPertenencia(sym,host,J){
@@ -2621,7 +2632,7 @@ function pGeo(){
     for(const [id,t] of [['f','Frentes abiertos'],['o','Organismos ('+orgs.length+')']]){const b=el('button','cad-bt',t);b.type='button';b.dataset.id=id;b.onclick=()=>ver(id);modo.append(b)}
     const grupos=[...new Set(orgs.map(o=>o.grupo))];let gc=grupos[0];const bg=el('div','cad-sel'),hg=el('div');hg.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:10px;align-items:start;margin-top:10px';
     function pintaO(){hg.textContent='';[...bg.children].forEach(b=>b.classList.toggle('on',b.dataset.id===gc));
-      for(const o of orgs.filter(x=>x.grupo===gc)){const it=el('div','alt');it.style.margin='0';it.append(el('h4',null,o.nombre),el('p',null,o.que_es));
+      for(const o of orgs.filter(x=>x.grupo===gc)){const it=el('div','alt');it.style.margin='0';const hh=el('div');hh.style.cssText='display:flex;gap:10px;align-items:center';hh.append(cara(o.nombre.replace(/\s*\(.*\)/,''),40,'organización'),el('h4',null,o.nombre));hh.querySelector('h4').style.margin='0';it.append(hh,el('p',null,o.que_es));
         const dato=(t,v)=>{if(!v)return;const p=el('p','nota-v');p.append(el('b',null,t+': '),document.createTextNode(v));it.append(p)};
         dato('Qué decide',o.que_decide);dato('Dinero',o.dinero);
         for(const h of (o.ultimo||[]).slice().sort((x,y)=>x.fecha<y.fecha?1:-1)){const d=el('div','item'),hd=el('div');hd.append(nv(h.nivel),el('b',null,' '+h.fecha));d.append(hd,el('div',null,h.texto));if(h.url){const p=el('div','nota-v');p.append(lk(h.fuente||'fuente',h.url));d.append(p)}it.append(d)}
@@ -2788,7 +2799,8 @@ function pBancos(){
     {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
     if(b.id==='cbr'&&RU){const p=el('p','nota-v');p.append(document.createTextNode(RU.nombre+', '+RU.fecha+': '+Object.entries(RU.rublos_por).map(([m,v])=>'1 '+m+' = '+num(v,2)+' RUB').join(' · ')+'. '),lk(RU.fuente));host.append(p)}
-    if((b.dirigentes||[]).length)host.append(el('h3',null,'Dirigentes y mandatos'),scrollX(tabla([{t:'Nombre',f:r=>r.nombre},{t:'Cargo',f:r=>r.cargo},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Nota',f:r=>r.nota||''}],b.dirigentes)));
+    if((b.dirigentes||[]).length){host.append(el('h3',null,'Dirigentes y mandatos'));const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px';
+      b.dirigentes.forEach(d=>{const k=el('div','alt');k.style.cssText='margin:0;display:flex;gap:12px;align-items:flex-start';const tx=el('div');tx.append(el('b',null,d.nombre),el('div',null,d.cargo),el('small',null,'Mandato: '+(d.desde||'?')+' → '+(d.hasta||'sin fecha')));if(d.nota){const n=el('div','nota-v',d.nota);n.style.marginTop='4px';tx.append(n)}k.append(cara(d.nombre,64,b.nombre),tx);gr.append(k)});host.append(gr)}
     const TR=(b.dirigentes||[]).flatMap(d=>((d.trayectoria||{}).etapas||[]).map(e=>({...e,quien:d.nombre})));
     if(TR.length){const dt=el('details','cad-mas');dt.append(el('summary',null,'Trayectoria publicada de los dirigentes (cargos y años, sin inferir influencia) · desplegar'),scrollX(tabla([{t:'Quién',f:r=>r.quien},{t:'Desde',f:r=>r.desde||''},{t:'Hasta',f:r=>r.hasta||''},{t:'Cargo',f:r=>r.cargo+(r.nota?' · '+r.nota:'')},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');if(r.url)sp.append(lk(r.url));return sp}}],TR)));host.append(dt)}
     if((b.leyes||[]).length)host.append(el('h3',null,'Leyes y normas aplicadas o en trámite'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Norma',f:r=>r.titulo},{t:'Estado',f:r=>r.estado},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],b.leyes,10));
@@ -3111,7 +3123,7 @@ function nMercados(fam){
   const e=el('p','nota-v');e.append(document.createTextNode('Lectura (no dato): '));const a=el('span','pill','Noticias →');a.onclick=()=>ir('noticias');const c=el('span','pill','Voces →');c.onclick=()=>ir('voces');const k=el('span','pill','Calendario (FOMC, BCE, datos) →');k.onclick=()=>ir('calendario');e.append(a,document.createTextNode(' '),c,document.createTextNode(' '),k);w.append(e);
   return w}
 /* ---------- 22-nov · Fondos y bolsa: pestaña propia con los datos de ETF, 13F, bolsas, cripto y seguimiento que antes estaban dentro de Capas › Tokenización y fondos ---------- */
-let fbSub='m-bolsas';
+let fbSub='mercado';
 function pFondos(){
   const s=$('v-fondos');s.textContent='';
   const cap=D.capas.find(c=>c.id==='fondos');
@@ -3120,9 +3132,8 @@ function pFondos(){
   const pb=B?{nivel:'S',t:'Yahoo Finance, Renaissance Capital y Wikipedia · leído '+(B.leido||'')}:null;
   const sec=[];
   const MP=(id,nom,fam,tit)=>{if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id,nom,fn:()=>nMercados(fam),pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit})};
-  MP('m-bolsas','Bolsas e índices',['Índices','Volatilidad'],'Bolsas del mundo y volatilidad: valor, variación y velas');
-  MP('m-mat','Materias primas',['Materias'],'Petróleo, oro, plata, cobre y otras materias primas');
-  MP('m-cripto','Cripto',['Cripto','Sentimiento'],'Criptomonedas: precio en vivo y sentimiento');
+  if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercado',nom:'Mercado: bolsas, materias primas y cripto',tit:'Bolsas, materias primas, cripto y divisas en una sola vista (pulsa «Ver velas» en cualquier fila)',pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},fn:()=>{const w=el('div');w.append(nMercados(['Índices','Volatilidad','Materias','Cripto','Sentimiento','Dólar']));
+    if(B&&(B.indices||[]).length){w.append(el('h3',null,'Rentabilidad de los índices a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'),nBolsas())}return w}});
   const pEtf=paneles.find(x=>/^Fondos cripto/.test(x.tit));
   const hechos=D.movimientos.filter(m=>m.capa==='fondos'&&paisOk(m)).sort((a,b)=>a.fecha<b.fecha?1:-1);
   if(D.etf_comparativa&&D.etf_comparativa.activos)sec.push({id:'etfcomp',nom:'ETF y fondos cripto',tit:'ETF de BTC, ETH, XRP y SOL: quién entra y quién sale, tenencias y últimas novedades',pie:{nivel:'S',t:'SoSoValue, Yahoo Finance y xrp-insights.com · leído '+(D.etf_comparativa.leido||'')},fn:()=>{const w=el('div');w.append(nEtfComp());
@@ -3130,18 +3141,13 @@ function pFondos(){
     if(hechos.length){w.append(el('h3',null,'Últimas novedades de ETF y fondos'));const u=el('ul','nov');hechos.slice(0,8).forEach(m=>{const li=el('li');li.append(el('b',null,m.fecha+' · '+m.actor+': '),document.createTextNode(m.texto+' '),el('span','nota-v','('+(m.fuente||'')+')'));u.append(li)});w.append(u)}
     return w}});
   const pn=(id,nom,re)=>{const p=paneles.find(x=>re.test(x.tit));if(p)sec.push({id,nom,p})};
-  pn('tenedores','Quién los tiene',/^Quién tiene/);
-  if(B&&(B.indices||[]).length)sec.push({id:'indices',nom:'Rentabilidades por índice',fn:nBolsas,pie:pb,tit:'Índices del mundo: rentabilidad a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'});
   if(B&&B.ipos&&(B.ipos.recientes||[]).length)sec.push({id:'opv',nom:'Salidas a bolsa',fn:nOpv,pie:pb,tit:'Salidas a bolsa: las de los últimos 120 días y las próximas'});
   if(B&&(B.sp500_altas||[]).length)sec.push({id:'altas',nom:'Entradas en el S&P 500',fn:nAltas,pie:pb,tit:'Empresas que han entrado en el S&P 500 en los últimos 6 meses'});
   pn('seg','Mi seguimiento',/^Seguimiento/);
-  MP('m-otros','Divisas y liquidez',['Dólar','Estrés','Correlaciones'],'Dólar, divisas, estrés de liquidez y correlaciones');
+  pn('tenedores','Quién los tiene',/^Quién tiene/);
   if(!sec.some(x=>x.id===fbSub))fbSub=sec[0].id;
   const cab=el('div','caja cab-capa');
-  cab.append(el('h2',null,'Mercados: bolsas, materias primas, cripto y ETF'));
-  cab.append(el('div','que','Pulsa «Ver velas» en cualquier fila para abrir su gráfico. Datos de fuentes públicas; informativo, no es recomendación.'));
-  s.append(cab);
-  const pills=el('div','pills');
+    const pills=el('div','pills');
   for(const x of sec){const p=el('div','pill'+(x.id===fbSub?' on':''),x.nom);p.onclick=()=>{fbSub=x.id;pFondos();s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};pills.append(p)}
   s.append(pills);
   const cont=el('div','caja');
@@ -3177,7 +3183,8 @@ function pActivos(dest,pred){
       const tdD=el('td','',h.dato);if(nuevo)tdD.append(' ',el('span','chip','nuevo '+(h.fecha||'').slice(5)));if(ver){const vb=el('span','chip','[VERIFICAR]');vb.style.cssText='color:#e8b64a;border-color:#e8b64a;margin-left:4px';vb.title='Hay algo sin comprobar: lee la columna Fuente';tdD.append(' ',vb)}
       tr.appendChild(tdD);tr.appendChild(el('td','',sinD?'sin dato':h.valor));tr.appendChild(el('td','',h.unidad||''));tr.appendChild(el('td','',h.fecha||''));const tn=document.createElement('td');tn.appendChild(nivelBadge(h.nivel));tr.appendChild(tn);tr.appendChild(el('td','',h.fuente||''));tb.appendChild(tr)});
     const env=el('div');env.style.overflowX='auto';env.appendChild(tb);dt.appendChild(env);
-    [lista('Caso alcista',f.alcista,'var(--ok,#4caf7a)'),lista('Caso bajista',f.bajista,'var(--mal,#e0605a)'),lista('Sesgos de las fuentes',f.sesgos),lista('[VERIFICAR]',f.verificar),lista('[ESPECULACIÓN]',f.especulacion),lista('Fuentes',f.fuentes)].forEach(x=>{if(x)dt.appendChild(x)});
+    const mas=document.createElement('details');mas.style.margin='8px 0';mas.append(el('summary',null,'Más: casos a favor y en contra, sesgos, puntos por verificar y fuentes'));
+    [lista('Caso alcista',f.alcista,'var(--ok,#4caf7a)'),lista('Caso bajista',f.bajista,'var(--mal,#e0605a)'),lista('Sesgos de las fuentes',f.sesgos),lista('[VERIFICAR]',f.verificar),lista('[ESPECULACIÓN]',f.especulacion),lista('Fuentes',f.fuentes)].forEach(x=>{if(x)mas.appendChild(x)});dt.appendChild(mas);
     S0.appendChild(dt)});
 }
 
@@ -3206,7 +3213,10 @@ function pEmpresas(){
       const L=Object.values(M).sort((a,b)=>(b.pes||0)-(a.pes||0)).slice(0,20);const t=el('table','emp-t'),h=el('tr');['Empresa','Peso en el ETF'].concat(PZ.map(z=>z+' %')).forEach((x,i)=>{const th=el('th',null,x);if(i)th.style.textAlign='right';h.append(th)});t.append(h);
       L.forEach(r=>{const tr=el('tr'),td0=el('td',null,r.n.replace(/\b(INC|CORP|CORPORATION|CLASS A|CL A|PLC|SA|AG|NV|SE)\b\.?/gi,'').replace(/\s+/g,' ').trim()+' ');td0.append(el('small',null,r.t));td0.style.cursor='pointer';td0.title='Ver velas';td0.onclick=()=>{try{verVelas(velaSim(r.t)||r.t)}catch(e){}};tr.append(td0);const tp=el('td',null,num(r.pes,2)+' %');tp.style.textAlign='right';tr.append(tp);
         PZ.forEach(z=>{const v=r[z],td=el('td',null,v==null?'—':(v>0?'+':'')+num(v,1));td.style.textAlign='right';if(v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';tr.append(td)});t.append(tr)});
-      tb.append(scrollX(t),el('p','nota-v','Las 20 mayores por peso a '+F0.fecha+' ('+F0.gestor+'). Las 5 mayores suman '+num(F0.concentracion.top5,1)+' % del ETF y las 10 mayores, '+num(F0.concentracion.top10,1)+' %. «—» = esa empresa no figura entre las que más explicaron el movimiento en ese plazo (no es que no haya dato). Pulsa una empresa para ver sus velas si está en el visor.'))};
+      const mp=el('div','mapa-i');mp.style.cssText='display:flex;flex-wrap:wrap;gap:3px;margin:0 0 12px';const sm=L.reduce((a,r)=>a+(r.pes||0),0)||1;
+      L.forEach(r=>{const v=r['1 día']!=null?r['1 día']:r['5 días'],k=el('div','mi-t');const a=Math.min(.85,.22+Math.abs(v||0)/4);k.style.cssText='flex:'+Math.max(1,Math.round(r.pes/sm*100))+' 1 '+Math.max(64,Math.round(r.pes/sm*620))+'px;min-height:'+(r.pes/sm>.08?96:62)+'px;padding:6px 8px;border-radius:4px;cursor:pointer;color:#fff;background:'+(v==null?'var(--s2)':(v<0?'rgba(214,80,70,':'rgba(60,170,120,')+a+')');
+        k.title='Ver velas de '+r.t;k.append(el('b',null,r.t),el('div',null,num(r.pes,1)+' %'),el('small',null,v==null?'':(v>0?'+':'')+num(v,1)+' % hoy'));k.onclick=()=>{try{verVelas(velaSim(r.t)||r.t)}catch(e){}};mp.append(k)});
+      tb.append(el('p','nota-v','Mapa del índice: el tamaño es el peso en el ETF y el color, la variación del último día (verde sube, rojo baja). Pulsa un cuadro para ver sus velas.'),mp,scrollX(t),el('p','nota-v','Las 20 mayores por peso a '+F0.fecha+' ('+F0.gestor+'). Las 5 mayores suman '+num(F0.concentracion.top5,1)+' % del ETF y las 10 mayores, '+num(F0.concentracion.top10,1)+' %. «—» = esa empresa no figura entre las que más explicaron el movimiento en ese plazo (no es que no haya dato). Pulsa una empresa para ver sus velas si está en el visor.'))};
     pinta();top.append(bar,tb);s.append(top)}
   const sec2=el('h2',null,'Mis fichas: cifras de la SEC, peso en los índices y rentabilidad');sec2.style.margin='18px 0 6px';c.prepend(sec2);
   pintaT();c.append(host);s.append(c);
@@ -4868,7 +4878,22 @@ function bStableJur(){
   return c}
 const DEUDA_RX=/^(Bonos del|Tipos oficiales|Tipos de otros|Deuda de EE|Brasil|Liquidez|Fed y Euro|Deuda y d[ée]ficit|OCDE y BIS|CBDC)/;
 let PAN_MODO='otros';
-function pDeuda(){PAN_MODO='deuda';try{pPaneles('v-deuda')}finally{PAN_MODO='otros'}try{if(D.mercados){const c=el('div','caja');c.append(el('h2',null,'Rendimiento de los bonos de cada plazo (lectura de hoy)'),nMercados(['Bonos']));const s=$('v-deuda');s.insertBefore(c,s.querySelector(':scope > .resu')?s.querySelector(':scope > .resu').nextSibling:s.firstChild)}}catch(e){}}
+function curvaBonos(){
+  const M=D.mercados;if(!M)return null;const R=M.filas.filter(f=>f.bloque==='Bonos'&&/Curva del Tesoro/.test(f.nombre)&&f.valor!=null);
+  const pl=r=>{const m=r.nombre.match(/· (\d+) (meses|años)/);return m?(m[2]==='meses'?+m[1]/12:+m[1]):null};
+  const pts=R.map(r=>({x:pl(r),y:r.valor,n:r.nombre.replace(/.*· /,'').replace(/ \(.*/,''),pb:r.v1,f:r.fecha})).filter(p=>p.x!=null).sort((a,b)=>a.x-b.x);if(pts.length<3)return null;
+  const c=el('div','caja');c.append(el('h2',null,'Curva de rendimientos del Tesoro de EE. UU.'));const g=el('div');g.style.cssText='display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:center';
+  const W=720,H=300,pd=44,mn=Math.min(...pts.map(p=>p.y))-.2,mx=Math.max(...pts.map(p=>p.y))+.2,X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-mn)/(mx-mn)*(H-2*pd);
+  let sv='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Curva de rendimientos">';
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;sv+='<line x1="'+pd+'" x2="'+(W-pd)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="currentColor" opacity=".12"/><text x="4" y="'+(Y(v)+4)+'" font-size="13" fill="currentColor" opacity=".7">'+v.toFixed(2)+' %</text>'}
+  sv+='<polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+pts.map((p,i)=>X(i)+','+Y(p.y)).join(' ')+'"/>';
+  pts.forEach((p,i)=>{sv+='<circle cx="'+X(i)+'" cy="'+Y(p.y)+'" r="5" fill="currentColor"/><text x="'+X(i)+'" y="'+(Y(p.y)-12)+'" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">'+p.y.toFixed(2)+'</text><text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="13" fill="currentColor" opacity=".75">'+p.n+'</text>'});
+  const gd=el('div');gd.innerHTML=sv+'</svg>';g.append(gd);
+  const t=tabla([{t:'Plazo',f:p=>p.n},{t:'Rendimiento',n:1,f:p=>num(p.y,2)+' %'},{t:'Cambio 1 día',n:1,f:p=>p.pb==null?'—':(p.pb>0?'+':'')+num(p.pb,0)+' pb'}],pts);g.append(t);c.append(g);
+  const sp=pts.find(p=>p.n==='10 años'),dos=pts.find(p=>p.n==='2 años');
+  c.append(el('p','nota-v','Fuente: Tesoro de EE. UU., curva diaria a vencimiento constante [P], fecha '+(pts[0].f||'')+'. «pb» = puntos básicos (0,01 puntos porcentuales).'+(sp&&dos?' Diferencia 10 años menos 2 años: '+num(sp.y-dos.y,2)+' puntos'+(sp.y<dos.y?' (curva invertida).':'.'):'')));
+  return c}
+function pDeuda(){PAN_MODO='deuda';try{pPaneles('v-deuda')}finally{PAN_MODO='otros'}}
 function pPaneles(dest){
   const modo=dest==='v-deuda'?'deuda':'otros';
   const s=$(dest&&typeof dest==='string'?dest:'v-paneles');s.textContent='';
