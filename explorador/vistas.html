@@ -1395,7 +1395,16 @@ function cajaEnCurso(id,filtro,titulo){
   const c=el('div','caja');c.id=id;c.append(el('h2',null,titulo),el('p','nota-v',ENC.aviso||''));
   const dias=f=>f&&/^\d{4}-\d{2}-\d{2}$/.test(f)?Math.round((new Date(f+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5):null;
   const recorte=(tx,lim)=>{tx=tx||'';if(tx.length<=lim+30)return el('div',null,tx);let i=tx.lastIndexOf(' ',lim);if(i<40)i=lim;const w=el('div',null,tx.slice(0,i).trim()+'…');const d=el('details','mas');d.append(el('summary',null,'Ver completo'),el('div',null,tx));w.append(d);return w};
-  c.append(scrollX(tabla([{t:'Qué',f:r=>{const s=el('div');const t=el('div',null,'');t.append(el('b',null,r.red+' · '),document.createTextNode(r.titulo));s.append(t);if(r.estado)s.append(el('div','sub',r.estado));return s}},{t:'Cuándo',f:r=>{const n=dias(r.hito);return recorte((n==null?'':(n<0?'hace '+(-n)+' d · ':n===0?'hoy · ':'en '+n+' d · '))+(r.hito_txt||r.hito||''),45)}},{t:'Dato leído',f:r=>recorte(r.dato+(r.nota?' · '+r.nota:''),110)},{t:'Fuente y nivel',f:r=>{const sp=el('div');const a=el('a',null,r.fuente||'abrir');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';sp.append(a);sp.append(el('div','sub',(NV[r.nivel]?NV[r.nivel][0]:(r.nivel||''))+(r.comprobado?' · comprobado '+r.comprobado:'')));return sp}}],l)));
+  const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;margin-top:10px';
+  l.forEach(r=>{const k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:12px 14px;background:var(--bg);display:flex;flex-direction:column;gap:6px';
+    const n=dias(r.hito),cu=n==null?'Sin fecha fijada':(n<0?'Hace '+(-n)+' días':n===0?'Hoy':'En '+n+' días');
+    const h=el('div');h.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';const ch=el('span','chip',r.red);ch.style.fontWeight='700';const cc=el('span','chip',cu);h.append(ch,cc);if(r.ambito)h.append(el('small','nota-v',r.ambito));k.append(h);
+    const t=el('b',null,r.titulo);t.style.cssText='font-size:1.05em;line-height:1.35';k.append(t);
+    if(r.estado){const e=el('div',null,'Dónde está: '+r.estado);e.style.color='var(--tx2)';k.append(e)}
+    if(r.hito_txt){const d=document.createElement('details');d.append(el('summary',null,'Cuándo y qué falta'),el('div','nota-v',r.hito_txt));k.append(d)}
+    const d2=document.createElement('details');d2.append(el('summary',null,'Dato leído'),el('div','nota-v',r.dato+(r.nota?' · '+r.nota:'')));k.append(d2);
+    const f=el('div','nota-v');const a=el('a',null,r.fuente||'abrir fuente');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';f.append(a,document.createTextNode(' · '+(NV[r.nivel]?NV[r.nivel][0]:(r.nivel||''))+(r.comprobado?' · comprobado '+r.comprobado:'')));k.append(f);gr.append(k)});
+  c.append(gr);
   return c}
 function cajaEntradas(id,titulo){
   if(!ENC||!(ENC.entradas||[]).length)return null;
@@ -2642,6 +2651,11 @@ function pGeo(){
   else c.append(vF);
   const hoy=new Date().toISOString().slice(0,10),pr=(G.proximas||[]).filter(x=>x.fecha>=hoy).sort((a,b)=>a.fecha<b.fecha?-1:1);
   if(pr.length){vF.append(el('h3',null,'Próximas citas'));for(const x of pr){const it=el('div','item');it.append(el('b',null,x.fecha+' · '+x.titulo));if(x.detalle)it.append(el('div','nota-v',x.detalle));if(x.url){const p=el('div','nota-v');p.append(lk('fuente',x.url));it.append(p)}vF.append(it)}}
+  try{const cum=((typeof CUM!=='undefined'&&CUM&&CUM.proximas)||[]).map(x=>({fecha:x.fecha||x.desde,titulo:x.que||x.nombre||x.titulo,detalle:x.estado||x.detalle||x.nota||''}));
+    const L=[...(G.proximas||[]),...cum].filter(x=>x.fecha&&x.fecha>hoy).sort((x,y)=>x.fecha<y.fecha?-1:1).slice(0,8);
+    if(L.length){const pc=el('div','caja');pc.append(el('h2',null,'Lo que viene: citas, plazos y vencimientos'));const gx=el('div');gx.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px';
+      L.forEach(x=>{const n=Math.round((new Date(x.fecha.slice(0,10)+'T00:00:00')-new Date(hoy+'T00:00:00'))/864e5),k=el('div');k.style.cssText='border:1px solid var(--lin2);border-radius:8px;padding:10px 12px;background:var(--bg)';
+        const nn=el('b',null,n===0?'Hoy':n===1?'Mañana':'En '+n+' días');nn.style.cssText='font-size:1.3em;display:block';k.append(nn,el('small','nota-v',x.fecha),el('div',null,x.titulo||''));if(x.detalle){const d=el('div','nota-v',x.detalle.length>140?x.detalle.slice(0,140)+'…':x.detalle);k.append(d)}gx.append(k)});pc.append(gx);s.append(pc)}}catch(e){}
   s.append(c);pinta()}
 /* 24-nov · Cumbres: reuniones de líderes con impacto en mercado (explorador/cumbres.json). Todo texto con textContent. */
 function pCumbres(){
@@ -3133,6 +3147,10 @@ function pFondos(){
   const sec=[];
   const MP=(id,nom,fam,tit)=>{if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id,nom,fn:()=>nMercados(fam),pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit})};
   if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercado',nom:'Mercado: bolsas, materias primas y cripto',tit:'Bolsas, materias primas, cripto y divisas en una sola vista (pulsa «Ver velas» en cualquier fila)',pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},fn:()=>{const w=el('div');w.append(nMercados(['Índices','Volatilidad','Materias','Cripto','Sentimiento','Dólar']));
+    if(D.velas&&D.velas.simbolos){const G={};Object.entries(D.velas.simbolos).forEach(([k,v])=>{(G[v.g||'Otros']=G[v.g||'Otros']||[]).push([k,v])});
+      w.append(el('h3',null,'Más valores con velas ('+Object.keys(D.velas.simbolos).length+'): elige un grupo y pulsa el nombre'));
+      Object.keys(G).sort((x,y)=>G[y].length-G[x].length).forEach(g=>{const dt=document.createElement('details');dt.style.margin='6px 0';dt.append(el('summary',null,g+' ('+G[g].length+')'));const bx=el('div');bx.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';
+        G[g].sort((x,y)=>(x[1].n||x[0]).localeCompare(y[1].n||y[0])).forEach(([k,v])=>{const b=el('button','vela-bt',(v.n||k)+(v.x?' · '+v.x:''));b.type='button';b.onclick=()=>verVelas(k);bx.append(b)});dt.append(bx);w.append(dt)})}
     if(B&&(B.indices||[]).length){w.append(el('h3',null,'Rentabilidad de los índices a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'),nBolsas())}return w}});
   const pEtf=paneles.find(x=>/^Fondos cripto/.test(x.tit));
   const hechos=D.movimientos.filter(m=>m.capa==='fondos'&&paisOk(m)).sort((a,b)=>a.fecha<b.fecha?1:-1);
