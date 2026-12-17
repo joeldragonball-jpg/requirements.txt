@@ -1,0 +1,633 @@
+{
+ "version": 1,
+ "aviso": "Mapa de relaciones entre valores. La columna «mecanismo» y el nivel son a mano y con fuente; la «medida» sale de las velas diarias de los últimos ~2 años (scripts/medir_relaciones.py). Una correlación no prueba causa ni el sentido. Las ideas que no se pueden medir con precios (p. ej. un escándalo de un directivo) se ven en las noticias de cada gráfico. No es recomendación.",
+ "niveles": {
+  "A": "Estructural: lo dice una fuente primaria (proveedor, peso en un índice, tenencia).",
+  "B": "Mecánica: sale de cómo funciona el producto (fondo, índice, derivado, mercado cripto).",
+  "C": "Macro razonada: hipótesis con apoyo en informes, sin prueba directa."
+ },
+ "medido": "2026-12-17",
+ "relaciones": [
+  {
+   "id": "r01",
+   "de": "MSTR",
+   "a": "BTC-USD",
+   "nivel": "B",
+   "mecanismo": "Strategy es uno de los mayores tenedores corporativos de bitcoin. Una venta grande añadiría oferta nueva al mercado, y solo en ese caso el efecto sería directo. Hoy no consta ninguna venta grande: es el mecanismo que se vigila.",
+   "fuente": "Presentaciones 8-K de Strategy en la SEC (compras y ventas declaradas)",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1050446&type=8-K",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.719,
+    "corr1": -0.013,
+    "beta": 0.374,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 8,
+     "a_mismo_dia_pct": -5.55,
+     "a_dia_siguiente_pct": -0.57,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -12.87
+    }
+   }
+  },
+  {
+   "id": "r02",
+   "de": "BTC-USD",
+   "a": "MSTR",
+   "nivel": "A",
+   "mecanismo": "El valor de Strategy depende de sus bitcoins: si el bitcoin sube o baja, su balance y su cotización se mueven en el mismo sentido.",
+   "fuente": "Presentaciones 8-K de Strategy en la SEC",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1050446&type=8-K",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.719,
+    "corr1": 0.062,
+    "beta": 1.38,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 11,
+     "a_mismo_dia_pct": -8.64,
+     "a_dia_siguiente_pct": 0.01,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -8.2
+    }
+   }
+  },
+  {
+   "id": "r03",
+   "de": "IBIT",
+   "a": "BTC-USD",
+   "nivel": "B",
+   "mecanismo": "Cuando entra o sale dinero del ETF, los autorizados crean o rescatan participaciones y compran o venden bitcoin real. Es un canal mecánico entre el ETF y el precio.",
+   "fuente": "Ficha del fondo en iShares (BlackRock)",
+   "url": "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.806,
+    "corr1": 0.033,
+    "beta": 0.756,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 17,
+     "a_mismo_dia_pct": -5.28,
+     "a_dia_siguiente_pct": -0.76,
+     "a_cae_mismo_dia_pct": 82,
+     "de_cae_de_media_pct": -7.12
+    }
+   }
+  },
+  {
+   "id": "r04",
+   "de": "NVDA",
+   "a": "TSM",
+   "nivel": "A",
+   "mecanismo": "TSMC fabrica los chips que Nvidia diseña: si cambian las ventas de Nvidia, cambia el trabajo de TSMC. Nvidia lo declara en su informe anual.",
+   "fuente": "Informe anual 10-K de Nvidia en la SEC (apartado de fabricación)",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1045810&type=10-K",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.753,
+    "corr1": -0.129,
+    "beta": 0.656,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 11,
+     "a_mismo_dia_pct": -7.13,
+     "a_dia_siguiente_pct": 1.5,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -9.12
+    }
+   }
+  },
+  {
+   "id": "r05",
+   "de": "NVDA",
+   "a": "^SOX",
+   "nivel": "B",
+   "mecanismo": "Nvidia pesa mucho en el índice de semiconductores de Filadelfia: cuando ella se mueve, el índice se mueve en parte por pura aritmética.",
+   "fuente": "Metodología del índice (Nasdaq) [VERIFICAR el peso actual]",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.74,
+    "corr1": -0.163,
+    "beta": 0.695,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 11,
+     "a_mismo_dia_pct": -7.54,
+     "a_dia_siguiente_pct": 1.4,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -9.12
+    }
+   }
+  },
+  {
+   "id": "r06",
+   "de": "NVDA",
+   "a": "SMH",
+   "nivel": "B",
+   "mecanismo": "Nvidia es de las mayores posiciones del ETF de semiconductores: su cotización arrastra al fondo.",
+   "fuente": "Ficha del ETF de VanEck [VERIFICAR el peso actual]",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.799,
+    "corr1": -0.164,
+    "beta": 0.687,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 11,
+     "a_mismo_dia_pct": -7.32,
+     "a_dia_siguiente_pct": 1.45,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -9.12
+    }
+   }
+  },
+  {
+   "id": "r07",
+   "de": "TSM",
+   "a": "^TWII",
+   "nivel": "A",
+   "mecanismo": "TSMC es la mayor empresa de la bolsa de Taiwán: su precio explica una parte grande del índice.",
+   "fuente": "Bolsa de Taiwán (TWSE) [VERIFICAR el peso actual]",
+   "url": "https://www.twse.com.tw/en/",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 469,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.291,
+    "corr1": 0.482,
+    "beta": 0.202,
+    "umbral_ruido": 0.092,
+    "extremos": {
+     "n": 9,
+     "a_mismo_dia_pct": -2.31,
+     "a_dia_siguiente_pct": -1.52,
+     "a_cae_mismo_dia_pct": 89,
+     "de_cae_de_media_pct": -7.35
+    }
+   }
+  },
+  {
+   "id": "r08",
+   "de": "^SOX",
+   "a": "^KS11",
+   "nivel": "C",
+   "mecanismo": "El Kospi lleva mucho peso de memorias y chips, y Corea abre después de EE. UU.: lo que pasa en los chips estadounidenses ayer suele verse hoy en Seúl.",
+   "fuente": "Razonamiento propio; no hay informe que lo mida",
+   "url": "",
+   "verificar": true,
+   "asia_despues": true,
+   "medida": {
+    "dias": 470,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.222,
+    "corr1": 0.441,
+    "beta": 0.206,
+    "umbral_ruido": 0.092,
+    "extremos": {
+     "n": 14,
+     "a_mismo_dia_pct": -2.08,
+     "a_dia_siguiente_pct": -2.73,
+     "a_cae_mismo_dia_pct": 79,
+     "de_cae_de_media_pct": -8.12
+    }
+   }
+  },
+  {
+   "id": "r09",
+   "de": "USDJPY=X",
+   "a": "^N225",
+   "nivel": "C",
+   "mecanismo": "Si el yen se aprecia rápido (el dólar/yen baja), se deshacen operaciones de carry con yen prestado y se vende renta variable japonesa. Pasó en agosto de 2024.",
+   "fuente": "BIS, Quarterly Review sept. 2024 («Carry off, carry on»)",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2409.htm",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 423,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": -0.06,
+    "corr1": 0.116,
+    "beta": -0.191,
+    "umbral_ruido": 0.097,
+    "extremos": {
+     "n": 14,
+     "a_mismo_dia_pct": 1.06,
+     "a_dia_siguiente_pct": -0.73,
+     "a_cae_mismo_dia_pct": 29,
+     "de_cae_de_media_pct": -1.56
+    }
+   }
+  },
+  {
+   "id": "r10",
+   "de": "USDJPY=X",
+   "a": "^KS11",
+   "nivel": "C",
+   "mecanismo": "El mismo canal del carry con yen puede llegar a otras bolsas asiáticas por la venta de posiciones apalancadas.",
+   "fuente": "BIS, Quarterly Review sept. 2024 («Carry off, carry on»)",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2409.htm",
+   "verificar": false,
+   "asia_despues": true,
+   "medida": {
+    "dias": 432,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": -0.067,
+    "corr1": -0.055,
+    "beta": -0.336,
+    "umbral_ruido": 0.096,
+    "extremos": {
+     "n": 15,
+     "a_mismo_dia_pct": 0.79,
+     "a_dia_siguiente_pct": 1.0,
+     "a_cae_mismo_dia_pct": 33,
+     "de_cae_de_media_pct": -1.53
+    }
+   }
+  },
+  {
+   "id": "r11",
+   "de": "USDJPY=X",
+   "a": "^GSPC",
+   "nivel": "C",
+   "mecanismo": "La venta de carry también puede llegar a la bolsa de EE. UU., aunque con menos fuerza que a Japón.",
+   "fuente": "BIS, Quarterly Review sept. 2024 («Carry off, carry on»)",
+   "url": "https://www.bis.org/publ/qtrpdf/r_qt2409.htm",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 444,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.129,
+    "corr1": -0.04,
+    "beta": 0.254,
+    "umbral_ruido": 0.095,
+    "extremos": {
+     "n": 14,
+     "a_mismo_dia_pct": -0.58,
+     "a_dia_siguiente_pct": 0.2,
+     "a_cae_mismo_dia_pct": 50,
+     "de_cae_de_media_pct": -1.53
+    }
+   }
+  },
+  {
+   "id": "r12",
+   "de": "^GSPC",
+   "a": "^KS11",
+   "nivel": "C",
+   "mecanismo": "Las bolsas asiáticas suelen reaccionar con más fuerza que EE. UU. cuando hay miedo global. La beta mide si es cierto en estos datos.",
+   "fuente": "Hipótesis de Joel; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": true,
+   "medida": {
+    "dias": 470,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.098,
+    "corr1": 0.356,
+    "beta": 0.248,
+    "umbral_ruido": 0.092,
+    "extremos": {
+     "n": 12,
+     "a_mismo_dia_pct": -0.66,
+     "a_dia_siguiente_pct": -2.79,
+     "a_cae_mismo_dia_pct": 50,
+     "de_cae_de_media_pct": -3.41
+    }
+   }
+  },
+  {
+   "id": "r13",
+   "de": "^GSPC",
+   "a": "^N225",
+   "nivel": "C",
+   "mecanismo": "Igual que el anterior para Japón: su siguiente sesión sigue a la de EE. UU.",
+   "fuente": "Hipótesis de Joel; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": true,
+   "medida": {
+    "dias": 465,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.093,
+    "corr1": 0.483,
+    "beta": 0.15,
+    "umbral_ruido": 0.093,
+    "extremos": {
+     "n": 12,
+     "a_mismo_dia_pct": -0.67,
+     "a_dia_siguiente_pct": -2.21,
+     "a_cae_mismo_dia_pct": 75,
+     "de_cae_de_media_pct": -3.41
+    }
+   }
+  },
+  {
+   "id": "r14",
+   "de": "^TNX",
+   "a": "^NDX",
+   "nivel": "C",
+   "mecanismo": "Cuando suben los tipos a largo plazo se descuentan peor los beneficios lejanos, y las tecnológicas de crecimiento lo notan más. Se espera relación inversa.",
+   "fuente": "Razonamiento estándar de valoración; no es una ley",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.096,
+    "corr1": 0.014,
+    "beta": 0.132,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 11,
+     "a_mismo_dia_pct": -2.06,
+     "a_dia_siguiente_pct": 0.67,
+     "a_cae_mismo_dia_pct": 73,
+     "de_cae_de_media_pct": -2.8
+    }
+   }
+  },
+  {
+   "id": "r15",
+   "de": "^VIX",
+   "a": "^GSPC",
+   "nivel": "B",
+   "mecanismo": "El VIX se calcula a partir de lo que cuestan las opciones del S&P 500, y sube cuando se compra protección: relación inversa por construcción.",
+   "fuente": "Metodología del VIX (Cboe)",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": -0.86,
+    "corr1": 0.083,
+    "beta": -0.102,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 10,
+     "a_mismo_dia_pct": 2.74,
+     "a_dia_siguiente_pct": -0.52,
+     "a_cae_mismo_dia_pct": 0,
+     "de_cae_de_media_pct": -21.88
+    }
+   }
+  },
+  {
+   "id": "r16",
+   "de": "BTC-USD",
+   "a": "ETH-USD",
+   "nivel": "B",
+   "mecanismo": "El bitcoin marca el tono de todo el mercado cripto: el resto suele moverse en su dirección y con más intensidad.",
+   "fuente": "Observación de mercado; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 730,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": 0.846,
+    "corr1": 0.01,
+    "beta": 1.261,
+    "umbral_ruido": 0.074,
+    "extremos": {
+     "n": 21,
+     "a_mismo_dia_pct": -8.5,
+     "a_dia_siguiente_pct": -1.25,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -6.96
+    }
+   }
+  },
+  {
+   "id": "r17",
+   "de": "BTC-USD",
+   "a": "XRP-USD",
+   "nivel": "B",
+   "mecanismo": "Igual que el anterior para XRP.",
+   "fuente": "Observación de mercado; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 730,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": 0.807,
+    "corr1": -0.012,
+    "beta": 1.303,
+    "umbral_ruido": 0.074,
+    "extremos": {
+     "n": 21,
+     "a_mismo_dia_pct": -8.73,
+     "a_dia_siguiente_pct": 0.27,
+     "a_cae_mismo_dia_pct": 95,
+     "de_cae_de_media_pct": -6.96
+    }
+   }
+  },
+  {
+   "id": "r18",
+   "de": "BTC-USD",
+   "a": "SOL-USD",
+   "nivel": "B",
+   "mecanismo": "Igual que el anterior para Solana.",
+   "fuente": "Observación de mercado; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 730,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": 0.81,
+    "corr1": 0.008,
+    "beta": 1.341,
+    "umbral_ruido": 0.074,
+    "extremos": {
+     "n": 21,
+     "a_mismo_dia_pct": -9.12,
+     "a_dia_siguiente_pct": -0.96,
+     "a_cae_mismo_dia_pct": 100,
+     "de_cae_de_media_pct": -6.96
+    }
+   }
+  },
+  {
+   "id": "r19",
+   "de": "BTC-USD",
+   "a": "XLM-USD",
+   "nivel": "B",
+   "mecanismo": "Igual que el anterior para Stellar.",
+   "fuente": "Observación de mercado; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 730,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": 0.641,
+    "corr1": -0.046,
+    "beta": 1.134,
+    "umbral_ruido": 0.074,
+    "extremos": {
+     "n": 21,
+     "a_mismo_dia_pct": -7.01,
+     "a_dia_siguiente_pct": 0.02,
+     "a_cae_mismo_dia_pct": 95,
+     "de_cae_de_media_pct": -6.96
+    }
+   }
+  },
+  {
+   "id": "r20",
+   "de": "DX-Y.NYB",
+   "a": "GC=F",
+   "nivel": "C",
+   "mecanismo": "Un dólar fuerte suele pesar sobre el oro porque se cotiza en dólares. Se espera relación inversa.",
+   "fuente": "Razonamiento estándar; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 502,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": -0.371,
+    "corr1": -0.001,
+    "beta": -1.432,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 16,
+     "a_mismo_dia_pct": 0.97,
+     "a_dia_siguiente_pct": 0.03,
+     "a_cae_mismo_dia_pct": 12,
+     "de_cae_de_media_pct": -1.11
+    }
+   }
+  },
+  {
+   "id": "r21",
+   "de": "DX-Y.NYB",
+   "a": "BTC-USD",
+   "nivel": "C",
+   "mecanismo": "Un dólar fuerte y la liquidez más cara suelen ir con menos apetito por activos de riesgo, y el bitcoin se comporta como tal. Se mide aquí.",
+   "fuente": "Hipótesis; se mide aquí",
+   "url": "",
+   "verificar": false,
+   "asia_despues": false,
+   "medida": {
+    "dias": 503,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-17",
+    "corr0": -0.112,
+    "corr1": -0.063,
+    "beta": -0.719,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 16,
+     "a_mismo_dia_pct": 0.2,
+     "a_dia_siguiente_pct": 0.74,
+     "a_cae_mismo_dia_pct": 44,
+     "de_cae_de_media_pct": -1.11
+    }
+   }
+  },
+  {
+   "id": "r22",
+   "de": "CL=F",
+   "a": "XOM",
+   "nivel": "A",
+   "mecanismo": "Los ingresos de una petrolera dependen del precio del crudo: cuando sube el petróleo, sube lo que cobra por cada barril.",
+   "fuente": "Informe anual 10-K de Exxon Mobil (sensibilidad al crudo)",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.612,
+    "corr1": 0.04,
+    "beta": 0.338,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 16,
+     "a_mismo_dia_pct": -3.26,
+     "a_dia_siguiente_pct": -0.96,
+     "a_cae_mismo_dia_pct": 88,
+     "de_cae_de_media_pct": -8.62
+    }
+   }
+  },
+  {
+   "id": "r23",
+   "de": "CL=F",
+   "a": "CVX",
+   "nivel": "A",
+   "mecanismo": "Igual que el anterior para Chevron.",
+   "fuente": "Informe anual 10-K de Chevron (sensibilidad al crudo)",
+   "url": "",
+   "verificar": true,
+   "asia_despues": false,
+   "medida": {
+    "dias": 500,
+    "desde": "2024-12-18",
+    "hasta": "2026-12-16",
+    "corr0": 0.576,
+    "corr1": 0.063,
+    "beta": 0.311,
+    "umbral_ruido": 0.089,
+    "extremos": {
+     "n": 16,
+     "a_mismo_dia_pct": -3.12,
+     "a_dia_siguiente_pct": -1.28,
+     "a_cae_mismo_dia_pct": 94,
+     "de_cae_de_media_pct": -8.62
+    }
+   }
+  }
+ ]
+}
