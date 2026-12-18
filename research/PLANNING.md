@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-18 07:27 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-18 07:31 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** W06 Voces y predicciones · W09 Resumen semanal · Gemini Bulos y desmentidos de la semana
-**Periódicas (próxima):** W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W05 12-24⚠ · W07 01-02 · W03 01-06
+**Periódicas (próxima):** W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W05 12-24 · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 3 commits · 0 movimientos nuevos o reescritos · 87 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 216 commits · 292 movimientos nuevos o reescritos · 87 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2026-12-18): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 41 días
@@ -24,11 +24,10 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-11 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-11 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-12 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W07
+Hechas en este periodo: W01, W02, W03, W04, W05, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -52,15 +51,15 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-17 (1 d) · El BCE sube los tipos al 2,75 % por tercera vez este año.
-- [alta] 2026-12-17 (1 d) · Irán ataca un récord de ocho petroleros en Ormuz.
-- [alta] 2026-12-17 (1 d) · Irán ataca el mayor número de petroleros en un solo día desde el inicio de la guerra.
 - [alta] 2026-12-17 (1 d) · El personal de la SEC dice que ciertas actividades de préstamo DeFi no exigen registro.
-- [alta] 2026-12-18 (0 d) · El Banco de Japón sube tipos al 1,5 %, máximo en 31 años.
 - [media] 2026-10-25 (54 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (54 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (54 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
-- … y 177 más en el Seguimiento
+- [media] 2026-10-25 (54 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
+- [media] 2026-10-25 (54 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
+- [media] 2026-10-25 (54 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
+- [media] 2026-10-25 (54 d) · Consulta DGT V0648-24 leída en petete
+- … y 172 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (32) → W03 · Se revisan con la rutina de países
@@ -72,7 +71,7 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (7) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Paneles de datos
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
