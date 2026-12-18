@@ -18,7 +18,7 @@ Orden de decisión (la primera regla que encaje gana; está en `explorador/vista
 | Nada concreto | Sin banner |
 
 ## Qué falta (por orden)
-1. Cifra grande también para IPC, PIB, paro y bolsas (hoy solo tipos).
+1. Cifra grande para IPC, PIB, paro y nóminas ya hecha (`colMacro`); faltan bolsas y precios.
 2. Foto de satélite real de Ormuz si Wikimedia la da (consultas en `construir_fotos_tema.py`, tema `ormuz_sat`).
 3. Fotos propias de bolsa, diplomacia, Ucrania e Israel (0–1 hoy).
 4. Gráfico mini (vela o línea) en la tarjeta cuando la noticia habla de un precio.
