@@ -81,10 +81,10 @@ def main():
     idx = json.loads(IDX.read_text(encoding='utf8')) if IDX.exists() else {}
     for slug, (et, qs) in TEMAS.items():
         cur = idx.get(slug, {'et': et, 'fotos': []})
-        if len(cur['fotos']) >= 2: continue
+        if len(cur['fotos']) >= 4: continue
         vistos = {f['t'] for f in cur['fotos']}
         for q in qs:
-            if len(cur['fotos']) >= 2: break
+            if len(cur['fotos']) >= 4: break
             try:
                 cand = mejores(q)
             except Exception as e:
