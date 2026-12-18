@@ -2,8 +2,8 @@
 
 Generado: 2026-12-18
 
-- Entidades/caras con imagen local: 266
-- Fotos por tema: 155 en 39 temas
+- Entidades/caras con imagen local: 267
+- Fotos por tema: 156 en 39 temas
 - Temas SIN fotos: ninguno
 - Temas con menos de 3: ninguno
 
