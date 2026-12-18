@@ -1,9 +1,9 @@
 {
-  "generado_utc": "2026-12-18 13:19 UTC",
+  "generado_utc": "2026-12-18 21:43 UTC",
   "nivel": "S",
   "ventana": "2025-12-18 a 2026-12-18",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1418,
+  "total_incidentes_en_fuente": 1422,
   "incidentes_sin_red_mapeada": 167,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
@@ -153,10 +153,34 @@
     },
     "ethereum": {
       "base": {
-        "n": 103,
-        "importe_usd": 255761506.17000002,
-        "ultimo": "2026-12-16",
+        "n": 106,
+        "importe_usd": 255762686.7,
+        "ultimo": "2026-12-18",
         "casos": [
+          {
+            "fecha": "2026-12-18",
+            "nombre": "Auric Network",
+            "importe_usd": null,
+            "tecnica": "Improper Access Control",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-18",
+            "nombre": "TokenWorks",
+            "importe_usd": null,
+            "tecnica": "Arbitrary External Call",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-17",
+            "nombre": "Flex",
+            "importe_usd": 1180.53,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-16",
             "nombre": "Ammalgam DLEX",
@@ -214,36 +238,6 @@
             "otras_redes": [
               "Hyperliquid L1"
             ]
-          },
-          {
-            "fecha": "2026-11-19",
-            "nombre": "Fluidkey",
-            "importe_usd": 1600000,
-            "tecnica": "Database Breach",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Base",
-              "Optimism",
-              "Arbitrum",
-              "bnb",
-              "polygon"
-            ]
-          },
-          {
-            "fecha": "2026-11-18",
-            "nombre": "Gonka AI",
-            "importe_usd": 1050000,
-            "tecnica": "Bridge Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-18",
-            "nombre": "K3 Capital",
-            "importe_usd": 3428800,
-            "tecnica": "Missing Input Validation",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
@@ -573,10 +567,18 @@
     },
     "bnb": {
       "base": {
-        "n": 66,
-        "importe_usd": 99730515.9,
-        "ultimo": "2026-12-15",
+        "n": 67,
+        "importe_usd": 99773681.9,
+        "ultimo": "2026-12-18",
         "casos": [
+          {
+            "fecha": "2026-12-18",
+            "nombre": "stBNB",
+            "importe_usd": 43166,
+            "tecnica": "Unbacked Mint",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-15",
             "nombre": "YYDS",
@@ -664,14 +666,6 @@
               "Optimism",
               "polygon"
             ]
-          },
-          {
-            "fecha": "2026-11-05",
-            "nombre": "TENDRIL",
-            "importe_usd": 550000,
-            "tecnica": "Swap Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },

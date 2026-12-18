@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-18 21:26 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-18 21:46 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Bulos y desmentidos de la semana
-**Periódicas (próxima):** W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W05 12-24 · W07 01-02 · W03 01-06
+**Periódicas (próxima):** W06 12-18 · W09 12-18 · W10 12-19 · W01 12-21 · W02 12-22 · W08 12-23 · W04 12-24 · W05 12-24⚠ · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 226 commits · 284 movimientos nuevos o reescritos · 95 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 1 commits · 0 movimientos nuevos o reescritos · 95 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2026-12-18): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ✓ · racha 41 días
@@ -24,8 +24,9 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-12 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
+Hechas en este periodo: W01, W02, W03, W04, W06, W07, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -57,19 +58,19 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 - [media] 2026-10-25 (54 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
 - [media] 2026-10-25 (54 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
 - [media] 2026-10-25 (54 d) · Consulta DGT V0648-24 leída en petete
-- … y 172 más en el Seguimiento
+- … y 175 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (32) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (2) → W03 · EEUU/ley_marco; UE/politica
 - 🔴 Voces: Voces sin confirmar (32) → W06 · 18 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (1) → W01 · JP (2026-10)
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (49) → rutina de cada tema (ver explorador/frescura.json) · verdes 57, amarillos 31, rojos 17, grises 1. Rojos: bancos-eba, espana-empleados
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (47) → rutina de cada tema (ver explorador/frescura.json) · verdes 59, amarillos 29, rojos 17, grises 1. Rojos: bancos-eba, espana-empleados
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (7) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- ninguno
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
