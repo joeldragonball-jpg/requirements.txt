@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-18 20:30 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-18 21:26 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -12,7 +12,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Actividad real en 7 días:** 226 commits · 284 movimientos nuevos o reescritos · 95 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2026-12-18): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 41 días
+- R00 apertura ✓ · cierre ✓ · racha 41 días
 - Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-12-18 · `research/prompts/W09-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -69,7 +69,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (7) → W21 · Último dato 2026-12-11; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- Alertas de precio
+- ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-08 · EIA: perspectivas de energía a corto plazo (STEO de diciembre) (medio) → ✓ revisado (hecho)
