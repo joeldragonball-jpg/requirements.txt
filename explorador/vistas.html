@@ -2989,7 +2989,7 @@ function pBancos0(){
   if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
-    {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:b.nombre+' '+(b.pais||''),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:250,etiqueta:b.nombre}))}
+    {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:(b.pais||'')+' '+(b.pais?'':b.nombre),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:250,etiqueta:b.nombre}))}
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
     {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
