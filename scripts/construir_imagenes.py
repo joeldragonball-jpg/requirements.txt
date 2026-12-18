@@ -65,7 +65,7 @@ def cands():
     # extra manual: figuras que salen en titulares
     for n in ['Donald Trump', 'Jerome Powell', 'Christine Lagarde', 'Vladimir Putin', 'Xi Jinping', 'Volodymyr Zelenskyy',
               'Narendra Modi', 'Pedro Sánchez', 'Ursula von der Leyen', 'Mark Rutte', 'António Guterres', 'Kristalina Georgieva',
-              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink']:
+              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink', 'Andrew Bailey (banker)']:
         c.setdefault(n, 250)
     c.pop('', None)
     return c
