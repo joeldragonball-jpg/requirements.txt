@@ -1,5 +1,5 @@
 {
- "_actualizado": "2026-12-18T07:22Z",
+ "_actualizado": "2026-12-18T13:19Z",
  "nivel": "S",
  "aviso": "TVL y stablecoins vienen de DefiLlama, un agregador (nivel S): cambia de metodologia, TVL no es uso real y Ethereum no incluye sus L2. Las metricas nativas de XRPL y Stellar vienen de nodos publicos. Fees y volumen DEX (fees/dex_volumen): USD, 24 h y 30 dias moviles, DefiLlama overview (nivel S); fees = comisiones pagadas por usuarios, no ingresos del protocolo. stablecoins_emisores_top5: USD, DefiLlama /stablecoins por chainCirculating. null = no leido o no aplica (Chainlink, Ondo y Quant no son cadenas).",
  "fuentes": [
@@ -18,35 +18,35 @@
  "redes": {
   "xrpl": {
    "nombre_defillama": "XRPL",
-   "tvl_usd": 24802610.428362142,
-   "stablecoins_usd": 800036901.936726,
+   "tvl_usd": 24726123.703907236,
+   "stablecoins_usd": 797239508.1575562,
    "nativo": {
-    "ledger": 109067412,
+    "ledger": 109072985,
     "comision_base_xrp": 1e-05,
     "reserva_base_xrp": 1.0,
     "reserva_incr_xrp": 0.2,
-    "hora_servidor": "2026-Dec-18 07:21:21.719845 UTC",
+    "hora_servidor": "2026-Dec-18 13:19:10.773326 UTC",
     "fuente": "s1.ripple.com (rippled/Clio publico)",
-    "tx_en_ultimo_ledger": 45,
-    "cierre_ledger": "2026-Dec-18 07:21:20.000000000 UTC"
+    "tx_en_ultimo_ledger": 363,
+    "cierre_ledger": "2026-Dec-18 13:19:10.000000000 UTC"
    },
    "fees": {
-    "usd_24h": 23586.14,
-    "usd_30d": 829827.06,
-    "cambio_30d_pct": -43.5,
+    "usd_24h": 23730.14,
+    "usd_30d": 831324.06,
+    "cambio_30d_pct": -43.4,
     "nombre_usado": "XRPL"
    },
    "dex_volumen": {
-    "usd_24h": 5440582,
-    "usd_30d": 171384927,
-    "cambio_30d_pct": -6.04,
+    "usd_24h": 6273423,
+    "usd_30d": 177654816,
+    "cambio_30d_pct": -2.6,
     "nombre_usado": "XRPL"
    },
    "stablecoins_emisores_top5": [
     {
      "emisor": "Ripple USD",
      "simbolo": "RLUSD",
-     "usd": 724721960
+     "usd": 721928013
     },
     {
      "emisor": "Valtorum USD",
@@ -56,26 +56,26 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 1764228
+     "usd": 1763966
     },
     {
      "emisor": "Braza USD",
      "simbolo": "USDB",
-     "usd": 779714
+     "usd": 776530
     }
    ],
-   "aviso_rwa": "DefiLlama: stablecoins 800 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 643 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
+   "aviso_rwa": "DefiLlama: stablecoins 797 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 643 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
   },
   "stellar": {
    "nombre_defillama": "Stellar",
-   "tvl_usd": 187683344.00637797,
-   "stablecoins_usd": 517451553.5224042,
+   "tvl_usd": 186607532.5554978,
+   "stablecoins_usd": 518143700.4845829,
    "nativo": {
-    "ledger": 66057426,
-    "cierre_ledger": "2026-12-18T07:21:15Z",
-    "tx_correctas_ultimo_ledger": 113,
-    "operaciones_ultimo_ledger": 246,
-    "uso_capacidad_ledger": "0.54",
+    "ledger": 66061719,
+    "cierre_ledger": "2026-12-18T13:19:04Z",
+    "tx_correctas_ultimo_ledger": 175,
+    "operaciones_ultimo_ledger": 400,
+    "uso_capacidad_ledger": "0.7",
     "comision_stroops_mediana": "100",
     "comision_stroops_p95": "100",
     "fuente": "horizon.stellar.org"
@@ -96,12 +96,17 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 369157992
+     "usd": 369854586
     },
     {
      "emisor": "PayPal USD",
      "simbolo": "PYUSD",
-     "usd": 95503811
+     "usd": 95496219
+    },
+    {
+     "emisor": "YLDS",
+     "simbolo": "YLDS",
+     "usd": 25395265
     },
     {
      "emisor": "MoneyGram USD",
@@ -109,22 +114,17 @@
      "usd": 25392561
     },
     {
-     "emisor": "YLDS",
-     "simbolo": "YLDS",
-     "usd": 25392025
-    },
-    {
      "emisor": "Valtorum USD",
      "simbolo": "USDV",
      "usd": 1100000
     }
    ],
-   "aviso_rwa": "DefiLlama: stablecoins 517 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 4,663 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
+   "aviso_rwa": "DefiLlama: stablecoins 518 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 4,663 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
   },
   "hedera": {
    "nombre_defillama": "Hedera",
-   "tvl_usd": 19094204.67701106,
-   "stablecoins_usd": 25470431.765150797,
+   "tvl_usd": 17557823.79529939,
+   "stablecoins_usd": 25469313.008308366,
    "nativo": null,
    "fees": {
     "usd_24h": 4643.320000000001,
@@ -142,30 +142,30 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 25420025
+     "usd": 25418895
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 50407
+     "usd": 50418
     }
    ],
    "aviso_rwa": null
   },
   "ethereum": {
    "nombre_defillama": "Ethereum",
-   "tvl_usd": 31539076141.905277,
-   "stablecoins_usd": 129322127439.40028,
+   "tvl_usd": 31593788636.73018,
+   "stablecoins_usd": 129196102062.40773,
    "nativo": null,
    "fees": {
-    "usd_24h": 13366353.960000003,
-    "usd_30d": 378667895.0099991,
-    "cambio_30d_pct": -0.79,
+    "usd_24h": 13339820.020000003,
+    "usd_30d": 383535225.4299994,
+    "cambio_30d_pct": -2.51,
     "nombre_usado": "Ethereum"
    },
    "dex_volumen": {
-    "usd_24h": 1386638061.9199998,
-    "usd_30d": 48974280565.389946,
+    "usd_24h": 1386819833.9199998,
+    "usd_30d": 48974832925.389946,
     "cambio_30d_pct": -8.87,
     "nombre_usado": "Ethereum"
    },
@@ -173,114 +173,114 @@
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 65158388792
+     "usd": 65175601542
     },
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 43683944037
+     "usd": 43530774817
     },
     {
      "emisor": "Sky Dollar",
      "simbolo": "USDS",
-     "usd": 4371148029
+     "usd": 4377835698
     },
     {
      "emisor": "Dai",
      "simbolo": "DAI",
-     "usd": 3047021166
+     "usd": 3047989980
     },
     {
      "emisor": "Ethena USDe",
      "simbolo": "USDe",
-     "usd": 2643995605
+     "usd": 2645523628
     }
    ],
-   "aviso_rwa": "DefiLlama: stablecoins 129,322 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 15,154 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
+   "aviso_rwa": "DefiLlama: stablecoins 129,196 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 15,154 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
   },
   "solana": {
    "nombre_defillama": "Solana",
-   "tvl_usd": 3913999931.666783,
-   "stablecoins_usd": 12696451286.65108,
+   "tvl_usd": 3894608789.417338,
+   "stablecoins_usd": 12729177682.268772,
    "nativo": null,
    "fees": {
-    "usd_24h": 6224033.299999997,
-    "usd_30d": 210623853.97000012,
-    "cambio_30d_pct": -31.4,
+    "usd_24h": 6125731.299999997,
+    "usd_30d": 212355881.97000012,
+    "cambio_30d_pct": -30.96,
     "nombre_usado": "Solana"
    },
    "dex_volumen": {
-    "usd_24h": 1080375121.5900002,
-    "usd_30d": 39532069074.60996,
-    "cambio_30d_pct": -22.84,
+    "usd_24h": 1067253908.59,
+    "usd_30d": 40229666997.60996,
+    "cambio_30d_pct": -21.51,
     "nombre_usado": "Solana"
    },
    "stablecoins_emisores_top5": [
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 6226394289
+     "usd": 6291182202
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 2087081146
+     "usd": 2087540929
     },
     {
      "emisor": "USDGO",
      "simbolo": "USDGO",
-     "usd": 1213038907
+     "usd": 1213436109
     },
     {
      "emisor": "PayPal USD",
      "simbolo": "PYUSD",
-     "usd": 683504359
+     "usd": 653772421
     },
     {
      "emisor": "SoFiUSD",
      "simbolo": "SOFID",
-     "usd": 608314696
+     "usd": 608367231
     }
    ],
-   "aviso_rwa": "DefiLlama: stablecoins 12,696 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 5,145 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
+   "aviso_rwa": "DefiLlama: stablecoins 12,729 M USD (leido 2026-12-18). RWA.xyz: RWA distribuidos 5,145 M USD (leido 2026-11-14). Son magnitudes distintas (stablecoins vs. activos reales tokenizados) y de agregadores distintos (nivel S): no comparar ni sumar."
   },
   "bnb": {
    "nombre_defillama": "BSC",
-   "tvl_usd": 3543569484.754892,
-   "stablecoins_usd": 12993203439.516237,
+   "tvl_usd": 3525255428.2522273,
+   "stablecoins_usd": 12975762012.142302,
    "nativo": null,
    "fees": {
-    "usd_24h": 2537949.64,
-    "usd_30d": 53324119.33999987,
-    "cambio_30d_pct": -6.11,
+    "usd_24h": 2538562.41,
+    "usd_30d": 54854558.1699999,
+    "cambio_30d_pct": -7.78,
     "nombre_usado": "BSC"
    },
    "dex_volumen": {
-    "usd_24h": 724752916.0100001,
-    "usd_30d": 24867958793.86001,
-    "cambio_30d_pct": -14.66,
+    "usd_24h": 713144855.0100001,
+    "usd_30d": 24712427498.020008,
+    "cambio_30d_pct": -14.6,
     "nombre_usado": "BSC"
    },
    "stablecoins_emisores_top5": [
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 9172592495
+     "usd": 9174613214
     },
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 1488800446
+     "usd": 1488734272
     },
     {
      "emisor": "United Stables",
      "simbolo": "U",
-     "usd": 1099109242
+     "usd": 1106766533
     },
     {
      "emisor": "World Liberty Financial USD",
      "simbolo": "USD1",
-     "usd": 896014504
+     "usd": 895768315
     },
     {
      "emisor": "USDX Money USDX",
@@ -292,12 +292,12 @@
   },
   "avalanche": {
    "nombre_defillama": "Avalanche",
-   "tvl_usd": 408032029.84642684,
-   "stablecoins_usd": 907760008.4898045,
+   "tvl_usd": 406698068.1948655,
+   "stablecoins_usd": 909503689.9773315,
    "nativo": null,
    "fees": {
-    "usd_24h": 203166.86000000002,
-    "usd_30d": 7500757.57,
+    "usd_24h": 203247.40000000002,
+    "usd_30d": 7501028.110000001,
     "cambio_30d_pct": -14.61,
     "nombre_usado": "Avalanche"
    },
@@ -311,22 +311,22 @@
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 307914218
+     "usd": 307382735
     },
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 275128906
+     "usd": 270891336
     },
     {
      "emisor": "Ethena USDe",
      "simbolo": "USDe",
-     "usd": 147646217
+     "usd": 154131335
     },
     {
      "emisor": "Avant USD",
      "simbolo": "avUSD",
-     "usd": 84805360
+     "usd": 84954104
     },
     {
      "emisor": "USP Stablecoin",
@@ -338,13 +338,13 @@
   },
   "polygon": {
    "nombre_defillama": "Polygon",
-   "tvl_usd": 591030741.4107091,
-   "stablecoins_usd": 2736076278.87023,
+   "tvl_usd": 590759246.2981204,
+   "stablecoins_usd": 2731453692.3905845,
    "nativo": null,
    "fees": {
-    "usd_24h": 947931.0499999999,
-    "usd_30d": 35984053.919999965,
-    "cambio_30d_pct": -9.98,
+    "usd_24h": 948358.0499999999,
+    "usd_30d": 35985124.919999965,
+    "cambio_30d_pct": -9.97,
     "nombre_usado": "Polygon"
    },
    "dex_volumen": {
@@ -357,34 +357,34 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 1537154339
+     "usd": 1533696599
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 708137810
+     "usd": 706930110
     },
     {
      "emisor": "Polymarket USD",
      "simbolo": "pUSD",
-     "usd": 458445376
+     "usd": 454680848
     },
     {
      "emisor": "Dai",
      "simbolo": "DAI",
-     "usd": 448017197
+     "usd": 448641485
     },
     {
      "emisor": "Real USD",
      "simbolo": "USDR",
-     "usd": 16211736
+     "usd": 15625128
     }
    ],
    "aviso_rwa": null
   },
   "canton": {
    "nombre_defillama": "Canton",
-   "tvl_usd": 13699503.364672808,
+   "tvl_usd": 13836448.353767686,
    "stablecoins_usd": null,
    "nativo": null,
    "fees": {
@@ -424,8 +424,8 @@
   },
   "algorand": {
    "nombre_defillama": "Algorand",
-   "tvl_usd": 30600276.791147377,
-   "stablecoins_usd": 55140899.46152619,
+   "tvl_usd": 30604897.594497684,
+   "stablecoins_usd": 55891988.16751604,
    "nativo": null,
    "fees": {
     "usd_24h": 5428.570000000001,
@@ -443,17 +443,17 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 54151040
+     "usd": 54901067
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 840206
+     "usd": 840391
     },
     {
      "emisor": "STBL",
      "simbolo": "STBL",
-     "usd": 137829
+     "usd": 138706
     },
     {
      "emisor": "Whale Asset Dollar",
@@ -470,8 +470,8 @@
   },
   "xdc": {
    "nombre_defillama": "XDC",
-   "tvl_usd": 1637051.1530365513,
-   "stablecoins_usd": 108839970.5096973,
+   "tvl_usd": 1626720.4736320719,
+   "stablecoins_usd": 107985046.08558516,
    "nativo": null,
    "fees": {
     "usd_24h": 2089.6,
@@ -489,22 +489,22 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 57668946
+     "usd": 57655387
     },
     {
      "emisor": "Falcon USD",
      "simbolo": "USDf",
-     "usd": 49755271
+     "usd": 49780431
     },
     {
      "emisor": "Fathom Dollar",
      "simbolo": "FXD",
-     "usd": 1376080
+     "usd": 509546
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 39673
+     "usd": 39682
     }
    ],
    "aviso_rwa": null
@@ -521,7 +521,7 @@
   },
   "iota": {
    "nombre_defillama": "IOTA",
-   "tvl_usd": 339092.2410445679,
+   "tvl_usd": 337305.8055842947,
    "stablecoins_usd": 64253.449952,
    "nativo": null,
    "fees": {
@@ -547,8 +547,8 @@
   },
   "plume": {
    "nombre_defillama": "Plume Mainnet",
-   "tvl_usd": 554083.3246472809,
-   "stablecoins_usd": 9231904.219949923,
+   "tvl_usd": 554086.2068798586,
+   "stablecoins_usd": 9256853.608722646,
    "nativo": null,
    "fees": {
     "usd_24h": 22751.670000000002,
@@ -566,22 +566,22 @@
     {
      "emisor": "USD Coin",
      "simbolo": "USDC",
-     "usd": 9153299
+     "usd": 9178250
     },
     {
      "emisor": "Plume USD",
      "simbolo": "pUSD",
-     "usd": 1297998
+     "usd": 1297972
     },
     {
      "emisor": "Dinari USD+",
      "simbolo": "USD+",
-     "usd": 70497
+     "usd": 70494
     },
     {
      "emisor": "Tether",
      "simbolo": "USDT",
-     "usd": 6935
+     "usd": 6937
     },
     {
      "emisor": "World Liberty Financial USD",
