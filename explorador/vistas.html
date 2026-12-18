@@ -1481,7 +1481,7 @@ function tarjetaPost(o){/* o: quien, canal, fecha, extra[], texto, original, niv
   if(o.nivel)h.append(nivelBadge(o.nivel));if(o.estado)h.append(pilaEstado(String(o.estado).toUpperCase(),COLDICHO[o.estado]||'#8b949e'));
   {const cn=String(o.canal||'');let pc=null;if(/Truth/i.test(cn))pc=['Truth Social','#5448ee'];else if(/\bX\b|Twitter|tuit/i.test(cn)&&!/Mart[ií]nez/.test(o.quien||''))pc=['𝕏','#000'];else if(/YouTube|v[ií]deo/i.test(cn))pc=['▶ vídeo','#d33'];if(pc){const b=el('span',null,pc[0]);b.style.cssText='background:'+pc[1]+';color:#fff;border-radius:10px;padding:1px 8px;font-size:.78em;font-weight:700';h.append(b)}}
   (o.extra||[]).forEach(t=>h.append(el('span','chip',t)));k.append(h);
-  if(o.imagen){const bn=bannerEntidad((o.texto||'')+' '+(o.quien||''),90);if(bn)k.append(bn)}
+  {const cn0=String(o.canal||''),tw=/Truth/i.test(cn0),xx=/\bX\b|Twitter|tuit|@/i.test(cn0+' '+(o.quien||''));k.append(collage({txt:(o.texto||'').replace(/Donald Trump|Trump/g,''),pais:'',quien:o.quien,alto:100,fondo:tw?'linear-gradient(135deg,#3b2fb8,#5448ee)':xx?'linear-gradient(135deg,#000,#222)':'linear-gradient(135deg,#7a4a12,#f08c2a)',etiqueta:tw?'Truth Social':xx?'𝕏':(o.canal||'')}))}
   const t=el('div',null,o.texto||'(sin traducir todavía)');t.style.cssText='font-size:1.05em;line-height:1.5';k.append(t);
   if(o.original&&o.original!==o.texto){const d=document.createElement('details');d.append(el('summary',null,'Ver original en inglés'),el('div','nota-v',o.original));k.append(d)}
   if(o.seg)k.append(el('div','nota-v','Dicho → hecho: '+o.seg));
@@ -1498,6 +1498,19 @@ function hashT(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;
 function imagenTitulo(ti,cb,seed,alt){const k='T:'+ti;LOCP.then(()=>{if(/^tema:/.test(ti)){const t=LOCT[ti.slice(5)];if(t&&t.fotos&&t.fotos.length){cb(IMGB+'t/'+t.fotos[(seed||0)%t.fotos.length].f)}else{const l2=alt&&locImg(alt);if(l2)cb(l2);else if(alt)imagenTitulo0(alt,cb);else cb(null)}return}const l=locImg(ti);if(l){cb(l);return}imagenTitulo0(ti,cb)})}
 function imagenTitulo0(ti,cb){const k='T:'+ti;if(IMGW[k]!==undefined){cb(IMGW[k]);return}
   wf('https://en.wikipedia.org/w/api.php?action=query&redirects=1&titles='+encodeURIComponent(ti)+'&prop=pageimages&piprop=thumbnail&pithumbsize=700&format=json&origin=*').then(r=>r.json()).then(j=>{const p=Object.values((j.query||{}).pages||{})[0];const u=p&&p.thumbnail?p.thumbnail.source:null;IMGW[k]=u;if(u){const o={};Object.keys(IMGW).forEach(x=>{if(IMGW[x]&&/^T:/.test(x))o[x]=IMGW[x]});LSS('orbita-imgw2',o)}cb(u)}).catch(()=>{IMGW[k]=null;cb(null)})}
+/* collage: bandera + imagen de la entidad + cara del líder; sirve a bancos centrales y a posts */
+const PERSONA_RX=/^[A-ZÁÉÍÓÚÑ][\p{L}.'-]+(\s+[A-ZÁÉÍÓÚÑ][\p{L}.'-]+){1,2}(\s*[\(\[,].*)?$/u,NO_PERSONA=/Banco|Comisi|Reserva|Tesoro|Gobierno|Congreso|Senado|Consejo|Autoridad|Agencia|Ministerio|Parlamento|Fondo|Cámara|Demócratas|Republicanos|Casa|Fed\b|SEC\b|BCE/;
+function isoDe(t){for(const [rx,c] of ISO_ACT){if(rx.test(t))return c}return null}
+function collage(o){/* o: txt, pais, quien, cargo, alto, fondo, etiqueta */
+  const alto=o.alto||150;const w=el('div');w.style.cssText='display:flex;gap:2px;height:'+alto+'px;border-radius:6px;overflow:hidden;margin-bottom:8px;background:'+(o.fondo||'var(--s2)')+';position:relative';
+  const iso=isoDe(o.pais||'');
+  if(iso){const f=el('div');f.style.cssText='flex:0 0 '+Math.round(alto*1.1)+'px;background:#000 center/cover no-repeat;background-image:url(https://flagcdn.com/w320/'+iso+'.png);position:relative';w.append(f)}
+  const c=el('div');c.style.cssText='flex:1;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.05em;text-align:center;padding:0 8px';if(o.etiqueta)c.append(document.createTextNode(o.etiqueta));
+  const bn=bannerEntidad(o.txt||'',alto);if(bn){bn.style.cssText+=';margin:0;position:absolute;inset:0;border-radius:0;width:100%;height:100%';c.append(bn);const im=bn.querySelector('img');}
+  w.append(c);
+  if(o.quien&&PERSONA_RX.test(o.quien)&&!NO_PERSONA.test(o.quien)){const l=el('div');l.style.cssText='flex:0 0 '+Math.round(alto*0.95)+'px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:linear-gradient(135deg,#1b1f2a,#2b3245);color:#fff;padding:4px;text-align:center';
+    l.append(cara(o.quien.replace(/\s*[\(\[,].*$/,''),Math.max(40,alto-52),o.txt||''));const n=el('small',null,o.quien.replace(/\s*[\(\[,].*$/,''));n.style.cssText='font-size:11px;line-height:1.1;font-weight:700';l.append(n);if(o.cargo){const g=el('small',null,o.cargo);g.style.cssText='font-size:10px;opacity:.8;line-height:1.1';l.append(g)}w.append(l)}
+  return w}
 /* banner de tema: solo si el texto nombra algo concreto; logos sobre fondo claro, fotos recortadas */
 function bannerEntidad(texto,alto,ancho){const ti=entidadDe(texto);if(!ti)return null;
   const w=el('div');w.style.cssText='display:none;position:relative;overflow:hidden;border-radius:6px;margin-bottom:8px;height:'+(alto||110)+'px'+(ancho?';width:'+ancho+'px;flex:0 0 '+ancho+'px':'');
@@ -2954,7 +2967,7 @@ function pBancos0(){
   if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
   const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
-    {const bb=bannerEntidad(b.nombre+' '+(b.pais||''),130);if(bb)host.append(bb)}
+    {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:b.nombre+' '+(b.pais||''),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:170,etiqueta:b.nombre}))}
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
     {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
@@ -3409,9 +3422,16 @@ function portadaHoy(){
   let ti,en,fu,tres;
   if(vigente){ti=PO.titular;en=PO.entradilla;fu=PO.fuentes||[];tres=PO.tres||[]}
   else{const mv=(D.movimientos||[]).filter(m=>m.fecha<=HOYS&&m.origen==='noticia').sort((a,b)=>a.fecha<b.fecha?1:-1).slice(0,4);ti=mv[0]?mv[0].texto:'Sin noticias recientes';en='';fu=mv[0]?[[mv[0].nivel||'S',(mv[0].fuente||'')]]:[];tres=mv.slice(1).map(m=>({t:m.texto,d:m.actor,n:m.nivel}))}
+  /* 18-dic: segunda noticia fresca y tres cosas que varían (mezcla de editorial y últimas noticias) */
+  const pw2=t=>new Set(normT(t||'').split(/[^a-z0-9]+/).filter(x=>x.length>4)),ov2=(a,b)=>{const A=pw2(a);let n=0;pw2(b).forEach(x=>{if(A.has(x))n++});return n};
+  const frescas=(D.movimientos||[]).filter(m=>m.origen==='noticia'&&m.fecha<=HOYS&&dias(m.fecha)<=1&&ov2(ti,m.texto)<3).sort((a,b)=>(b.nota_bot||0)-(a.nota_bot||0)||(a.fecha<b.fecha?1:-1));
+  const segunda=frescas[0]||null;
+  {const usadas=[ti].concat(tres.map(x=>(x.t||'')+' '+(x.d||''))).concat(segunda?[segunda.texto]:[]);const cand=frescas.slice(1,6).filter(m=>!usadas.some(u=>ov2(u,m.texto)>=2));
+   if(cand.length&&tres.length){const nuevo=cand[Math.floor(Math.random()*Math.min(3,cand.length))];const pos=vigente&&dias(PO.fecha)<1?tres.length-1:Math.max(0,tres.length-2);tres=tres.slice();tres[pos]={t:nuevo.texto.length>110?nuevo.texto.slice(0,107)+'…':nuevo.texto,d:nuevo.actor+' · '+nuevo.fecha,n:nuevo.nivel}}}
   const hero=el('div','hoy-hero'),art=el('article');
   art.append(el('div','hoy-kick',(PO.kicker&&vigente)?PO.kicker:'Lo último'),el('h1','hoy-h1',ti));{const bh=bannerEntidad(ti+' '+(en||''),150);if(bh){bh.style.marginTop='10px';art.append(bh)}}if(en)art.append(el('p','hoy-lede',en));
   const fl=el('div','hoy-fu');fu.forEach(([n,t])=>{fl.append(nivelBadge(n),document.createTextNode(' '+t+'  '))});art.append(fl);
+  if(segunda){const sg=el('div');sg.style.cssText='margin:10px 0;padding:10px 12px;border:1px solid var(--lin2);border-left:4px solid #f08c2a;border-radius:8px;background:var(--bg)';const sk=el('div',null,'ÚLTIMA HORA · '+segunda.fecha);sk.style.cssText='font-size:.75em;letter-spacing:.06em;color:#f08c2a;font-weight:700;margin-bottom:4px';sg.append(sk);{const bs=bannerEntidad(segunda.texto+' '+(segunda.actor||''),80);if(bs)sg.append(bs)}sg.append(el('div',null,segunda.texto));const sf=el('small','nota-v',(segunda.actor||'')+' · '+(segunda.nivel||'S'));sf.style.display='block';sf.style.marginTop='4px';if(segunda.url){const a=el('a',null,' · leer la fuente ↗');a.href=segunda.url;a.target='_blank';a.rel='noopener noreferrer';sf.append(a)}sg.append(sf);art.append(sg)}
   /* 17-dic · el titular no se queda vacío: noticia que mejor lo respalda, su verificación, imagen y lector */
   try{const SW=['los','las','del','que','una','por','con','sus','para','este','esta','hoy','mas','como'],tk=x=>normT(x).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!SW.includes(w));const pw0=new Set(tk(ti));let mj=null,mk=0;(D.movimientos||[]).filter(m=>m.fecha<=HOYS&&dias(m.fecha)<=6).forEach(m=>{const k=tk(m.texto).filter(q=>pw0.has(q)).length;if(k>mk){mk=k;mj=m}});
     if(mj&&mk>=2){const bx=el('div');bx.style.cssText='margin:10px 0;padding:10px 12px;border:1px solid var(--lin2);border-radius:8px;background:var(--bg);display:flex;gap:12px;align-items:flex-start';const tx=el('div');tx.style.flex='1';tx.append(el('div',null,mj.texto));const vf=verifNoticia(mj);const vb=el('div','nota');const v2=el('div','ver-b '+vf.cl);v2.append(el('span','ver '+vf.cl,vf.t));v2.style.marginTop='8px';tx.append(v2);const ft=el('small','nota-v',mj.fecha+' · '+mj.actor+' · '+capaNom(mj.capa)+' · ');if(mj.url){const a=el('a',null,'leer aquí');a.href=mj.url;a.target='_blank';a.rel='noopener noreferrer';a.onclick=e=>{e.preventDefault();abrirLector(mj.url,mj.texto)};ft.append(a)}tx.append(ft);bx.append(tx);{const im=bannerEntidad(mj.texto+' '+mj.actor,100,170);if(im)bx.append(im)}art.append(bx)}}catch(e){}
