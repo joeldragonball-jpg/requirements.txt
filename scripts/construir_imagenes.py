@@ -25,9 +25,10 @@ def cands():
     c = {}  # nombre -> (tamaño)
     # entidades de vistas.html (pares regex -> título)
     s = (EXP / 'vistas.html').read_text(encoding='utf8')
-    i = s.index('const ENT=['); j = s.index('\n', i)
-    for t in re.findall(r"/[a-z]*,'([^']+)'\]", s[i:j]):
-        c[t] = 500
+    for nom in ('const ENT=[', 'const ENT2=['):
+        i = s.index(nom); j = s.index('\n', i)
+        for t in re.findall(r"/[a-z]*,'([^']+)'\]", s[i:j]):
+            c[t] = 500
     # voces
     v = json.loads((EXP / 'voces.json').read_text(encoding='utf8'))
     for x in v.get('voces', []):
