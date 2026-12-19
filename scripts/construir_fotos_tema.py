@@ -7,6 +7,9 @@ import json, re, sys, time, urllib.parse, urllib.request, pathlib
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 OUT = RAIZ / 'docs' / 'orbita' / 'img' / 't'
 IDX = RAIZ / 'docs' / 'orbita' / 'img' / 'tema.json'
+ANCHO = 900   # px de la miniatura guardada (antes 500: se veía pixelada en los banners)
+MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
+MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration', re.I)
 UA = {'User-Agent': 'OrbitaPersonal/1.0 (proyecto personal de seguimiento; fotos de Wikimedia Commons)'}
 
 # slug: (etiqueta, [consultas])
@@ -49,8 +52,19 @@ TEMAS = {
  'diplomacia': ('Cumbres y diplomacia', ['summit meeting conference table flags', 'United Nations General Assembly hall', 'conference hall delegates', 'G20 summit']),
  'cripto': ('Cripto', ['bitcoin physical coin', 'cryptocurrency mining rig', 'bitcoin', 'cryptocurrency coins']),
  'banco': ('Bancos', ['bank building facade columns', 'central bank building', 'Federal Reserve building Washington', 'bank vault']),
+ 'ciber': ('Ciberseguridad y criptografía', ['Fort Meade NSA headquarters', 'cybersecurity padlock keyboard', 'server room network cables', 'quantum computer chip cryostat', 'computer code screen programmer']),
+ 'deuda': ('Deuda y bonos', ['United States Treasury Building Washington', 'euro banknotes', 'Bundesbank Frankfurt', 'dollar bills close up', 'Eurotower Frankfurt']),
+ 'justicia': ('Justicia y regulación', ['Supreme Court of the United States building', 'courthouse columns facade', 'gavel and law books', 'Securities and Exchange Commission headquarters Washington']),
  'trabajo': ('Empleo', ['office workers open plan office', 'job fair crowd']),
 }
+
+
+def guarda(idx):
+    for _ in range(8):
+        try:
+            IDX.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf8'); return
+        except OSError:
+            time.sleep(2)
 
 
 def api(params):
@@ -61,7 +75,7 @@ def api(params):
 
 def mejores(q):
     j = api({'action': 'query', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': q + ' filetype:bitmap', 'gsrlimit': 14,
-             'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 500})
+             'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': ANCHO})
     pgs = sorted((j.get('query', {}).get('pages', {})).values(), key=lambda p: p.get('index', 99))
     res = []
     for p in pgs:
@@ -70,7 +84,7 @@ def mejores(q):
         if ii.get('mime') != 'image/jpeg' or not ii.get('thumburl'): continue
         w, h = ii.get('width', 0), ii.get('height', 0)
         if w < 1000 or h == 0 or not (1.2 <= w / h <= 2.6): continue
-        if re.search(r'map|logo|diagram|flag|drawing|stamp|poster|painting|model|chart|graph|screenshot|cartoon|interior|portrait', t, re.I): continue
+        if re.search(r'map|logo|diagram|flag|drawing|stamp|poster|painting|model|chart|graph|screenshot|cartoon|interior|portrait', t, re.I) or MALAS.search(t): continue
         md = ii.get('extmetadata', {})
         lic = (md.get('LicenseShortName') or {}).get('value', '')
         if not re.search(r'CC|public domain|PD', lic, re.I): continue
@@ -79,15 +93,37 @@ def mejores(q):
     return res
 
 
+def mejorar(idx):
+    """Quita fotos malas y vuelve a bajar a más resolución las que se guardaron en 500 px."""
+    for slug, cur in idx.items():
+        ok = []
+        for f in cur['fotos']:
+            if MALAS.search(f['t']):
+                (OUT / f['f']).unlink(missing_ok=True); print('quitada', f['t'][:50], flush=True); continue
+            if f.get('w') != ANCHO:
+                try:
+                    j = api({'action': 'query', 'titles': 'File:' + f['t'], 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': ANCHO})
+                    ii = list(j['query']['pages'].values())[0]['imageinfo'][0]
+                    data = urllib.request.urlopen(urllib.request.Request(ii['thumburl'], headers=UA), timeout=40).read()
+                    (OUT / f['f']).write_bytes(data); f['w'] = ANCHO; print('mejor', f['f'], len(data) // 1024, 'KB', flush=True)
+                except Exception as e:
+                    print('no mejora', f['f'], str(e)[:40], flush=True); time.sleep(8)
+                time.sleep(1.2)
+            ok.append(f)
+        cur['fotos'] = ok
+        guarda(idx)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     idx = json.loads(IDX.read_text(encoding='utf8')) if IDX.exists() else {}
+    if '--mejorar' in sys.argv: mejorar(idx)
     for slug, (et, qs) in TEMAS.items():
         cur = idx.get(slug, {'et': et, 'fotos': []})
-        if len(cur['fotos']) >= 4: continue
+        if len(cur['fotos']) >= MAXF: continue
         vistos = {f['t'] for f in cur['fotos']}
         for q in qs:
-            if len(cur['fotos']) >= 4: break
+            if len(cur['fotos']) >= MAXF: break
             try:
                 cand = mejores(q)
             except Exception as e:
@@ -95,18 +131,18 @@ def main():
             time.sleep(1)
             for c in cand:
                 if c['t'] in vistos: continue
-                fn = f"{slug}-{len(cur['fotos'])+1}.jpg"
+                fn = f"{slug}-{int(time.time()) % 100000}{len(cur['fotos'])+1}.jpg"
                 try:
                     data = urllib.request.urlopen(urllib.request.Request(c['u'], headers=UA), timeout=40).read()
                 except Exception as e:
                     print('no baja', c['t'][:40], str(e)[:30], flush=True); time.sleep(6); continue
                 (OUT / fn).write_bytes(data); vistos.add(c['t'])
-                cur['fotos'].append({'f': fn, 't': c['t'], 'a': c['a'], 'l': c['l']})
+                cur['fotos'].append({'f': fn, 't': c['t'], 'a': c['a'], 'l': c['l'], 'w': ANCHO})
                 print('ok', slug, c['t'][:60], flush=True)
                 time.sleep(1.5)
                 break
         idx[slug] = cur
-        IDX.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+        guarda(idx)
     print(sum(len(v['fotos']) for v in idx.values()), 'fotos', flush=True)
 
 
