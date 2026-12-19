@@ -1,5 +1,5 @@
 {
-  "_actualizado": "2026-12-18",
+  "_actualizado": "2026-12-19",
   "aviso": "fed, eurosistema, jp y cn los lee scripts/leer_liquidez.py de fuentes oficiales (FRED, BCE, Banco de Japón, PBoC) [P]; cada bloque lleva su fecha. China: la web en inglés del PBoC va con retraso y sin balance del banco central; Japón requiere pdftotext.",
   "jp": {
     "serie": "Japón: M2 (Money Stock), base monetaria y balance del BoJ",
@@ -44,7 +44,8 @@
     "liquidez_neta_hace_4_sem": 5824.5,
     "fecha_hace_4_sem": "2026-11-18",
     "fuente": "FRED (Reserva Federal H.4.1 y Tesoro de EE. UU.): fredgraph.csv?id=WALCL, RRPONTSYD, WTREGEN; WALCL y WTREGEN en M$ y RRP en mil M$, convertidos",
-    "nivel": "P"
+    "nivel": "P",
+    "conservado_sin_actualizar": true
   },
   "eurosistema": {
     "serie": "Activo total del Eurosistema (balance consolidado, ILM)",
@@ -58,6 +59,7 @@
     "nivel": "P"
   },
   "fallos": [
+    "fed: HTTPError: HTTP Error 403: Forbidden",
     "jp: FileNotFoundError: [Errno 2] No such file or directory: 'pdftotext'"
   ]
 }
