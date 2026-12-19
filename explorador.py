@@ -395,7 +395,14 @@ def _html(conceptos, publico=False):
     datos["novedades"] = _novedades(hoy)
     # Dentro de <script type="application/json"> hay que evitar que el texto cierre la etiqueta
     texto = json.dumps(datos, ensure_ascii=False, allow_nan=False).replace("</", "<\\/").replace("<!--", "<\\!--")
-    vistas = json.dumps((CARPETA / "vistas.html").read_text(encoding="utf-8"), ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+    _vt = (CARPETA / "vistas.html").read_text(encoding="utf-8")
+    try:    # fotos concretas por noticia (img/n/indice.json) incrustadas: así están antes de pintar
+        _ix = CARPETA.parent / "docs" / "orbita" / "img" / "n" / "indice.json"
+        if _ix.exists():
+            _vt = _vt.replace("LOCN=[],IMGB=", "LOCN=" + json.dumps(json.loads(_ix.read_text(encoding="utf-8")), ensure_ascii=False) + ",IMGB=", 1)
+    except Exception:
+        pass
+    vistas = json.dumps(_vt, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
     return plantilla.replace("__VISTAS__", vistas).replace("__DATOS__", texto)
 
 
