@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-19 07:15 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-19 07:31 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 232 commits · 288 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 234 commits · 288 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2026-12-19): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 42 días
@@ -57,7 +57,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 - [media] 2026-10-25 (55 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
 - [media] 2026-10-25 (55 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
 - [media] 2026-10-25 (55 d) · Consulta DGT V0648-24 leída en petete
-- … y 175 más en el Seguimiento
+- … y 172 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (42) → W03 · Se revisan con la rutina de países
@@ -69,7 +69,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- ninguno
+- Alertas de precio, Vigilancia on-chain
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-09 · Reunión de la Fed (FOMC) con proyecciones económicas (alto) → ✓ revisado (hecho)
