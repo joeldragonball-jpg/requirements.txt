@@ -1,6 +1,6 @@
 """C242: lee datos abiertos del Congreso (sin IA, sin claves) y escribe explorador/espana-politica.json.
 Solo agregados oficiales y neutrales: nada de nombres en rankings ni calificaciones."""
-import urllib.request as U, json, re, html, collections, datetime, io
+import urllib.request as U, json, re, html, collections, datetime, io, sys
 H = {'User-Agent': 'Mozilla/5.0'}
 RAIZ = 'https://www.congreso.es'
 
@@ -14,7 +14,17 @@ def enlaces(pag):
     return sorted(set(re.findall(r'href="(/webpublica/opendata/[^"]+\.json)"', b)))
 
 
+# Uso manual: python scripts/leer_congreso.py --desde CARPETA  (el WAF del Congreso da 403 a GitHub y a scripts; los JSON se bajan con un navegador)
+DESDE = sys.argv[sys.argv.index('--desde') + 1] if '--desde' in sys.argv else None
+
+
 def js(pag, prefijo):
+    if DESDE:
+        import glob, os
+        fs = sorted(glob.glob(os.path.join(DESDE, prefijo + '*.json')))
+        if not fs:
+            raise SystemExit('no hay ' + prefijo + ' en ' + DESDE)
+        return json.load(open(fs[-1], encoding='utf8')), RAIZ + '/es/opendata/' + pag
     for l in enlaces(pag):
         if l.split('/')[-1].startswith(prefijo):
             return json.loads(get(RAIZ + l).decode('utf8')), RAIZ + '/es/opendata/' + pag
@@ -50,7 +60,7 @@ comp = collections.Counter(grp(x['GRUPOPARLAMENTARIO']) for x in act)
 bd = collections.Counter(x['FECHABAJA'] for x in baj).most_common(1)[0]
 
 # votaciones: ultima sesion que muestra la pagina
-b = get(RAIZ + '/es/opendata/votaciones').decode('utf8', 'ignore')
+b = (open(DESDE + '/votaciones_html.json', encoding='utf8').read() if DESDE else get(RAIZ + '/es/opendata/votaciones').decode('utf8', 'ignore'))
 i = b.find('cuerpo-votaciones')
 t = b[i:]
 t = t[:t.find('Leyenda')]
