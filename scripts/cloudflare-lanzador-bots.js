@@ -20,6 +20,8 @@ export default {
     if (t.getUTCDay() >= 1 && t.getUTCDay() <= 5 && HORAS_PANELES.some(([h, m]) => t.getUTCHours() === h && t.getUTCMinutes() === m)) {
       lanzar.push({ archivo: "paneles.yml", inputs: undefined });
     }
+    // Precios (sin IA): una vez por hora, en el minuto 30. El cron de GitHub solo lo ejecuta 3-4 veces al día (medido en la Sala de control).
+    if (t.getUTCMinutes() === 30) lanzar.push({ archivo: "precios.yml", inputs: undefined });
     // Noticias: cada hora en punto (el cron de GitHub solo lo ejecutaba 5-6 veces al día). prueba=false es obligatorio: por defecto el workflow manda noticias de prueba.
     if (t.getUTCMinutes() === 0) lanzar.push({ archivo: "noticias.yml", inputs: { prueba: "false" } });
     for (const bot of lanzar) {
