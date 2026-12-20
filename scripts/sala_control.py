@@ -135,6 +135,11 @@ def historial(archivo):
             "ultimo": ult}
 
 
+# Workflows cuyo cron GitHub se salta casi siempre (medido: precios ~3-4 al día, votos ~4 al día). Se juzgan por frescura
+# (horas máximas desde la última pasada buena), no por el recuento teórico; la web los lista en Recomendaciones.
+MEJOR_ESFUERZO = {"precios.yml": 8, "votos.yml": 12, "sala.yml": 4}
+
+
 def semaforo(w):
     h = w.get("hist", {})
     if "error" in h:
@@ -149,6 +154,9 @@ def semaforo(w):
         return "rojo"
     if h.get("fallos", 0) / max(tot, 1) > 0.2:
         return "amarillo"
+    if w["archivo"] in MEJOR_ESFUERZO:
+        w["mejor_esfuerzo_h"] = MEJOR_ESFUERZO[w["archivo"]]
+        return "verde" if ult and ult["hace_h"] <= MEJOR_ESFUERZO[w["archivo"]] else "amarillo"
     if esp and tot < 0.3 * esp:   # GitHub salta muchos crons: por debajo del 30 % ya es anormal
         return "amarillo"
     return "verde"
