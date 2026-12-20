@@ -4,6 +4,8 @@
 
 ## 1. Qué corre solo
 
+> Actualizado el 20-dic-2026: son **21** workflows (antes constaban 12). Estado y medición en vivo: pestaña Sistema › «Sala de control» (`scripts/sala_control.py`).
+
 Todo vive en `.github/workflows/` (GitHub Actions). «IA» = llama a la API de Anthropic (facturación aparte de la suscripción de Claude).
 
 | Workflow | Qué hace | Cuándo (UTC) | IA |
@@ -20,6 +22,15 @@ Todo vive en `.github/workflows/` (GitHub Actions). «IA» = llama a la API de A
 | `cerebro.yml` | Convierte PDFs/capturas/notas de Telegram en apuntes (`cerebro_bot/procesar.py`) | solo bajo demanda (lo lanza el Worker) | **Sí** (Sonnet 5.5) |
 | `revision.yml` | Revisión semanal del cerebro | domingos 19:17 | **Sí** (Sonnet 5.5) |
 | `verificar.yml` | Verifica con búsquedas los [VERIFICAR] de los apuntes | día 1 de cada mes | **Sí** (Sonnet 5.5) |
+| `precios.yml` | Precios (series de mercado) | cron `41 * * * *` (GitHub ejecuta ~3-4 al día) | No |
+| `titulares-oficiales.yml` | Titulares oficiales por RSS | 06:17, 14:17, 20:17 | No |
+| `boe.yml` | Vigilante del BOE | 06:17 y 17:17 | No |
+| `vigilante-paginas.yml` | Vigilante de páginas oficiales | 05:47 | No |
+| `edgar.yml` | Vigilante de SEC EDGAR | L-V 13:37 y 21:37 | No |
+| `congreso-eeuu.yml` | Vigilante del Congreso de EE. UU. | L-V 14:43 y 22:43 | No |
+| `poder-judicial.yml` | Notas del Poder Judicial (C143) | **pausado** (cron comentado) | No |
+| `lecturas-lentas.yml` | GDELT/BDNS/PLACSP | **pausado**, solo a mano | No |
+| `probar-claves.yml` | Prueba las claves de las APIs | solo a mano | No |
 
 **Worker de Cloudflare `lanzador-bots`** (código en `scripts/cloudflare-lanzador-bots.js`): cada 30 min lanza `alertas.yml` y `onchain.yml` por `workflow_dispatch` (el cron de GitHub es de «mejor esfuerzo» y llega a retrasarse horas) y, de L-V a las 07:00, 13:00 y 21:30 UTC, también `paneles.yml`. No llama a la API de Anthropic. Usa el secreto `GITHUB_TOKEN` guardado en Cloudflare.
 
