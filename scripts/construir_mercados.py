@@ -117,6 +117,8 @@ def main():
                           "hora_utc": None, "hora_madrid": None, "tipo": "cierre", "momento": "cierre de la sesión local", "v1": ix.get("c1d"),
                           "v30": ix.get("c1m"), "desde_max": ix.get("desde_max"), "fuente": "Yahoo Finance (bolsas.json)", "nivel": "S",
                           "url": "https://finance.yahoo.com/", "segunda_fuente": None})
+    for sid in ("^KS11", "^HSI", "000001.SS", "^TWII", "^NSEI"):   # bolsas asiáticas: las que más rápido reaccionan a energía, Ormuz y tipos
+        serie("Índices", sid)
     serie("Volatilidad", "^VIX")
     serie("Bonos", "^TNX", "Bono a 10 años EE. UU. (rentabilidad)")
     us = next((x for x in (P.get("bonos") or {}).get("paises", []) if x.get("id") == "USA"), None)

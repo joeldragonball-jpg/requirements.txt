@@ -42,8 +42,20 @@ ACTIVOS = {
     "GC=F": ("Oro (futuro)", "macro", "$/onza", True),
     "^TNX": ("Bono 10 años EE. UU.", "macro", "% rentab.", False),
     "DX-Y.NYB": ("Dólar (DXY)", "macro", "puntos", False),
+    "USDJPY=X": ("Dólar/yen", "macro", "yenes", False),
+    "EURUSD=X": ("Euro/dólar", "macro", "$", False),
+    "^KS11": ("Kospi (Corea del Sur)", "asia", "puntos", False),
+    "^N225": ("Nikkei 225 (Japón)", "asia", "puntos", False),
+    "^HSI": ("Hang Seng (Hong Kong)", "asia", "puntos", False),
+    "000001.SS": ("Shanghái Composite (China)", "asia", "puntos", False),
+    "^TWII": ("Taiex (Taiwán)", "asia", "puntos", False),
+    "^NSEI": ("Nifty 50 (India)", "asia", "puntos", False),
+    "^STOXX50E": ("Euro Stoxx 50", "europa", "puntos", False),
+    "^GDAXI": ("DAX (Alemania)", "europa", "puntos", False),
+    "^IBEX": ("IBEX 35", "europa", "puntos", False),
+    "^FTSE": ("FTSE 100 (Reino Unido)", "europa", "puntos", False),
 }
-GRUPOS = {"cripto": "Cripto", "stable": "Stablecoins", "energia": "Petróleo y energía", "macro": "Macro y mercados"}
+GRUPOS = {"cripto": "Cripto", "stable": "Stablecoins", "energia": "Petróleo y energía", "macro": "Macro y mercados", "asia": "Bolsas asiáticas", "europa": "Bolsas europeas"}
 SALTO_FUTURO = 0.07      # cambio diario > 7 % en un futuro continuo: posible cambio de contrato (o movimiento real): revisar
 
 

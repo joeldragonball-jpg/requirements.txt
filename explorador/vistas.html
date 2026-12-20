@@ -2172,7 +2172,18 @@ function fichaMov(lado,mv){
 
 /* ---------- 3b · «Ver reacción»: precio de varios activos alrededor de 1-3 eventos (explorador/precios_historico.json) ---------- */
 let reac=[],reacBase=0,reacGrupo='cripto',reacVent=7;const reacSel={};
-const REAC_COL=['#d6d6da','#ffd166','#2fe08f','#ff6b6b','#bdbdc2','#ff9f43','#e6e6e8'];
+const REAC_COL=['#4ea8ff','#ffd166','#2fe08f','#ff6b6b','#c792ea','#ff9f43','#e6e6e8','#5eead4'];
+const REAC_PRE={p_energia:{n:'Energía + bolsas asiáticas',ks:['BZ=F','CL=F','NG=F','^KS11','^N225','^HSI','^GSPC']},
+ p_tipos:{n:'Tipos de interés + bolsas',ks:['^TNX','DX-Y.NYB','^GSPC','^IXIC','^STOXX50E','^N225','GC=F','BTC-USD']},
+ p_geo:{n:'Guerra y geopolítica: refugio y bolsas',ks:['GC=F','^VIX','BZ=F','^KS11','^N225','^HSI','^GSPC','DX-Y.NYB']},
+ p_yen:{n:'Japón y yen: bolsas y bonos',ks:['USDJPY=X','^N225','^KS11','^TNX','BTC-USD','^GSPC']}};
+function reacGrupoAuto(mv,def){const t=(mv.texto||'')+' '+(mv.actor||'');
+  if(/jap[oó]n|\bboj\b|\byen\b/i.test(t)&&mv.capa==='liquidez')return 'p_yen';
+  if(mv.capa==='energia'||/hormuz|petrol|brent|opep|opec|crudo|\bgas\b/i.test(t))return 'p_energia';
+  if(mv.capa==='stable'||/stablecoin|usdt|usdc|tether|paridad/i.test(t))return 'stable';
+  if(mv.capa==='liquidez'||/tipos de inter|\bfed\b|\bbce\b|inflaci|banco central|bono/i.test(t))return 'p_tipos';
+  if(mv.capa==='politica'||/guerra|ir[aá]n|ataque|sanciones|alto el fuego|aranceles/i.test(t))return 'p_geo';
+  return def}
 const PH=()=>D&&D.precios_historico&&D.precios_historico.series?D.precios_historico:null;
 const sumaDias=(f,k)=>{const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
 const difDias=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
@@ -2193,7 +2204,7 @@ function botonReac(mv){
   if(!on&&mot){b.disabled=true;b.title=mot;b.textContent='No disponible'}
   else if(!on&&reac.length>=3){b.disabled=true;b.title='Máximo 3 eventos a la vez: quita uno'}
   else b.title=on?'Quitar este evento del gráfico':'Superponer el precio de varios activos alrededor de esta fecha (máx. 3 eventos)';
-  b.onclick=e=>{e.stopPropagation();if(on)reac=reac.filter(x=>x!==mv);else{reac.push(mv);reacBase=reac.length-1;if(reac.length===1)reacGrupo=mv.capa==='energia'?'energia':mv.capa==='stable'?'stable':/stablecoin|usdt|usdc|tether|paridad/i.test(mv.texto)?'stable':reacGrupo}
+  b.onclick=e=>{e.stopPropagation();if(on)reac=reac.filter(x=>x!==mv);else{reac.push(mv);reacBase=reac.length-1;if(reac.length===1)reacGrupo=reacGrupoAuto(mv,reacGrupo)}
     reacBase=Math.max(0,Math.min(reacBase,reac.length-1));pTiempo();const p=$('reac-panel');if(p&&!on)p.scrollIntoView({block:'nearest'})};
   return b}
 /* una serie alrededor de la fecha E: base = último cierre ANTES de E; v(c) = rebasado a 100 o, en stablecoins, desviación del peg en pb */
@@ -2224,10 +2235,10 @@ function panelReac(){
   c.append(el('div','nota-v','Base (E'+(reacBase+1)+'): '+ev.texto.slice(0,220)+(ev.texto.length>220?'…':'')));
   // controles: grupo, activos y ventana
   const ctl=el('div','reac-ctl');
-  const sg=el('select');for(const k in H.grupos){const o=el('option',null,H.grupos[k]);o.value=k;if(k===reacGrupo)o.selected=true;sg.append(o)}sg.onchange=()=>{reacGrupo=sg.value;pTiempo()};
+  const sg=el('select');for(const k in REAC_PRE){const o=el('option',null,'★ '+REAC_PRE[k].n);o.value=k;if(k===reacGrupo)o.selected=true;sg.append(o)}for(const k in H.grupos){const o=el('option',null,H.grupos[k]);o.value=k;if(k===reacGrupo)o.selected=true;sg.append(o)}sg.onchange=()=>{reacGrupo=sg.value;pTiempo()};
   const sv=el('select');for(const n of [3,7,14,30]){const o=el('option',null,'± '+n+' días');o.value=n;if(n===reacVent)o.selected=true;sv.append(o)}sv.onchange=()=>{reacVent=Number(sv.value);pTiempo()};
   ctl.append(el('span',null,'Grupo'),sg,el('span',null,'Ventana'),sv,el('span',null,'Activos:'));
-  const sims=Object.keys(H.series).filter(k=>H.series[k].grupo===reacGrupo);
+  const sims=REAC_PRE[reacGrupo]?REAC_PRE[reacGrupo].ks.filter(k=>H.series[k]):Object.keys(H.series).filter(k=>H.series[k].grupo===reacGrupo);
   if(!reacSel[reacGrupo])reacSel[reacGrupo]=new Set(sims);
   const sel=reacSel[reacGrupo];
   sims.forEach((k,i)=>{const l=el('label');const x=el('input');x.type='checkbox';x.checked=sel.has(k);x.onchange=()=>{x.checked?sel.add(k):sel.delete(k);pTiempo()};
@@ -2243,7 +2254,7 @@ function panelReac(){
   if(raros.length){const g={};raros.forEach(r=>{const t='base '+diaSem(r.base[0])+' '+r.base[0]+' → primer cierre '+(r.prim?diaSem(r.prim)+' '+r.prim:'aún no hay');(g[t]=g[t]||[]).push(r.s.nombre)});
     for(const t in g)notas.push(g[t].join(', ')+': se usa el último cierre disponible ('+t+').')}
   if(notas.length){const n=el('div','nota-v');n.style.color='#e8b64a';n.textContent='⚠ '+notas.join(' ');c.append(n)}
-  c.append(grafReac(filas,E,N,est));
+  if(filas.length===1&&!est){const fv=velasReac(filas[0].k,E,N,300,filas[0].col);if(fv)c.append(fv);else c.append(grafReac(filas,E,N,est))}else c.append(grafReac(filas,E,N,est));
   const ley=el('div','reac-ley');filas.forEach(r=>{const s=el('span');const i=el('i');i.style.background=r.col;s.append(i,document.createTextNode(r.s.nombre+(r.s.futuro_continuo?' *':'')));ley.append(s)});
   const ie=el('span');const ii=el('i');ii.style.cssText='background:#fff;height:12px;width:2px';ie.append(ii,document.createTextNode('E'+(reacBase+1)+' (evento base)'+(reac.length>1?' · discontinuas: otros eventos marcados':'')));ley.append(ie);c.append(ley);
   // tabla «Reacción», ordenada por la magnitud del mayor movimiento dentro de la ventana
@@ -2255,6 +2266,7 @@ function panelReac(){
     {t:'Máx. movimiento (±'+N+' d)',n:1,f:r=>{if(!r.mx)return '—';const s=el('span');s.append(cel(r.mx),document.createTextNode(' el '+r.mx.f.slice(5)));return s}}],filas);
   tb.rows[1]&&tb.rows[1].classList.add('top');
   c.append(el('h4',null,est?'Reacción: desviación respecto a 1 $ en puntos básicos (1 pb = 0,01 %)':'Reacción: % frente al último cierre antes del evento'),tb);
+  if(filas.length>1&&!est){const gv=el('div');gv.append(el('h4',null,'Velas diarias de cada activo (línea blanca discontinua = evento; solo si hay velas guardadas)'));const gr=el('div');gr.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px';let hay=0;filas.slice(0,8).forEach(r=>{const v=velasReac(r.k,E,N,150,r.col,r.s.nombre);if(v){gr.append(v);hay++}});if(hay){gv.append(gr);c.append(gv)}}
   const t1=filas[0];if(t1&&t1.mx)c.append(el('p',null,'Reaccionó más (dentro de ±'+N+' días): '+t1.s.nombre+', '+fmov(t1.mx.m,est)+' el '+t1.mx.f+(filas[1]&&filas[1].mx?'; después '+filas[1].s.nombre+' ('+fmov(filas[1].mx.m,est)+').':'.')));
   const nt=el('div','nota-v','«+k d» = último cierre hasta la fecha del evento + k días naturales; «—» = aún no hay cierre (futuro o fin de semana). El último cierre de la serie puede ser provisional (día en curso al leer). '+(est?'Stablecoins: desviación del peg en pb (no rebasado); cada columna es el nivel de ese día.':reacGrupo==='macro'?'VIX y 10 años: % sobre su nivel (volatilidad y rentabilidad, no precios).':'')+(filas.some(r=>r.s.futuro_continuo)?' * Futuro continuo: puede saltar al cambiar de contrato.':''));
   c.append(nt);
@@ -2263,6 +2275,31 @@ function panelReac(){
   c.append(avisoReac(H));
   return c}
 function avisoReac(H){const a=el('div','aviso-r');a.append(nivelBadge('S'),document.createTextNode(' Correlación temporal, no causa [ESPECULACIÓN]; datos diarios [S] (un día con varias noticias no se puede separar); fines de semana sin cierre de bolsa; la fecha de la noticia puede ser anterior a su hora real. Fuente: Yahoo Finance (no oficial) · leído '+H.leido+'.'));return a}
+/* velas diarias de un activo alrededor del evento E (ventana ±N días); datos de docs/orbita/velas/ */
+function velasReac(sym,E,N,alto,col,tit){
+  const S=(D.velas||{}).simbolos||{};if(!S[sym]||!S[sym].f)return null;
+  const w=el('div');w.style.cssText='position:relative;min-height:'+alto+'px;border:1px solid var(--lin2);border-radius:8px;padding:6px 8px;background:rgba(255,255,255,.02)';
+  const cab=el('div',null,(tit||S[sym].n)+' · cargando velas…');cab.style.cssText='font-size:12px;margin-bottom:4px';w.append(cab);
+  velaPide(S[sym].f).then(J=>{
+    const d=(J.d||[]).filter(r=>r[0]>=sumaDias(E,-N)&&r[0]<=sumaDias(E,N));
+    if(d.length<2){cab.textContent=(tit||S[sym].n)+' · sin velas en esta ventana';return}
+    const W=620,H=alto,L=6,R=52,T=8,B=18,n=d.length,paso=(W-L-R)/n,an=Math.max(2,Math.min(14,paso*.65));
+    let mn=Math.min(...d.map(r=>r[3])),mx=Math.max(...d.map(r=>r[2]));const pad=(mx-mn)*.06||1;mn-=pad;mx+=pad;
+    const X=i=>L+paso*(i+.5),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B),ns='http://www.w3.org/2000/svg';
+    const sv=(t,a,tx)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;return e};
+    const g=sv('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'Velas de '+(tit||S[sym].n)});g.style.cssText='display:block;max-height:'+(alto+20)+'px';
+    const f2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?3:v<1000?2:0});
+    [mn+pad,(mn+mx)/2,mx-pad].forEach(v=>{g.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#ffffff',opacity:.08}),sv('text',{x:W-R+4,y:Y(v)+4,fill:'#a0a0a5','font-size':10},f2(v)))});
+    const ie=d.findIndex(r=>r[0]>=E);const ib=ie<0?n:ie;
+    d.forEach((r,i)=>{const [f,o,h,l,c]=r,cl=c>=o?'#2fcf85':'#e0605a';const gg=sv('g',{});
+      gg.append(sv('line',{x1:X(i),x2:X(i),y1:Y(h),y2:Y(l),stroke:cl}),sv('rect',{x:X(i)-an/2,y:Y(Math.max(o,c)),width:an,height:Math.max(1,Math.abs(Y(o)-Y(c))),fill:cl}),sv('title',{},f+' · abre '+f2(o)+' · máx. '+f2(h)+' · mín. '+f2(l)+' · cierra '+f2(c)));g.append(gg);
+      if(i%Math.max(1,Math.ceil(n/7))===0)g.append(sv('text',{x:X(i),y:H-4,fill:'#a0a0a5','font-size':10,'text-anchor':'middle'},f.slice(5)))});
+    const xe=L+paso*ib;g.append(sv('line',{x1:xe,x2:xe,y1:T,y2:H-B,stroke:'#fff','stroke-width':1.5,'stroke-dasharray':'4 3'}),sv('text',{x:xe+3,y:T+9,fill:'#fff','font-size':10},'evento '+E.slice(5)));
+    const prev=ib>0?d[ib-1][4]:d[0][1],ult=d[n-1][4],ch=(ult/prev-1)*100;
+    cab.textContent='';const b=el('b',null,tit||S[sym].n);const sp=el('span',null,'  cierre previo '+f2(prev)+' → último '+f2(ult)+' ('+(ch>=0?'+':'')+ch.toFixed(1).replace('.',',')+' %)');sp.style.color=ch>=0?'#2fcf85':'#e0605a';cab.append(b,sp);
+    const bt=el('button',null,'Abrir velas completas');bt.type='button';bt.style.cssText='margin-left:8px;padding:1px 6px;cursor:pointer;background:#1a1a1c;border:1px solid #3a3a3e;border-radius:6px;color:#dedee1;font:inherit;font-size:11px';bt.onclick=e=>{e.stopPropagation();verVelas(sym)};cab.append(bt);
+    w.append(g)}).catch(()=>{cab.textContent=(tit||S[sym].n)+' · no se pudieron cargar las velas'});
+  return w}
 function grafReac(filas,E,N,est){
   const ns='http://www.w3.org/2000/svg',W=800,Hh=300,ml=56,mr=14,mt=18,mb=30;
   const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
