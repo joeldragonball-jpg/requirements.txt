@@ -316,13 +316,15 @@ def fuentes():
 
 
 def pages():
-    r = _get(f"https://api.github.com/repos/{REPO}/pages/builds/latest", headers=_cabeceras())
-    if not r.ok:
+    """Estado del despliegue de GitHub Pages: rojo solo si los 3 últimos intentos fallaron (un fallo suelto se recupera con el siguiente)."""
+    r = _get(f"https://api.github.com/repos/{REPO}/pages/builds", params={"per_page": 5}, headers=_cabeceras())
+    if not r.ok or not r.json():
         return {"estado": "gris", "texto": f"sin dato (HTTP {r.status_code})"}
-    j = r.json()
-    t = datetime.fromisoformat(j["updated_at"].replace("Z", "+00:00"))
-    return {"estado": "verde" if j.get("status") == "built" else "rojo", "status": j.get("status"),
-            "horas": round((AHORA - t).total_seconds() / 3600, 1)}
+    bs = r.json()
+    t = datetime.fromisoformat(bs[0]["updated_at"].replace("Z", "+00:00"))
+    fallos = sum(1 for x in bs[:3] if x.get("status") == "errored")
+    est = "rojo" if fallos >= 3 else "amarillo" if bs[0].get("status") == "errored" else "verde"
+    return {"estado": est, "status": bs[0].get("status"), "horas": round((AHORA - t).total_seconds() / 3600, 1)}
 
 
 def periodo_h(cron):

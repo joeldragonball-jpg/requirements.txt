@@ -4,7 +4,7 @@
 
 ## 1. Qué corre solo
 
-> Actualizado el 20-dic-2026: son **21** workflows (antes constaban 12). Estado y medición en vivo: pestaña Sistema › «Sala de control» (`scripts/sala_control.py`).
+> Actualizado el 20-dic-2026: son **22** workflows (antes constaban 12). Tarea de Windows «SalaControlSesiones» (cada hora) sube las sesiones con `scripts/subir_sesiones.py`. Estado y medición en vivo: pestaña Sistema › «Sala de control» (`scripts/sala_control.py`).
 
 Todo vive en `.github/workflows/` (GitHub Actions). «IA» = llama a la API de Anthropic (facturación aparte de la suscripción de Claude).
 
@@ -30,6 +30,7 @@ Todo vive en `.github/workflows/` (GitHub Actions). «IA» = llama a la API de A
 | `congreso-eeuu.yml` | Vigilante del Congreso de EE. UU. | L-V 14:43 y 22:43 | No |
 | `poder-judicial.yml` | Notas del Poder Judicial (C143) | **pausado** (cron comentado) | No |
 | `lecturas-lentas.yml` | GDELT/BDNS/PLACSP | **pausado**, solo a mano | No |
+| `sala.yml` | Sala de control: mide todo y publica `docs/sala/` (https://joeldragonball-jpg.github.io/requirements.txt/sala/) | cada 30 min (`13,43`) y al cambiar `docs/sala/sesiones.json` | No |
 | `probar-claves.yml` | Prueba las claves de las APIs | solo a mano | No |
 
 **Worker de Cloudflare `lanzador-bots`** (código en `scripts/cloudflare-lanzador-bots.js`): cada 30 min lanza `alertas.yml` y `onchain.yml` por `workflow_dispatch` (el cron de GitHub es de «mejor esfuerzo» y llega a retrasarse horas) y, de L-V a las 07:00, 13:00 y 21:30 UTC, también `paneles.yml`. No llama a la API de Anthropic. Usa el secreto `GITHUB_TOKEN` guardado en Cloudflare.
