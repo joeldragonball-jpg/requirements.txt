@@ -77,6 +77,7 @@ def meta_workflows():
         crons = re.findall(r"^\s*-\s*cron:\s*\"([^\"]+)\"", t, re.M)
         comentados = re.findall(r"^\s*#\s*-\s*cron:\s*\"([^\"]+)\"", t, re.M)
         ia = "ANTHROPIC_API_KEY" in t
+        silencia = "|| true" in t or "continue-on-error" in t
         porsem = []
         for c in crons:
             m, h, _, _, d = c.split()
@@ -90,6 +91,7 @@ def meta_workflows():
             "cron": crons,
             "cron_pausado": comentados,
             "ia": ia,
+            "silencia_errores": silencia,
             "esperadas_semana": sem,
             "modo": "programado" if crons else ("pausado (solo a mano)" if comentados else "a mano / lo lanza otro"),
         })
@@ -426,7 +428,7 @@ def construir(con_sesiones=True, nube=False):
             w["hist"] = dict(previo[w["archivo"]], antigua=True)
         w["semaforo"] = semaforo(w)
     out = {"generado": AHORA.isoformat()[:16] + "Z", "workflows": ws, "choques_cron": choques(ws),
-           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages(), "cloudflare": cloudflare()}
+           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages(), "cloudflare": cloudflare(), "silenciosos": pasos_silenciosos(ws)}
     if con_sesiones and not nube:
         out["sesiones"] = sesiones()
         out["sesiones_origen"] = "local (ahora)"
@@ -453,6 +455,55 @@ def construir(con_sesiones=True, nube=False):
     json.dump(out, open(ruta_salida, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     out["_rojos_previos"] = previos
     return out
+
+
+def pasos_silenciosos(ws):
+    """Workflows que ocultan errores (|| true / continue-on-error): lee el log de su última pasada y busca tracebacks.
+    Un traceback con el workflow en verde = un paso roto que nadie ve (ej. votaciones del Congreso, 403). Necesita permiso actions:read."""
+    import zipfile, io
+    res = []
+
+    class _SinRedireccion(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    for w in ws:
+        if not w.get("silencia_errores"):
+            continue
+        try:
+            r = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{w['archivo']}/runs", params={"per_page": 1, "status": "completed"}, headers=_cabeceras())
+            runs = r.json().get("workflow_runs", []) if r.ok else []
+            if not runs:
+                continue
+            run = runs[0]
+            # El log viene por redirección a un almacén externo: se sigue SIN mandar el token a ese otro sitio.
+            req = urllib.request.Request(f"https://api.github.com/repos/{REPO}/actions/runs/{run['id']}/logs", headers=_cabeceras())
+            try:
+                urllib.request.build_opener(_SinRedireccion).open(req, timeout=30)
+                continue
+            except urllib.error.HTTPError as e:
+                if e.code not in (301, 302, 303, 307) or not e.headers.get("Location"):
+                    res.append({"archivo": w["archivo"], "script": "(no se pudo leer el log)", "error": f"HTTP {e.code} · falta permiso actions:read"})
+                    continue
+                destino = e.headers["Location"]
+            datos = urllib.request.urlopen(destino, timeout=60).read()
+            vistos = set()
+            with zipfile.ZipFile(io.BytesIO(datos)) as z:
+                for n in z.namelist():
+                    lineas = z.read(n).decode("utf8", "ignore").splitlines()
+                    for i, ln in enumerate(lineas):
+                        if "Traceback (most recent call last)" not in ln:
+                            continue
+                        bloque = lineas[i + 1:i + 40]
+                        sc = next((re.search(r"/(scripts|noticias|alertas|verificacion|cerebro_bot)/([\w\-]+\.py)", b) for b in bloque if "/scripts/" in b or "/noticias/" in b or "/alertas/" in b), None)
+                        nombre = sc.group(2) if sc else "?"
+                        fin = next((b for b in bloque if re.match(r"^\S*\d{4}-\d\d-\d\dT[\d:.]+Z\s+\w+(\.\w+)*(Error|Exception)\b", b) or re.search(r"\b\w*(Error|Exception):", b)), "")
+                        fin = re.sub(r"^\S+Z\s+", "", fin).strip()[:160]
+                        if (nombre, fin) not in vistos:
+                            vistos.add((nombre, fin))
+                            res.append({"archivo": w["archivo"], "script": nombre, "error": fin or "traceback sin mensaje", "run": run["id"], "hace_h": round((AHORA - datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).total_seconds() / 3600, 1)})
+        except Exception as e:
+            res.append({"archivo": w["archivo"], "script": "(medición)", "error": type(e).__name__})
+    return res
 
 
 def lista_rojos(o):
