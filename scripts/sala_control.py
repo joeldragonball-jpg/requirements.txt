@@ -327,6 +327,38 @@ def pages():
     return {"estado": est, "status": bs[0].get("status"), "horas": round((AHORA - t).total_seconds() / 3600, 1)}
 
 
+def cloudflare():
+    """Worker de Cloudflare «lanzador-bots»: se mide por los disparos workflow_dispatch que hace en GitHub (sin token de Cloudflare)."""
+    objetivos = [("alertas.yml", "Alertas de precio", 336, 2.0), ("onchain.yml", "Vigilancia on-chain", 336, 2.0), ("paneles.yml", "Paneles (L-V 3 al día)", 15, 60.0)]
+    desde = (AHORA - timedelta(days=7)).strftime("%Y-%m-%d")
+    det, peor, hubo_error = [], 0, False
+    for arch, nom, esp, max_h in objetivos:
+        try:
+            r = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{arch}/runs",
+                     params={"per_page": 1, "event": "workflow_dispatch", "created": ">=" + desde}, headers=_cabeceras())
+            if not r.ok:
+                hubo_error = True
+                continue
+            dj = r.json()
+            n = dj.get("total_count", 0)
+            runs = dj.get("workflow_runs", [])
+            h = None
+            if runs:
+                t = datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
+                h = round((AHORA - t).total_seconds() / 3600, 1)
+        except Exception:
+            hubo_error = True
+            continue
+        nivel = 0 if (h is not None and h <= max_h) else 1 if (h is not None and h <= max_h * 4) else 2
+        peor = max(peor, nivel)
+        det.append({"nombre": nom, "pct": round(100 * n / esp), "texto": f"{n} lanzamientos en 7 d (esperados ~{esp}) · último hace {('%.1f h' % h) if h is not None else 'nunca'}", "n": n, "hace_h": h})
+    if not det:
+        return {"estado": "gris", "texto": "sin dato (límite de la API de GitHub)", "titulo": "Lanzamientos del Worker", "detalle": []}
+    est = ["verde", "amarillo", "rojo"][peor]
+    txt = {"verde": "El Worker lanza los bots a tiempo", "amarillo": "El Worker va con retraso", "rojo": "El Worker no está lanzando: revisar Cloudflare → lanzador-bots → Logs"}[est]
+    return {"estado": est, "texto": txt, "titulo": "Lanzamientos del Worker (workflow_dispatch)", "detalle": det}
+
+
 def periodo_h(cron):
     """Horas entre pasadas esperadas de un cron (aproximado: diario, semanal, mensual, trimestral, anual)."""
     m, h, dom, mes, dow = cron.split()
@@ -386,7 +418,7 @@ def construir(con_sesiones=True, nube=False):
             w["hist"] = dict(previo[w["archivo"]], antigua=True)
         w["semaforo"] = semaforo(w)
     out = {"generado": AHORA.isoformat()[:16] + "Z", "workflows": ws, "choques_cron": choques(ws),
-           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages()}
+           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages(), "cloudflare": cloudflare()}
     if con_sesiones and not nube:
         out["sesiones"] = sesiones()
         out["sesiones_origen"] = "local (ahora)"
@@ -396,6 +428,13 @@ def construir(con_sesiones=True, nube=False):
             out["sesiones"] = pub["sesiones"]
             out["sesiones_origen"] = "foto local del " + pub["generado"]
     out["tareas"] = tareas_programadas(out.get("sesiones"))
+    try:   # serie corta para las mini-gráficas: un punto por medición (máx. 500)
+        hist = json.load(open(ruta_salida, encoding="utf8")).get("historial", [])
+    except Exception:
+        hist = []
+    hist.append({"t": out["generado"], "v": sum(1 for w in ws if w["modo"] == "programado" and w["semaforo"] == "verde"),
+                 "ta": sum(1 for t in out["tareas"] if t["estado"] == "verde")})
+    out["historial"] = hist[-500:]
     os.makedirs(os.path.dirname(ruta_salida), exist_ok=True)
     json.dump(out, open(ruta_salida, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     return out

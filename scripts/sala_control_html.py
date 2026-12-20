@@ -66,10 +66,13 @@ def _hace(h):
 
 
 def pagina(d, auto_refresco=0):
-    """Página completa e independiente (título, cabecera y, si se pide, recarga automática)."""
-    ref = f'<meta http-equiv=refresh content={auto_refresco}>' if auto_refresco else ""
-    cab = "<h1 style='font:600 21px system-ui;color:#e8eaf0;margin:10px 4px 2px'>🎛️ Sala de control</h1>"
-    return render(d).replace("<meta charset=utf8>", f"<meta charset=utf8><meta name=viewport content='width=device-width,initial-scale=1'>{ref}<title>Sala de control</title>{cab}", 1)
+    """Página interactiva completa (plantilla sala_plantilla.html). Con auto_refresco>0 se pide datos.json de nuevo cada minuto."""
+    import json, os
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sala_plantilla.html")
+    t = open(ruta, encoding="utf8").read()
+    datos = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    t = t.replace("/*DATOS*/null", datos, 1).replace("/*VIVO*/false", "true" if auto_refresco else "false", 1)
+    return t
 
 
 def render(d):

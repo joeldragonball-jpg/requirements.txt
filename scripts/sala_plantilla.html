@@ -1,0 +1,145 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala de control</title>
+<style>
+:root{--bg:#070a12;--p:#111726;--p2:#171f33;--l:#26304a;--tx:#e9ecf5;--mu:#8d97b3;--ok:#2fe08f;--av:#ffd166;--ro:#ff5d6c;--gr:#5b657f;--az:#4ea8ff;--na:#ff9f43;--mo:#b794f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 500px at 15% -10%,#14204a55,transparent),radial-gradient(900px 500px at 100% 0,#2a144a40,transparent),var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#070a12cc;border-bottom:1px solid var(--l);padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;font-size:20px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;font-weight:600;font-size:13px;border:1px solid}
+.pill.ok{color:var(--ok);border-color:#2fe08f55;background:#2fe08f14}.pill.av{color:var(--av);border-color:#ffd16655;background:#ffd16614}.pill.ro{color:var(--ro);border-color:#ff5d6c66;background:#ff5d6c18}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:pulso 2s infinite}@keyframes pulso{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.sp{flex:1}.mu{color:var(--mu);font-size:12px}
+input.b{background:var(--p);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:7px 12px;width:210px;outline:0}input.b:focus{border-color:var(--az)}
+button,.btn{background:var(--p2);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;text-decoration:none}button:hover,.btn:hover{border-color:var(--az)}
+nav{display:flex;gap:4px;padding:10px 22px 0;overflow-x:auto}nav a{padding:8px 15px;border-radius:10px 10px 0 0;color:var(--mu);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;user-select:none}nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);border-color:var(--az);background:#ffffff08}
+nav a b{background:var(--ro);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;margin-left:5px}nav a b.av{background:var(--av);color:#111}
+main{padding:16px 22px 60px;max-width:1500px;margin:auto}
+.v{display:none;animation:ent .25s}.v.on{display:block}@keyframes ent{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mu);margin:22px 0 10px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.k{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--l);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;cursor:pointer;transition:.15s}.k:hover{transform:translateY(-2px);border-color:#3a4870}
+.k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--ok))}
+.k small{color:var(--mu);display:block}.k b{font-size:30px;font-weight:650;letter-spacing:-.5px}.k b em{font-style:normal;font-size:16px;color:var(--mu);font-weight:400}.k span{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.k svg{position:absolute;right:10px;bottom:8px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.c{background:var(--p);border:1px solid var(--l);border-radius:13px;padding:10px 12px;border-left:4px solid var(--c,var(--ok));cursor:pointer;transition:.12s;position:relative}.c:hover{transform:translateY(-2px);background:var(--p2)}
+.c.verde{--c:var(--ok)}.c.amarillo{--c:var(--av);background:#201c10}.c.rojo{--c:var(--ro);background:#2a1317;animation:alerta 2.4s infinite}.c.gris{--c:var(--gr);opacity:.78}
+@keyframes alerta{50%{box-shadow:0 0 0 1px #ff5d6c88,0 0 18px #ff5d6c33}}
+.c .t{display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:13px}.ia{background:var(--mo);color:#12081f;border-radius:5px;padding:0 6px;font-size:10px;font-weight:700;height:16px;line-height:16px}
+.bar{height:6px;background:#222b42;border-radius:4px;margin:8px 0 5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--c,var(--ok));transition:width .6s}
+.c .s{font-size:12px;color:#b7bfd6}.c .m{font-size:11px;color:var(--gr);margin-top:2px;font-family:ui-monospace,monospace}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.chip{padding:5px 12px;border-radius:99px;border:1px solid var(--l);background:var(--p);cursor:pointer;font-size:12px;user-select:none}.chip.on{border-color:var(--az);color:var(--az);background:#4ea8ff14}
+.al{background:linear-gradient(90deg,#ff5d6c22,transparent);border:1px solid #ff5d6c55;border-radius:12px;padding:9px 13px;margin-bottom:8px;cursor:pointer}.al.av{background:linear-gradient(90deg,#ffd16620,transparent);border-color:#ffd16655}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}.pn{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:12px 16px}
+.br{display:grid;grid-template-columns:170px 1fr;gap:1px 12px;margin:9px 0;align-items:center;cursor:pointer}.br:hover span{color:var(--az)}.br span{font-size:12.5px}.br u{grid-column:2;text-decoration:none;color:var(--mu);font-size:11px}
+.tr{height:10px;background:#222b42;border-radius:6px;display:flex;overflow:hidden}.tr i{display:block;transition:width .6s}.e{background:var(--az)}.s2{background:var(--na)}
+.fb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:10px}.fb i{font-style:normal;text-align:center;color:#07101a;font-weight:700;line-height:26px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th{text-align:left;color:var(--mu);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--l);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--p)}td{padding:6px 8px;border-bottom:1px solid #1a2238}tr:hover td{background:#ffffff06}
+.dr{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#0c1120f2;backdrop-filter:blur(14px);border-left:1px solid var(--l);z-index:40;transform:translateX(105%);transition:.25s;padding:20px;overflow:auto}.dr.on{transform:none}
+.dr h3{margin:0 0 4px;font-size:18px}.dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0}.dr dt{color:var(--mu)}.dr dd{margin:0;word-break:break-word}.x{position:absolute;right:14px;top:12px}
+.chip2{display:inline-block;background:#1b2440;border-radius:99px;padding:3px 10px;margin:2px;font-size:11.5px}.empty{color:var(--mu);padding:14px}
+footer{color:var(--gr);font-size:12px;text-align:center;padding:30px}
+@media(max-width:700px){header{padding:8px 12px}main{padding:12px}.two{grid-template-columns:1fr}.br{grid-template-columns:110px 1fr}}
+</style>
+<header><div class="logo"><i>🎛️</i>Sala de control</div><span id="estado" class="pill ok"><span class="dot"></span><span id="estt">…</span></span><span class="sp"></span>
+<input class="b" id="q" placeholder="Buscar  ( / )" autocomplete="off"><span class="mu" id="hace"></span><button id="rec" title="Recargar datos">↻</button></header>
+<nav id="nav"></nav><main id="main"></main><aside class="dr" id="dr"></aside><footer id="pie"></footer>
+<script>
+let D=/*DATOS*/null, H=[]; const VIVO=/*VIVO*/false, REPO="joeldragonball-jpg/requirements.txt";
+const $=s=>document.querySelector(s), E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL={verde:"var(--ok)",amarillo:"var(--av)",rojo:"var(--ro)",gris:"var(--gr)"}, ORD={rojo:0,amarillo:1,verde:2,gris:3};
+const fm=n=>n>=1e6?(n/1e6).toFixed(1)+" M":n>=1e3?Math.round(n/1e3)+" k":String(Math.round(n||0));
+const hace=h=>h==null?"sin pasada medida":h<1?Math.round(h*60)+" min":h<48?Math.round(h)+" h":Math.round(h/24)+" d";
+let vista="resumen", filtro="todos", busq="", orden={k:"salida",d:-1};
+const VISTAS=[["resumen","Resumen"],["workflows","Workflows"],["tareas","Tareas programadas"],["datos","Datos que llegan"],["tokens","Tokens"],["cola","Cola de research"]];
+function spark(ser,col,w=110,h=34){if(!ser||ser.length<2)return"";const mx=Math.max(...ser),mn=Math.min(...ser),r=(mx-mn)||1;const p=ser.map((v,i)=>[i*(w-4)/(ser.length-1)+2,h-3-(v-mn)/r*(h-8)]);
+ return`<svg width="${w}" height="${h}"><polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${p.map(a=>a.join(",")).join(" ")}"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="3" fill="${col}"/></svg>`}
+function hay(...t){return !busq||t.join(" ").toLowerCase().includes(busq)}
+function calc(){const ws=D.workflows,pr=ws.filter(w=>w.modo=="programado");const n=e=>pr.filter(w=>w.semaforo==e).length;
+ const ta=D.tareas||[],nt=e=>ta.filter(t=>t.estado==e).length,fu=D.fuentes||[],nf=e=>fu.filter(f=>f.estado==e).length;
+ const roj=n("rojo")+nt("rojo")+nf("rojo")+(D.pages?.estado=="rojo"?1:0)+((D.cloudflare?.estado=="rojo")?1:0);
+ const ama=n("amarillo")+nt("amarillo")+nf("amarillo")+((D.cloudflare?.estado=="amarillo")?1:0);return{ws,pr,n,ta,nt,fu,nf,roj,ama}}
+function alertas(c){const a=[];c.ws.filter(w=>w.semaforo=="rojo"||(w.semaforo=="amarillo"&&w.modo=="programado")).forEach(w=>a.push([w.semaforo,`Workflow ${w.nombre}`,w.semaforo=="rojo"?"falló o no corrió en 7 días":"va por debajo de lo esperado (GitHub salta ejecuciones)",()=>dw(w)]));
+ c.ta.filter(t=>t.estado=="rojo"||t.estado=="amarillo").forEach(t=>a.push([t.estado,`Tarea ${t.titulo}`,`${t.cuando} · última ${hace(t.hace_h)}`,()=>dt(t)]));
+ c.fu.filter(f=>f.estado=="rojo"||f.estado=="amarillo").forEach(f=>a.push([f.estado,`Datos: ${f.nombre}`,`último cambio ${hace(f.horas)} (se espera cada ${f.umbral_h} h)`,()=>df(f)]));
+ if(D.pages?.estado=="rojo"||D.pages?.estado=="amarillo")a.push([D.pages.estado,"Despliegue de Pages",D.pages.status,()=>{}]);
+ if(D.cloudflare&&(D.cloudflare.estado=="rojo"||D.cloudflare.estado=="amarillo"))a.push([D.cloudflare.estado,"Cloudflare Worker (lanzador-bots)",D.cloudflare.texto,()=>{vista="datos";pinta()}]);
+ (D.cola?.bots_con_problema||[]).forEach(b=>a.push(["rojo","Bot con problema",b,()=>{}]));return a.sort((x,y)=>ORD[x[0]]-ORD[y[0]])}
+function pinta(){if(!D)return;const c=calc(),al=alertas(c);
+ const est=c.roj?["ro",`${c.roj} aviso${c.roj>1?"s":""} grave${c.roj>1?"s":""}`]:c.ama?["av",`${c.ama} con atención`]:["ok","Todo en orden"];
+ $("#estado").className="pill "+est[0];$("#estt").textContent=est[1];
+ $("#nav").innerHTML=VISTAS.map(([k,t])=>{let b="";if(k=="workflows"){const x=c.n("rojo"),y=c.n("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}
+  if(k=="tareas"){const x=c.nt("rojo"),y=c.nt("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}if(k=="datos"){const x=c.nf("rojo"),y=c.nf("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}
+  return`<a class="${k==vista?"on":""}" data-v="${k}">${t}${b}</a>`}).join("");
+ $("#nav").onclick=e=>{const a=e.target.closest("a");if(a){vista=a.dataset.v;pinta();window.scrollTo(0,0)}};
+ const R={resumen:()=>rResumen(c,al),workflows:()=>rWork(c),tareas:()=>rTar(c),datos:()=>rDatos(c),tokens:rTok,cola:rCola};$("#main").innerHTML=`<div class="v on">${R[vista]()}</div>`;
+ document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>dw(D.workflows.find(w=>w.archivo==e.dataset.w)));
+ document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>dt((D.tareas||[]).find(t=>t.id==e.dataset.t)));
+ document.querySelectorAll("[data-f]").forEach(e=>e.onclick=()=>df(D.fuentes.find(f=>f.ruta==e.dataset.f)));
+ document.querySelectorAll("[data-chip]").forEach(e=>e.onclick=()=>{filtro=e.dataset.chip;pinta()});
+ document.querySelectorAll("[data-al]").forEach(e=>e.onclick=()=>al[+e.dataset.al][3]());
+ document.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{vista=e.dataset.go;pinta();window.scrollTo(0,0)});
+ document.querySelectorAll("th[data-o]").forEach(e=>e.onclick=()=>{orden={k:e.dataset.o,d:orden.k==e.dataset.o?-orden.d:-1};pinta()});
+ $("#pie").textContent=`Medido ${D.generado} · se actualiza solo cada 30 min (nube) y cada hora (sesiones desde tu PC) · sin IA y sin precios, solo tokens`}
+function kpi(t,v,sub,col,go,sp){return`<div class="k" style="--c:${col}" data-go="${go}"><small>${t}</small><b>${v}</b><span>${sub}</span>${sp||""}</div>`}
+function rResumen(c,al){const hs=H.map(p=>p.v),hv=H.map(p=>p.ta);
+ const tok7=Object.values(D.bots_ia||{}).reduce((a,v)=>a+(v.entrada_7d||0)+(v.salida_7d||0),0);
+ const ses=(D.sesiones||[]).filter(s=>s.tarea.startsWith("tarea programada")),cl=ses.reduce((a,s)=>a+s.cache_lec,0),ce=ses.reduce((a,s)=>a+s.cache_esc,0);
+ const ncol=c.roj?COL.rojo:c.ama?COL.amarillo:COL.verde;const cf=D.cloudflare;
+ return`${al.length?`<h2>Avisos (${al.length})</h2>`+al.slice(0,8).map((a,i)=>`<div class="al ${a[0]=="rojo"?"":"av"}" data-al="${i}"><b>${a[0]=="rojo"?"🔴":"🟡"} ${E(a[1])}</b> <span class="mu">· ${E(a[2])}</span></div>`).join("")+(al.length>8?`<div class="mu">… y ${al.length-8} más en sus pestañas</div>`:""):`<div class="al" style="border-color:#2fe08f55;background:linear-gradient(90deg,#2fe08f1c,transparent);cursor:default">✅ Nada que atender: todo corre dentro de lo esperado.</div>`}
+ <h2>De un vistazo</h2><div class="kpis">
+ ${kpi("Workflows sanos",`${c.n("verde")}<em> / ${c.pr.length}</em>`,`${c.n("rojo")} en rojo · ${c.n("amarillo")} con aviso · ${c.ws.length-c.pr.length} a mano o pausados`,c.n("rojo")?COL.rojo:c.n("amarillo")?COL.amarillo:COL.verde,"workflows",spark(hs,ncol))}
+ ${kpi("Tareas de Claude a tiempo",`${c.nt("verde")}<em> / ${c.ta.length-c.nt("gris")}</em>`,`${c.nt("amarillo")} con retraso · ${c.nt("rojo")} sin correr · ${c.nt("gris")} sin pasada medida`,c.nt("rojo")?COL.rojo:c.nt("amarillo")?COL.amarillo:COL.verde,"tareas",spark(hv,COL.verde))}
+ ${kpi("Datos que llegan",`${c.nf("verde")}<em> / ${c.fu.length}</em>`,`Pages: ${D.pages?.status||"?"} · ${hace(D.pages?.horas)}`,c.nf("rojo")?COL.rojo:c.nf("amarillo")?COL.amarillo:COL.verde,"datos")}
+ ${kpi("Bots con IA · 7 días",fm(tok7),"tokens de entrada + salida",COL.verde.replace("--ok","--az").replace("var(--ok)","var(--az)"),"tokens")}
+ ${kpi("Caché de tus tareas",ses.length?Math.round(100*cl/Math.max(1,cl+ce))+"%":"—",ses.length?`${ses.length} ejecuciones · contexto leído de caché`:"sin sesiones medidas","var(--mo)","tokens")}
+ ${cf?kpi("Cloudflare Worker",cf.estado=="verde"?"Activo":cf.estado=="gris"?"?":"Revisar",E(cf.texto),COL[cf.estado],"datos"):""}</div>
+ <div class="two"><div><h2>Bots con IA · 30 días</h2><div class="pn">${botsHtml(5)}</div></div><div><h2>Tareas de Claude que más contexto escriben</h2><div class="pn">${tareasTok(6)}</div></div></div>`}
+function botsHtml(n){const b=Object.entries(D.bots_ia||{}).sort((x,y)=>(y[1].entrada_30d||0)-(x[1].entrada_30d||0)).slice(0,n),mx=Math.max(1,...b.map(([,v])=>(v.entrada_30d||0)+(v.salida_30d||0)));
+ return b.map(([k,v])=>`<div class="br"><span>${E(k)}</span><div class="tr"><i class="e" style="width:${100*(v.entrada_30d||0)/mx}%"></i><i class="s2" style="width:${100*(v.salida_30d||0)/mx}%"></i></div><u>${fm(v.entrada_30d||0)} entra · ${fm(v.salida_30d||0)} sale · ${v.llamadas_30d||0} llamadas</u></div>`).join("")||`<div class="empty">Sin registros.</div>`}
+function porTarea(){const p={};(D.sesiones||[]).forEach(s=>{if(!s.tarea.startsWith("tarea programada: "))return;const k=s.tarea.slice(18),a=p[k]||(p[k]={e:0,sa:0,ce:0,cl:0});a.e++;a.sa+=s.salida;a.ce+=s.cache_esc;a.cl+=s.cache_lec});return Object.entries(p).sort((x,y)=>y[1].ce-x[1].ce)}
+function tareasTok(n){const t=porTarea().slice(0,n),mx=Math.max(1,...t.map(([,v])=>v.ce));return t.map(([k,v])=>`<div class="br" data-t="${E(k)}"><span>${E((D.tareas||[]).find(x=>x.id==k)?.titulo||k)}</span><div class="tr"><i class="s2" style="width:${100*v.ce/mx}%"></i></div><u>${v.e}× · ${fm(v.ce/v.e)} de contexto nuevo por ejecución</u></div>`).join("")||`<div class="empty">Sin sesiones medidas.</div>`}
+function card(w){const h=w.hist||{},esp=w.esperadas_semana,pct=h.error?0:esp?Math.min(100,Math.round(100*(h.total_7d||0)/esp)):0;
+ const sub=h.error?"sin dato (límite de la API)":esp?`${h.total_7d||0} de ${esp} esperadas · ${h.fallos||0} fallo(s)`:(h.total_7d?h.total_7d+" ejecución(es) a mano":w.modo);
+ return`<div class="c ${w.semaforo}" data-w="${E(w.archivo)}"><div class="t"><span>${E(w.nombre.replace(" (sin IA)","").replace(" (RSS, sin IA)",""))}</span>${w.ia?'<span class="ia">IA</span>':""}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="s">${E(sub)}</div><div class="m">${E(w.cron.join(" · ")||w.modo)}${h.min_medios>=5?" · ⏱ "+Math.round(h.min_medios)+" min":""}</div></div>`}
+function chips(op){return`<div class="chips">`+op.map(([k,t])=>`<span class="chip ${filtro==k?"on":""}" data-chip="${k}">${t}</span>`).join("")+`</div>`}
+function rWork(c){let l=[...c.ws].sort((a,b)=>ORD[a.semaforo]-ORD[b.semaforo]||a.nombre.localeCompare(b.nombre));
+ const f={todos:()=>1,avisos:w=>w.semaforo=="rojo"||w.semaforo=="amarillo",ia:w=>w.ia,programados:w=>w.modo=="programado",manual:w=>w.modo!="programado"}[filtro]||(()=>1);
+ l=l.filter(w=>f(w)&&hay(w.nombre,w.archivo,w.cron.join(" ")));
+ return chips([["todos","Todos"],["avisos","Con aviso"],["ia","Con IA"],["programados","Programados"],["manual","A mano / pausados"]])+`<div class="grid">${l.map(card).join("")||'<div class="empty">Nada coincide.</div>'}</div>`+
+ ((D.choques_cron||[]).length?`<h2>Se pisan (mismo minuto UTC)</h2><div class="pn">`+Object.entries(D.choques_cron.reduce((a,[h,ls])=>{(a[ls.join(" + ")]=a[ls.join(" + ")]||[]).push(h.slice(0,5));return a},{})).map(([k,v])=>`<div style="margin:5px 0"><b>${E(k)}</b> <span class="mu">· ${v.length} coincidencias al día</span> ${v.slice(0,8).map(x=>`<span class="chip2">${x}</span>`).join("")}</div>`).join("")+`</div>`:"")}
+function rTar(c){let l=[...c.ta].sort((a,b)=>ORD[a.estado]-ORD[b.estado]||a.titulo.localeCompare(b.titulo));
+ const f={todos:()=>1,avisos:t=>t.estado=="rojo"||t.estado=="amarillo",diarias:t=>t.periodo_h<=24,semanales:t=>t.periodo_h>24&&t.periodo_h<=170,largas:t=>t.periodo_h>170}[filtro]||(()=>1);
+ l=l.filter(t=>f(t)&&hay(t.titulo,t.cuando,t.id));
+ return chips([["todos","Todas"],["avisos","Con retraso"],["diarias","Diarias"],["semanales","Semanales"],["largas","Mensuales y más"]])+`<div class="grid">`+l.map(t=>`<div class="c ${t.estado}" data-t="${E(t.id)}"><div class="t"><span>${E(t.titulo)}</span></div><div class="s">${E(t.cuando)}</div><div class="m">última ${hace(t.hace_h)} · ${E(t.cron)}</div></div>`).join("")+`</div><div class="mu" style="margin-top:12px">Origen de las pasadas: ${E(D.sesiones_origen||"sin dato")}. Verde = corrió cuando tocaba.</div>`}
+function rDatos(c){const f=D.frescura||{},r=f.resumen||{},tot=Math.max(1,Object.values(r).reduce((a,b)=>a+b,0)),cf=D.cloudflare;
+ return`<h2>Archivos clave (último cambio)</h2><div class="grid">${c.fu.filter(x=>hay(x.nombre,x.ruta)).map(x=>`<div class="c ${x.estado}" data-f="${E(x.ruta)}"><div class="t"><span>${E(x.nombre)}</span></div><div class="s">${x.texto?E(x.texto):hace(x.horas)+" · se espera cada "+x.umbral_h+" h"}</div><div class="m">${E(x.ruta)}</div></div>`).join("")}
+ <div class="c ${D.pages?.estado||"gris"}"><div class="t"><span>Despliegue de GitHub Pages</span></div><div class="s">${E(D.pages?.status||D.pages?.texto||"?")} · ${hace(D.pages?.horas)}</div></div></div>
+ ${cf?`<h2>Cloudflare · Worker lanzador-bots</h2><div class="pn"><div class="c ${cf.estado}" style="cursor:default"><div class="t"><span>${E(cf.titulo||"Lanzamientos del Worker")}</span></div><div class="s">${E(cf.texto)}</div></div>${(cf.detalle||[]).map(d=>`<div class="br" style="grid-template-columns:140px 1fr;cursor:default"><span>${E(d.nombre)}</span><div class="tr"><i class="e" style="width:${Math.min(100,d.pct)}%"></i></div><u>${E(d.texto)}</u></div>`).join("")}<div class="mu" style="margin-top:8px">Medido por los disparos «workflow_dispatch» que el Worker hace en GitHub. Para ver también peticiones y errores del propio Worker haría falta un token de lectura de Cloudflare.</div></div>`:""}
+ <h2>Frescura de las capas del explorador (${f.generado||"?"})</h2><div class="pn"><div class="fb">${["verde","amarillo","rojo","gris"].map(k=>`<i style="width:${100*(r[k]||0)/tot}%;background:${COL[k]}">${r[k]||""}</i>`).join("")}</div>${(f.mas_viejas||[]).map(i=>`<span class="chip2">${E(i.archivo.replace(".json",""))} · ${i.dias} d</span>`).join("")}</div>`}
+function rTok(){const ses=[...(D.sesiones||[])];const k=orden.k;ses.sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*orden.d);
+ const th=(k,t)=>`<th data-o="${k}">${t}${orden.k==k?(orden.d<0?" ▼":" ▲"):""}</th>`;
+ return`<div class="two"><div><h2>Bots con IA · 30 días</h2><div class="pn">${botsHtml(9)}</div><div class="mu" style="margin-top:6px">🟦 entrada · 🟧 salida. «Caché leída» a 0: estos bots pagan la entrada completa cada vez.</div></div>
+ <div><h2>Tareas de Claude · contexto nuevo por ejecución</h2><div class="pn">${tareasTok(12)}</div></div></div>
+ <h2>Sesiones (14 días) — clic en una columna para ordenar</h2><div class="pn" style="max-height:520px;overflow:auto"><table><tr><th>Sesión</th><th>Tarea</th>${th("inicio","Inicio")}${th("llamadas","Llamadas")}${th("salida","Salida")}${th("cache_esc","Caché escrita")}${th("cache_lec","Caché leída")}${th("aciertos_cache_pct","% caché")}<th>Modelo</th></tr>
+ ${ses.filter(s=>hay(s.tarea,s.id)).slice(0,80).map(s=>`<tr><td>${s.id}</td><td>${E(s.tarea.replace("tarea programada: ",""))}</td><td>${s.inicio.replace("T"," ")}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${fm(s.cache_esc)}</td><td>${fm(s.cache_lec)}</td><td>${s.aciertos_cache_pct}%</td><td>${E(s.modelo)}</td></tr>`).join("")}</table></div>`}
+function rCola(){const p=D.cola?.pendientes||[];return`<h2>Pendientes de research (${p.length})</h2><div class="grid">${p.filter(x=>hay(x.id,x.titulo)).map(x=>`<div class="c gris" style="cursor:default;opacity:1"><div class="t"><span>${E(x.id)}</span><span class="mu">${E(x.estado)}</span></div><div class="s">${E(x.titulo)}</div></div>`).join("")||'<div class="empty">Sin pendientes.</div>'}</div>`}
+function drawer(h){$("#dr").innerHTML=`<button class="x" onclick="cerrar()">✕</button>`+h;$("#dr").classList.add("on")}function cerrar(){$("#dr").classList.remove("on")}
+function dw(w){if(!w)return;const h=w.hist||{};drawer(`<h3>${E(w.nombre)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[w.semaforo]}"><span class="dot"></span>${w.semaforo}</div>
+ <dl><dt>Archivo</dt><dd>${E(w.archivo)}</dd><dt>Modo</dt><dd>${E(w.modo)}</dd><dt>Cron (UTC)</dt><dd>${E(w.cron.join(" · ")||"—")}</dd><dt>Usa IA</dt><dd>${w.ia?"sí":"no"}</dd><dt>Esperadas / 7 d</dt><dd>${w.esperadas_semana}</dd>
+ <dt>Reales / 7 d</dt><dd>${h.total_7d??"?"}</dd><dt>Fallos</dt><dd>${h.fallos??"?"}</dd><dt>Cancelados</dt><dd>${h.cancelados??"?"}</dd><dt>Minutos medios</dt><dd>${h.min_medios??"—"}</dd>
+ <dt>Último intento</dt><dd>${h.ultimo?E(h.ultimo.conclusion)+" hace "+hace(h.ultimo.hace_h):"—"}</dd>${h.dispatch_7d!=null?`<dt>Lanzados por el Worker</dt><dd>${h.dispatch_7d} en 7 d${h.ultimo_dispatch_h!=null?" · último hace "+hace(h.ultimo_dispatch_h):""}</dd>`:""}</dl>
+ <a class="btn" target="_blank" href="https://github.com/${REPO}/actions/workflows/${w.archivo}">Ver en GitHub Actions ↗</a> <a class="btn" target="_blank" href="https://github.com/${REPO}/blob/main/.github/workflows/${w.archivo}">Ver el .yml ↗</a>`)}
+function dt(t){if(!t)return;const ses=(D.sesiones||[]).filter(s=>s.tarea=="tarea programada: "+t.id).sort((a,b)=>b.inicio.localeCompare(a.inicio));
+ drawer(`<h3>${E(t.titulo)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[t.estado]}"><span class="dot"></span>${t.estado}</div><dl><dt>Cuándo</dt><dd>${E(t.cuando)}</dd><dt>Cron</dt><dd>${E(t.cron)}</dd><dt>Periodo</dt><dd>cada ~${hace(t.periodo_h)}</dd><dt>Última pasada</dt><dd>${hace(t.hace_h)}</dd></dl>
+ <h2>Últimas ejecuciones medidas</h2>${ses.length?`<table><tr><th>Inicio</th><th>Llamadas</th><th>Salida</th><th>Caché</th></tr>${ses.slice(0,8).map(s=>`<tr><td>${s.inicio.replace("T"," ")}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${s.aciertos_cache_pct}%</td></tr>`).join("")}</table>`:'<div class="empty">Sin ejecuciones en los últimos 14 días.</div>'}`)}
+function df(f){if(!f)return;drawer(`<h3>${E(f.nombre)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[f.estado]}"><span class="dot"></span>${f.estado}</div><dl><dt>Archivo</dt><dd>${E(f.ruta)}</dd><dt>Último cambio</dt><dd>${f.horas!=null?hace(f.horas):E(f.texto)}</dd><dt>Se espera cada</dt><dd>${f.umbral_h} h</dd></dl>
+ <a class="btn" target="_blank" href="https://github.com/${REPO}/commits/main/${E(f.ruta)}">Ver cambios ↗</a>`)}
+function reloj(){if(!D)return;const m=(Date.now()-Date.parse(D.generado))/60000;$("#hace").textContent="medido hace "+(m<1?"menos de 1 min":m<90?Math.round(m)+" min":hace(m/60))}
+async function carga(){if(!VIVO)return;try{const a=await fetch("datos.json?t="+Date.now());if(a.ok){D=await a.json();H=D.historial||[]}}catch(e){}pinta();reloj()}
+$("#q").oninput=e=>{busq=e.target.value.toLowerCase();pinta()};$("#rec").onclick=()=>{VIVO?carga():location.reload()};
+addEventListener("keydown",e=>{if(e.key=="/"&&document.activeElement!=$("#q")){e.preventDefault();$("#q").focus()}if(e.key=="Escape")cerrar()});
+const q0=new URLSearchParams(location.search).get("v");if(q0&&VISTAS.some(v=>v[0]==q0))vista=q0;
+H=(D&&D.historial)||[];pinta();reloj();setInterval(reloj,20000);if(VIVO)setInterval(carga,60000);
+</script></html>
