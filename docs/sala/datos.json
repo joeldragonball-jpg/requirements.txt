@@ -1,0 +1,1259 @@
+{
+ "generado": "2026-12-20T20:23Z",
+ "workflows": [
+  {
+   "archivo": "alertas.yml",
+   "nombre": "Alertas de precio",
+   "cron": [
+    "7,37 * * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 336,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 403,
+    "ok": 100,
+    "fallos": 1,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.4,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 0.4
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "boe.yml",
+   "nombre": "Vigilante del BOE",
+   "cron": [
+    "17 6,17 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 14,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 12,
+    "ok": 12,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.5,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 8.2
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "cerebro.yml",
+   "nombre": "Añadir al cerebro",
+   "cron": [],
+   "cron_pausado": [],
+   "ia": true,
+   "esperadas_semana": 0,
+   "modo": "a mano / lo lanza otro",
+   "hist": {
+    "total_7d": 0,
+    "ok": 0,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": null,
+    "ultimo": null
+   },
+   "semaforo": "gris"
+  },
+  {
+   "archivo": "congreso-eeuu.yml",
+   "nombre": "Vigilante del Congreso de EE. UU. (sin IA)",
+   "cron": [
+    "43 14,22 * * 1-5"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 10,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 8,
+    "ok": 8,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 1.7,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 42.7
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "despertador.yml",
+   "nombre": "Despertador de la app",
+   "cron": [
+    "41 1,4,7,10,13,16,19,22 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 56,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 21,
+    "ok": 20,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 1.1,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 0.1
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "edgar.yml",
+   "nombre": "Vigilante de SEC EDGAR",
+   "cron": [
+    "37 13,21 * * 1-5"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 10,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 7,
+    "ok": 7,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.3,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 43.5
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "escrow.yml",
+   "nombre": "Vigilancia escrow de Ripple",
+   "cron": [
+    "12 6 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 7,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 8,
+    "ok": 8,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.3,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 8.4
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "eventos.yml",
+   "nombre": "Aviso de eventos",
+   "cron": [
+    "47 5 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 7,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 8,
+    "ok": 7,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.4,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 9.2
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "federal-register.yml",
+   "nombre": "Vigilante del Federal Register",
+   "cron": [
+    "17 13,21 * * 1-5"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 10,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 7,
+    "ok": 7,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.3,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 43.8
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "lecturas-lentas.yml",
+   "nombre": "Lecturas lentas (semanal y mensual)",
+   "cron": [],
+   "cron_pausado": [
+    "0 5 * * 0",
+    "30 5 3 * *"
+   ],
+   "ia": false,
+   "esperadas_semana": 0,
+   "modo": "pausado (solo a mano)",
+   "hist": {
+    "total_7d": 0,
+    "ok": 0,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": null,
+    "ultimo": null
+   },
+   "semaforo": "gris"
+  },
+  {
+   "archivo": "noticias.yml",
+   "nombre": "Noticias con IA",
+   "cron": [
+    "23 * * * *"
+   ],
+   "cron_pausado": [],
+   "ia": true,
+   "esperadas_semana": 168,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 214,
+    "ok": 99,
+    "fallos": 1,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.9,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 0.4
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "onchain.yml",
+   "nombre": "Vigilancia on-chain",
+   "cron": [
+    "19,49 * * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 336,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 403,
+    "ok": 100,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.4,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 0.4
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "paneles.yml",
+   "nombre": "Actualizar paneles de datos",
+   "cron": [
+    "30 21 * * 1-5"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 5,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 20,
+    "ok": 19,
+    "fallos": 1,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 19.3,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 43.6
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "poder-judicial.yml",
+   "nombre": "Vigilante de notas del Poder Judicial (C143)",
+   "cron": [],
+   "cron_pausado": [
+    "23 7,11,15,19 * * 1-5"
+   ],
+   "ia": false,
+   "esperadas_semana": 0,
+   "modo": "pausado (solo a mano)",
+   "hist": {
+    "total_7d": 0,
+    "ok": 0,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": null,
+    "ultimo": null
+   },
+   "semaforo": "gris"
+  },
+  {
+   "archivo": "precios.yml",
+   "nombre": "Precios (varias veces al día)",
+   "cron": [
+    "41 * * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 168,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 25,
+    "ok": 23,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 1.7,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 1.6
+    }
+   },
+   "semaforo": "amarillo"
+  },
+  {
+   "archivo": "probar-claves.yml",
+   "nombre": "Probar claves (sin IA)",
+   "cron": [],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 0,
+   "modo": "a mano / lo lanza otro",
+   "hist": {
+    "total_7d": 1,
+    "ok": 1,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.2,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 97.3
+    }
+   },
+   "semaforo": "gris"
+  },
+  {
+   "archivo": "revision.yml",
+   "nombre": "Revisión semanal del cerebro",
+   "cron": [
+    "17 19 * * 0"
+   ],
+   "cron_pausado": [],
+   "ia": true,
+   "esperadas_semana": 1,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 1,
+    "ok": 1,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.7,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 155.8
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "titulares-oficiales.yml",
+   "nombre": "Titulares oficiales (RSS, sin IA)",
+   "cron": [
+    "17 6,14,20 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 21,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 13,
+    "ok": 12,
+    "fallos": 1,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.5,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 2.1
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "verificar.yml",
+   "nombre": "Verificar apuntes",
+   "cron": [],
+   "cron_pausado": [],
+   "ia": true,
+   "esperadas_semana": 0,
+   "modo": "a mano / lo lanza otro",
+   "hist": {
+    "total_7d": 0,
+    "ok": 0,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": null,
+    "ultimo": null
+   },
+   "semaforo": "gris"
+  },
+  {
+   "archivo": "vigilante-paginas.yml",
+   "nombre": "Vigilante de páginas oficiales",
+   "cron": [
+    "47 5 * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 7,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 8,
+    "ok": 8,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.5,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 9.2
+    }
+   },
+   "semaforo": "verde"
+  },
+  {
+   "archivo": "votos.yml",
+   "nombre": "Votos de noticias",
+   "cron": [
+    "11,26,41,56 * * * *"
+   ],
+   "cron_pausado": [],
+   "ia": false,
+   "esperadas_semana": 672,
+   "modo": "programado",
+   "hist": {
+    "total_7d": 27,
+    "ok": 25,
+    "fallos": 0,
+    "cancelados": 0,
+    "saltados": 0,
+    "min_medios": 0.3,
+    "ultimo": {
+     "conclusion": "success",
+     "hace_h": 0.3
+    }
+   },
+   "semaforo": "amarillo"
+  }
+ ],
+ "choques_cron": [
+  [
+   "00:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "01:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "02:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "03:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "04:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "05:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "05:47 UTC",
+   [
+    "eventos.yml",
+    "vigilante-paginas.yml"
+   ]
+  ],
+  [
+   "06:17 UTC",
+   [
+    "boe.yml",
+    "titulares-oficiales.yml"
+   ]
+  ],
+  [
+   "06:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "07:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "08:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "09:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "10:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "11:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "12:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "13:37 UTC",
+   [
+    "alertas.yml",
+    "edgar.yml"
+   ]
+  ],
+  [
+   "13:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "14:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "15:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "16:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "17:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "18:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "19:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "20:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "21:37 UTC",
+   [
+    "alertas.yml",
+    "edgar.yml"
+   ]
+  ],
+  [
+   "21:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "22:41 UTC",
+   [
+    "despertador.yml",
+    "precios.yml",
+    "votos.yml"
+   ]
+  ],
+  [
+   "23:41 UTC",
+   [
+    "precios.yml",
+    "votos.yml"
+   ]
+  ]
+ ],
+ "bots_ia": {
+  "alerta urgente": {
+   "entrada_30d": 1052142,
+   "salida_30d": 235708,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 486,
+   "entrada_7d": 309725,
+   "salida_7d": 66598,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 142
+  },
+  "apuntes semanales": {
+   "entrada_30d": 64420,
+   "salida_30d": 19569,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 5,
+   "entrada_7d": 12732,
+   "salida_7d": 3601,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 1
+  },
+  "noticias": {
+   "entrada_30d": 1673706,
+   "salida_30d": 150625,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 106,
+   "entrada_7d": 444705,
+   "salida_7d": 40872,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 28
+  },
+  "resumen semanal": {
+   "entrada_30d": 25497,
+   "salida_30d": 5418,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 5,
+   "entrada_7d": 5081,
+   "salida_7d": 1098,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 1
+  },
+  "revisión semanal": {
+   "entrada_30d": 281142,
+   "salida_30d": 13038,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 4,
+   "entrada_7d": 70278,
+   "salida_7d": 2978,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 1
+  },
+  "triaje": {
+   "entrada_30d": 544282,
+   "salida_30d": 7071,
+   "cache_lec_30d": 0,
+   "cache_esc_30d": 0,
+   "llamadas_30d": 106,
+   "entrada_7d": 147198,
+   "salida_7d": 1912,
+   "cache_lec_7d": 0,
+   "cache_esc_7d": 0,
+   "llamadas_7d": 28
+  }
+ },
+ "frescura": {
+  "generado": "2026-12-20",
+  "resumen": {
+   "verde": 56,
+   "amarillo": 31,
+   "rojo": 18,
+   "gris": 1,
+   "error": 0
+  },
+  "mas_viejas": [
+   {
+    "archivo": "seguridad-eurostat.json",
+    "dias": 719,
+    "semaforo": "rojo",
+    "fecha_dato": "2024-12-31"
+   },
+   {
+    "archivo": "bancos-eba.json",
+    "dias": 538,
+    "semaforo": "rojo",
+    "fecha_dato": "2025-06-30"
+   },
+   {
+    "archivo": "espana-recaudacion.json",
+    "dias": 354,
+    "semaforo": "rojo",
+    "fecha_dato": "2025-12-31"
+   },
+   {
+    "archivo": "indicadores-historia-manual.json",
+    "dias": 354,
+    "semaforo": "rojo",
+    "fecha_dato": "2025-12-31"
+   },
+   {
+    "archivo": "espana-empleados.json",
+    "dias": 323,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-01-31"
+   },
+   {
+    "archivo": "etf-13f-2T-edgar.json",
+    "dias": 173,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-06-30"
+   },
+   {
+    "archivo": "mandatos.json",
+    "dias": 153,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-07-20"
+   },
+   {
+    "archivo": "espana-votaciones.json",
+    "dias": 79,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-10-02"
+   },
+   {
+    "archivo": "swift-liquidacion.json",
+    "dias": 59,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-10-22"
+   },
+   {
+    "archivo": "indicadores-historia-fmi.json",
+    "dias": 45,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-11-05"
+   },
+   {
+    "archivo": "hitos_petroleo.json",
+    "dias": 44,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-11-06"
+   },
+   {
+    "archivo": "estabilidad-manual.json",
+    "dias": 39,
+    "semaforo": "rojo",
+    "fecha_dato": "2026-11-11"
+   }
+  ]
+ },
+ "cola": {
+  "pendientes": [
+   {
+    "id": "C470",
+    "estado": "◐ en parte",
+    "titulo": "Bloque Voces: quién dijo qué y si se cumple"
+   },
+   {
+    "id": "C471",
+    "estado": "◐ en parte",
+    "titulo": "Bloque Cadenas: refrescar datos y completar fichas"
+   },
+   {
+    "id": "C473",
+    "estado": "◐ en parte",
+    "titulo": "Bloque Países y Latinoamérica"
+   },
+   {
+    "id": "C474",
+    "estado": "◐ en parte",
+    "titulo": "Bloque España: justicia, contratos, subvenciones y cuentas"
+   },
+   {
+    "id": "C476",
+    "estado": "· Bloque Diseño de la Órbita y el móvil",
+    "titulo": ""
+   },
+   {
+    "id": "C477",
+    "estado": "· Seguridad: tus pasos en los paneles (doble factor, tope de gasto, tokens, Worker",
+    "titulo": ""
+   },
+   {
+    "id": "C479",
+    "estado": "◐ en parte",
+    "titulo": "Auditoría de todas las voces (releer fuentes, retranscribir, fotogramas) antes d"
+   },
+   {
+    "id": "C483",
+    "estado": "◐ en parte",
+    "titulo": "Modelo propio pequeño de noticias (verificado frente a bulo) y velas: aplazado a"
+   }
+  ],
+  "bots_con_problema": []
+ },
+ "fuentes": [
+  {
+   "nombre": "Noticias del bot",
+   "ruta": "noticias/noticias.json",
+   "estado": "verde",
+   "horas": 0.4,
+   "umbral_h": 9
+  },
+  {
+   "nombre": "Precios casi en vivo",
+   "ruta": "precios/precios_vivos.json",
+   "estado": "verde",
+   "horas": 1.5,
+   "umbral_h": 16
+  },
+  {
+   "nombre": "Paneles de datos",
+   "ruta": "explorador/paneles.json",
+   "estado": "verde",
+   "horas": 43.2,
+   "umbral_h": 96
+  },
+  {
+   "nombre": "Histórico de precios",
+   "ruta": "explorador/precios_historico.json",
+   "estado": "verde",
+   "horas": 1.7,
+   "umbral_h": 96
+  },
+  {
+   "nombre": "Mercados hoy",
+   "ruta": "explorador/mercados.json",
+   "estado": "verde",
+   "horas": 1.7,
+   "umbral_h": 96
+  },
+  {
+   "nombre": "Órbita publicada",
+   "ruta": "docs/orbita/index.html",
+   "estado": "verde",
+   "horas": 1.3,
+   "umbral_h": 30
+  },
+  {
+   "nombre": "Seguimiento móvil",
+   "ruta": "docs/movil/seguimiento.json",
+   "estado": "verde",
+   "horas": 2.2,
+   "umbral_h": 30
+  },
+  {
+   "nombre": "Truth Social",
+   "ruta": "explorador/truth-trump.json",
+   "estado": "verde",
+   "horas": 37.7,
+   "umbral_h": 48
+  },
+  {
+   "nombre": "Frescura de las capas",
+   "ruta": "explorador/frescura.json",
+   "estado": "verde",
+   "horas": 13.2,
+   "umbral_h": 48
+  }
+ ],
+ "pages": {
+  "estado": "verde",
+  "status": "built",
+  "horas": 0.3
+ },
+ "tareas": [
+  {
+   "id": "r00-cierre",
+   "titulo": "R00 Cierre diario",
+   "cron": "15 22 * * *",
+   "cuando": "cada día 22:15",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "r00-apertura",
+   "titulo": "R00 Apertura diaria",
+   "cron": "0 8 * * *",
+   "cuando": "cada día 08:00",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w12-volcado-diario",
+   "titulo": "W12 Volcado de hechos",
+   "cron": "15 23 * * *",
+   "cuando": "cada día 23:15",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w01-tipos-lunes",
+   "titulo": "W01 Tipos de interés",
+   "cron": "0 9 * * 1",
+   "cuando": "lunes 09:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w13-cobertura-lunes",
+   "titulo": "W13 Cobertura y bots",
+   "cron": "0 10 * * 1",
+   "cuando": "lunes 10:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w02-deuda-martes",
+   "titulo": "W02 Deuda y subastas",
+   "cron": "0 9 * * 2",
+   "cuando": "martes 09:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w03-paises-miercoles",
+   "titulo": "W03 Países y regulación",
+   "cron": "0 9 * * 3",
+   "cuando": "miércoles 09:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w08-auditoria-mensual",
+   "titulo": "W08 Auditoría mensual",
+   "cron": "0 10 * * 3",
+   "cuando": "miércoles 10:00 (actúa el último del mes)",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w05-verificacion-jueves",
+   "titulo": "W05 Verificación por lotes",
+   "cron": "0 9 * * 4",
+   "cuando": "jueves 09:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w06-voces-viernes",
+   "titulo": "W06 Voces y predicciones",
+   "cron": "0 9 * * 5",
+   "cuando": "viernes 09:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w10-energia-sabado",
+   "titulo": "W10 Energía y geopolítica",
+   "cron": "0 10 * * 6",
+   "cuando": "sábado 10:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w25-etf-flujos-semanal",
+   "titulo": "W25 ETF flujos",
+   "cron": "30 13 * * 6",
+   "cuando": "sábado 13:30",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w14-calendario-domingo",
+   "titulo": "W14 Cierre del calendario",
+   "cron": "0 11 * * 0",
+   "cuando": "domingo 11:00",
+   "activa": true,
+   "periodo_h": 168.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w15-parecido-mensual",
+   "titulo": "W15 Parecido a…",
+   "cron": "0 10 3 * *",
+   "cuando": "día 3 de cada mes",
+   "activa": true,
+   "periodo_h": 732.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w16-capas-lentas-mensual",
+   "titulo": "W16 Capas lentas",
+   "cron": "0 15 10 * *",
+   "cuando": "día 10 de cada mes",
+   "activa": true,
+   "periodo_h": 732.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w17-riesgos-trimestral",
+   "titulo": "W17 Matriz de riesgos",
+   "cron": "0 10 15 1,4,7,10 *",
+   "cuando": "día 15 de ene/abr/jul/oct",
+   "activa": true,
+   "periodo_h": 2190.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w18-paises-voces-trimestral",
+   "titulo": "W18 Países y voces",
+   "cron": "0 10 20 1,4,7,10 *",
+   "cuando": "día 20 de ene/abr/jul/oct",
+   "activa": true,
+   "periodo_h": 2190.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w19-revision-anual",
+   "titulo": "W19 Revisión anual",
+   "cron": "0 17 10 12 *",
+   "cuando": "10 de diciembre",
+   "activa": true,
+   "periodo_h": 8760.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w20-seguimiento-voces-diario",
+   "titulo": "W20 Voces (mañana)",
+   "cron": "33 6 * * *",
+   "cuando": "cada día 06:33",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w20b-seguimiento-voces-tarde",
+   "titulo": "W20b Voces (tarde)",
+   "cron": "3 19 * * *",
+   "cuando": "cada día 19:03",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w21-cumbres-bancos-centrales-diario",
+   "titulo": "W21 Cumbres y bancos centrales",
+   "cron": "33 12 * * *",
+   "cuando": "cada día 12:33",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w22-en-curso-diario",
+   "titulo": "W22 En curso",
+   "cron": "0 23 * * *",
+   "cuando": "cada día 23:00",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w23-verificacion-noticias-diaria",
+   "titulo": "W23 Verificación de noticias",
+   "cron": "20 8,15,21 * * *",
+   "cuando": "3 veces al día",
+   "activa": true,
+   "periodo_h": 8.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w24-truth-social-espanol",
+   "titulo": "W24 Truth Social",
+   "cron": "40 7 * * *",
+   "cuando": "cada día 07:40",
+   "activa": true,
+   "periodo_h": 24.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w26-imagenes-diario",
+   "titulo": "W26 Imágenes",
+   "cron": "20 6,13,19 * * *",
+   "cuando": "3 veces al día",
+   "activa": true,
+   "periodo_h": 8.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  },
+  {
+   "id": "w27-noticias-sesion",
+   "titulo": "W27 Noticias por sesión",
+   "cron": "50 6,13,19 * * *",
+   "cuando": "3 veces al día",
+   "activa": true,
+   "periodo_h": 8.0,
+   "ultima": null,
+   "hace_h": null,
+   "estado": "gris"
+  }
+ ]
+}

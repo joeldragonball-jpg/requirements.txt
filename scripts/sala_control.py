@@ -283,10 +283,99 @@ def cola():
             "bots_con_problema": [l[2:].strip() for l in (prob.group(1).splitlines() if prob else []) if l.startswith("- ") and "ninguno" not in l]}
 
 
-def construir(con_sesiones=True):
+# ---------- 5. Datos que llegan, despliegue de Pages y tareas programadas ----------
+FUENTES = [  # (nombre, ruta, rama, horas máximas razonables sin cambios)
+    ("Noticias del bot", "noticias/noticias.json", "datos", 9),
+    ("Precios casi en vivo", "precios/precios_vivos.json", "datos", 16),
+    ("Paneles de datos", "explorador/paneles.json", "main", 96),
+    ("Histórico de precios", "explorador/precios_historico.json", "main", 96),
+    ("Mercados hoy", "explorador/mercados.json", "main", 96),
+    ("Órbita publicada", "docs/orbita/index.html", "main", 30),
+    ("Seguimiento móvil", "docs/movil/seguimiento.json", "main", 30),
+    ("Truth Social", "explorador/truth-trump.json", "main", 48),
+    ("Frescura de las capas", "explorador/frescura.json", "main", 48),
+]
+
+
+def fuentes():
+    res = []
+    for nombre, ruta, rama, umbral in FUENTES:
+        r = _get(f"https://api.github.com/repos/{REPO}/commits", params={"path": ruta, "sha": rama, "per_page": 1}, headers=_cabeceras())
+        if not r.ok:
+            res.append({"nombre": nombre, "ruta": ruta, "estado": "gris", "texto": f"sin dato (HTTP {r.status_code})"})
+            continue
+        c = r.json()
+        if not c:
+            res.append({"nombre": nombre, "ruta": ruta, "estado": "gris", "texto": "archivo no encontrado"})
+            continue
+        t = datetime.fromisoformat(c[0]["commit"]["committer"]["date"].replace("Z", "+00:00"))
+        h = (AHORA - t).total_seconds() / 3600
+        est = "verde" if h <= umbral else "amarillo" if h <= umbral * 2.5 else "rojo"
+        res.append({"nombre": nombre, "ruta": ruta, "estado": est, "horas": round(h, 1), "umbral_h": umbral})
+    return res
+
+
+def pages():
+    r = _get(f"https://api.github.com/repos/{REPO}/pages/builds/latest", headers=_cabeceras())
+    if not r.ok:
+        return {"estado": "gris", "texto": f"sin dato (HTTP {r.status_code})"}
+    j = r.json()
+    t = datetime.fromisoformat(j["updated_at"].replace("Z", "+00:00"))
+    return {"estado": "verde" if j.get("status") == "built" else "rojo", "status": j.get("status"),
+            "horas": round((AHORA - t).total_seconds() / 3600, 1)}
+
+
+def periodo_h(cron):
+    """Horas entre pasadas esperadas de un cron (aproximado: diario, semanal, mensual, trimestral, anual)."""
+    m, h, dom, mes, dow = cron.split()
+    nh = len(_campo(h, 0, 23))
+    if mes != "*":
+        return 24 * 365 / 12 * (12 / len(_campo(mes, 1, 12))) if dom != "*" else 24 * 30
+    if dom != "*":
+        return 24 * 30.5 / len(_campo(dom, 1, 31))
+    if dow != "*":
+        return 168 / len(_campo(dow.replace("7", "0"), 0, 6))
+    return 24 / nh
+
+
+def sesiones_publicadas():
+    """Última foto de las sesiones subida por la tarea local (docs/sala/sesiones.json); en la nube es la única fuente."""
+    try:
+        return json.load(open(os.path.join(RAIZ, "docs", "sala", "sesiones.json"), encoding="utf8"))
+    except Exception:
+        return None
+
+
+def tareas_programadas(ses):
+    try:
+        cfg = json.load(open(os.path.join(RAIZ, "docs", "sala", "tareas.json"), encoding="utf8"))["tareas"]
+    except Exception:
+        return []
+    ultima = {}
+    for x in ses or []:
+        if x["tarea"].startswith("tarea programada: "):
+            k = x["tarea"][18:]
+            ultima[k] = max(ultima.get(k, ""), x["inicio"])
+    out = []
+    for t in cfg:
+        per = periodo_h(t["cron"])
+        u = ultima.get(t["id"])
+        if not t.get("activa", True):
+            est, hace = "gris", None
+        elif not u:
+            est, hace = "gris", None
+        else:
+            hace = (AHORA - datetime.fromisoformat(u + ":00+00:00")).total_seconds() / 3600
+            est = "verde" if hace <= per * 1.5 + 3 else "amarillo" if hace <= per * 3 + 3 else "rojo"
+        out.append({**t, "periodo_h": round(per, 1), "ultima": u, "hace_h": round(hace, 1) if hace is not None else None, "estado": est})
+    return out
+
+
+def construir(con_sesiones=True, nube=False):
     ws = meta_workflows()
+    ruta_salida = os.path.join(RAIZ, "docs", "sala", "datos.json") if nube else SALIDA
     try:   # si GitHub limita la API (60/h sin token), se conserva la última medición buena de cada workflow
-        previo = {w["archivo"]: w["hist"] for w in json.load(open(SALIDA, encoding="utf8"))["workflows"]}
+        previo = {w["archivo"]: w["hist"] for w in json.load(open(ruta_salida, encoding="utf8"))["workflows"]}
     except Exception:
         previo = {}
     for w in ws:
@@ -295,26 +384,42 @@ def construir(con_sesiones=True):
             w["hist"] = dict(previo[w["archivo"]], antigua=True)
         w["semaforo"] = semaforo(w)
     out = {"generado": AHORA.isoformat()[:16] + "Z", "workflows": ws, "choques_cron": choques(ws),
-           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola()}
-    if con_sesiones:
+           "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages()}
+    if con_sesiones and not nube:
         out["sesiones"] = sesiones()
-    os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
-    json.dump(out, open(SALIDA, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+        out["sesiones_origen"] = "local (ahora)"
+    else:
+        pub = sesiones_publicadas()
+        if pub:
+            out["sesiones"] = pub["sesiones"]
+            out["sesiones_origen"] = "foto local del " + pub["generado"]
+    out["tareas"] = tareas_programadas(out.get("sesiones"))
+    os.makedirs(os.path.dirname(ruta_salida), exist_ok=True)
+    json.dump(out, open(ruta_salida, "w", encoding="utf8"), ensure_ascii=False, indent=1)
     return out
 
 
+def sesiones_para_publicar():
+    """Lista de sesiones sin ningún texto de las conversaciones: tareas programadas por nombre, el resto como «sesión interactiva»."""
+    res = []
+    for x in sesiones():
+        x = dict(x)
+        if not x["tarea"].startswith("tarea programada: "):
+            x["tarea"] = "sesión interactiva"
+        res.append(x)
+    return {"generado": AHORA.isoformat()[:16] + "Z", "sesiones": res}
+
+
 if __name__ == "__main__":
-    o = construir(con_sesiones="--sin-sesiones" not in sys.argv)
+    nube = "--nube" in sys.argv
+    o = construir(con_sesiones="--sin-sesiones" not in sys.argv, nube=nube)
+    if nube:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import sala_control_html
+        open(os.path.join(RAIZ, "docs", "sala", "index.html"), "w", encoding="utf8").write(sala_control_html.pagina(o, auto_refresco=300))
     print(f"{len(o['workflows'])} workflows · {sum(1 for w in o['workflows'] if w['semaforo']=='verde')} verdes, "
           f"{sum(1 for w in o['workflows'] if w['semaforo']=='amarillo')} amarillos, "
           f"{sum(1 for w in o['workflows'] if w['semaforo']=='rojo')} rojos, "
           f"{sum(1 for w in o['workflows'] if w['semaforo']=='gris')} grises")
-    for w in o["workflows"]:
-        h = w["hist"]
-        print(f"  {w['semaforo']:9} {w['archivo']:26} {w['modo'][:12]:12} esp/sem {w['esperadas_semana']:4} real {h.get('total_7d','?')} fallos {h.get('fallos','?')} min {h.get('min_medios')} {h.get('error','')}")
-    print("choques:", o["choques_cron"][:6])
-    print("bots IA:", json.dumps(o["bots_ia"], ensure_ascii=False)[:600])
-    if "sesiones" in o:
-        print("sesiones:", len(o["sesiones"]))
-        for s in o["sesiones"][:8]:
-            print("  ", s["id"], s["tarea"][:50], s["llamadas"], "sal", s["salida"], "cacheEsc", s["cache_esc"], "acierto%", s["aciertos_cache_pct"])
+    print("tareas:", {e: sum(1 for t in o["tareas"] if t["estado"] == e) for e in ("verde", "amarillo", "rojo", "gris")})
+    print("fuentes:", [(f["nombre"], f["estado"], f.get("horas")) for f in o["fuentes"]], "pages:", o["pages"])

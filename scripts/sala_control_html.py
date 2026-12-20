@@ -22,6 +22,11 @@ h2{font-size:14px;margin:14px 0 8px;color:#c6ccdb}
 .fb{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:8px}.fb i{font-style:normal;text-align:center;color:#0b0e14;font-weight:600;line-height:22px}
 .fb .verde{background:#2fe08f}.fb .amarillo{background:#ffd166}.fb .rojo{background:#ff6b6b}.fb .gris{background:#7b8397}
 .chip{display:inline-block;background:#1d2434;border-radius:12px;padding:3px 9px;margin:2px;font-size:11px}.lg{font-size:11px;color:#8b93a7}
+.g26{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.t{background:#141925;border-radius:10px;padding:7px 10px;border-left:4px solid #2fe08f}.t.amarillo{border-color:#ffd166;background:#201c10}.t.rojo{border-color:#ff6b6b;background:#2a1315}.t.gris{border-color:#555d70;opacity:.75}
+.t b{font-size:12px;display:block}.t span{font-size:11px;color:#9aa3b8}
+.fu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.f{background:#141925;border-radius:10px;padding:7px 10px;border-left:4px solid #2fe08f;font-size:12px}.f.amarillo{border-color:#ffd166}.f.rojo{border-color:#ff6b6b}.f.gris{border-color:#555d70}.f span{display:block;color:#9aa3b8;font-size:11px}
 .av{background:#2a1315;border-left:4px solid #ff6b6b;border-radius:8px;padding:8px 12px;margin-bottom:10px}
 """
 
@@ -54,6 +59,19 @@ def _tarjeta(w):
             f'<div class=sm>{html.escape(sub)}</div><div class=cr>{html.escape(cron)}{lento}</div></div>')
 
 
+def _hace(h):
+    if h is None:
+        return "sin pasada medida"
+    return f"hace {h*60:.0f} min" if h < 1 else f"hace {h:.0f} h" if h < 48 else f"hace {h/24:.0f} d"
+
+
+def pagina(d, auto_refresco=0):
+    """Página completa e independiente (título, cabecera y, si se pide, recarga automática)."""
+    ref = f'<meta http-equiv=refresh content={auto_refresco}>' if auto_refresco else ""
+    cab = "<h1 style='font:600 21px system-ui;color:#e8eaf0;margin:10px 4px 2px'>🎛️ Sala de control</h1>"
+    return render(d).replace("<meta charset=utf8>", f"<meta charset=utf8><meta name=viewport content='width=device-width,initial-scale=1'>{ref}<title>Sala de control</title>{cab}", 1)
+
+
 def render(d):
     ws = sorted(d["workflows"], key=lambda w: ("rojo", "amarillo", "verde", "gris").index(w["semaforo"]))
     prog = [w for w in ws if w["modo"] == "programado"]
@@ -79,11 +97,22 @@ def render(d):
     if d["cola"].get("bots_con_problema"):
         avisos += '<div class=av><b>Bots con problema:</b> ' + html.escape("; ".join(d["cola"]["bots_con_problema"])) + "</div>"
 
+    tar = d.get("tareas", [])
+    nt = {e: sum(1 for t in tar if t["estado"] == e) for e in ("verde", "amarillo", "rojo", "gris")}
+    for t in tar:
+        if t["estado"] in ("rojo", "amarillo"):
+            avisos += f'<div class=av><b>{"🔴" if t["estado"]=="rojo" else "🟡"} Tarea programada {html.escape(t["titulo"])}</b> · {html.escape(t["cuando"])} · última {_hace(t["hace_h"])}</div>'
+    for f_ in d.get("fuentes", []):
+        if f_["estado"] in ("rojo", "amarillo"):
+            avisos += f'<div class=av><b>{"🔴" if f_["estado"]=="rojo" else "🟡"} Datos sin llegar: {html.escape(f_["nombre"])}</b> · último cambio {_hace(f_.get("horas"))} (se espera cada {f_.get("umbral_h")} h)</div>'
+    pg = d.get("pages", {})
+    if pg.get("estado") == "rojo":
+        avisos += f'<div class=av><b>🔴 Despliegue de Pages:</b> {html.escape(str(pg.get("status")))}</div>'
     kpi_ses = (f'<div class="kc g"><small>Tareas programadas · 14 días</small><b>{sesprog}</b><span>ejecuciones medidas · {cache:.0%} del contexto leído de caché</span></div>'
                if prog_s else '<div class="kc g"><small>Tareas programadas</small><b>—</b><span>activa «Incluir sesiones» y vuelve a medir</span></div>')
     k = (f'<div class=k><div class="kc{" r" if n["rojo"] else ""}"><small>Workflows sanos</small><b>{n["verde"]} / {len(prog)}</b>'
          f'<span>programados · {n["rojo"]} en rojo · {gris} a mano o pausados</span></div>'
-         f'<div class="kc a"><small>Con aviso</small><b>{n["amarillo"]}</b><span>van por debajo de lo esperado (GitHub salta crons)</span></div>'
+         f'<div class="kc{" a" if nt["amarillo"] or nt["rojo"] else ""}"><small>Tareas programadas a tiempo</small><b>{nt["verde"]} / {len(tar) - nt["gris"] if tar else 0}</b><span>{nt["amarillo"]} con retraso · {nt["rojo"]} sin correr · {nt["gris"]} sin pasada medida</span></div>'
          f'<div class="kc g"><small>Bots con IA · 7 días</small><b>{_fm(tok7)}</b><span>tokens de entrada + salida</span></div>{kpi_ses}</div>')
 
     tarjetas = "".join(_tarjeta(w) for w in ws)
@@ -95,7 +124,7 @@ def render(d):
         for k_, v in sorted(b.items(), key=lambda kv: -kv[1].get("entrada_30d", 0)))
     top = sorted(prog_s.items(), key=lambda kv: -(kv[1]["ce"] + kv[1]["sa"]))[:9]
     mx2 = max([v["ce"] for _, v in top] + [1])
-    tar = "".join(
+    barras_t = "".join(
         f'<div class=br><span>{html.escape(k_.split("-")[0].upper() + " " + k_.split("-", 1)[-1][:24])}</span><div class=tr>'
         f'<i class=s style="width:{100*v["ce"]/mx2:.1f}%"></i></div><u>{v["e"]}× · {_fm(v["ce"]/v["e"])} de contexto nuevo por ejecución</u></div>'
         for k_, v in top) or '<div class=lg>Sin sesiones medidas todavía.</div>'
@@ -105,10 +134,19 @@ def render(d):
     viejas = "".join(f'<span class=chip>{html.escape(i["archivo"].replace(".json", ""))} · {i["dias"]} d</span>' for i in d.get("frescura", {}).get("mas_viejas", [])[:8])
     cola = "".join(f'<span class=chip>{html.escape(c["id"])} {html.escape(c["titulo"][:38])}</span>' for c in d["cola"].get("pendientes", [])) or '<span class=lg>Sin pendientes.</span>'
 
+    tareas_html = "".join(
+        f'<div class="t {t["estado"]}"><b>{html.escape(t["titulo"])}</b><span>{html.escape(t["cuando"])} · {_hace(t["hace_h"])}</span></div>' for t in tar)
+    fuentes_html = "".join(
+        f'<div class="f {x["estado"]}"><b>{html.escape(x["nombre"])}</b><span>{html.escape(x["texto"]) if "texto" in x else _hace(x["horas"]) + " · se espera cada " + str(x["umbral_h"]) + " h"}</span></div>'
+        for x in d.get("fuentes", []))
     return (f'<!doctype html><meta charset=utf8><style>{ESTILO}</style>'
             f'<div class=sub>Solo para ti · tokens, sin precios · medido {d["generado"]} UTC · {len(ws)} workflows</div>{avisos}{k}'
             f'<h2>Workflows <span class=lg>barra = ejecuciones reales frente a las esperadas en 7 días</span></h2><div class=g21>{tarjetas}</div>'
+            f'<h2>Tareas programadas de Claude ({len(tar)}) <span class=lg>verde = corrió cuando tocaba · se mide con tus sesiones locales ({html.escape(d.get("sesiones_origen","sin dato"))})</span></h2>'
+            f'<div class=g26>{tareas_html}</div>'
+            f'<h2>Datos que llegan <span class=lg>último cambio de cada archivo · Pages: {html.escape(str(pg.get("status","?")))} {_hace(pg.get("horas"))}</span></h2>'
+            f'<div class=fu>{fuentes_html}</div>'
             f'<div class=cols><div><h2>Bots con IA · 30 días <span class=lg>🟦 entrada · 🟧 salida</span></h2><div class=pn>{bots}</div>'
             f'<h2>Frescura de las capas de datos</h2><div class=pn><div class=fb>{fb}</div>{viejas}</div></div>'
-            f'<div><h2>Tareas programadas con más contexto nuevo <span class=lg>14 días</span></h2><div class=pn>{tar}</div>'
+            f'<div><h2>Tareas programadas con más contexto nuevo <span class=lg>14 días</span></h2><div class=pn>{barras_t}</div>'
             f'<h2>Cola de research</h2><div class=pn>{cola}</div></div></div>')
