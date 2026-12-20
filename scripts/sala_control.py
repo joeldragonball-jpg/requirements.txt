@@ -435,9 +435,53 @@ def construir(con_sesiones=True, nube=False):
     hist.append({"t": out["generado"], "v": sum(1 for w in ws if w["modo"] == "programado" and w["semaforo"] == "verde"),
                  "ta": sum(1 for t in out["tareas"] if t["estado"] == "verde")})
     out["historial"] = hist[-500:]
+    out["rojos"] = lista_rojos(out)
+    try:
+        out["_rojos_previos"] = json.load(open(ruta_salida, encoding="utf8")).get("rojos")
+    except Exception:
+        out["_rojos_previos"] = None
     os.makedirs(os.path.dirname(ruta_salida), exist_ok=True)
+    previos = out.pop("_rojos_previos", None)
     json.dump(out, open(ruta_salida, "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    out["_rojos_previos"] = previos
     return out
+
+
+def lista_rojos(o):
+    """Claves legibles de todo lo que está en rojo ahora mismo."""
+    r = [f"Workflow {w['nombre']}" for w in o["workflows"] if w["modo"] == "programado" and w["semaforo"] == "rojo"]
+    r += [f"Tarea {t['titulo']}" for t in o.get("tareas", []) if t["estado"] == "rojo"]
+    r += [f"Datos: {f['nombre']}" for f in o.get("fuentes", []) if f["estado"] == "rojo"]
+    if o.get("pages", {}).get("estado") == "rojo":
+        r.append("Despliegue de Pages")
+    if o.get("cloudflare", {}).get("estado") == "rojo":
+        r.append("Cloudflare Worker lanzador-bots")
+    return sorted(r)
+
+
+def avisar_telegram(o):
+    """Aviso por Telegram solo de lo que se ha puesto en rojo desde la medición anterior (y de lo que se recupera). Sin IA."""
+    tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    prev = o.get("_rojos_previos")
+    if not tok or not chat or prev is None:
+        return "sin aviso (falta secreto o primera medición)"
+    nuevos = [x for x in o["rojos"] if x not in prev]
+    vueltos = [x for x in prev if x not in o["rojos"]]
+    if not nuevos and not vueltos:
+        return "sin cambios en rojos"
+    txt = "🎛️ Sala de control\n"
+    if nuevos:
+        txt += "🔴 Nuevo en rojo:\n" + "\n".join("• " + x for x in nuevos) + "\n"
+    if vueltos:
+        txt += "✅ Recuperado:\n" + "\n".join("• " + x for x in vueltos) + "\n"
+    txt += "https://joeldragonball-jpg.github.io/requirements.txt/sala/"
+    import urllib.request, urllib.parse
+    try:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": txt}).encode()
+        urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=20).read()
+        return f"aviso enviado ({len(nuevos)} nuevos, {len(vueltos)} recuperados)"
+    except Exception as e:
+        return "aviso fallido: " + type(e).__name__   # sin detalles: la URL lleva el token
 
 
 def sesiones_para_publicar():
@@ -458,6 +502,7 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import sala_control_html
         open(os.path.join(RAIZ, "docs", "sala", "index.html"), "w", encoding="utf8").write(sala_control_html.pagina(o, auto_refresco=300))
+        print("telegram:", avisar_telegram(o))
     print(f"{len(o['workflows'])} workflows · {sum(1 for w in o['workflows'] if w['semaforo']=='verde')} verdes, "
           f"{sum(1 for w in o['workflows'] if w['semaforo']=='amarillo')} amarillos, "
           f"{sum(1 for w in o['workflows'] if w['semaforo']=='rojo')} rojos, "
