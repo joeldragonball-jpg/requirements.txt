@@ -123,13 +123,17 @@ def main():
         # mientras sea el último cierre publicable (anual: hasta 400 d; trimestral: hasta 130 d) y el archivo se haya leído hace <=30 d.
         # Se juzga entonces por la fecha de lectura. Un dato fuera de esos plazos, o sin fecha de lectura, sigue en rojo.
         if ev and f and lec and dias is not None and dias > 30 and (HOY - lec).days <= 30:
-            fin_anio = (f.month, f.day) == (12, 31) and dias <= 400
+            fin_anio = (f.month, f.day) == (12, 31) and dias <= PLAZO_ANUAL.get(p.name, 400)
             fin_trim = (f.month, f.day) in ((3, 31), (6, 30), (9, 30), (12, 31)) and dias <= 130
             if fin_anio or fin_trim:
                 dias, origen = (HOY - lec).days, "periodo cerrado + lectura"
         fa = dt.date.fromtimestamp(p.stat().st_mtime)
         filas.append((p.name, f, semaforo(dias), dias, origen, fa, lec))
     return filas
+
+
+# Fuentes anuales con retraso de publicación largo: Eurostat saca el cierre de un año unos 12-18 meses después (comprobado 20-dic-2026: lo último es 2024).
+PLAZO_ANUAL = {"seguridad-eurostat.json": 800}
 
 
 def _aviso_lectura(f):
