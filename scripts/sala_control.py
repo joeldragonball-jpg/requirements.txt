@@ -445,6 +445,15 @@ def construir(con_sesiones=True, nube=False):
     hist.append({"t": out["generado"], "v": sum(1 for w in ws if w["modo"] == "programado" and w["semaforo"] == "verde"),
                  "ta": sum(1 for t in out["tareas"] if t["estado"] == "verde")})
     out["historial"] = hist[-500:]
+    # Primera vez que se vio cada paso roto en silencio: pasadas 24 h cuenta como rojo (y avisa por Telegram).
+    try:
+        vistos_ant = json.load(open(ruta_salida, encoding="utf8")).get("silenciosos_desde", {})
+    except Exception:
+        vistos_ant = {}
+    out["silenciosos_desde"] = {}
+    for x in out["silenciosos"]:
+        k = f"{x['archivo']}|{x['script']}"
+        out["silenciosos_desde"][k] = vistos_ant.get(k, out["generado"])
     out["rojos"] = lista_rojos(out)
     try:
         out["_rojos_previos"] = json.load(open(ruta_salida, encoding="utf8")).get("rojos")
@@ -511,6 +520,13 @@ def lista_rojos(o):
     r = [f"Workflow {w['nombre']}" for w in o["workflows"] if w["modo"] == "programado" and w["semaforo"] == "rojo"]
     r += [f"Tarea {t['titulo']}" for t in o.get("tareas", []) if t["estado"] == "rojo"]
     r += [f"Datos: {f['nombre']}" for f in o.get("fuentes", []) if f["estado"] == "rojo"]
+    for k, desde in (o.get("silenciosos_desde") or {}).items():   # paso roto en silencio más de 24 h
+        try:
+            if (AHORA - datetime.fromisoformat(desde.replace("Z", "+00:00"))).total_seconds() >= 24 * 3600:
+                arch, sc = k.split("|", 1)
+                r.append(f"Paso roto en silencio >24 h: {sc} ({arch})")
+        except Exception:
+            pass
     if o.get("pages", {}).get("estado") == "rojo":
         r.append("Despliegue de Pages")
     if o.get("cloudflare", {}).get("estado") == "rojo":
