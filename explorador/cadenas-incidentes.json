@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-19 01:06 UTC",
+  "generado_utc": "2026-12-21 07:18 UTC",
   "nivel": "S",
-  "ventana": "2025-12-19 a 2026-12-19",
+  "ventana": "2025-12-21 a 2026-12-21",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1422,
-  "incidentes_sin_red_mapeada": 167,
+  "total_incidentes_en_fuente": 1426,
+  "incidentes_sin_red_mapeada": 168,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 106,
-        "importe_usd": 255762686.7,
-        "ultimo": "2026-12-18",
+        "n": 107,
+        "importe_usd": 256167186.7,
+        "ultimo": "2026-12-19",
         "casos": [
+          {
+            "fecha": "2026-12-19",
+            "nombre": "Panoptic V2",
+            "importe_usd": 404500,
+            "tecnica": "Incorrect Fee Accounting",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-18",
             "nombre": "Auric Network",
@@ -228,24 +236,22 @@
             "tecnica": "Unknown",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-19",
-            "nombre": "CALC",
-            "importe_usd": 26900,
-            "tecnica": "Key Leaked via Infrastructure",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Hyperliquid L1"
-            ]
           }
         ]
       },
       "puentes": {
-        "n": 28,
-        "importe_usd": 358212562.378132,
-        "ultimo": "2026-12-02",
+        "n": 29,
+        "importe_usd": 362842562.378132,
+        "ultimo": "2026-12-18",
         "casos": [
+          {
+            "fecha": "2026-12-18",
+            "nombre": "Gala Bridge",
+            "importe_usd": 4630000,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-02",
             "nombre": "ApeChain Bridge",
@@ -327,14 +333,6 @@
               "Demex",
               "bnb"
             ]
-          },
-          {
-            "fecha": "2026-09-24",
-            "nombre": "Payy Network",
-            "importe_usd": 1828589.378132,
-            "tecnica": "Bridge Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
@@ -567,8 +565,8 @@
     },
     "bnb": {
       "base": {
-        "n": 67,
-        "importe_usd": 99773681.9,
+        "n": 68,
+        "importe_usd": 99900981.9,
         "ultimo": "2026-12-18",
         "casos": [
           {
@@ -576,6 +574,14 @@
             "nombre": "stBNB",
             "importe_usd": 43166,
             "tecnica": "Unbacked Mint",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-17",
+            "nombre": "BFZ",
+            "importe_usd": 127300,
+            "tecnica": null,
             "recuperado_usd": null,
             "otras_redes": []
           },
@@ -652,19 +658,6 @@
               "Litecoin",
               "TRON",
               "ethereum"
-            ]
-          },
-          {
-            "fecha": "2026-11-08",
-            "nombre": "ACryptoS",
-            "importe_usd": 665429,
-            "tecnica": "Missing Input Validation",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Arbitrum",
-              "Base",
-              "Optimism",
-              "polygon"
             ]
           }
         ]
