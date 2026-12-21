@@ -44,20 +44,20 @@ jobs:
       - name: Leer GDELT (prensa de conflictos)
         if: env.GRUPO == 'semanal' || env.GRUPO == 'todo'
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 60   # 21-dic: con 30 min se cortó en la 14.ª consulta (CN) sin guardar nada
         run: python scripts/leer_gdelt.py
 
       - name: Leer BDNS (subvenciones)
         if: env.GRUPO == 'mensual' || env.GRUPO == 'todo'
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 60   # 21-dic: con 30 min se cortó sin guardar nada
         run: python scripts/leer_bdns.py
 
       # Descarga los ZIP del mes anterior a un directorio temporal y los borra; --con-encargos relee también el ZIP anual de encargos.
       - name: Leer PLACSP (contratación y encargos)
         if: env.GRUPO == 'mensual' || env.GRUPO == 'todo'
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 20   # 21-dic: tardó 9,4 min en Actions
         run: python scripts/leer_contratacion.py --con-encargos
 
       - name: Guarda de diff (restaura lo degradado)
