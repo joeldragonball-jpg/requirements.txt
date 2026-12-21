@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-21 13:14 UTC",
+  "generado_utc": "2026-12-21 21:44 UTC",
   "nivel": "S",
   "ventana": "2025-12-21 a 2026-12-21",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1426,
-  "incidentes_sin_red_mapeada": 168,
+  "total_incidentes_en_fuente": 1434,
+  "incidentes_sin_red_mapeada": 175,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -240,10 +240,21 @@
         ]
       },
       "puentes": {
-        "n": 29,
-        "importe_usd": 362842562.378132,
-        "ultimo": "2026-12-18",
+        "n": 30,
+        "importe_usd": 367742562.378132,
+        "ultimo": "2026-12-20",
         "casos": [
+          {
+            "fecha": "2026-12-20",
+            "nombre": "Doge.gay Bridge",
+            "importe_usd": 4900000,
+            "tecnica": "Unbacked Cross-Chain Mint",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Dogecoin",
+              "bnb"
+            ]
+          },
           {
             "fecha": "2026-12-18",
             "nombre": "Gala Bridge",
@@ -322,17 +333,6 @@
             "tecnica": "Impersonation Scam",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-09-25",
-            "nombre": "Demex Perp",
-            "importe_usd": 191929,
-            "tecnica": "Cross-Chain Message Spoofing",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Demex",
-              "bnb"
-            ]
           }
         ]
       },
@@ -663,10 +663,21 @@
         ]
       },
       "puentes": {
-        "n": 12,
-        "importe_usd": 21186797,
-        "ultimo": "2026-11-22",
+        "n": 13,
+        "importe_usd": 26086797,
+        "ultimo": "2026-12-20",
         "casos": [
+          {
+            "fecha": "2026-12-20",
+            "nombre": "Doge.gay Bridge",
+            "importe_usd": 4900000,
+            "tecnica": "Unbacked Cross-Chain Mint",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Dogecoin",
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-11-22",
             "nombre": "Endurance Bridge",
@@ -759,20 +770,6 @@
               "Bitcoin",
               "Base",
               "ethereum"
-            ]
-          },
-          {
-            "fecha": "2026-04-27",
-            "nombre": "ZetaChain",
-            "importe_usd": 333868,
-            "tecnica": "Token Approval Abuse",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Base",
-              "Arbitrum",
-              "avalanche",
-              "ethereum",
-              "polygon"
             ]
           }
         ]
