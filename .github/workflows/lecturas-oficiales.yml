@@ -1,0 +1,63 @@
+name: Lecturas oficiales (PLACSP mensual, EDGAR semanal)
+
+# Sin IA y sin claves. Creado el 21-dic-2026 tras medir lecturas-lentas.yml en Actions:
+#   PLACSP (contratación y encargos) tardó 9,4 min y no degradó datos  -> mensual, día 3 05:30 UTC.
+#   EDGAR (filings de XRP/XLM/Stellar/Ripple de 30 días) tarda ~1 s     -> semanal, lunes 06:10 UTC.
+# GDELT y BDNS NO caben en Actions (cortados a 60 y 30 min): los lanza una tarea de Windows (scripts/subir_lecturas_pc.py).
+# Antes del commit pasa la guarda de diff: lo degradado se restaura a HEAD y el resto sigue.
+on:
+  schedule:
+    - cron: "30 5 3 * *"     # día 3 de cada mes: PLACSP
+    - cron: "10 6 * * 1"     # lunes: EDGAR
+  workflow_dispatch:
+    inputs:
+      grupo:
+        description: "Qué leer: mensual (PLACSP), semanal (EDGAR) o todo"
+        default: "todo"
+        type: choice
+        options: [todo, mensual, semanal]
+
+permissions:
+  contents: write
+
+concurrency: lecturas-oficiales
+
+jobs:
+  lecturas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      PYTHONIOENCODING: utf-8
+      GRUPO: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.grupo || (github.event.schedule == '10 6 * * 1' && 'semanal' || 'mensual') }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Leer EDGAR (filings de XRP, XLM, Stellar y Ripple)
+        if: env.GRUPO == 'semanal' || env.GRUPO == 'todo'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python scripts/leer_edgar.py
+
+      - name: Leer PLACSP (contratación y encargos)
+        if: env.GRUPO == 'mensual' || env.GRUPO == 'todo'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python scripts/leer_contratacion.py --con-encargos
+
+      - name: Guarda de diff (restaura lo degradado)
+        run: python scripts/guarda_diff.py --restaurar
+
+      - name: Guardar si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add explorador/edgar.json explorador/espana-contratacion.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Lecturas oficiales (EDGAR, PLACSP): actualización automática (sin IA)"
+          git checkout -- .
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
