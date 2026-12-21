@@ -27,3 +27,7 @@ v729–v735 en `explorador/voces.json`.
 
 ## Pendiente
 Vídeo de stablecoins del 21-dic; releer en fuente oficial el texto del G20 y el BCE; comprobar confirmación definitiva de los comisionados SEC/CFTC.
+
+## Añadido (21-dic, tarde): macro y Reuters
+- **Fed**: subida de 25 pb en la reunión de diciembre de 2026, unánime; mediana de proyecciones = dos subidas en 2027 → **compatible con matiz** (v736). Reuters (portada de mercados, 21-dic) habla de riesgo de tipos aún más altos.
+- **Reuters**: la portada de mercados se leyó bien; al abrir portadas internas, Reuters mostró «acceso restringido temporalmente» (detección de automatización). No se insistió ni se evadió. Pendiente: leer los artículos sobre BoJ, BCE y Congreso a mano o con Joel delante.
