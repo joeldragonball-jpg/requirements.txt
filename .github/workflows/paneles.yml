@@ -128,8 +128,8 @@ jobs:
         timeout-minutes: 10
         run: |
           python scripts/leer_calendario_oficial.py || true
-          python scripts/leer_votaciones_congreso.py || true
-          python scripts/leer_congreso.py || true
+          # 21-dic: leer_votaciones_congreso.py y leer_congreso.py fuera: congreso.es da 403 a Actions (WAF). Refresco manual con Chrome:
+          #   python scripts/leer_congreso.py --desde CARPETA (ver memoria congreso-votaciones-bloqueo-waf).
           python scripts/leer_seguridad_eurostat.py || true
           python scripts/leer_esma_mica.py || true
           python scripts/leer_gobernanza.py || true
