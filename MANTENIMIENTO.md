@@ -31,7 +31,7 @@ Todo vive en `.github/workflows/` (GitHub Actions). «IA» = llama a la API de A
 | `poder-judicial.yml` | Notas del Poder Judicial (C143) | **pausado** (cron comentado) | No |
 | `lecturas-lentas.yml` | GDELT/BDNS/PLACSP (pruebas) | **solo a mano**: GDELT y BDNS no caben en Actions (21-dic: cortados a 60 y 30 min) | No |
 | `lecturas-oficiales.yml` | PLACSP (mensual, día 3) y EDGAR (lunes); sin IA | día 3 05:30 UTC y lunes 06:10 UTC | No |
-| *(tarea de Windows)* `LecturasPC-GDELT` / `LecturasPC-BDNS` | `scripts/subir_lecturas_pc.py`: GDELT los domingos 05:00 y BDNS el día 3 a las 05:30 en el PC, con guarda de diff; sube solo el JSON con `gh api`. Se ejecuta en cuanto el PC se enciende si estaba apagado | semanal / mensual | No |
+| *(tarea de Windows)* `LecturasPC-GDELT` | `scripts/subir_lecturas_pc.py gdelt`: los domingos 05:00 en el PC (clon aparte, guarda de diff, sube solo el JSON con `gh api`); arranca en cuanto el PC se enciende si estaba apagado. Probado 21-dic: subió bien (con consultas en 429 conserva lo anterior). **BDNS sigue manual**: tardó más de 90 min también en el PC (365 días paginados por semanas) | semanal | No |
 | `sala.yml` | Sala de control: mide todo y publica `docs/sala/` (https://joeldragonball-jpg.github.io/requirements.txt/sala/) | cada 30 min (`13,43`) y al cambiar `docs/sala/sesiones.json` | No |
 | `probar-claves.yml` | Prueba las claves de las APIs | solo a mano | No |
 
