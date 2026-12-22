@@ -6,6 +6,7 @@
 ## Qué dice el vídeo
 - Segunda cartera que le propone su banca privada en Suecia (banco **sin nombrar**): 50 % renta variable (10 % empresas suecas de infraestructura/centros de datos, 40 % fondo global de acciones) y 50 % renta fija (70 % deuda del Estado sueco, 30 % bonos de empresas europeas). Horizonte 10 años.
 - Escenarios que enseña (cifras del banco, no auditadas): medio 6,9 % anual, favorable ~14,5 % anual; la cartera 100 % renta variable: >11 % medio y >25 % favorable. El canal dice que los fondos suelen quedar a «medio camino» entre medio y favorable (~70 %).
+- **Corrección 22-dic (C479, leído en las diapositivas):** los porcentajes «anuales» de la línea anterior son el total a 10 años dividido entre 10. Compuesto: 50/50 central +69 % = 5,4 % anual y favorable +145,5 % = 9,4 %; 100 % acciones central +113 % = 7,9 % y favorable +253 % = 13,4 %. Las cifras son coronas suecas y el banco es Swedbank.
 - Afirma que la banca de inversión del banco ve «mucho riesgo» en la deuda de EE. UU. y por eso no la toca; y que ese banco prevé más subidas de la Fed, el BCE y el Riksbank.
 
 ## HECHOS contrastados
