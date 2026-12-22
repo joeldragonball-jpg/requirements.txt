@@ -21,7 +21,7 @@ idx = json.load(open(IMG / 'index.json', encoding='utf8'))
 vacios = sorted(k for k, v in tema.items() if len(v['fotos']) == 0)
 pocos = sorted(f"{k} ({len(v['fotos'])})" for k, v in tema.items() if 0 < len(v['fotos']) < 3)
 txt = ['# Huecos de imágenes de la Órbita', '', f'Generado: {datetime.date.today()}', '',
-       f'- Entidades/caras con imagen local: {len(idx)}',
+       f'- Entidades/caras con imagen local: {sum(1 for x in idx.values() if x.get("f"))}',
        f'- Fotos por tema: {sum(len(v["fotos"]) for v in tema.values())} en {len(tema)} temas',
        f'- Temas SIN fotos: {", ".join(vacios) or "ninguno"}',
        f'- Temas con menos de 3: {", ".join(pocos) or "ninguno"}', '',

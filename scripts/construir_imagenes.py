@@ -9,6 +9,18 @@ EXP = RAIZ / 'explorador'
 OUT = RAIZ / 'docs' / 'orbita' / 'img'
 UA = {'User-Agent': 'OrbitaPersonal/1.0 (proyecto personal de seguimiento; imagenes de Wikipedia)'}
 
+# Nombres cuyo artículo homónimo es OTRA cosa: título correcto (Wikipedia en inglés) o None = sin foto propia
+# (se guarda {'f': None, 'x': 1} y la Órbita pinta las iniciales en vez de buscar a otro con el mismo nombre).
+ALIAS = {
+    'John Williams': 'John C. Williams (economist)', 'French Hill': 'French Hill (politician)', 'Ferdinand Marcos': 'Bongbong Marcos',
+    'Andrew Bailey': 'Andrew Bailey (banker)', 'David Solomon': 'David M. Solomon', 'Reino Unido': 'United Kingdom', 'EE. UU.': 'United States',
+    'Abdelfatah al Sisi': 'Abdel Fattah el-Sisi', 'Carlos III': 'Charles III', 'Mohammed Aljadaan': 'Mohammed Al-Jadaan',
+    'Príncipe Abdulaziz bin Salman': 'Abdulaziz bin Salman Al Saud', 'Banco de la Reserva de Australia': 'Reserve Bank of Australia',
+    'Banco de la Reserva de la India': 'Reserve Bank of India', 'Banco de México': 'Bank of Mexico', 'Jane Street Group': 'Jane Street Capital',
+    'David Martínez': None, 'Umar Farooq': None, 'George Chen': None, 'Juan Ayuso': None, 'John Jackson': None, 'Paxos': None,
+    'Travis Hill': None, 'Jonathan Gould': None, 'David Schwartz': None,
+}
+
 def norm(t):
     t = unicodedata.normalize('NFD', str(t).lower())
     return re.sub(r'[^a-z0-9]+', ' ', ''.join(c for c in t if unicodedata.category(c) != 'Mn')).strip()
@@ -65,8 +77,10 @@ def cands():
     # extra manual: figuras que salen en titulares
     for n in ['Donald Trump', 'Jerome Powell', 'Christine Lagarde', 'Vladimir Putin', 'Xi Jinping', 'Volodymyr Zelenskyy',
               'Narendra Modi', 'Pedro Sánchez', 'Ursula von der Leyen', 'Mark Rutte', 'António Guterres', 'Kristalina Georgieva',
-              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink', 'Andrew Bailey (banker)']:
+              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink', 'Andrew Bailey (banker)', 'Lisa Murkowski']:
         c.setdefault(n, 250)
+    for n in ALIAS:
+        c.setdefault(n, 500 if re.match(r'Banco|Reino|EE|Jane', n) else 250)
     c.pop('', None)
     return c
 
@@ -81,6 +95,12 @@ def main():
     idxp = OUT / 'index.json'
     idx = json.loads(idxp.read_text(encoding='utf8')) if idxp.exists() else {}
     cs = cands()
+    for n, ti in ALIAS.items():  # corregir homónimos: fuera la imagen equivocada
+        k = norm(n)
+        if ti and idx.get(k, {}).get('a') == ti: continue
+        idx.pop(k, None)
+        for f in OUT.glob(hashlib.md5(k.encode()).hexdigest()[:10] + '.*'): f.unlink()
+        if ti is None: idx[k] = {'f': None, 'x': 1}
     for n in cs:  # reconciliar con ficheros ya bajados
         h = hashlib.md5(norm(n).encode()).hexdigest()[:10]
         for f in OUT.glob(h + '.*'):
@@ -88,11 +108,11 @@ def main():
     pend = [n for n in cs if norm(n) not in idx]
     print(len(cs), 'candidatos;', len(pend), 'nuevos', file=sys.stderr)
     for lang in ('en', 'es'):
-        falta = [n for n in pend if norm(n) not in idx]
+        falta = [n for n in pend if norm(n) not in idx and (lang == 'en' or n not in ALIAS)]
         for k in range(0, len(falta), 40):
             lote = falta[k:k + 40]
             try:
-                j = api(lote, lang)
+                j = api([ALIAS.get(n) or n for n in lote], lang)
             except Exception as e:
                 print('fallo lote', lang, e, file=sys.stderr); time.sleep(3); continue
             print('lote', lang, k, len(lote), flush=True)
@@ -102,7 +122,7 @@ def main():
             red = {m['from']: m['to'] for m in q.get('redirects', [])}
             pages = {p['title']: p for p in q.get('pages', {}).values()}
             for n in lote:
-                t = alias.get(n, n); t = red.get(t, t)
+                t0 = ALIAS.get(n) or n; t = alias.get(t0, t0); t = red.get(t, t)
                 pg = pages.get(t)
                 if not pg or 'missing' in pg or 'pageprops' in pg or not pg.get('thumbnail'): continue
                 th = pg['thumbnail']['source']
@@ -120,12 +140,12 @@ def main():
                 if data is None: continue
                 (OUT / fn).write_bytes(data)
                 print('ok', n, flush=True)
-                idx[norm(n)] = {'f': fn, 't': pg['title'], 'l': lang}
+                idx[norm(n)] = {'f': fn, 't': pg['title'], 'l': lang, **({'a': ALIAS[n]} if n in ALIAS else {})}
                 time.sleep(1.5)
             time.sleep(0.3)
         idxp.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     idxp.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
-    print(len(idx), 'imágenes en el índice', file=sys.stderr)
+    print(sum(1 for x in idx.values() if x.get('f')), 'imágenes en el índice', file=sys.stderr)
 
 if __name__ == '__main__':
     main()
