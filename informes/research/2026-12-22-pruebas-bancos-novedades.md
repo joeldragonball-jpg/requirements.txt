@@ -38,9 +38,9 @@ No se halló en la búsqueda (no exhaustiva) ningún piloto bancario nuevo en XR
 
 `eventos/verificados.json`: de 182 pendientes a 122. Se anotaron las 33 noticias de prensa sin revisar (la de prioridad alta incluida) y se cerraron 27 dudosas con fuente (FRED, OMIE, Farside, sec.gov, Horizon, XRPScan, DefiLlama). No se borró ninguna entrada. Ninguna de prioridad media superaba los 60 días.
 
-- Quedan 109 dudosas y 13 desmentidas. El contador de `scripts/construir_seguimiento.py` suma las desmentidas aunque ya están resueltas (no se ha tocado).
+- Otra sesión subió después CLARITY, la licencia de Ripple y DAC8 con veredicto y dejó de contar las desmentidas: a 22-dic quedan **101 pendientes**, todas dudosas.
 - Sin confirmar entre las nuevas: el TVL de Blend (el histórico de DefiLlama no reproduce la cifra del 15-dic).
-- No se evadió el aviso anti-bots de congress.gov: el recuento de CLARITY queda como estaba.
+- No se evadió el aviso anti-bots de congress.gov.
 
 ## Pendiente de leer
 
