@@ -31,6 +31,18 @@ def _fila(n, ctx=None, nombre=None):
             "nota": re.sub(r"\bnull\b", "sin dato", nota.strip())}
 
 
+def _ant(x, pares):
+    """«2T-2026: 3,3; 3T-2025: 3,4» a partir de {periodo, valor}; admite el formato antiguo (número suelto con su etiqueta fija)."""
+    out = []
+    for clave, etiqueta in pares:
+        v = x.get(clave)
+        if isinstance(v, dict):
+            etiqueta, v = v.get("periodo"), v.get("valor")
+        if v is not None:
+            out.append(f"{etiqueta}: {str(v).replace('.', ',')}")
+    return "; ".join(out)
+
+
 def _lista(items, ctx=None, titulo_ccaa=False):
     return [_fila(x, ctx) for x in items or [] if isinstance(x, dict)]
 
@@ -77,7 +89,7 @@ def _macro_nuevos(d):
         ctx = {"periodo": ge.get("periodo"), "nivel": ge.get("nivel"), "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=76130", "unidad": "%"}
         filas = [_fila(x, ctx) for x in ge.get("valores", []) if isinstance(x, dict)]
         for f in filas:
-            f["unidad"] = "% anual (sobre el mismo mes de 2025)" if f["unidad"] == "%" else f["unidad"]
+            f["unidad"] = "% anual (sobre el mismo mes del año anterior)" if f["unidad"] == "%" else f["unidad"]
         g.append(("Inflación subyacente y grupos especiales (IPC, INE)", _con_nota(filas, ge.get("nota"))))
     epa = d.get("epa", {})
     sec = epa.get("sectores_ocupados_pct")
@@ -87,9 +99,8 @@ def _macro_nuevos(d):
         for x in sec.get("valores", []):
             f = _fila({"nombre": "Ocupados en " + x["nombre"].lower() + " (peso sobre el total)", "valor": x.get("valor"), "unidad": "% de los ocupados",
                        "serie_ine": x.get("serie_ine")}, ctx)
-            ant = [f"2T-2026: {str(x['anterior_2T']).replace('.', ',')} %" if x.get("anterior_2T") is not None else "",
-                   f"3T-2025: {str(x['hace_un_anio']).replace('.', ',')} %" if x.get("hace_un_anio") is not None else ""]
-            f["nota"] = "Anterior: " + "; ".join(a for a in ant if a) + "." if any(ant) else ""
+            ant = _ant(x, (("anterior", "2T-2026"), ("anterior_2T", "2T-2026"), ("hace_un_anio", "3T-2025")))
+            f["nota"] = f"Anterior (%): {ant}." if ant else ""
             filas.append(f)
         g.append(("Ocupados por sector (EPA, INE)", filas))
     tm = epa.get("temporalidad")
@@ -99,11 +110,11 @@ def _macro_nuevos(d):
         filas = []
         if at:
             filas.append(_fila({"nombre": "Asalariados con contrato temporal", "valor": at.get("valor"), "unidad": "miles de personas", "serie_ine": at.get("serie_ine"),
-                                "nota": f"Anterior: 2T-2026 {str(at.get('anterior_2T')).replace('.', ',')}; 3T-2025 {str(at.get('hace_un_anio_3T2025')).replace('.', ',')} (miles de personas)."}, ctx))
+                                "nota": "Anterior (miles de personas): " + _ant(at, (("anterior", "2T-2026"), ("anterior_2T", "2T-2026"), ("hace_un_anio", "3T-2025"), ("hace_un_anio_3T2025", "3T-2025"))) + "."}, ctx))
         if tc:
             filas.append(_fila({"nombre": "Tasa de temporalidad (CÁLCULO PROPIO: temporales / asalariados)", "valor": tc.get("valor"), "unidad": "% de los asalariados", "nivel": "P",
                                 "fuente": "Cálculo propio sobre INE EPA422775 y EPA417633",
-                                "nota": f"Cálculo propio, no es la cifra oficial del INE [VERIFICAR]. Anterior: 2T-2026 {str(tc.get('anterior_2T')).replace('.', ',')} %; 3T-2025 {str(tc.get('hace_un_anio_3T2025')).replace('.', ',')} %. No comparable con la de afiliación (otra definición)."}, ctx))
+                                "nota": f"Cálculo propio, no es la cifra oficial del INE [VERIFICAR]. Anterior (%): {_ant(tc, (('anterior', '2T-2026'), ('anterior_2T', '2T-2026'), ('hace_un_anio', '3T-2025'), ('hace_un_anio_3T2025', '3T-2025')))}. No comparable con la de afiliación (otra definición)."}, ctx))
         g.append(("Temporalidad (EPA, INE; la tasa es cálculo propio)", filas))
     pr = d.get("paro_registrado")
     if pr:

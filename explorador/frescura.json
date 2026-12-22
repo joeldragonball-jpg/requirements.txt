@@ -8,10 +8,12 @@
  },
  "resumen": {
   "verde": 59,
-  "amarillo": 28,
-  "rojo": 18,
+  "amarillo": 29,
+  "rojo": 9,
   "gris": 1,
-  "error": 0
+  "error": 0,
+  "vigente": 6,
+  "cerrado": 2
  },
  "items": [
   {
@@ -34,10 +36,10 @@
    "archivo": "bancos-eba.json",
    "fecha_dato": "2025-06-30",
    "dias": 540,
-   "semaforo": "rojo",
+   "semaforo": "cerrado",
    "origen": "dato",
    "fecha_lectura": null,
-   "periodico": "EBA: ejercicio de transparencia anual; comprobar si hay edición posterior a jun-2025"
+   "motivo": "La EBA dejó de publicar el ejercicio de transparencia desde jun-2025 (comprobado en eba.europa.eu el 22-dic-2026); el relevo es el Pillar 3 Data Hub"
   },
   {
    "archivo": "bolsas.json",
@@ -284,9 +286,10 @@
    "archivo": "espana-empleados.json",
    "fecha_dato": "2026-01-31",
    "dias": 325,
-   "semaforo": "rojo",
+   "semaforo": "vigente",
    "origen": "dato",
-   "fecha_lectura": null
+   "fecha_lectura": null,
+   "motivo": "Última edición: enero 2026; la de julio 2026 no estaba publicada el 22-dic (revisar tras 2027-01-31)"
   },
   {
    "archivo": "espana-empresas.json",
@@ -338,11 +341,11 @@
   },
   {
    "archivo": "espana-macro.json",
-   "fecha_dato": "2026-11-19",
-   "dias": 33,
-   "semaforo": "rojo",
+   "fecha_dato": "2026-11-30",
+   "dias": 22,
+   "semaforo": "amarillo",
    "origen": "dato",
-   "fecha_lectura": "2026-11-21"
+   "fecha_lectura": "2026-12-22"
   },
   {
    "archivo": "espana-manual.json",
@@ -397,11 +400,12 @@
   },
   {
    "archivo": "espana-recaudacion.json",
-   "fecha_dato": "2025-12-31",
-   "dias": 356,
-   "semaforo": "rojo",
+   "fecha_dato": "2026-10-31",
+   "dias": 52,
+   "semaforo": "vigente",
    "origen": "dato",
-   "fecha_lectura": "2026-11-14"
+   "fecha_lectura": "2026-11-14",
+   "motivo": "Último informe AEAT volcado: octubre; el de noviembre sale a finales de diciembre (revisar tras 2027-01-05)"
   },
   {
    "archivo": "espana-subvenciones.json",
@@ -455,17 +459,19 @@
    "archivo": "etf-13f-2T-edgar.json",
    "fecha_dato": "2026-06-30",
    "dias": 175,
-   "semaforo": "rojo",
+   "semaforo": "cerrado",
    "origen": "dato",
-   "fecha_lectura": "2026-11-23"
+   "fecha_lectura": "2026-11-23",
+   "motivo": "Foto histórica del 2T-2026; el dato vigente es etf-13f.json / gestoras-13f.json (3T)"
   },
   {
    "archivo": "etf-13f.json",
    "fecha_dato": "2026-09-30",
    "dias": 83,
-   "semaforo": "rojo",
+   "semaforo": "vigente",
    "origen": "dato",
-   "fecha_lectura": "2026-11-21"
+   "fecha_lectura": "2026-11-21",
+   "motivo": "13F del 3T; el del 4T se presenta hasta mediados de febrero (revisar tras 2027-02-16)"
   },
   {
    "archivo": "etf-comparativa.json",
@@ -538,17 +544,19 @@
    "archivo": "indicadores-historia-fmi.json",
    "fecha_dato": "2026-11-05",
    "dias": 47,
-   "semaforo": "rojo",
+   "semaforo": "vigente",
    "origen": "lectura",
-   "fecha_lectura": "2026-11-05"
+   "fecha_lectura": "2026-11-05",
+   "motivo": "FMI WEO de octubre de 2026; la siguiente edición completa es en abril (revisar tras 2027-04-15)"
   },
   {
    "archivo": "indicadores-historia-manual.json",
    "fecha_dato": "2025-12-31",
    "dias": 356,
-   "semaforo": "rojo",
+   "semaforo": "vigente",
    "origen": "dato",
-   "fecha_lectura": "2026-11-13"
+   "fecha_lectura": "2026-11-13",
+   "motivo": "Cierres anuales de 2025; el de 2026 no se publica antes de 2027 (revisar tras 2027-03-31)"
   },
   {
    "archivo": "indicadores-historia.json",
@@ -602,9 +610,10 @@
    "archivo": "mandatos.json",
    "fecha_dato": "2026-07-20",
    "dias": 155,
-   "semaforo": "rojo",
+   "semaforo": "vigente",
    "origen": "dato",
-   "fecha_lectura": "2026-12-01"
+   "fecha_lectura": "2026-12-01",
+   "motivo": "Referencia releída el 2026-12-01 (se vuelve a revisar a los 90 días)"
   },
   {
    "archivo": "mercados.json",

@@ -3,6 +3,7 @@ name: Lecturas oficiales (PLACSP mensual, EDGAR semanal)
 # Sin IA y sin claves. Creado el 21-dic-2026 tras medir lecturas-lentas.yml en Actions:
 #   PLACSP (contratación y encargos) tardó 9,4 min y no degradó datos  -> mensual, día 3 05:30 UTC.
 #   EDGAR (filings de XRP/XLM/Stellar/Ripple de 30 días) tarda ~1 s     -> semanal, lunes 06:10 UTC.
+#   INE (IPC, EPA, PIB, coste laboral de España; API oficial)          -> semanal, con EDGAR (22-dic).
 # GDELT y BDNS NO caben en Actions (cortados a 60 y 30 min): los lanza una tarea de Windows (scripts/subir_lecturas_pc.py).
 # Antes del commit pasa la guarda de diff: lo degradado se restaura a HEAD y el resto sigue.
 on:
@@ -42,6 +43,12 @@ jobs:
         timeout-minutes: 5
         run: python scripts/leer_edgar.py
 
+      - name: Leer INE (macro de España)
+        if: env.GRUPO == 'semanal' || env.GRUPO == 'todo'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/actualizar_espana_ine.py
+
       - name: Leer PLACSP (contratación y encargos)
         if: env.GRUPO == 'mensual' || env.GRUPO == 'todo'
         continue-on-error: true
@@ -55,9 +62,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add explorador/edgar.json explorador/espana-contratacion.json
+          git add explorador/edgar.json explorador/espana-contratacion.json explorador/espana-macro.json
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
-          git commit -m "Lecturas oficiales (EDGAR, PLACSP): actualización automática (sin IA)"
+          git commit -m "Lecturas oficiales (EDGAR, INE, PLACSP): actualización automática (sin IA)"
           git checkout -- .
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

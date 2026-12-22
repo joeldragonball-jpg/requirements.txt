@@ -21,7 +21,7 @@ PERIODICOS = {
 MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
          "septiembre": 9, "setiembre": 9, "octubre": 10, "noviembre": 11, "diciembre": 12}
 # fecha/periodo del DATO: se usa la mas reciente no futura; si el archivo no trae ninguna, se cae a la de lectura
-DATO = {"fecha_dato", "fecha", "d", "date", "ultimo_periodo", "periodo", "hasta", "mes", "anio", "ultimo_dato", "dato_de"}
+DATO = {"fecha_dato", "fecha", "d", "date", "ultimo_periodo", "periodo", "hasta", "mes", "ultimo_mes", "anio", "ultimo_dato", "dato_de"}
 EVENTO = DATO
 RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?|-?[QqTt](\d)|T(\d))?")
 HOY = dt.date.today()
@@ -128,12 +128,43 @@ def main():
             if fin_anio or fin_trim:
                 dias, origen = (HOY - lec).days, "periodo cerrado + lectura"
         fa = dt.date.fromtimestamp(p.stat().st_mtime)
-        filas.append((p.name, f, semaforo(dias), dias, origen, fa, lec))
+        sem, motivo = estado(p.name, semaforo(dias), lec)
+        filas.append((p.name, f, sem, dias, origen, fa, lec, motivo))
     return filas
 
 
 # Fuentes anuales con retraso de publicación largo: Eurostat saca el cierre de un año unos 12-18 meses después (comprobado 20-dic-2026: lo último es 2024).
 PLAZO_ANUAL = {"seguridad-eurostat.json": 800}
+
+
+# 22-dic (plan Órbita B3): un dato antiguo no siempre está desactualizado. Solo se declara aquí lo comprobado, con motivo.
+# «cerrado»: la serie no tendrá más ediciones. «vigente»: es lo último publicable; al pasar la fecha vuelve a juzgarse por días.
+SERIES_CERRADAS = {
+    "bancos-eba.json": "La EBA dejó de publicar el ejercicio de transparencia desde jun-2025 (comprobado en eba.europa.eu el 22-dic-2026); el relevo es el Pillar 3 Data Hub",
+    "etf-13f-2T-edgar.json": "Foto histórica del 2T-2026; el dato vigente es etf-13f.json / gestoras-13f.json (3T)",
+}
+VIGENTE_HASTA = {
+    "etf-13f.json": ("2027-02-16", "13F del 3T; el del 4T se presenta hasta mediados de febrero"),
+    "espana-empleados.json": ("2027-01-31", "Última edición: enero 2026; la de julio 2026 no estaba publicada el 22-dic"),
+    "espana-recaudacion.json": ("2027-01-05", "Último informe AEAT volcado: octubre; el de noviembre sale a finales de diciembre"),
+    "indicadores-historia-manual.json": ("2027-03-31", "Cierres anuales de 2025; el de 2026 no se publica antes de 2027"),
+    "indicadores-historia-fmi.json": ("2027-04-15", "FMI WEO de octubre de 2026; la siguiente edición completa es en abril"),
+}
+# Archivos de referencia (quién gobierna desde cuándo): sus fechas son de hechos pasados; se juzgan por cuándo se releyeron.
+REFERENCIA = {"mandatos.json": 90}
+
+
+def estado(nombre, sem, lectura):
+    """Devuelve (semaforo, motivo) aplicando series cerradas, datos vigentes y archivos de referencia."""
+    if sem == "verde":
+        return sem, None
+    if nombre in SERIES_CERRADAS:
+        return "cerrado", SERIES_CERRADAS[nombre]
+    if nombre in VIGENTE_HASTA and HOY <= dt.date.fromisoformat(VIGENTE_HASTA[nombre][0]):
+        return "vigente", f"{VIGENTE_HASTA[nombre][1]} (revisar tras {VIGENTE_HASTA[nombre][0]})"
+    if nombre in REFERENCIA and lectura and (HOY - lectura).days <= REFERENCIA[nombre]:
+        return "vigente", f"Referencia releída el {lectura.isoformat()} (se vuelve a revisar a los {REFERENCIA[nombre]} días)"
+    return sem, None
 
 
 def _aviso_lectura(f):
@@ -155,9 +186,9 @@ def escribir_json(filas=None):
         if len(f) < 6:
             items.append({"archivo": f[0], "fecha_dato": None, "dias": None, "semaforo": "error", "origen": None})
         else:
-            items.append({"archivo": f[0], "fecha_dato": f[1].isoformat() if f[1] else None, "dias": f[3], "semaforo": f[2], "origen": f[4], "fecha_lectura": f[6].isoformat() if f[6] else None, **_aviso_lectura(f),
+            items.append({"archivo": f[0], "fecha_dato": f[1].isoformat() if f[1] else None, "dias": f[3], "semaforo": f[2], "origen": f[4], "fecha_lectura": f[6].isoformat() if f[6] else None, **_aviso_lectura(f), **({"motivo": f[7]} if f[7] else {}),
                           **({"periodico": PERIODICOS[f[0]]} if f[0] in PERIODICOS and f[2] in ("rojo", "amarillo") else {})})
-    cuenta = {k: sum(1 for i in items if i["semaforo"] == k) for k in ("verde", "amarillo", "rojo", "gris", "error")}
+    cuenta = {k: sum(1 for i in items if i["semaforo"] == k) for k in ("verde", "amarillo", "rojo", "gris", "error", "vigente", "cerrado")}
     out = {"nivel": "P", "generado": HOY.isoformat(), "fuente": "scripts/frescura_explorador.py (fecha del DATO de cada explorador/*.json: periodo/fecha más reciente no futura; si no hay, la de lectura; un cierre anual/trimestral reciente se juzga por la lectura; sin IA)",
            "umbrales_dias": {"verde": 7, "amarillo": 30}, "resumen": cuenta, "items": items}
     (RAIZ / "explorador" / "frescura.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + chr(10), encoding="utf-8")
@@ -199,7 +230,7 @@ if __name__ == "__main__":
          "Verde ≤7 d, amarillo ≤30 d, rojo >30 d, gris = sin fecha de dato legible.", "",
          "Resumen: " + ", ".join(f"{k} {v}" for k, v in sorted(cuenta.items())), "",
          "| Archivo | Fecha dato | Días | Semáforo | Origen | Modif. archivo | Lectura |", "|---|---|---|---|---|---|---|"]
-    orden = {"rojo": 0, "gris": 1, "amarillo": 2, "verde": 3, "error": 4}
+    orden = {"rojo": 0, "gris": 1, "amarillo": 2, "verde": 3, "error": 4, "vigente": 5, "cerrado": 6}
     for f in sorted(filas, key=lambda x: (orden[x[2]], -(x[3] or 0))):
         if len(f) < 6:
             L.append(f"| {f[0]} | error al leer | | error | | |"); continue

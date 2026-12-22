@@ -1,7 +1,7 @@
 {
  "id": "espana-macro",
  "titulo": "España: pack macro (IPC, EPA, afiliación, salarios, SMI, PIB)",
- "leido": "2026-11-21",
+ "leido": "2026-12-22",
  "nivel": "P",
  "unidad": "Cada registro lleva su propia unidad: % = porcentaje, pp = puntos porcentuales, miles de personas, personas, € = euros. Cifras como número puro.",
  "nota": "Leído en la API oficial del INE (servicios.ine.es/wstempus, tablas y códigos de serie indicados), la nota de la Seguridad Social del 4-nov-2026 y el BOE-A-2026-3815. Lo que no se pudo leer en fuente oficial va como null y [VERIFICAR]. Es información, no recomendación.",
@@ -12,216 +12,342 @@
   "bde": "https://www.bde.es (Euríbor, indicadores)"
  },
  "ipc": {
-  "periodo": "oct-2026",
-  "publicado": "2026-11-13",
+  "periodo": "nov-2026",
   "tipo_dato": "NSA (sin desestacionalizar): variación anual del índice original; el bloque «impuestos_constantes» mantiene los tipos impositivos fijos",
   "tabla_ine": "76135 (grupos ECOICOP v.2), 76134 (general), 76133 (impuestos constantes)",
   "general": [
    {
     "nombre": "IPC general, variación anual",
-    "valor": 4.9,
+    "valor": 4.0,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
+     "periodo": "oct-2026",
      "valor": 4.9
     },
     "serie_ine": "IPC290750",
-    "nivel": "P"
+    "nivel": "P",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 3.0
+    }
    },
    {
     "nombre": "IPC general, variación mensual",
-    "valor": 0.6,
+    "valor": -0.6,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
-     "valor": 0.3
+     "periodo": "oct-2026",
+     "valor": 0.6
     },
     "serie_ine": "IPC290752",
-    "nivel": "P"
+    "nivel": "P",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 0.2
+    }
    },
    {
     "nombre": "IPC general, variación acumulada en el año",
-    "valor": 4.3,
+    "valor": 3.7,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "serie_ine": "IPC290753",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 4.3
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.6
+    }
    }
   ],
   "impuestos_constantes": [
    {
     "nombre": "IPC general a impuestos constantes, variación anual",
-    "valor": 5.6,
+    "valor": 4.8,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
-     "valor": 5.4
+     "periodo": "oct-2026",
+     "valor": 5.6
     },
     "serie_ine": "IPC292578",
     "nivel": "P",
-    "nota": "Quita el efecto de cambios de impuestos: la diferencia con el 4,9 % publicado es 0,7 pp."
+    "nota": "Quita el efecto de cambios de impuestos: la diferencia con el 4,0 % publicado es 0,8 pp.",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.6
+    }
    },
    {
     "nombre": "Subyacente (sin alimentos no elaborados ni energía), a impuestos constantes",
-    "valor": 3.1,
+    "valor": 2.6,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
+     "periodo": "oct-2026",
      "valor": 3.1
     },
     "serie_ine": "IPC293490",
     "nivel": "P",
-    "nota": "No se halló la subyacente a impuestos corrientes en las tablas leídas: [VERIFICAR] en la nota del INE del 13-nov."
+    "nota": "Subyacente calculada a impuestos constantes.",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.6
+    }
    },
    {
     "nombre": "Productos energéticos, variación anual (impuestos constantes)",
-    "valor": 29.0,
+    "valor": 24.5,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
-     "valor": 27.1
+     "periodo": "oct-2026",
+     "valor": 29.0
     },
     "serie_ine": "IPC293438",
-    "nivel": "P"
+    "nivel": "P",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 1.1
+    }
    },
    {
     "nombre": "Servicios, variación anual (impuestos constantes)",
-    "valor": 4.1,
+    "valor": 3.6,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
-     "valor": 3.9
+     "periodo": "oct-2026",
+     "valor": 4.1
     },
     "serie_ine": "IPC293474",
-    "nivel": "P"
+    "nivel": "P",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 3.7
+    }
    },
    {
     "nombre": "Bienes industriales sin productos energéticos, variación anual (impuestos constantes)",
-    "valor": 2.1,
+    "valor": 1.4,
     "unidad": "%",
-    "periodo": "oct-2026",
+    "periodo": "nov-2026",
     "anterior": {
-     "periodo": "sep-2026",
-     "valor": 2.0
+     "periodo": "oct-2026",
+     "valor": 2.1
     },
     "serie_ine": "IPC293518",
-    "nivel": "P"
+    "nivel": "P",
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 0.8
+    }
    }
   ],
   "grupos": [
    {
     "nombre": "Alimentos y bebidas no alcohólicas",
-    "valor": 2.4,
+    "valor": 2.1,
     "unidad": "%",
-    "anterior_sep": 2.7,
     "serie_ine": "IPC290754",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 2.4
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.8
+    }
    },
    {
     "nombre": "Bebidas alcohólicas y tabaco",
-    "valor": 2.8,
+    "valor": 3.3,
     "unidad": "%",
-    "anterior_sep": 2.8,
     "serie_ine": "IPC290778",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 2.8
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 4.3
+    }
    },
    {
     "nombre": "Vestido y calzado",
-    "valor": 1.8,
+    "valor": -1.5,
     "unidad": "%",
-    "anterior_sep": 2.1,
     "serie_ine": "IPC290758",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 1.8
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 0.3
+    }
    },
    {
     "nombre": "Vivienda, agua, electricidad, gas y otros combustibles",
-    "valor": 7.6,
+    "valor": 8.2,
     "unidad": "%",
-    "anterior_sep": 7.2,
     "serie_ine": "IPC290762",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 7.6
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 5.7
+    }
    },
    {
     "nombre": "Muebles y artículos del hogar",
     "valor": 1.5,
     "unidad": "%",
-    "anterior_sep": 1.5,
     "serie_ine": "IPC290766",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 1.5
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 1.0
+    }
    },
    {
     "nombre": "Sanidad",
-    "valor": 2.0,
+    "valor": 1.9,
     "unidad": "%",
-    "anterior_sep": 2.0,
     "serie_ine": "IPC290770",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 2.0
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.2
+    }
    },
    {
     "nombre": "Transporte",
-    "valor": 10.3,
+    "valor": 6.5,
     "unidad": "%",
-    "anterior_sep": 10.5,
     "serie_ine": "IPC290774",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 10.3
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.3
+    }
    },
    {
     "nombre": "Información y comunicaciones",
-    "valor": 4.2,
+    "valor": 4.3,
     "unidad": "%",
-    "anterior_sep": 3.2,
     "serie_ine": "IPC290782",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 4.2
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 0.8
+    }
    },
    {
     "nombre": "Actividades recreativas, deporte y cultura",
-    "valor": 4.1,
+    "valor": 3.3,
     "unidad": "%",
-    "anterior_sep": 3.6,
     "serie_ine": "IPC290786",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 4.1
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 1.7
+    }
    },
    {
     "nombre": "Enseñanza",
-    "valor": 2.3,
+    "valor": 2.2,
     "unidad": "%",
-    "anterior_sep": 2.0,
     "serie_ine": "IPC290790",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 2.3
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.6
+    }
    },
    {
     "nombre": "Restaurantes y servicios de alojamiento",
-    "valor": 4.8,
+    "valor": 4.4,
     "unidad": "%",
-    "anterior_sep": 4.9,
     "serie_ine": "IPC290794",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 4.8
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 4.5
+    }
    },
    {
     "nombre": "Seguros y servicios financieros",
-    "valor": 3.5,
+    "valor": 3.6,
     "unidad": "%",
-    "anterior_sep": 3.4,
     "serie_ine": "IPC290798",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 3.5
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 4.7
+    }
    },
    {
     "nombre": "Cuidado personal, protección social y bienes y servicios diversos",
-    "valor": 3.1,
+    "valor": 2.8,
     "unidad": "%",
-    "anterior_sep": 3.1,
     "serie_ine": "IPC290802",
-    "nivel": "P"
+    "nivel": "P",
+    "anterior": {
+     "periodo": "oct-2026",
+     "valor": 3.1
+    },
+    "hace_un_anio": {
+     "periodo": "nov-2025",
+     "valor": 2.9
+    }
    }
   ],
   "grupos_especiales": {
-   "periodo": "oct-2026",
+   "periodo": "nov-2026",
    "publicado": "2026-11-13",
    "tabla_ine": "76130 (series IPC2925xx y IPC293490)",
    "unidad": "% variación anual sobre el mismo mes del año anterior, NSA",
@@ -230,151 +356,200 @@
    "valores": [
     {
      "nombre": "IPC subyacente (general sin alimentos no elaborados ni productos energéticos), variación anual",
-     "valor": 3.1,
+     "valor": 2.6,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
+      "periodo": "oct-2026",
       "valor": 3.1
      },
      "serie_ine": "IPC292510",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 2.6
+     }
     },
     {
      "nombre": "IPC subyacente a impuestos constantes, variación anual",
-     "valor": 3.1,
+     "valor": 2.6,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
+      "periodo": "oct-2026",
       "valor": 3.1
      },
      "serie_ine": "IPC293490",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 2.6
+     }
     },
     {
      "nombre": "Productos energéticos, variación anual",
-     "valor": 20.8,
+     "valor": 16.5,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 21.7
+      "periodo": "oct-2026",
+      "valor": 20.8
      },
      "serie_ine": "IPC292458",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 4.7
+     }
     },
     {
      "nombre": "Carburantes y combustibles, variación anual",
-     "valor": 26.6,
+     "valor": 17.9,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 27.7
+      "periodo": "oct-2026",
+      "valor": 26.6
      },
      "serie_ine": "IPC292454",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 0.5
+     }
     },
     {
      "nombre": "Alimentos sin elaboración, variación anual",
-     "valor": 5.5,
+     "valor": 5.1,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 5.8
+      "periodo": "oct-2026",
+      "valor": 5.5
      },
      "serie_ine": "IPC292442",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 6.6
+     }
     },
     {
      "nombre": "Alimentos elaborados, variación anual",
-     "valor": 0.7,
+     "valor": 0.4,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 1.1
+      "periodo": "oct-2026",
+      "valor": 0.7
      },
      "serie_ine": "IPC292526",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 0.2
+     }
     },
     {
      "nombre": "Servicios, variación anual",
-     "valor": 4.1,
+     "valor": 3.6,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 3.9
+      "periodo": "oct-2026",
+      "valor": 4.1
      },
      "serie_ine": "IPC292494",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 3.7
+     }
     },
     {
      "nombre": "Bienes industriales, variación anual",
-     "valor": 7.9,
+     "valor": 6.1,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 8.2
+      "periodo": "oct-2026",
+      "valor": 7.9
      },
      "serie_ine": "IPC292446",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 2.0
+     }
     },
     {
      "nombre": "Bienes industriales sin productos energéticos, variación anual",
-     "valor": 2.1,
+     "valor": 1.4,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 2.0
+      "periodo": "oct-2026",
+      "valor": 2.1
      },
      "serie_ine": "IPC292538",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 0.8
+     }
     },
     {
      "nombre": "General sin productos energéticos, variación anual",
-     "valor": 3.3,
+     "valor": 2.8,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
+      "periodo": "oct-2026",
       "valor": 3.3
      },
      "serie_ine": "IPC292506",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 2.9
+     }
     },
     {
      "nombre": "Aceite de oliva, variación anual",
-     "valor": -1.6,
+     "valor": -5.8,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 2.6
+      "periodo": "oct-2026",
+      "valor": -1.6
      },
      "serie_ine": "IPC292562",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": -38.1
+     }
     },
     {
      "nombre": "Hoteles, variación anual",
-     "valor": 11.7,
+     "valor": 6.1,
      "unidad": "%",
-     "periodo": "oct-2026",
+     "periodo": "nov-2026",
      "anterior": {
-      "periodo": "sep-2026",
-      "valor": 11.9
+      "periodo": "oct-2026",
+      "valor": 11.7
      },
      "serie_ine": "IPC292566",
-     "nivel": "P"
+     "nivel": "P",
+     "hace_un_anio": {
+      "periodo": "nov-2025",
+      "valor": 8.2
+     }
     }
    ],
-   "nota": "Leído en la API del INE el 18-nov-2026. Respuesta a la pendiente «subyacente»: la serie IPC292510 sí existe en la tabla 76130 (no en 76133-76135). Subyacente 3,1 % frente a general 4,9 %: la diferencia (1,8 pp) coincide con el peso de energía y carburantes (HECHO de las cifras; la atribución causal es [ESPECULACIÓN]). Aviso de nombres del INE: «Bienes industriales» (7,9 %) incluye energía; «sin productos energéticos» es 2,1 %."
-  }
+   "nota": "Subyacente 2,6 % frente a general 4,0 % (nov-2026); la diferencia es 1,4 pp. La subyacente excluye energía y alimentos sin elaborar."
+  },
+  "leido": "2026-12-22"
  },
  "epa": {
   "periodo": "3T-2026",
@@ -710,10 +885,16 @@
    "tasa_temporalidad_calculada": {
     "valor": 15.37,
     "unidad": "%",
-    "anterior_2T": 15.09,
-    "hace_un_anio_3T2025": 15.57,
     "nivel": "P, cálculo propio",
-    "nota": "Temporales / asalariados (EPA422775: 19.675,4; 19.585,4; 19.107,8 miles). La tasa de temporalidad que publica el INE directamente no se leyó [VERIFICAR]; no es comparable con la de afiliación (12,1 % en octubre: Seguridad Social, registro, otra definición)."
+    "nota": "Temporales / asalariados (EPA422775: 19.675,4; 19.585,4; 19.107,8 miles). La tasa de temporalidad que publica el INE directamente no se leyó [VERIFICAR]; no es comparable con la de afiliación (12,1 % en octubre: Seguridad Social, registro, otra definición).",
+    "anterior": {
+     "periodo": "2T-2026",
+     "valor": 15.09
+    },
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 15.57
+    }
    }
   },
   "nota_4a": "18-nov (4.ª pasada): añadidas tasas por sexo y edad, asalariados, sectores y temporalidad. Mismas tablas INE, 3T-2026 (publicado 27-oct-2026, NSA). hace_un_anio = None donde no se leyó el 3T-2025."
@@ -830,35 +1011,43 @@
     "unidad": "€/año",
     "fuente": "https://www.boe.es/diario_boe/xml.php?id=BOE-A-2026-3815",
     "nivel": "P",
-    "nota": "El texto dice que no puede considerarse una cuantía anual inferior a 17.094 €. Subida del 3,1 % (preámbulo). Con IPC al 4,9 % en oct-2026, la subida queda 1,8 pp por debajo (cálculo propio)."
+    "nota": "El texto dice que no puede considerarse una cuantía anual inferior a 17.094 €. Subida del 3,1 % (preámbulo). Con IPC al 4,0 % en nov-2026, la subida queda 0,9 pp por debajo (cálculo propio)."
    }
   ],
   "coste_laboral_etcl": [
    {
     "nombre": "Coste laboral total por trabajador y mes",
-    "valor": 3388.15,
+    "valor": 3219.28,
     "unidad": "€/mes",
-    "periodo": "2T-2026",
+    "periodo": "3T-2026",
     "anterior": {
-     "periodo": "1T-2026",
-     "valor": 3278.01
+     "periodo": "2T-2026",
+     "valor": 3388.15
     },
     "serie_ine": "ETCL68",
     "nivel": "P",
-    "nota": "Coste para la empresa (incluye cotizaciones), no sueldo del trabajador."
+    "nota": "Coste para la empresa (incluye cotizaciones), no sueldo del trabajador. Variación sobre 3T-2025: 3,5 % (cálculo propio).",
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 3111.76
+    }
    },
    {
     "nombre": "Coste salarial total por trabajador y mes",
-    "valor": 2512.68,
+    "valor": 2345.02,
     "unidad": "€/mes",
-    "periodo": "2T-2026",
+    "periodo": "3T-2026",
     "anterior": {
-     "periodo": "1T-2026",
-     "valor": 2403.8
+     "periodo": "2T-2026",
+     "valor": 2512.68
     },
     "serie_ine": "ETCL67",
     "nivel": "P",
-    "nota": "Industria, construcción y servicios. La variación anual (+4,0 %) no se recalculó aquí: [VERIFICAR] contra la nota del INE del 17-sep."
+    "nota": "Industria, construcción y servicios. Variación sobre 3T-2025: 3,4 % (cálculo propio).",
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 2268.0
+    }
    }
   ],
   "salario_medio_aeat": {
