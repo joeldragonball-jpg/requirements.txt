@@ -152,7 +152,7 @@ VIGENTE_HASTA = {
     "indicadores-historia-fmi.json": ("2027-04-15", "FMI WEO de octubre de 2026; la siguiente edición completa es en abril"),
 }
 # Archivos de referencia (quién gobierna desde cuándo): sus fechas son de hechos pasados; se juzgan por cuándo se releyeron.
-REFERENCIA = {"mandatos.json": 90, "espana-investigaciones.json": 30}
+REFERENCIA = {"mandatos.json": 90, "espana-investigaciones.json": 30, "estabilidad-manual.json": 60, "estabilidad.json": 45}
 
 
 def estado(nombre, sem, lectura):

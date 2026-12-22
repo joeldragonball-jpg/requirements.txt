@@ -96,6 +96,11 @@ def get(url):
         return json.load(r)
 
 
+def fecha_ine(d):
+    """Fecha del dato del INE (milisegundos, hora peninsular) como date."""
+    return datetime.fromtimestamp(d["Fecha"] / 1000 + 7200, timezone.utc).date()
+
+
 def ine_paro():
     out = {}
     for s in get(API.format(t=65334)):
@@ -104,7 +109,7 @@ def ine_paro():
             for k in CCAA:
                 if f"Ambos sexos. {k}. Total." in n:
                     d = s["Data"][0]
-                    out[k] = (d["Valor"], d.get("Anyo"), d.get("FK_Periodo"))
+                    out[k] = (d["Valor"], fecha_ine(d))
     return out
 
 
@@ -115,7 +120,7 @@ def ine_poblacion():
         if s.get("Data"):
             for k in CCAA:
                 if n == f"Todas las edades. {k}. Total. Población. Número. ":
-                    out[k] = s["Data"][0]["Valor"]
+                    out[k] = (s["Data"][0]["Valor"], fecha_ine(s["Data"][0]))
     return out
 
 
@@ -127,7 +132,7 @@ def main():
     filas = []
     for ine, nom in CCAA.items():
         d = deuda.get(nom)
-        p = pob.get(ine)
+        p = pob.get(ine, (None,))[0]
         fila = {
             "ccaa": nom,
             "paro_pct": paro.get(ine, (None,))[0],
@@ -137,7 +142,9 @@ def main():
         }
         filas.append(fila)
     filas.sort(key=lambda f: f["ccaa"])
-    pers = next(iter(paro.values()), (None, None, None))
+    f_paro = next(iter(paro.values()))[1]
+    f_pob = next(iter(pob.values()))[1]
+    trimestre = f"{(f_paro.month - 1) // 3 + 1}T {f_paro.year}"
     # Las fichas guardadas en el JSON mandan sobre la lista EMPRESAS de este script (solo se usa para altas nuevas):
     # así una ejecución posterior no pisa lo leído después en las cuentas oficiales (12-nov y 22-dic-2026).
     previo = json.loads(SALIDA.read_text(encoding="utf-8")) if SALIDA.exists() else {}
@@ -150,19 +157,14 @@ def main():
         "empresas": empresas,
         "comparador_ccaa": {
             "aviso": "Solo tres magnitudes leídas en fuente oficial. Renta por hogar y precio de vivienda por CCAA: no incluidos en este bloque (pendiente; la vivienda nacional ya está en el panel). La deuda PDE es la total del Banco de España, no distingue la parte con el Estado (FLA).",
-            "paro": {"fuente": "INE, EPA, tabla 65334 (tasa de paro, ambos sexos)", "periodo": "último trimestre de la API", "anio_periodo": "2T 2026 (fecha 30-jun-2026 en la API)", "nivel": "P"},
-            "poblacion": {"fuente": "INE, Estadística Continua de Población, tabla 56941 (1-ene-2025)", "nivel": "P"},
+            "paro": {"fuente": "INE, EPA, tabla 65334 (tasa de paro, ambos sexos)", "periodo": trimestre, "anio_periodo": trimestre, "nivel": "P"},
+            "poblacion": {"fuente": f"INE, Estadística Continua de Población, tabla 56941 (dato de {f_pob.isoformat()})", "nivel": "P"},
             "deuda": {"fuente": paneles.get("fuente"), "periodo": paneles.get("periodo"), "url": paneles.get("url"), "nivel": paneles.get("nivel"), "unidad": "M€"},
             "filas": filas,
         },
     }
     if previo.get("aviso"):
         res["aviso"] = previo["aviso"]
-    viejo = previo.get("comparador_ccaa", {})
-    if [f.get("paro_pct") for f in viejo.get("filas", [])] == [f.get("paro_pct") for f in filas]:
-        res["comparador_ccaa"]["paro"] = viejo.get("paro", res["comparador_ccaa"]["paro"])
-    else:
-        res["comparador_ccaa"]["paro"]["anio_periodo"] = f"último trimestre publicado el {res['generado']}"
     texto = json.dumps(res, ensure_ascii=False, indent=2)
     crlf = SALIDA.exists() and b"\r\n" in SALIDA.read_bytes()
     SALIDA.write_bytes((texto.replace("\n", "\r\n") if crlf else texto).encode("utf-8"))

@@ -2,7 +2,7 @@
 
 Escribe explorador/estabilidad.json. Las «lecturas» y los «hitos» se escriben a mano en explorador/estabilidad-manual.json
 y se funden aquí. No inventa índices ni ordena países. Si una cifra falla, se conserva la anterior.
-Uso: python scripts/estabilidad.py
+Uso: python scripts/estabilidad.py --refrescar   (sin --refrescar reutiliza las cifras ya guardadas y no vuelve a leer)
 """
 import json
 import sys
@@ -144,13 +144,23 @@ def main():
                             d["cifras"][k] = nueva
                         except Exception as e:
                             fallos.append(f"{pid}/{n} (Eurostat): {type(e).__name__}: {e}")
+        # 22-dic: lo añadido al JSON fuera de estas listas (LPI, paro OIT…) se conserva; antes una ejecución lo borraba
         m = manual.get(pid, {})
+        propios = {c["nombre"] for d in dims.values() for c in d["cifras"]}
+        propios |= {c.get("nombre") for d in (m.get("dimensiones") or {}).values() for c in d.get("cifras", [])}
+        for dim, d_ant in previo.get(pid, {}).get("dimensiones", {}).items():
+            resto = [c for c in d_ant.get("cifras", []) if c["nombre"] not in propios]
+            if resto:
+                dims.setdefault(dim, {"cifras": [], "hitos": []})["cifras"] += resto
         for dim, extra in (m.get("dimensiones") or {}).items():
             d = dims.setdefault(dim, {"cifras": [], "hitos": []})
             d["cifras"] += extra.get("cifras", [])
             d["hitos"] += extra.get("hitos", [])
         paises.append({"id": pid, "pais": nombre, "dimensiones": dims, "lectura": m.get("lectura")})
-    salida = {"titulo": "Servicios públicos y estabilidad social", "leido": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if "--refrescar" not in sys.argv and SALIDA.exists():   # sin releer no se cambia la fecha de lectura
+        hoy = json.loads(SALIDA.read_text(encoding="utf-8")).get("leido", hoy)
+    salida = {"titulo": "Servicios públicos y estabilidad social", "leido": hoy,
               "nota": "Solo cifras publicadas por organismos (Banco Mundial/OMS/UNODC, Eurostat) con su año y definición; ningún índice propio ni ranking. «null»/sin dato = no publicado o no leído. Los indicadores de gobernanza (WGI) son percepciones. Lecturas = [OPINIÓN]/[ESPECULACIÓN].",
               "paises": paises, "fallos": fallos}
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

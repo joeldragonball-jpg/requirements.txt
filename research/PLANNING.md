@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-22 10:57 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-22 11:04 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 390 commits · 269 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 391 commits · 269 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mar 2026-12-22): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 45 días
@@ -68,7 +68,7 @@ Hechas en este periodo: W01, W02, W04, W07
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (6) → W03 · EEUU/ley_marco; UE/politica; JP/politica; RU/politica
 - 🔴 Voces: Voces sin confirmar (34) → W06 · 20 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (1) → W01 · JP (2026-10)
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (35) → rutina de cada tema (ver explorador/frescura.json) · verdes 61, amarillos 29, rojos 5, grises 1. Rojos: espana-empresas, estabilidad-
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (32) → rutina de cada tema (ver explorador/frescura.json) · verdes 62, amarillos 29, rojos 2, grises 1. Rojos: pruebas-bancos, swift-liquida
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
