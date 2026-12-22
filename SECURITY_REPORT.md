@@ -2,6 +2,8 @@
 
 **Fecha:** 2026-10-22 · **Última comprobación:** 2026-10-30 (el script repite 🔴 por la misma entrada de KEV, aún dentro de su ventana de 3 días; sin novedades, Joel lo ha visto), 2026-10-28, 🔴→🟡 el script marcó que CISA KEV añadió el 27-oct el CVE-2026-111497 (Brotli) como explotado activamente; comprobado a mano: sin exposición en el código; solo queda por saber el Brotli del Chromium de `despertador.yml` (no comprobado; solo visita nuestra propia app de Streamlit) (no repetir búsquedas ya hechas hoy) · Repositorio público: este informe no incluye datos del equipo local.
 
+**22-dic-2026:** el script marca 🔴 por pillow 13.0.0 (CVE-2026-137940, publicado hoy, sin versión corregida): un cierre del proceso al dividir por cero en `ImageMath`. El código del repo no importa Pillow ni usa `ImageMath` (llega como dependencia de Streamlit): sin exposición conocida. Actualizar Pillow cuando salga la corrección.
+
 ## Resumen
 1. El aviso del vídeo se **confirma en lo esencial** en fuentes oficiales: hay parches de seguridad en Node.js (21-oct), Python (1-oct y 21-oct), Go (8 y 19-oct) y Java (Oracle CPU, 20-oct); en Rust no hay aviso oficial del lenguaje en octubre.
 2. El fallo de ejecución remota sin autenticación existe: **CVE-2026-111497**, desbordamiento en el decodificador de **Brotli** (NVD, CVSS 4.0 = 9,2 crítica). **No afecta al proyecto**: no usa Node ni Java ni Go ni Rust, y la librería `brotli` no está instalada en Python.

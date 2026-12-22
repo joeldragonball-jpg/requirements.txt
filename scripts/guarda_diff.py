@@ -59,6 +59,36 @@ def fechas_max(obj, acc=None):
     return acc
 
 
+IDENTIDAD = ("id", "nombre", "ccaa", "clave", "periodo", "anio", "fecha", "mes")
+
+
+def perdidas(a, b, ruta="", acc=None):
+    """Pérdidas a CUALQUIER nivel (22-dic): claves que desaparecen, registros identificables que ya no están y marcas «revisado».
+    Devuelve dos listas: graves (se pierde una revisión a mano) y avisos (el resto; puede ser una rotación legítima)."""
+    if acc is None:
+        acc = ([], [])
+    graves, avisos = acc
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k, v in a.items():
+            if k not in b:
+                (graves if k == "revisado" else avisos).append(f"{ruta}.{k}")
+            else:
+                perdidas(v, b[k], f"{ruta}.{k}", acc)
+    elif isinstance(a, list) and isinstance(b, list):
+        campo = next((c for c in IDENTIDAD if a and all(isinstance(x, dict) and isinstance(x.get(c), (str, int)) for x in a)), None)
+        if campo:
+            nuevos = {x.get(campo): x for x in b if isinstance(x, dict)}
+            for x in a:
+                y = nuevos.get(x[campo])
+                if y is None:
+                    (graves if "revisado" in x else avisos).append(f"{ruta}[{x[campo]}]")
+                else:
+                    perdidas(x, y, f"{ruta}[{x[campo]}]", acc)
+        elif len(b) < len(a):
+            avisos.append(f"{ruta} ({len(a)} -> {len(b)} elementos)")
+    return acc
+
+
 def revisar(ruta):
     """Devuelve lista de motivos (vacia = correcto)."""
     viejo = git("show", f"HEAD:{ruta}", binario=True)
@@ -97,6 +127,11 @@ def revisar(ruta):
     elif isinstance(a, list) and isinstance(b, list):
         if a and len(b) < len(a) * (1 - MAX_BAJADA_LISTA):
             motivos.append(f"la lista raiz pasa de {len(a)} a {len(b)} elementos")
+    graves, avisos = perdidas(a, b)
+    if graves:
+        motivos.append("se pierde algo revisado a mano: " + ", ".join(graves[:5]))
+    if avisos:
+        print(f"::warning::guarda_diff: {ruta}: {len(avisos)} pérdida(s) dentro del archivo (no se restaura, revisar): " + ", ".join(avisos[:5]))
     fa, fb = fechas_max(a), fechas_max(b)
     for k, va in fa.items():
         if fb.get(k, "") < va:

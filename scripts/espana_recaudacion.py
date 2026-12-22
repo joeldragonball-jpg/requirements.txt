@@ -12,6 +12,8 @@ Uso: python scripts/espana_recaudacion.py
 import json
 from datetime import date
 from pathlib import Path
+import sys
+from guarda_diff import perdidas
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "explorador" / "espana-recaudacion.json"
@@ -210,6 +212,15 @@ def main():
             {"t": "OPINIÓN", "texto": "Que la recaudación esté «en máximos» no dice por sí solo si sube la presión fiscal: ver el % del PIB y la nota en «Recaudación récord» de Presupuesto. Atribuir la subida a decisiones políticas concretas es opinión."},
         ],
     }
+    # 22-dic: este script reconstruye el archivo desde sus cifras; si hay ampliaciones hechas después, no se pisan
+    if SALIDA.exists() and "--forzar" not in sys.argv:
+        antes = json.loads(SALIDA.read_text(encoding="utf-8"))
+        mes = lambda d: (d.get("acumulado_2026") or {}).get("ultimo_mes") or ""
+        if mes(antes) > mes(sal):
+            sys.exit(f"No se escribe: {SALIDA.name} llega hasta {mes(antes)} y el script solo hasta {mes(sal)}. Añade el mes nuevo al script o usa --forzar.")
+        graves, avisos = perdidas(antes, sal)
+        if graves or avisos:
+            sys.exit(f"No se escribe: se perderían {len(graves) + len(avisos)} datos de {SALIDA.name} (p. ej. {(graves + avisos)[:5]}). Vuelca primero esos datos al script o usa --forzar.")
     SALIDA.write_text(json.dumps(sal, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"espana-recaudacion.json: {len(anual)} años, acumulado ene-sep 2026 {ACUM['2026'][5]} M€ (leído {HOY})")
 
