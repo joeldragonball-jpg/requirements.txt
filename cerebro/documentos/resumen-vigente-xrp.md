@@ -140,6 +140,7 @@ Precios y niveles de mayo-2026 (oro, Brent ~$100-112, 10 años ~4,58 %, BTC ~$77
 - [VERIFICAR] MEI 2026 leído en el propio BOE (hoy [S]). → W05
 - [VERIFICAR] Vigencia 2026 de la escala del ahorro (art. 66 LIRPF) y texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE. → W05
 - [VERIFICAR] Consulta DGT V0648-24 leída en petete; fiscalidad de tokens LP de AMM.
+- [P] 23-dic: DGT V0648-24 leída en petete. Lo cobrado por prestar o dejar cripto en garantía, staking y liquidity pools = capital mobiliario (19-30 %); intereses y comisiones por pedir prestado no deducibles; tokens LP fuera. La consulta NO dice nada sobre la liquidación de la garantía ni sobre que entregarla no sea transmisión: esa frase de arriba sigue sin fuente oficial.
 - [VERIFICAR] El «Treasury al 5,34 %» del resumen W43 (casi seguro el 30 años, 5,33 %) y la cifra de Bloomberg sobre flujos de crudo frente a PortWatch. → W08 (cruce de resúmenes con series primarias)
 - [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 
