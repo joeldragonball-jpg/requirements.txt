@@ -1,18 +1,18 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-22 05:49 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-22 07:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** R00 Apertura del día · W02 Deuda y subastas · Gemini Macro y tipos
+**Hoy (máx. 3):** W02 Deuda y subastas · Gemini Macro y tipos
 **Periódicas (próxima):** W02 12-22 · W08 12-23 · W04 12-24 · W05 12-24 · W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28 · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (2):** C450, C475
-**Actividad real en 7 días:** 372 commits · 295 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 375 commits · 315 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mar 2026-12-22): solo lo casi obligatorio
-- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 44 días
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 45 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -56,13 +56,13 @@ Hechas en este periodo: W01, W04, W07
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-12-17 (5 d) · El personal de la SEC dice que ciertas actividades de préstamo DeFi no exigen registro.
 - [alta] 2026-12-21 (1 d) · Bitcoin cae hacia 45.000 $ por Irán y la apuesta de otra subida de la Fed en enero.
+- [alta] 2026-12-21 (1 d) · El Congreso de EE. UU. aprueba endurecer la exportación de chips a China: la Cámara de Representantes vota 331
+- [alta] 2026-12-21 (1 d) · Cierre del lunes 21-dic en EE. UU.: el S&P 500 sube un 0,66 %, hasta 7.349,16 puntos, su cuarta alza seguida, 
+- [alta] 2026-12-22 (0 d) · La Guardia Revolucionaria de Irán dice haber atacado un sistema antimisiles Patriot de EE. UU. en la base Ali 
 - [media] 2026-10-25 (58 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (58 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (58 d) · [VERIFICAR] Cloture CLARITY 49-50 en fuente oficial (senate.gov)
-- [media] 2026-10-25 (58 d) · [VERIFICAR] Consulta DGT V0648-24 leída en petete
-- [media] 2026-10-25 (58 d) · BOE DAC8 y modelos 172/175/721, relectura 24-nov
-- [media] 2026-10-25 (58 d) · Texto definitivo de los modelos 172/175/721 y de DAC8 en el BOE
-- … y 175 más en el Seguimiento
+- … y 185 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (65) → W03 · Se revisan con la rutina de países
@@ -73,7 +73,7 @@ Hechas en este periodo: W01, W04, W07
 - 🟡 Radar regulatorio: Celdas sin dato (15) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, AE 1
 
 ## Bots con problema
-- ninguno
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-16); dato sin marcar como leído
