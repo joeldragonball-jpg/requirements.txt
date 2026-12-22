@@ -45,3 +45,5 @@ No se halló en la búsqueda (no exhaustiva) ningún piloto bancario nuevo en XR
 ## Pendiente de leer
 
 Nota oficial de Franklin (la página no carga sin navegador); comunicados propios de CDP, EFG, HQLAx/HSBC, BNY/Nasdaq, BlackRock HKD y J.P. Morgan; piloto de VersaBank en Algorand (oct-2026, solo prensa, no añadido). DefiLlama muestra el 22-dic 713 M de EUR en EURCV frente a 168 M el 14-dic: salto sin explicar [VERIFICAR].
+
+Actualización 22-dic (tarde): la serie de DefiLlama da 168,5 M€ el 14-dic y 665,9 M€ el 22-dic (CoinGecko: 668 M de tokens, 668 M€ o 715 M$). El salto está en Ethereum (141 → 639 M€ entre el 15 y el 21-dic); Stellar (15 M€) y XRPL (10 M€) no cambian. La causa sigue sin explicar [VERIFICAR]; los «713 M» no deben leerse como euros.

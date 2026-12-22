@@ -147,7 +147,8 @@ def _macro(d):
         for f in fa:
             if f["unidad"] == "ratio":
                 f["unidad"] = "afiliados por pensionista"
-        g.append(("Afiliación a la Seguridad Social (octubre)", _con_nota(fa, af.get("nota"))))
+        mes = {"oct": "octubre", "nov": "noviembre", "dic": "diciembre"}.get(str(af.get("periodo", ""))[:3], str(af.get("periodo", "")))
+        g.append((f"Afiliación a la Seguridad Social ({mes})", _con_nota(fa, af.get("nota"))))
     g += [x for x in nuevos if x[0].startswith("Paro registrado")]
     s = d.get("salarios_smi", {})
     sa = dict(s.get("salario_medio_aeat") or {})

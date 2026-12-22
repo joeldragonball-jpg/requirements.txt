@@ -117,9 +117,9 @@ def revisar(ruta):
     except Exception as e:
         return motivos + [f"JSON invalido ({e})"]
     if isinstance(a, dict) and isinstance(b, dict):
-        perdidas = sorted(set(a) - set(b))
-        if perdidas:
-            motivos.append("desaparecen claves de primer nivel: " + ", ".join(perdidas[:8]) + (" ..." if len(perdidas) > 8 else ""))
+        faltan = sorted(set(a) - set(b))
+        if faltan:
+            motivos.append("desaparecen claves de primer nivel: " + ", ".join(faltan[:8]) + (" ..." if len(faltan) > 8 else ""))
         for k, va in a.items():
             vb = b.get(k)
             if isinstance(va, list) and isinstance(vb, list) and va and len(vb) < len(va) * (1 - MAX_BAJADA_LISTA):
