@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-22 13:17 UTC",
+  "generado_utc": "2026-12-22 21:46 UTC",
   "nivel": "S",
   "ventana": "2025-12-22 a 2026-12-22",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1434,
-  "incidentes_sin_red_mapeada": 175,
+  "total_incidentes_en_fuente": 1436,
+  "incidentes_sin_red_mapeada": 176,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 107,
-        "importe_usd": 256167186.7,
-        "ultimo": "2026-12-19",
+        "n": 108,
+        "importe_usd": 256181163.49,
+        "ultimo": "2026-12-22",
         "casos": [
+          {
+            "fecha": "2026-12-22",
+            "nombre": "CoTrader (Bancor LM fund)",
+            "importe_usd": 13976.79,
+            "tecnica": "Spot Price Manipulation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-19",
             "nombre": "Panoptic V2",
@@ -226,14 +234,6 @@
             "nombre": "PEAKDEFI",
             "importe_usd": 33820,
             "tecnica": "Reward Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-21",
-            "nombre": "Krystal",
-            "importe_usd": 310000,
-            "tecnica": "Unknown",
             "recuperado_usd": null,
             "otras_redes": []
           }
