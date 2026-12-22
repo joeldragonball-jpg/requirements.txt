@@ -126,7 +126,7 @@ def _macro_nuevos(d):
         for k, v in (pr.get("sectores_variacion_mensual_personas") or {}).items():
             filas.append({"nombre": "Paro registrado, variación en el mes · " + k, "valor": v, "unidad": "personas (variación mensual)", "fecha": str(pr.get("periodo")),
                           "nivel": pr.get("nivel") or "?", "fuente": pr.get("fuente") or "", "nota": ""})
-        g.append(("Paro registrado (SEPE, octubre)", _con_nota(filas, pr.get("nota"))))
+        g.append((f"Paro registrado (SEPE, {pr.get('periodo')})", _con_nota(filas, pr.get("nota"))))
     return g
 
 

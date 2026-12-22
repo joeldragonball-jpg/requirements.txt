@@ -138,14 +138,11 @@ def main():
         filas.append(fila)
     filas.sort(key=lambda f: f["ccaa"])
     pers = next(iter(paro.values()), (None, None, None))
-    # Las fichas revisadas a mano en el JSON (campo "revisado") mandan sobre la lista EMPRESAS de este script:
-    # así una ejecución posterior no pisa lo leído después en las cuentas oficiales (12-nov-2026).
-    empresas = list(EMPRESAS)
-    try:
-        previas = {e["id"]: e for e in json.loads(SALIDA.read_text(encoding="utf-8")).get("empresas", []) if e.get("revisado")}
-        empresas = [previas.get(e["id"], e) for e in EMPRESAS] + [e for i, e in previas.items() if i not in {x["id"] for x in EMPRESAS}]
-    except Exception:
-        pass
+    # Las fichas guardadas en el JSON mandan sobre la lista EMPRESAS de este script (solo se usa para altas nuevas):
+    # así una ejecución posterior no pisa lo leído después en las cuentas oficiales (12-nov y 22-dic-2026).
+    previo = json.loads(SALIDA.read_text(encoding="utf-8")) if SALIDA.exists() else {}
+    guardadas = {e["id"]: e for e in previo.get("empresas", [])}
+    empresas = list(guardadas.values()) + [e for e in EMPRESAS if e["id"] not in guardadas]
     res = {
         "generado": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "aviso": "Empresas públicas: cifras de la propia web de cada entidad, solo las que se pudieron leer; el resto queda [VERIFICAR]. Importes en millones de euros (M€). Una cifra grande o una pérdida NO implica mala gestión ni irregularidad: el perímetro y la función de cada empresa difieren.",
@@ -159,7 +156,16 @@ def main():
             "filas": filas,
         },
     }
-    SALIDA.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+    if previo.get("aviso"):
+        res["aviso"] = previo["aviso"]
+    viejo = previo.get("comparador_ccaa", {})
+    if [f.get("paro_pct") for f in viejo.get("filas", [])] == [f.get("paro_pct") for f in filas]:
+        res["comparador_ccaa"]["paro"] = viejo.get("paro", res["comparador_ccaa"]["paro"])
+    else:
+        res["comparador_ccaa"]["paro"]["anio_periodo"] = f"último trimestre publicado el {res['generado']}"
+    texto = json.dumps(res, ensure_ascii=False, indent=2)
+    crlf = SALIDA.exists() and b"\r\n" in SALIDA.read_bytes()
+    SALIDA.write_bytes((texto.replace("\n", "\r\n") if crlf else texto).encode("utf-8"))
     print("ok", SALIDA, len(filas), "ccaa; paro", len(paro), "pob", len(pob))
 
 

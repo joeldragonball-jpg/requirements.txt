@@ -142,6 +142,7 @@ PLAZO_ANUAL = {"seguridad-eurostat.json": 800}
 SERIES_CERRADAS = {
     "bancos-eba.json": "La EBA dejó de publicar el ejercicio de transparencia desde jun-2025 (comprobado en eba.europa.eu el 22-dic-2026); el relevo es el Pillar 3 Data Hub",
     "etf-13f-2T-edgar.json": "Foto histórica del 2T-2026; el dato vigente es etf-13f.json / gestoras-13f.json (3T)",
+    "espana-votaciones.json": "Legislatura XV disuelta (RD 806/2026, BOE); el último Pleno con votaciones publicadas es del 2-oct-2026. La XVI necesitará serie nueva",
 }
 VIGENTE_HASTA = {
     "etf-13f.json": ("2027-02-16", "13F del 3T; el del 4T se presenta hasta mediados de febrero"),
@@ -151,7 +152,7 @@ VIGENTE_HASTA = {
     "indicadores-historia-fmi.json": ("2027-04-15", "FMI WEO de octubre de 2026; la siguiente edición completa es en abril"),
 }
 # Archivos de referencia (quién gobierna desde cuándo): sus fechas son de hechos pasados; se juzgan por cuándo se releyeron.
-REFERENCIA = {"mandatos.json": 90}
+REFERENCIA = {"mandatos.json": 90, "espana-investigaciones.json": 30}
 
 
 def estado(nombre, sem, lectura):
