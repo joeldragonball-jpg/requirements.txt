@@ -58,6 +58,8 @@ svg.spark{vertical-align:middle}
 </div>
 <script type="application/json" id="datos">__DATOS__</script>
 <script>
+// ningún enlace «javascript:» se ejecuta, venga del dato que venga
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^(javascript|vbscript):$/i.test(a.protocol))e.preventDefault()},true);
 const D = JSON.parse(document.getElementById('datos').textContent);
 const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fm = (v,d=1)=> v==null? '—' : v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});

@@ -634,6 +634,8 @@ p.resu{font:17px/1.5 var(--serif);color:var(--tx);margin:2px 4px 14px;max-width:
 <button id="subir" aria-label="Volver arriba" title="Volver arriba">↑</button>
 <div id="tip"></div>
 <script>
+// ningún enlace «javascript:» se ejecuta, venga del dato que venga
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^(javascript|vbscript):$/i.test(a.protocol))e.preventDefault()},true);
 try{const t=(window.parent&&window.parent.document.documentElement.dataset.tema)||'c';document.documentElement.dataset.tema=t}catch(e){document.documentElement.dataset.tema='c'}
 const $=id=>document.getElementById(id);
 const COL=['#c0504d','#c8923a','#bdb04a','#9a9a9f','#3aa56f','#2fcf85'];
