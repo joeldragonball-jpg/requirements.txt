@@ -1,7 +1,7 @@
 {
- "leido": "2026-11-15",
+ "leido": "2026-12-22",
  "nivel": "P/S",
- "fuente": "Comunicados de las entidades leídos el 15-nov-2026 (DBS, J.P. Morgan, Swift, DTCC, BEI, MAS, RBA, Visa, SG-FORGE, BlackRock/Securitize, Stellar, Hedera, Canton); S = prensa o página no abierta",
+ "fuente": "Comunicados de las entidades leídos el 15-nov-2026 (DBS, J.P. Morgan, Swift, DTCC, BEI, MAS, RBA, Visa, SG-FORGE, BlackRock/Securitize, Stellar, Hedera, Canton); S = prensa o página no abierta. Ampliado el 22-dic-2026 (U.S. Bank, Qivalis, CDP, EFG, BlackRock HKD, Franklin, HSBC/HQLAx, BNY, CCIL, J.P. Morgan)",
  "aviso": "Inventario con fuente de pruebas y despliegues de bancos, bancos centrales, depositarias y gestoras por red. Neutral: no es una recomendación ni un ranking de redes. Un piloto o una prueba no es adopción.",
  "leyenda": {
   "nivel": "P = página de la propia entidad (o de una de las partes) abierta y leída; S = prensa o fuente no abierta; [VERIFICAR] = dato sin confirmar",
@@ -881,6 +881,173 @@
    "liquidacion": false,
    "divisa_no_usd": false,
    "cuenta": true
+  },
+  {
+   "red": "stellar",
+   "entidad": "U.S. Bank",
+   "pais": "EE. UU.",
+   "tipo": "banco",
+   "que_probo": "Pago transfronterizo piloto con su stablecoin USBDC entre sus propias entidades de Norteamérica y Europa",
+   "categoria": "pago_transfronterizo+liquidacion",
+   "fecha": "2026-09-09",
+   "estado": "piloto",
+   "fuente": "U.S. Bank, comunicado (leído 22-dic-2026)",
+   "url": "https://www.usbank.com/about-us-bank/news-and-stories/article-library/us-bank-launches-usbdc-stablecoin.html",
+   "nivel": "P",
+   "liquidacion": true,
+   "divisa_no_usd": false,
+   "cuenta": true,
+   "nota": "Prueba interna entre entidades del mismo banco; sin clientes ni importe publicado. Es anterior al 15-nov y faltaba en el inventario."
+  },
+  {
+   "red": "ethereum",
+   "entidad": "Qivalis (37 bancos europeos)",
+   "pais": "Unión Europea",
+   "tipo": "banco",
+   "que_probo": "Empieza a emitir la stablecoin en euros EURqi (MiCA) a socios seleccionados; acceso amplio previsto a principios de 2027",
+   "categoria": "stablecoin_emision",
+   "fecha": "2026-12-08",
+   "estado": "emisión inicial restringida",
+   "fuente": "Qivalis, nota de prensa (leído 22-dic-2026)",
+   "url": "https://qivalis.eu/press",
+   "nivel": "P",
+   "liquidacion": false,
+   "divisa_no_usd": true,
+   "cuenta": true,
+   "nota": "Cuenta como una sola fila aunque agrupa 37 bancos."
+  },
+  {
+   "red": "polygon",
+   "entidad": "Cassa Depositi e Prestiti (CDP)",
+   "pais": "Italia",
+   "tipo": "banco",
+   "que_probo": "Bono verde digital de 100 M€ a 3 años emitido en Polygon; lo suscriben MPS, BPER e Intesa Sanpaolo; efectivo liquidado en dinero de banco central por Pontes (Eurosistema)",
+   "categoria": "liquidacion+tokenizacion",
+   "fecha": "2026-12-09",
+   "estado": "emisión completada",
+   "fuente": "ESG News y Ledger Insights (leído 22-dic-2026); comunicado de CDP no abierto",
+   "url": "https://www.ledgerinsights.com/cdp-issues-e100m-digital-green-bond-on-polygon-settled-via-pontes/",
+   "nivel": "S",
+   "liquidacion": true,
+   "divisa_no_usd": true,
+   "cuenta": true,
+   "nota": "El bono está en Polygon; el efectivo se liquida por Pontes, no en la cadena pública."
+  },
+  {
+   "red": "solana",
+   "entidad": "EFG Bank",
+   "pais": "Suiza",
+   "tipo": "banco",
+   "que_probo": "Dos operaciones piloto reales con una nota estructurada y un fondo monetario tokenizados, con SBI Digital Markets y Fireblocks",
+   "categoria": "tokenizacion",
+   "fecha": "2026-12-11",
+   "estado": "piloto",
+   "fuente": "crypto.news y Cryptonomist (leído 22-dic-2026); nota de EFG no abierta",
+   "url": "https://crypto.news/efg-bank-first-tokenized-trades-solana-sbi-fireblocks/",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": false,
+   "cuenta": true,
+   "nota": "No se publicó cómo se pagó la parte de efectivo: no se cuenta como liquidación."
+  },
+  {
+   "red": "ethereum",
+   "entidad": "BlackRock (Standard Chartered custodio y agente)",
+   "pais": "Hong Kong",
+   "tipo": "gestora",
+   "que_probo": "Fondo monetario en HKD con participaciones tokenizadas, unos 100 M$",
+   "categoria": "tokenizacion",
+   "fecha": "2026-11-24",
+   "estado": "producción",
+   "fuente": "Ledger Insights, The Block y Cointelegraph (leído 22-dic-2026)",
+   "url": "https://www.ledgerinsights.com/blackrock-launches-100m-hkd-tokenized-mmf-with-ant-intl-stanchart-as-investors/",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": true,
+   "cuenta": true
+  },
+  {
+   "red": "stellar",
+   "entidad": "Franklin Templeton",
+   "pais": "Luxemburgo",
+   "tipo": "gestora",
+   "que_probo": "Fondo monetario en euros tokenizado (Franklin OnChain Euro Liquidity Fund) sobre Benji",
+   "categoria": "tokenizacion",
+   "fecha": "2026-11-23",
+   "estado": "producción [VERIFICAR cadena]",
+   "fuente": "Prensa (S). El lanzamiento consta en Paperjam y MarketsMedia; que use Stellar lo dice un solo medio francés y las notas en inglés no nombran cadena",
+   "url": "https://sidraestrada.com/article/franklin-templeton-vise-les-epargnants-francais-avec-un-fonds-monetaire-tokenise-en-euros-sur-la-blockchain-stellar",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": true,
+   "cuenta": true,
+   "nota": "[VERIFICAR] cadena en el folleto o en la nota de franklintempleton.lu (la página no se pudo leer sin navegador)."
+  },
+  {
+   "red": "canton",
+   "entidad": "HSBC (en la plataforma HQLAx)",
+   "pais": "Reino Unido",
+   "tipo": "banco",
+   "que_probo": "Primer préstamo de valores de HQLAx en Canton: bono del Tesoro de EE. UU. contra cesta de acciones, entrega contra entrega",
+   "categoria": "liquidacion",
+   "fecha": "2026-12-10",
+   "estado": "producción (primera operación)",
+   "fuente": "Securities Finance Times y Ledger Insights (leído 22-dic-2026)",
+   "url": "https://www.securitiesfinancetimes.com/securitieslendingnews/industryarticle.php?article_id=229216",
+   "nivel": "S",
+   "liquidacion": true,
+   "divisa_no_usd": false,
+   "cuenta": true
+  },
+  {
+   "red": "canton",
+   "entidad": "BNY (con Nasdaq y Payward)",
+   "pais": "EE. UU.",
+   "tipo": "banco",
+   "que_probo": "Liquidador inicial del mercado Latitude ATS de acciones y ETF tokenizados, previsto para el 2.º trimestre de 2027 y sujeto a aprobación",
+   "categoria": "tokenizacion",
+   "fecha": "2026-12-10",
+   "estado": "plan",
+   "fuente": "Ledger Insights (leído 22-dic-2026)",
+   "url": "https://www.ledgerinsights.com/nasdaq-bny-kraken-team-up-for-23-7-tokenized-stock-ats/",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": false,
+   "cuenta": true
+  },
+  {
+   "red": "canton",
+   "entidad": "Clearing Corporation of India (CCIL)",
+   "pais": "India",
+   "tipo": "otro",
+   "que_probo": "Intención de integrar Canton en la liquidación; sin fecha ni productos",
+   "categoria": "liquidacion",
+   "fecha": "2026-12-10",
+   "estado": "plan",
+   "fuente": "Nota de CCIL y Digital Asset reproducida (leído 22-dic-2026)",
+   "url": "https://investmentguruindia.com/newsdetail/the-clearing-corporation-of-india-limited-selects-canton-network-to-advance-onchain-institutional-settlement801106",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": false,
+   "cuenta": false,
+   "nota": "Contraparte central: fuera de las categorías que se cuentan."
+  },
+  {
+   "red": "solana",
+   "entidad": "J.P. Morgan Asset Management",
+   "pais": "EE. UU.",
+   "tipo": "gestora",
+   "que_probo": "Los fondos monetarios tokenizados MONY y JLTXX pasan a estar disponibles en Solana para inversores cualificados",
+   "categoria": "tokenizacion",
+   "fecha": "2026-10-22",
+   "estado": "producción",
+   "fuente": "Crowdfund Insider (leído 22-dic-2026); comunicado de J.P. Morgan no abierto",
+   "url": "https://www.crowdfundinsider.com/2026/10/320133-jpmorgan-asset-management-makes-tokenized-money-market-funds-available-on-solana/",
+   "nivel": "S",
+   "liquidacion": false,
+   "divisa_no_usd": false,
+   "cuenta": true,
+   "nota": "Anterior al 15-nov y faltaba en el inventario."
   }
  ],
  "conteo": {
@@ -903,17 +1070,18 @@
   },
   "stellar": {
    "nombre": "Stellar",
-   "hechos_total": 6,
-   "hechos_con_cuenta": 5,
-   "hechos_P": 3,
-   "hechos_S": 2,
+   "hechos_total": 8,
+   "hechos_con_cuenta": 7,
+   "hechos_P": 4,
+   "hechos_S": 3,
    "entidades_P": [
     "DTCC",
     "Franklin Templeton",
-    "Société Générale-FORGE"
+    "Société Générale-FORGE",
+    "U.S. Bank"
    ],
-   "n_entidades_P": 3,
-   "liquidacion_P": 0,
+   "n_entidades_P": 4,
+   "liquidacion_P": 1,
    "liquidacion_S": 0,
    "liquidacion_P_realizada": 0,
    "divisa_no_usd_P": 1,
@@ -921,30 +1089,31 @@
   },
   "ethereum": {
    "nombre": "Ethereum",
-   "hechos_total": 10,
-   "hechos_con_cuenta": 9,
-   "hechos_P": 5,
-   "hechos_S": 4,
+   "hechos_total": 12,
+   "hechos_con_cuenta": 11,
+   "hechos_P": 6,
+   "hechos_S": 5,
    "entidades_P": [
     "Banco Europeo de Inversiones",
     "Banque de France",
     "BlackRock",
     "J.P. Morgan",
-    "Société Générale-FORGE"
+    "Société Générale-FORGE",
+    "Qivalis (37 bancos europeos)"
    ],
-   "n_entidades_P": 5,
+   "n_entidades_P": 6,
    "liquidacion_P": 3,
    "liquidacion_S": 0,
    "liquidacion_P_realizada": 3,
-   "divisa_no_usd_P": 3,
+   "divisa_no_usd_P": 4,
    "bancos_centrales_P": 1
   },
   "solana": {
    "nombre": "Solana",
-   "hechos_total": 7,
-   "hechos_con_cuenta": 5,
+   "hechos_total": 9,
+   "hechos_con_cuenta": 7,
    "hechos_P": 5,
-   "hechos_S": 0,
+   "hechos_S": 2,
    "entidades_P": [
     "BlackRock",
     "DTCC",
@@ -993,16 +1162,16 @@
   },
   "polygon": {
    "nombre": "Polygon",
-   "hechos_total": 5,
-   "hechos_con_cuenta": 3,
+   "hechos_total": 6,
+   "hechos_con_cuenta": 4,
    "hechos_P": 1,
-   "hechos_S": 2,
+   "hechos_S": 3,
    "entidades_P": [
     "BlackRock"
    ],
    "n_entidades_P": 1,
    "liquidacion_P": 0,
-   "liquidacion_S": 2,
+   "liquidacion_S": 3,
    "liquidacion_P_realizada": 0,
    "divisa_no_usd_P": 0,
    "bancos_centrales_P": 0
@@ -1067,17 +1236,17 @@
   },
   "canton": {
    "nombre": "Canton",
-   "hechos_total": 5,
-   "hechos_con_cuenta": 2,
+   "hechos_total": 8,
+   "hechos_con_cuenta": 4,
    "hechos_P": 2,
-   "hechos_S": 0,
+   "hechos_S": 2,
    "entidades_P": [
     "BNP Paribas",
     "DTCC"
    ],
    "n_entidades_P": 2,
    "liquidacion_P": 2,
-   "liquidacion_S": 0,
+   "liquidacion_S": 1,
    "liquidacion_P_realizada": 2,
    "divisa_no_usd_P": 0,
    "bancos_centrales_P": 0
@@ -1107,7 +1276,7 @@
     "P_realizada": 0
    },
    "stellar": {
-    "P": 0,
+    "P": 1,
     "S": 0,
     "P_realizada": 0
    },
@@ -1122,7 +1291,7 @@
     "P_realizada": 2
    }
   },
-  "lectura": "Solo el recuento, sin conclusión. Matices: Ethereum incluye el hecho de 2021 con CBDC del Banque de France; Stellar solo tiene liquidación en Visa (red de pagos, no cuenta); varios hechos de XRPL son planes o pilotos de una sola operación.",
+  "lectura": "Solo el recuento, sin conclusión. Matices: Ethereum incluye el hecho de 2021 con CBDC del Banque de France; la liquidación P de Stellar es un piloto interno de U.S. Bank entre sus propias entidades; varios hechos de XRPL son planes o pilotos de una sola operación. Polygon y Canton suman hechos S de liquidación (no entran en la pregunta).",
   "advertencia": "El recuento mide lo que comunican las entidades y lo que encontré y abrí, no la calidad ni el volumen real de liquidación de cada red."
  },
  "sin_cadena_publica": [
@@ -1155,6 +1324,26 @@
    "url": "https://www.ecb.europa.eu/paym/dlt/exploratory/html/index.en.html",
    "nivel": "S",
    "nota": "Más de 50 pruebas y unas 200 transacciones reales por 1.600 M€ según una presentación del BCE; usó plataformas privadas, públicas y compartidas sin nombrarlas en lo leído [VERIFICAR anexo]. No suma a ninguna red."
+  },
+  {
+   "proyecto": "ESM: primer bono digital liquidado por Pontes",
+   "entidades": "ESM, Bundesbank, Clearstream",
+   "fecha": "2026-11-02",
+   "estado": "emisión completada (1.000 M€)",
+   "fuente": "Clearstream y ESM (vía buscador, leído 22-dic-2026)",
+   "url": "https://www.clearstream.com/clearstream-en/newsroom/261026-5660778",
+   "nivel": "S",
+   "nota": "Sobre la plataforma D7 de Clearstream, con permisos. No suma a ninguna red."
+  },
+  {
+   "proyecto": "Swiss Financial Ledger (SNB, Helvetia)",
+   "entidades": "SNB, UBS, SIX y otros",
+   "fecha": "2026-11-24",
+   "estado": "estudio exploratorio; sin decisión de lanzamiento",
+   "fuente": "Prensa que recoge el comunicado del SNB (leído 22-dic-2026)",
+   "url": "https://crypto.news/swiss-national-bank-ubs-six-tokenized-settlement/",
+   "nivel": "S",
+   "nota": "No nombra ninguna cadena pública."
   }
  ],
  "sin_hechos": [
@@ -1174,8 +1363,11 @@
   "HKMA Ensemble: cadena usada",
   "Bancos con Algorand, XDC, IOTA y Plume con fuente de la entidad",
   "Qué cadena usó Australian Payments Plus en Acacia según el RBA",
-  "Pruebas de Kinexys con Solana o Ethereum L1 fuera de Base"
+  "Pruebas de Kinexys con Solana o Ethereum L1 fuera de Base",
+  "Franklin OnChain Euro Liquidity Fund: confirmar la cadena en el folleto o en la nota oficial",
+  "Comunicados propios de CDP, EFG, HQLAx/HSBC, BNY/Nasdaq, BlackRock (HKD) y J.P. Morgan (Solana)",
+  "VersaBank: piloto de depósitos tokenizados en Algorand de oct-2026 (solo visto en prensa, no añadido)"
  ],
- "informe": "informes/research/2026-11-15-C316-pruebas-bancos.md",
+ "informe": "informes/research/2026-12-22-pruebas-bancos-novedades.md",
  "reutilizado": "explorador/cbdc-blockchains.json (Palau, Bután y otros, Kazajistán, Ucrania) y cadenas.json (Apex, DTCC); no editados"
 }
