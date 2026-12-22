@@ -586,7 +586,7 @@ def verificaciones():
     reg = list(ultimo.values())
     out = []
     for v in reg:
-        if v.get("estado") in ("dudoso", "desmentido"):
+        if v.get("estado") == "dudoso":   # 22-dic: "desmentido" ya es un veredicto, no una verificacion pendiente
             try:
                 dias = (hoy - date.fromisoformat(v.get("fecha", ""))).days
             except Exception:
