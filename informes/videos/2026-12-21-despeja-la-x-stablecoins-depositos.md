@@ -24,3 +24,9 @@ La banca y los bancos centrales ganan a las stablecoins: se usarán depósitos t
 
 ## Sesgos de la fuente
 Enlace de exchange con bono y promoción hasta fin de mes; el presentador dice mantener XLM y XRP; titular de hype; mezcla declaraciones de 2018, 2025 y 2026 sin fecharlas.
+
+## Segunda pasada (22-dic, con permiso para descargar audio)
+- Se transcribió en local la entrevista de Sandy Kaul en The Rollup (20-oct): **no contiene** la frase de las stablecoins «sobrevaloradas». El original sigue sin localizar, también por búsqueda web.
+- La cita de Denelle Dixon (unas 40 monedas estables hace 8 años) tampoco se localizó.
+- Riesgo de las stablecoins: el BIS avisa de retiradas masivas y tensión en los mercados de dinero (Informe Anual 2026, cap. III) [P] y su documento 1355 modela que un emisor sin reglas prefiere bonos que rinden a efectivo. Matiz: las letras cortas son muy líquidas y la ley de EE. UU. las admite; en 2023 USDC perdió la paridad por 3.300 M$ de efectivo atrapado en Silicon Valley Bank (nota de la Fed) [P]. No se ha visto que el BIS diga que los emisores no tienen las reservas que declaran.
+
