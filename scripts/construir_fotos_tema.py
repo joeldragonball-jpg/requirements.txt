@@ -9,11 +9,17 @@ OUT = RAIZ / 'docs' / 'orbita' / 'img' / 't'
 IDX = RAIZ / 'docs' / 'orbita' / 'img' / 'tema.json'
 ANCHO = 900   # px de la miniatura guardada (antes 500: se veía pixelada en los banners)
 MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
-MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration', re.I)
+MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart', re.I)
 UA = {'User-Agent': 'OrbitaPersonal/1.0 (proyecto personal de seguimiento; fotos de Wikimedia Commons)'}
 
 # slug: (etiqueta, [consultas])
 TEMAS = {
+ 'bancocentral': ('Bancos centrales', ['Eccles Building Federal Reserve', 'European Central Bank headquarters Frankfurt', 'Bank of Japan head office building', 'Bank of England Threadneedle Street']),
+ 'electricidad': ('Red eléctrica', ['electricity pylons sunset', 'electrical substation transformers', 'high voltage power lines']),
+ 'tierrasraras': ('Tierras raras y minerales críticos', ['rare earth oxides', 'rare earth mine', 'open pit mine aerial photograph']),
+ 'espacio': ('Espacio y satélites', ['SpaceX Starship launch', 'Falcon 9 launch', 'communications satellite in orbit']),
+ 'mexico': ('México', ['Mexico City skyline', 'Paseo de la Reforma']),
+ 'argentina': ('Argentina', ['Buenos Aires skyline', 'Obelisco Buenos Aires']),
  'petroleo': ('Petróleo', ['oil tanker at sea', 'oil refinery', 'oil pumpjack sunset']),
  'gas': ('Gas natural', ['LNG carrier ship', 'natural gas pipeline']),
  'oro': ('Oro', ['gold bars bullion', 'gold ingots']),
