@@ -47,3 +47,6 @@ Una tesorería cotizada aumenta su XRP por acción si emite acciones por encima 
 
 ## Resumen corregido (21-oct-2026, revisión del 18-oct)
 - XRPN cotiza desde el 12-oct-2026 (8-K de la SEC). Las «473 M de XRP» son una cifra pro forma del Form 425 de 31-dic-2025, no del 8-K del cierre; el 8-K confirma 388.910.554 XRP aportados en especie y no da un total posterior. Tomar 388,9 M como cifra oficial; el debut ya no es incierto.
+
+## Comprobación 2026-12-23
+- Cierre y debut [P, nota de la empresa en PR Newswire, 9-oct-2026]: la fusión con Armada se completó el 9-oct y XRPN empezó a cotizar en Nasdaq el 12-oct. Unos 473 M de XRP y unos 300 M$ de ingresos brutos en efectivo.

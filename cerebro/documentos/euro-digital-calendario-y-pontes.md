@@ -34,3 +34,7 @@ No tratada.
 
 ## Dudas y datos a verificar
 - Fechas exactas del piloto y de la emisión; interlocutor del vídeo (no identificado).
+
+## Comprobación 2026-12-23
+- [P] Pontes (liquidar activos tokenizados con dinero del banco central) arrancó el 21-sep-2026 (nota del BCE de ese día).
+- [P] Euro digital: acuerdo político sobre el reglamento en diciembre de 2026; falta la votación del Parlamento y del Consejo (preguntas frecuentes del BCE, actualizadas el 10-dic). Piloto desde septiembre de 2027, de un año; emisión en 2029 solo si la ley llega a tiempo (entrevista a Cipollone, 20-nov-2026, publicada el 1-dic).

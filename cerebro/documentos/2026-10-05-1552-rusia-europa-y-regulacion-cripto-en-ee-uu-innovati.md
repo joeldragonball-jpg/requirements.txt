@@ -76,3 +76,7 @@ No aplica.
 ## Correcciones 2026-10-15 (auditoría R12P)
 - Regulation Crypto Assets (SEC, 18-ago-2026; publicada en el Federal Register el 21-ago; expediente S7-2026-27; comentarios hasta el 20-oct): los 5 M$ son la Startup Exemption (4 años) y los 75 M$ son el Tier 2 de la Fundraising Exemption (20 M$ el Tier 1). El "safe harbor" es otra pieza (sobre "investment contract"), no los 75 M$. Fuentes secundarias (Cahill, ACA, Journal of Accountancy); sec.gov sin abrir. Fila 15 de R12P.
 - Interpretación SEC–CFTC del 17-mar-2026: la cifra de 16 activos (con XRP y Stellar) corresponde a los que respaldan contratos de futuros (Lowenstein); otra fuente da 18 al añadir Algorand y LBRY Credits (Mondaq). La corrección "16, no 18" solo vale si se habla de los 16 con futuros subyacentes. [VERIFICAR en sec.gov/cftc.gov.] Fila 16 de R12P.
+
+## Comprobación 2026-12-23
+- Rusia [S, AFP vía The Standard]: fue Putin, el viernes 25-sep-2026 en San Petersburgo, ante la prensa: «no estamos preparando ningún tipo de hostilidades con Europa». El titular de BRICS News es compatible con esa frase. Es una declaración, no una prueba de intenciones.
+- SEC–CFTC, 17-mar-2026 [P]: el texto del Federal Register (release 33-11412) da 16 **ejemplos** de «materias primas digitales», entre ellos XRP y XLM. No es una lista cerrada. Fuente: govinfo.gov/content/pkg/FR-2026-03-23/html/2026-05635.htm

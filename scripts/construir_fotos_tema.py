@@ -12,6 +12,9 @@ MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
 MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b', re.I)
 # Descartadas a ojo: el título parece bueno pero la foto no sirve.
 VETADAS = {
+ 'Saga Nabeshima Substation.jpg',
+ 'USNS Kingsport Satellite Communications Ship.jpg',
+ 'Florida, Buenos Aires Province skyline 2.jpg',
  'Bank of Japan building (79799).jpg',
  'Mountain Pass Rare Earth Mine, Mountain Pass, California (15469739669).jpg',
  '2025 construction Eccles Federal Reserve Building Washington DC 2025-12-17 13-25-19.jpg',
