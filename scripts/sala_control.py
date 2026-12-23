@@ -299,6 +299,7 @@ def cola():
 FUENTES = [  # (nombre, ruta, rama, horas máximas razonables sin cambios)
     ("Noticias del bot", "noticias/noticias.json", "datos", 9),
     ("Precios casi en vivo", "precios/precios_vivos.json", "datos", 16),
+    ("Velas de 1 hora (gráficos)", "precios/velas_hoy.json", "datos", 16),
     ("Paneles de datos", "explorador/paneles.json", "main", 96),
     ("Histórico de precios", "explorador/precios_historico.json", "main", 96),
     ("Mercados hoy", "explorador/mercados.json", "main", 96),

@@ -25,7 +25,7 @@ SALIDA = RAIZ / "docs" / "orbita"
 CABECERA = ('<meta name="theme-color" content="#050816"><meta name="mobile-web-app-capable" content="yes">'
             '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Órbita">'
             '<title>Órbita · Tablero de inteligencia</title><link rel="manifest" href="manifest.webmanifest">'
-            '<link rel="icon" type="image/png" href="../assets/icono-192.png"><link rel="apple-touch-icon" href="../assets/icono-180.png">'
+            '<link rel="icon" type="image/png" href="../assets/orbita.png"><link rel="apple-touch-icon" href="../assets/icono-180.png">'
             '<style>html,body{background:#050816;margin:0;min-height:100%}</style>')
 
 
@@ -90,7 +90,7 @@ def main():
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
     (SALIDA / "manifest.webmanifest").write_text(
         '{"name":"Órbita · Tablero de inteligencia","short_name":"Órbita","start_url":"./","scope":"./","display":"standalone",'
-        '"background_color":"#050816","theme_color":"#050816","icons":[{"src":"../assets/icono-192.png","sizes":"192x192","type":"image/png"}]}',
+        '"background_color":"#050816","theme_color":"#050816","icons":[{"src":"../assets/orbita.png","sizes":"256x256","type":"image/png"}]}',
         encoding="utf-8")
     print(f"docs/orbita/index.html: {len(html) // 1024} KB (versión pública, sin privado/)")
 

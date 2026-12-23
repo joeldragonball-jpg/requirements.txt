@@ -26,4 +26,14 @@ ruta = os.path.join(os.path.dirname(AQUI), "privado", "sala_control.html")
 pagina = sala_control_html.pagina(d)
 open(ruta, "w", encoding="utf8").write(pagina)
 print("Listo:", ruta)
-webbrowser.open("file:///" + ruta.replace("\\", "/"))
+url = "file:///" + ruta.replace("\\", "/")
+# como aplicación (ventana propia) si hay Brave, Chrome o Edge; si no, el navegador por defecto
+PF, PF86 = os.environ.get("ProgramFiles", ""), os.environ.get("ProgramFiles(x86)", "")
+for exe in (os.path.join(PF, "BraveSoftware", "Brave-Browser", "Application", "brave.exe"),
+            os.path.join(PF, "Google", "Chrome", "Application", "chrome.exe"),
+            os.path.join(PF86, "Microsoft", "Edge", "Application", "msedge.exe")):
+    if os.path.isfile(exe):
+        subprocess.Popen([exe, "--app=" + url])
+        break
+else:
+    webbrowser.open(url)
