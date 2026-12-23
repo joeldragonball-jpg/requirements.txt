@@ -4308,7 +4308,15 @@ function pCadenas0(){
       if((R1.sin_dato||[]).length)b.append(lista('Sin dato todavía',R1.sin_dato));S.append(b)}
     const B1=C.brecha_rwa;
     if(B1){const b=caja('cad-brecha','Representado o distribuido: la brecha por red (lectura del 21-nov y tabla del 19-nov; RWA.xyz y DefiLlama)',B1.nota);
-      const LA=B1.lectura_actual,TK=D.tokenizado;
+      let LA=B1.lectura_actual;const TK=D.tokenizado;
+      /* 23-dic: si la lectura automática (tokenizado.json) es más nueva que la copiada a mano, mandan sus cifras; «por qué cambió» sigue siendo la escrita a mano, con su fecha */
+      if(LA&&TK&&TK.totales_rwaxyz&&String(TK._leido)>String(LA.leido)&&((TK.fuentes||{}).rwaxyz||{}).estado==='ok'){
+        const T=TK.totales_rwaxyz,m1=v=>v.toLocaleString('es-ES',{maximumFractionDigits:1,useGrouping:'always'}),pct=v=>(v>0?'+':'')+m1(v)+' %';
+        const filas=(TK.redes||[]).filter(r=>r.rwaxyz&&r.rwaxyz.leido===TK._leido).map(r=>({id:r.id,dist:r.rwaxyz.distribuido_musd,rep:r.rwaxyz.representado_musd,dist_hace_30d:r.rwaxyz.distribuido_hace_30d_musd,cambio_30d_pct:r.rwaxyz.distribuido_cambio_30d_pct,defi_rwa:(r.defillama||{}).rwa_defi_musd,leido:r.rwaxyz.leido,caduca:r.rwaxyz.caduca}));
+        LA=Object.assign({},LA,{leido:TK._leido,caduca:(filas[0]||{}).caduca,filas,
+          nota:'Lectura automática del '+TK._leido+' (scripts/leer_tokenizado.py, se renueva cada semana y caduca a los 14 días). La tabla de arriba conserva la lectura del 19-nov; aquí van las cifras nuevas. Importes en M$. RWA.xyz es un tercero comercial sin auditoría [S]; sus tablas por plataforma incluyen stablecoins, las cifras por red no.',
+          totales:{t:'RWA.xyz, Networks, '+TK._leido+': distribuido '+m1(T.distribuido_musd)+' M$ ('+pct(T.distribuido_cambio_30d_pct)+' en 30 d), representado '+m1(T.representado_musd)+' M$ ('+pct(T.representado_cambio_30d_pct)+'), stablecoins '+m1(T.stablecoins_musd)+' M$, '+T.redes+' redes.',
+            f:'RWA.xyz, Networks (página pública, sin login; lectura automática de scripts/leer_tokenizado.py)',u:'https://app.rwa.xyz/networks',d:TK._leido,n:'S'}})}
       if(LA){
         const dias=f=>f?Math.round((new Date(f+'T00:00:00')-new Date(HOYS+'T00:00:00'))/864e5):null;
         const cad=f=>{const n=dias(f);const s2=el('span','chip '+(n==null?'':n<0?'cad-no':n<=3?'cad-ya':'cad-ok'));s2.textContent=n==null?'sin caducidad':n<0?'caducada hace '+(-n)+' d':n===0?'caduca hoy':'caduca en '+n+' d';s2.title='Esta lectura caduca el '+(f||'—')+' (se renueva cada semana)';return s2};

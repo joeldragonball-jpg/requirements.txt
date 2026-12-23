@@ -836,7 +836,11 @@ try:
                 if _x and _x.get("caduca") and fecha_ok(_x["caduca"]) and date.fromisoformat(_x["caduca"]) < date.today():
                     aviso(f"tokenizado {_r.get('id')}.{_b}", f"cifra caducada (leída {_x.get('leido')}, caducó {_x['caduca']}): ejecuta scripts/leer_tokenizado.py")
     _la = (json.loads((RAIZ / "explorador" / "cadenas.json").read_text(encoding="utf-8")).get("brecha_rwa") or {}).get("lectura_actual") or {}
-    if _la.get("caduca") and fecha_ok(_la["caduca"]) and date.fromisoformat(_la["caduca"]) < date.today():
+    # la vista usa tokenizado.json cuando es más nuevo que la copia a mano: en ese caso no hay nada caducado a la vista
+    _td = json.loads(_tk.read_text(encoding="utf-8")) if _tk.exists() else {}
+    _vigente = ((_td.get("fuentes", {}).get("rwaxyz") or {}).get("estado") == "ok" and str(_td.get("_leido", "")) > str(_la.get("leido", ""))
+                and fecha_ok(_td["_leido"]) and (date.today() - date.fromisoformat(_td["_leido"])).days <= _td.get("caduca_dias", 14))
+    if not _vigente and _la.get("caduca") and fecha_ok(_la["caduca"]) and date.fromisoformat(_la["caduca"]) < date.today():
         aviso("brecha_rwa lectura_actual", f"cifras caducadas ({_la['caduca']}): actualiza con scripts/leer_tokenizado.py")
 except (OSError, ValueError) as _e:
     aviso("tokenizado", f"no se pudo validar ({type(_e).__name__})")

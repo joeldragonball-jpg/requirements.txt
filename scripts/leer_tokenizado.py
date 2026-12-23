@@ -1,6 +1,6 @@
 """C355: valor tokenizado (RWA) por red, siempre con fecha de lectura. Sin IA ni claves; solo biblioteca estandar.
 Fuentes publicas (todas nivel S salvo la comprobacion on-chain de Stellar, [P]):
-  1) RWA.xyz: las paginas publicas /networks y /networks/<red> son SSG de Next.js y traen sus datos en __NEXT_DATA__ (sin login).
+  1) RWA.xyz: las paginas publicas /networks y /networks/<red> (Next.js) traen sus datos dentro del HTML, sin login.
      La API api.rwa.xyz exige clave (401), por eso se lee la pagina, igual que un navegador. Es fragil: si RWA.xyz cambia la
      estructura, el bloque falla y se conserva la lectura anterior.
   2) DefiLlama api.llama.fi/protocols (categoria RWA): mide valor bloqueado en DeFi, NO lo tokenizado total.
@@ -45,10 +45,21 @@ def get(url, binario=False):
 
 
 def next_data(url):
-    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', get(url), re.S)
-    if not m:
-        raise ValueError("sin __NEXT_DATA__ en " + url)
-    return json.loads(m.group(1))["props"]["pageProps"]
+    """Datos que la página trae dentro del HTML. Hasta dic-2026 venían en __NEXT_DATA__; ahora llegan troceados en
+    self.__next_f.push([1,"…"]) (Next.js «app router»). Se reconstruye el texto y se extraen los tres bloques que se usan."""
+    html = get(url)
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if m:
+        return json.loads(m.group(1))["props"]["pageProps"]
+    texto = "".join(json.loads('"' + t + '"') for t in re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html))
+    pp, lector = {}, json.JSONDecoder()
+    for clave in ("aggregates", "leagueTableTabs", "leagueTableTabsWithoutStablecoins"):
+        m = re.search('"%s":' % clave, texto)
+        if m:
+            pp[clave] = lector.raw_decode(texto, m.end())[0]
+    if "aggregates" not in pp or "leagueTableTabs" not in pp:
+        raise ValueError("sin datos reconocibles en " + url)
+    return pp
 
 
 def m_(x):
