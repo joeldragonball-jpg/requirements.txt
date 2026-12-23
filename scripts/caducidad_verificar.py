@@ -42,9 +42,19 @@ def fechas_blame(ruta):
     return res
 
 
+def cerradas():
+    """(ruta, línea) de las marcas resueltas, apuntadas en research/verificadas.tsv."""
+    ruta = RAIZ / "research" / "verificadas.tsv"
+    if not ruta.exists():
+        return set()
+    campos = (l.split("\t") for l in ruta.read_text(encoding="utf-8").splitlines() if l and not l.startswith("#"))
+    return {(c[0], int(c[1])) for c in campos if len(c) > 1}
+
+
 def main():
     hoy = date.today()
     filas, vistos = [], set()
+    hechas = cerradas()
     for ruta in sorted((RAIZ / "cerebro").rglob("*.md")):
         f0 = fecha_archivo(ruta.name)
         blame = None
@@ -61,6 +71,8 @@ def main():
             if clave in vistos:       # misma marca repetida en varios archivos: se cuenta una vez, con el primero
                 continue
             vistos.add(clave)
+            if (ruta.relative_to(RAIZ).as_posix(), n) in hechas:
+                continue
             filas.append((f, ruta.relative_to(RAIZ).as_posix(), n, texto[:170]))
     con = [x for x in filas if x[0]]
     sin = [x for x in filas if not x[0]]

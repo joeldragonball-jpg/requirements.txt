@@ -10,6 +10,15 @@ IDX = RAIZ / 'docs' / 'orbita' / 'img' / 'tema.json'
 ANCHO = 900   # px de la miniatura guardada (antes 500: se veía pixelada en los banners)
 MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
 MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b', re.I)
+# Descartadas a ojo: el título parece bueno pero la foto no sirve.
+VETADAS = {
+ 'Bank of Japan building (79799).jpg',
+ 'Mountain Pass Rare Earth Mine, Mountain Pass, California (15469739669).jpg',
+ '2025 construction Eccles Federal Reserve Building Washington DC 2025-12-17 13-25-19.jpg',
+ '171103 Former Morioka Bank Head Office Morioka Iwate pref Japan01bs5.jpg',
+ 'Mountain Pass Rare Earth Mine, Mountain Pass, California (15470415247).jpg',
+ 'An artists concept of the NATO Defense Satellite Communications System II satellite in orbit.jpg',
+}
 UA = {'User-Agent': 'OrbitaPersonal/1.0 (proyecto personal de seguimiento; fotos de Wikimedia Commons)'}
 
 # slug: (etiqueta, [consultas])
@@ -82,11 +91,14 @@ def api(params):
 def mejores(q):
     j = api({'action': 'query', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': q + ' filetype:bitmap', 'gsrlimit': 14,
              'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': ANCHO})
+    if 'error' in j:  # p. ej. «búsqueda demasiado ocupada»: no es lo mismo que no haber fotos
+        raise RuntimeError(j['error'].get('code', 'error'))
     pgs = sorted((j.get('query', {}).get('pages', {})).values(), key=lambda p: p.get('index', 99))
     res = []
     for p in pgs:
         ii = (p.get('imageinfo') or [{}])[0]
         t = p.get('title', '')
+        if t.replace('File:', '') in VETADAS: continue
         if ii.get('mime') != 'image/jpeg' or not ii.get('thumburl'): continue
         w, h = ii.get('width', 0), ii.get('height', 0)
         if w < 1000 or h == 0 or not (1.2 <= w / h <= 2.6): continue
