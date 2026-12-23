@@ -1047,7 +1047,7 @@ function vivoCargar(){
     const y=document.scrollingElement?document.scrollingElement.scrollTop:0;pintarTodo();if(document.scrollingElement)document.scrollingElement.scrollTop=y});
   clearTimeout(vivoCargar.t);vivoCargar.t=setTimeout(vivoCargar,300000)}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,vistos=new Set();
-function ir(id){const cambia=tab!==id;tab=id;if(!listo)return;if(cambia){document.querySelectorAll('.pop-v').forEach(p=>p.remove());if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
+function ir(id){if(!TABS.some(t=>t[0]===id))id='resumen';/* una pestaña que no existe en la dirección (?v=…) no rompe la página */const cambia=tab!==id;tab=id;if(!listo)return;if(cambia){document.querySelectorAll('.pop-v').forEach(p=>p.remove());if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
   const sec=$('v-'+id);sec.classList.remove('ent','fx');void sec.offsetWidth;const primera=!vistos.has(id);
   if(!RM){sec.classList.add('ent');if(primera){sec.classList.add('fx');clearTimeout(sec.tfx);sec.tfx=setTimeout(()=>sec.classList.remove('fx'),1800)}}
   pintarTodo();if(primera){vistos.add(id);contar(sec)}}
