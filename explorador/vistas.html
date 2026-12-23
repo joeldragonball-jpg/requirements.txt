@@ -807,7 +807,36 @@ function velaContexto(sym,ctx){
     for(const f of filas){const tr=el('tr');for(const c of ['Valor','7 días','30 días','90 días','Frente al máximo de 2 años']){const td=el('td',null,f[c]);if(c!=='Valor'){td.style.textAlign='right';if(f[c].startsWith('-')||f[c].startsWith('−'))td.style.color='#e0605a';else if(f[c].startsWith('+'))td.style.color='#2fcf85'}tr.append(td)}t.append(tr)}
     let lec='';if(n>=3){const pc=cae/n,ps=sube/n;lec=cae+' de '+n+' valores de riesgo caen más de '+umbral+' % en 30 días y '+sube+' suben más de '+umbral+' %. '+(pc>=.7?'Se mueven casi todos a la vez: apunta a un factor común (mercado, tipos, divisa) más que a algo propio de este valor.':ps>=.7?'Suben casi todos a la vez: factor común.':pc<=.3&&ps<=.3?'Reacción mixta: si este valor se mueve y los demás no, la causa puede ser propia.':'Reacción repartida, sin patrón claro.')}
     const w=el('div');w.append(el('h4',null,'¿Se mueve solo o con el resto?'),scrollX(t));if(lec)w.append(el('p','nota-v',lec+' Es una lectura de coincidencia en el tiempo, no una causa demostrada.'));ctx.append(w)})}
-let velaRango='6M';
+/* 23-dic · velas de 1 hora («ayer y hoy»). Cripto: Binance desde el navegador (en directo); resto: velas_hoy.json de la rama «datos» (precios.yml, cada hora). */
+const VELAS_BINANCE={'BTC-USD':'BTCUSDT','ETH-USD':'ETHUSDT','XRP-USD':'XRPUSDT','XLM-USD':'XLMUSDT','SOL-USD':'SOLUSDT'};
+const velaES=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+let VELAS_HOY=null;
+function velaHoras(sym){
+  const jf=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  const fila=off=>x=>[velaES.format(new Date(x[0]*1000)),x[1],x[2],x[3],x[4],x[5],new Date((x[0]+off)*1000).toISOString().slice(0,10)];
+  const fichero=()=>{if(!VELAS_HOY||Date.now()-VELAS_HOY.t>600000)VELAS_HOY={t:Date.now(),p:jf('https://raw.githubusercontent.com/joeldragonball-jpg/requirements.txt/datos/precios/velas_hoy.json')};
+    return VELAS_HOY.p.then(d=>{const e=d.s[sym];if(!e)return false;return{f:e.h.map(fila(e.off)),fuente:d.fuente+', leído '+d.leido}}).catch(()=>{VELAS_HOY=null;return false})};
+  const b=VELAS_BINANCE[sym];
+  return b?jf('https://data-api.binance.vision/api/v3/klines?symbol='+b+'&interval=1h&limit=120').then(k=>({f:k.map(x=>fila(0)([x[0]/1000,+x[1],+x[2],+x[3],+x[4],+x[5]])),fuente:'Binance (par '+b+', una sola plataforma; puede diferir algo del precio medio), pedido ahora',cripto:true})).catch(fichero):fichero()}
+/* resumen «hoy» y «ayer»: el día en curso sale de las velas por horas si las hay; el cierre de cada día, de las diarias */
+function velaResumen(J,HH){
+  const d=J.d||[],w=el('div');if(d.length<3)return w;
+  let S;if(HH){const m=new Map();for(const r of HH.f){const e=m.get(r[6]);if(!e)m.set(r[6],{dia:r[6],h:r[2],l:r[3],c:r[4],hora:r[0].slice(11,16)});else{e.h=Math.max(e.h,r[2]);e.l=Math.min(e.l,r[3]);e.c=r[4];e.hora=r[0].slice(11,16)}}S=[...m.values()]}
+  else S=d.slice(-3).map(r=>({dia:r[0],h:r[2],l:r[3],c:r[4]}));
+  if(S.length<2)return w;
+  const hoy=velaES.format(new Date()).slice(0,10),u=S[S.length-1],a=S[S.length-2],enCurso=u.dia>=hoy;
+  const cierre=x=>{const r=d.find(z=>z[0]===x.dia);return r?r[4]:x.c},previo=dia=>{const k=S.findIndex(x=>x.dia===dia);if(k>0)return cierre(S[k-1]);for(let i=d.length-1;i>=0;i--)if(d[i][0]<dia)return d[i][4];return null};
+  const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),dm=f=>f.slice(8,10)+'-'+f.slice(5,7);
+  const linea=(titulo,dia,precio,base,extra)=>{const p=el('div');p.style.cssText='margin:2px 0';const b=el('b',null,titulo+' ('+dm(dia)+'): ');p.append(b,document.createTextNode(n2(precio)+' '+J.m));
+    if(base){const v=(precio/base-1)*100,q=el('b',null,' '+(v>=0?'▲ +':'▼ ')+v.toLocaleString('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2})+' %');q.style.color=v>=0?'#2fcf85':'#e0605a';p.append(q)}
+    if(extra){const x=el('span',null,' · '+extra);x.style.color='#a0a0a5';p.append(x)}return p};
+  const ayerEs=x=>{const t=new Date(hoy+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-1);return x===t.toISOString().slice(0,10)?'Ayer':'Sesión anterior'};
+  const rango=x=>'mínimo '+n2(x.l)+', máximo '+n2(x.h);
+  if(enCurso)w.append(linea('Hoy, en curso',u.dia,u.c,previo(u.dia),rango(u)+(u.hora?' · última vela de las '+u.hora+' (hora de España)':'')),linea(ayerEs(a.dia),a.dia,cierre(a),previo(a.dia),'cierre · '+rango(a)));
+  else w.append(linea('Última sesión',u.dia,cierre(u),previo(u.dia),'cierre · '+rango(u)+' · de hoy aún no hay datos (mercado cerrado, sin abrir o sin leer)'),linea('Sesión anterior',a.dia,cierre(a),previo(a.dia),'cierre'));
+  w.style.cssText='background:#141416;border:1px solid #2f2f32;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.5';
+  return w}
+let velaRango='Ayer y hoy';
 function verVelas(sym){
   const S=D.velas.simbolos,NS='http://www.w3.org/2000/svg';
   const sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
@@ -822,17 +851,22 @@ function verVelas(sym){
   const grupos={};for(const k in S)(grupos[S[k].g]=grupos[S[k].g]||[]).push(k);
   for(const g in grupos){const og=document.createElement('optgroup');og.label=g;for(const k of grupos[g].sort((a,z)=>S[a].n.localeCompare(S[z].n))){const o=el('option',null,S[k].n+' ('+k+')');o.value=k;og.append(o)}sel.append(og)}
   sel.value=sym;sel.onchange=()=>verVelas(sel.value);bar.append(sel);
-  const RANGOS={'1M':['d',22],'3M':['d',66],'6M':['d',130],'1A':['d',260],'2A':['d',9999],'5A sem.':['w',260],'10A sem.':['w',9999],'Mensual':['mes',9999]};
+  const RANGOS={'Ayer y hoy':['h',2],'5 días':['h',5],'1M':['d',22],'3M':['d',66],'6M':['d',130],'1A':['d',260],'2A':['d',9999],'5A sem.':['w',260],'10A sem.':['w',9999],'Mensual':['mes',9999]};
   const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
   const rel=el('div');let todas=false;const br=el('button','cad-bt','🔗 Relaciones de todos los valores');br.type='button';br.onclick=()=>{todas=!todas;br.classList.toggle('on',todas);pintaRel()};bar.append(br);
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
-  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v');const ctx=el('div'),comp=el('div'),per=el('div');caja.append(bar,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
-  let J=null;
+  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');caja.append(bar,res,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  let J=null,HH=null;/* HH: null = cargando, false = sin velas por horas */
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
-  const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4);
+  const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4)+(f.length>10?' '+f.slice(11,16):'');
   function pinta(){
     for(const k in bts)bts[k].classList.toggle('on',k===velaRango);
-    const [serie,n]=RANGOS[velaRango],F=(J[serie]||[]).slice(-n);host.textContent='';
+    let [serie,n]=RANGOS[velaRango],F,aviso='';host.textContent='';
+    if(serie==='h'){
+      if(HH===null){info.textContent='Cargando las velas por horas…';return}
+      if(HH){const ses=[...new Set(HH.f.map(r=>r[6]))].slice(-n);F=HH.f.filter(r=>ses.includes(r[6]))}
+      else{serie='d';F=(J.d||[]).slice(-n);aviso='Este valor no tiene velas por horas: se enseñan las diarias. '}
+    }else F=(J[serie]||[]).slice(-n);
     if(!F.length){info.textContent='Sin velas para este periodo.';return}
     const hayVol=F.filter(r=>r[5]>0).length>F.length*.6;
     const W=Math.max(340,Math.min(1780,host.clientWidth||1100)),H=Math.max(300,Math.min(820,Math.round(window.innerHeight*(window.innerWidth>=1300?.64:.58)))),L=8,R=68,T=8,B=22,HV=hayVol?Math.round((H-T-B)*.22):0,HP=H-T-B-HV-(hayVol?10:0);
@@ -851,11 +885,15 @@ function verVelas(sym){
     F.forEach((r,i)=>{const [f,o,h,l,c,v]=r,col=c>=o?'#2fcf85':'#e0605a';
       g.append(sv('line',{x1:X(i),x2:X(i),y1:Y(h),y2:Y(l),stroke:col,'stroke-width':1}),sv('rect',{x:X(i)-an/2,y:Y(Math.max(o,c)),width:an,height:Math.max(1,Math.abs(Y(o)-Y(c))),fill:col}));
       if(hayVol){const hv=v/vx*HV;g.append(sv('rect',{x:X(i)-an/2,y:H-B-hv,width:an,height:hv,fill:col,opacity:.55}))}
-      if(i%cada===0&&X(i)<W-R-20)g.append(sv('text',{x:X(i),y:H-6,fill:'#a0a0a5','font-size':11,'text-anchor':i?'middle':'start'},fd(f)))});
+      if(serie==='h'){const cambia=i&&r[6]!==F[i-1][6];
+        if(cambia)g.append(sv('line',{x1:L+i*paso,x2:L+i*paso,y1:T,y2:H-B,stroke:'#6a6a70','stroke-width':1,'stroke-dasharray':'4 4'}));
+        if((cambia||i===0)&&X(i)<W-R-30)g.append(sv('text',{x:X(i),y:H-6,fill:'#dedee1','font-size':11,'text-anchor':i?'middle':'start'},f.slice(8,10)+'-'+f.slice(5,7)));
+        else if(i%cada===0&&i>cada/2&&X(i)<W-R-20&&r[6]===F[Math.max(0,i-2)][6])g.append(sv('text',{x:X(i),y:H-6,fill:'#a0a0a5','font-size':11,'text-anchor':'middle'},f.slice(11,16)))}
+      else if(i%cada===0&&X(i)<W-R-20)g.append(sv('text',{x:X(i),y:H-6,fill:'#a0a0a5','font-size':11,'text-anchor':i?'middle':'start'},fd(f)))});
     if(hayVol)g.append(sv('text',{x:W-R+6,y:H-B-HV+10,fill:'#a0a0a5','font-size':11},'Volumen'),sv('text',{x:W-R+6,y:H-B-HV+24,fill:'#a0a0a5','font-size':11},nv(vx)));
     /* marcas: noticias verificadas que nombran este activo (punto bajo la vela; más grande y rojizo si el movimiento posterior fue ≥2× lo normal de este valor) */
     const not={},fin=serie==='d'?null:(serie==='w'?7:31);
-    for(const e of (J.__not||[])){let i=-1;if(serie==='d')i=F.findIndex(r=>r[0]>=e.f);else{for(let k=0;k<F.length;k++){if(F[k][0]<=e.f)i=k;else break}if(i===F.length-1){const t=new Date(F[i][0]+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+fin);if(e.f>t.toISOString().slice(0,10))i=-1}}
+    for(const e of (serie==='h'?[]:J.__not||[])){let i=-1;if(serie==='d')i=F.findIndex(r=>r[0]>=e.f);else{for(let k=0;k<F.length;k++){if(F[k][0]<=e.f)i=k;else break}if(i===F.length-1){const t=new Date(F[i][0]+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+fin);if(e.f>t.toISOString().slice(0,10))i=-1}}
       if(i>=0)(not[i]=not[i]||[]).push(e)}
     let marcas=0;for(const i in not){marcas++;const mx2=Math.max(...not[i].map(e=>e.x||0)),fuerte=mx2>=2;g.append(sv('circle',{cx:X(+i),cy:Y(F[i][3])+9,r:fuerte?5:3.5,fill:fuerte?'#ff6b3b':'#f0a53b'}))}
     const cur=sv('line',{x1:0,x2:0,y1:T,y2:H-B,stroke:'#dedee1','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'});g.append(cur);
@@ -887,9 +925,9 @@ function verVelas(sym){
       for(const e of lis.slice(0,12)){const tr=el('tr');tr.append(el('td',null,fd(e.f)),el('td',null,e.estado),el('td',null,e.txt.length>170?e.txt.slice(0,167)+'…':e.txt),el('td',null,e.mt||'sin velas diarias suficientes'));t.append(tr)}
       w.append(scrollX(t));if(lis.length>12)w.append(el('p','nota-v','Hay '+(lis.length-12)+' más; acércate a un periodo más corto para verlas.'));host.append(w)}
     const tot=(F[F.length-1][4]/F[0][1]-1)*100;
-    pie.textContent='En el periodo: '+(tot>=0?'+':'')+n2(tot)+' %. Verde: cierra por encima de la apertura; rojo: por debajo.'+(hayVol?'':' Este índice o tipo no tiene volumen en la fuente.')+(marcas?' Punto naranja: día con noticia verificada que nombra este activo o su sector; rojizo y grande si el precio se movió 2 o más veces lo normal en 1, 3 o 7 días (se elige el mayor de los tres, así que es un indicio, no una prueba). Coincidir en el tiempo no demuestra causa.':'')+' Barras azules a la derecha: volumen negociado a cada precio en el periodo (perfil de volumen); la más clara marca el precio con más volumen, que suele actuar como zona de referencia, sin garantía. Fuente: '+D.velas.fuente+', nivel S, leído '+D.velas.leido+'. El volumen es el que recoge la fuente, no el de todo el mercado. Informativo, no es recomendación.'}
+    pie.textContent=aviso+(serie==='h'?'Cada vela es 1 hora, en hora de España; la línea de puntos separa los días'+(VELAS_BINANCE[sym]?' (en cripto el día cambia a las 00:00 UTC)':'')+'. ':'')+'En el periodo: '+(tot>=0?'+':'')+n2(tot)+' %. Verde: cierra por encima de la apertura; rojo: por debajo.'+(hayVol?'':' Este índice o tipo no tiene volumen en la fuente.')+(marcas?' Punto naranja: día con noticia verificada que nombra este activo o su sector; rojizo y grande si el precio se movió 2 o más veces lo normal en 1, 3 o 7 días (se elige el mayor de los tres, así que es un indicio, no una prueba). Coincidir en el tiempo no demuestra causa.':'')+' Barras grises a la derecha: volumen negociado a cada precio en el periodo (perfil de volumen); la más clara marca el precio con más volumen, que suele actuar como zona de referencia, sin garantía. Fuente: '+(serie==='h'?HH.fuente:D.velas.fuente+', leído '+D.velas.leido)+', nivel S. El volumen es el que recoge la fuente, no el de todo el mercado. Informativo, no es recomendación.'}
   /* primero la carpeta de al lado (web publicada); si no la hay (app de Streamlit, archivo abierto en el PC), la publicada en GitHub Pages */
-  velaPide(S[sym].f).then(j=>{J=j;J.__not=velaNoticias(sym,J);pinta();velaContexto(sym,ctx);if(!VELAS_FONDO[sym])velaPertenencia(sym,per,J)}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
+  velaPide(S[sym].f).then(j=>{J=j;J.__not=velaNoticias(sym,J);pinta();velaHoras(sym).then(h=>{HH=h;if(!capa.isConnected)return;res.textContent='';res.append(velaResumen(J,HH));if(RANGOS[velaRango][0]==='h')pinta()});velaContexto(sym,ctx);if(!VELAS_FONDO[sym])velaPertenencia(sym,per,J)}).catch(()=>{info.textContent='No se pudieron cargar las velas. Hace falta conexión a internet.'})}
 /* 17-dic · abrir un gráfico desde la dirección: ?velas=XRP (lo usa orbita.bat). Acepta símbolo, ticker o parte del nombre. */
 setTimeout(()=>{try{
   const q=(new URLSearchParams(window.parent.location.search).get('velas')||'').trim();if(!q||!(D.velas||{}).simbolos)return;

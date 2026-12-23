@@ -4,7 +4,9 @@ Símbolos: watchlist.toml, índices de bolsas.json, activos de actualizar_precio
 Fuente: Yahoo Finance, chart API v8 (agregador, NO oficial) -> nivel [S]. Precios ajustados por splits, no por dividendos.
 Cada archivo se carga solo al abrir su gráfico, así la página no engorda. Si un símbolo falla se conserva el archivo anterior.
 
-Uso:  python scripts/leer_velas.py
+Uso:  python scripts/leer_velas.py                     (diarias, semanales y mensuales -> docs/orbita/velas/)
+      python scripts/leer_velas.py --hoy CARPETA       (velas de 1 hora de los últimos 5 días -> CARPETA/velas_hoy.json;
+                                                        lo lanza precios.yml cada hora y va a la rama «datos»)
 """
 import json
 import re
@@ -73,7 +75,15 @@ def velas(simbolo, rango, intervalo):
     desfase = max(int(d["meta"].get("gmtoffset") or 0), 0)
     q = d["indicators"]["quote"][0]
     filas = {}
-    for t, o, h, l, c, v in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"]):
+    # 23-dic: Yahoo deja a veces la última barra diaria SIN cierre (NVDA el 22-12) y el gráfico perdía «ayer».
+    # Si es la misma sesión que la cotización de mercado, se usa esa cotización como cierre (igual que yahoo_diario.py).
+    cierres = list(q["close"])
+    precio, hora = d["meta"].get("regularMarketPrice"), d["meta"].get("regularMarketTime")
+    sellos = d.get("timestamp") or []
+    dia = lambda t: datetime.fromtimestamp(t + desfase, timezone.utc).date()
+    if intervalo == "1d" and sellos and cierres and cierres[-1] is None and precio and hora and dia(hora) == dia(sellos[-1]):
+        cierres[-1] = precio
+    for t, o, h, l, c, v in zip(sellos, q["open"], q["high"], q["low"], cierres, q["volume"]):
         if None in (o, h, l, c):
             continue
         red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
@@ -86,6 +96,49 @@ def texto(cab, diarias, semanales, mensuales):
     """Una vela por línea: así git guarda solo lo que cambia cada día."""
     lista = lambda f: "[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in f) + "\n]"
     return json.dumps(cab, ensure_ascii=False)[:-1] + ',\n"d":' + lista(diarias) + ',\n"w":' + lista(semanales) + ',\n"mes":' + lista(mensuales) + "}\n"
+
+
+# 23-dic (Joel): «ayer y hoy» hora a hora. Solo los grupos que se miran a diario; el resto usa la vela diaria.
+GRUPOS_HOY = ("Seguimiento", "Cripto", "Índices", "Índices con pesos", "Macro y mercados", "Macro y contexto",
+              "Bolsas asiáticas", "Bolsas europeas", "Petróleo y energía", "Stablecoins")
+SUELTOS_HOY = ("NVDA", "AMD", "AVGO", "TSM", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "MSTR", "COIN")
+
+
+def horarias(simbolo):
+    """Velas de 1 hora de los últimos 5 días con sesión: (desfase de la bolsa en segundos, [[epoch, o, h, l, c, v], ...])."""
+    peticion = urllib.request.Request(URL.format(s=urllib.parse.quote(simbolo, safe=""), r="5d", i="60m"),
+                                      headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(peticion, timeout=20) as r:
+        d = json.loads(r.read().decode("utf-8", errors="replace"))["chart"]["result"][0]
+    q = d["indicators"]["quote"][0]
+    red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
+    filas = [[int(t), red(o), red(h), red(l), red(c), int(v or 0)]
+             for t, o, h, l, c, v in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"])
+             if None not in (o, h, l, c)]
+    return int(d["meta"].get("gmtoffset") or 0), filas
+
+
+def hoy(carpeta):
+    trozos, fallos = [], 0
+    for s, info in simbolos().items():
+        if info["g"] not in GRUPOS_HOY and s not in SUELTOS_HOY:
+            continue
+        try:
+            desfase, filas = horarias(s)
+            if filas:
+                lineas = ",\n".join(json.dumps(x, separators=(",", ":")) for x in filas)
+                trozos.append(f'{json.dumps(s)}:{{"off":{desfase},"h":[\n{lineas}\n]}}')
+        except Exception:
+            fallos += 1
+        time.sleep(0.2)
+    print(f"velas de 1 hora: {len(trozos)} símbolos, {fallos} fallos")
+    if trozos:      # si la fuente no responde se deja el archivo anterior
+        cab = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "fuente": "Yahoo Finance (agregador, no oficial)", "nivel": "S"}
+        destino = Path(carpeta)
+        destino.mkdir(parents=True, exist_ok=True)
+        (destino / "velas_hoy.json").write_text(json.dumps(cab, ensure_ascii=False)[:-1] + ',\n"s":{\n' + ",\n".join(trozos) + "\n}}\n",
+                                                encoding="utf-8", newline="\n")
+    return 0
 
 
 def main():
@@ -121,4 +174,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "--hoy":
+        sys.exit(hoy(sys.argv[2]))
     sys.exit(main())

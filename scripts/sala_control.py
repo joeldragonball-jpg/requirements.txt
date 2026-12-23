@@ -80,11 +80,13 @@ def meta_workflows():
         silencia = "|| true" in t or "continue-on-error" in t
         porsem = []
         for c in crons:
-            m, h, _, _, d = c.split()
+            m, h, dm, _, d = c.split()
             dias = _campo(d.replace("7", "0"), 0, 6)
-            porsem.append((len(_campo(m, 0, 59)) * len(_campo(h, 0, 23)), len(dias)))
+            # «día 3 de cada mes» no es diario: con día del mes fijo se cuentan esos días repartidos en la semana (7 de cada 30)
+            n_dias = len(_campo(dm, 1, 31)) * 7 / 30 if dm != "*" else len(dias)
+            porsem.append((len(_campo(m, 0, 59)) * len(_campo(h, 0, 23)), n_dias))
         # ejecuciones esperadas por semana (suma de todos los cron)
-        sem = sum(n * dd for n, dd in porsem)
+        sem = round(sum(n * dd for n, dd in porsem))
         salida.append({
             "archivo": os.path.basename(f),
             "nombre": nombre.group(1).strip() if nombre else os.path.basename(f),
