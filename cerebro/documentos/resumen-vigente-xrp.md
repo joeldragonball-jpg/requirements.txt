@@ -121,6 +121,7 @@ Precios y niveles de mayo-2026 (oro, Brent ~$100-112, 10 años ~4,58 %, BTC ~$77
 - Préstamo con colateral cripto: entregar y recuperar el colateral no es transmisión; **la liquidación sí** tributa; los intereses no son deducibles (DGT V0648-24, vía despachos) [S] [VERIFICAR leyendo la consulta en petete].
 - Staking: rendimiento del capital mobiliario (art. 25.2 LIRPF), valorado en euros el día de cobro [S]. Tokens LP de AMM y recompensas DeFi: sin criterio claro [VERIFICAR].
 - Modelo 721 (cripto en el extranjero > €50.000) y DAC8 (datos desde 1-ene-2026, primera declaración en 2027): el proyecto de orden de mar-2026 reorganiza los modelos 172, 175 y 721; la ley de transposición de DAC8 no consta aprobada [VERIFICAR en el BOE].
+  - 23-dic-2026 [P]: DAC8 NO está incorporada en España (proyecto 121/000060 «Caducado» en el Congreso; dictamen motivado de la Comisión el 19-nov). El umbral del 721 (más de 50.000 € a 31-dic, plazo 1-ene a 31-mar) está en el art. 42 quater del RD 1065/2007.
 - Impuesto de salida (art. 95 bis): no incluye criptomonedas ordinarias (DGT V0666-2025) [S].
 
 **Patrimonio, residencia y territorio**
