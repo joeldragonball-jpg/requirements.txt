@@ -38,3 +38,6 @@ No tratada en los vídeos.
 ## Dudas y datos a verificar
 - DTCC, tres plazos distintos (no contradictorios): tokenización de DTC oct-2026; Collateral AppChain (Chainlink CRE, Besu) 4T-2026; DTC en Stellar 1.ª mitad de 2027 (secundarias: Ledger Insights, Decrypt). El «retraso a Q1 2027» del vídeo está [VERIFICAR].
 - Entrevistada: nombre y medio original [VERIFICAR].
+
+## Comprobación 2026-12-23
+- [P] El servicio de tokenización de DTC (la central de valores de EE. UU.) arrancó el 28-oct-2026 en Canton y en la red privada Besu de DTCC. Stellar no está activa todavía: DTCC la espera para el primer semestre de 2027 (dtcc.com, notas del 27-may y 28-oct-2026).

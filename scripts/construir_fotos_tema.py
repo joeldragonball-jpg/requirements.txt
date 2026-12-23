@@ -9,9 +9,15 @@ OUT = RAIZ / 'docs' / 'orbita' / 'img' / 't'
 IDX = RAIZ / 'docs' / 'orbita' / 'img' / 'tema.json'
 ANCHO = 900   # px de la miniatura guardada (antes 500: se veía pixelada en los banners)
 MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
-MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b', re.I)
+MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b|^\d{6}-R-\d', re.I)  # 010400-R-…: fotos de archivo en blanco y negro
 # Descartadas a ojo: el título parece bueno pero la foto no sirve.
 VETADAS = {
+ '010412-R-464-018 (33442142306).jpg',
+ 'Maipu Avenue skyline in Florida, Buenos Aires Province.jpg',
+ '010400-R-205-039 (32668753393).jpg',
+ 'Avance Metrobús L7 11 01.jpg',
+ 'Obelisco de Buenos Aires Sùper TC 2000 2012.jpg',
+ 'Echo - A Passive Communications Satellite - GPN-2002-000122.jpg',
  'Saga Nabeshima Substation.jpg',
  'USNS Kingsport Satellite Communications Ship.jpg',
  'Florida, Buenos Aires Province skyline 2.jpg',
@@ -30,8 +36,8 @@ TEMAS = {
  'electricidad': ('Red eléctrica', ['electricity pylons sunset', 'electrical substation transformers', 'high voltage power lines']),
  'tierrasraras': ('Tierras raras y minerales críticos', ['rare earth oxides', 'rare earth mine', 'open pit mine aerial photograph']),
  'espacio': ('Espacio y satélites', ['SpaceX Starship launch', 'Falcon 9 launch', 'communications satellite in orbit']),
- 'mexico': ('México', ['Mexico City skyline', 'Paseo de la Reforma']),
- 'argentina': ('Argentina', ['Buenos Aires skyline', 'Obelisco Buenos Aires']),
+ 'mexico': ('México', ['Category:Skylines of Mexico City', 'Category:Paseo de la Reforma', 'Mexico City skyline', 'Paseo de la Reforma']),
+ 'argentina': ('Argentina', ['Category:Skylines of Buenos Aires', 'Category:Obelisco de Buenos Aires', 'Buenos Aires skyline', 'Obelisco Buenos Aires']),
  'petroleo': ('Petróleo', ['oil tanker at sea', 'oil refinery', 'oil pumpjack sunset']),
  'gas': ('Gas natural', ['LNG carrier ship', 'natural gas pipeline']),
  'oro': ('Oro', ['gold bars bullion', 'gold ingots']),
@@ -92,8 +98,12 @@ def api(params):
 
 
 def mejores(q):
-    j = api({'action': 'query', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': q + ' filetype:bitmap', 'gsrlimit': 14,
-             'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': ANCHO})
+    # «Category:…» lista una categoría de Commons: no pasa por el buscador, que a veces está saturado.
+    if q.startswith('Category:'):
+        busca = {'generator': 'categorymembers', 'gcmtitle': q, 'gcmtype': 'file', 'gcmlimit': 30}
+    else:
+        busca = {'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': q + ' filetype:bitmap', 'gsrlimit': 14}
+    j = api(dict(busca, action='query', prop='imageinfo', iiprop='url|size|mime|extmetadata', iiurlwidth=ANCHO))
     if 'error' in j:  # p. ej. «búsqueda demasiado ocupada»: no es lo mismo que no haber fotos
         raise RuntimeError(j['error'].get('code', 'error'))
     pgs = sorted((j.get('query', {}).get('pages', {})).values(), key=lambda p: p.get('index', 99))
