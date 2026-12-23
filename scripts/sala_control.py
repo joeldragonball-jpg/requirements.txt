@@ -69,6 +69,14 @@ def _campo(c, lo, hi):
     return s
 
 
+def higiene(t):
+    """Cuatro comprobaciones de orden y seguridad que se leen en el propio .yml."""
+    usos = [u for u in re.findall(r"^\s*(?:-\s*)?uses:\s*(\S+)", t, re.M) if not u.startswith("./")]
+    return {"permisos": bool(re.search(r"^\s*permissions:", t, re.M)), "limite_tiempo": "timeout-minutes" in t,
+            "sin_solape": bool(re.search(r"^\s*concurrency:", t, re.M)),
+            "acciones_fijadas": all(re.search(r"@[0-9a-f]{40}$", u) for u in usos)}
+
+
 def meta_workflows():
     salida = []
     for f in sorted(glob.glob(os.path.join(RAIZ, ".github", "workflows", "*.yml"))):
@@ -94,6 +102,7 @@ def meta_workflows():
             "cron_pausado": comentados,
             "ia": ia,
             "silencia_errores": silencia,
+            "higiene": higiene(t),
             "esperadas_semana": sem,
             "modo": "programado" if crons else ("pausado (solo a mano)" if comentados else "a mano / lo lanza otro"),
         })
@@ -136,7 +145,19 @@ def historial(archivo):
     return {"total_7d": total, "ok": cuenta.get("success", 0), "fallos": fallos_api if fallos_api is not None else cuenta.get("failure", 0),
             "cancelados": cuenta.get("cancelled", 0), "saltados": cuenta.get("skipped", 0),
             "min_medios": round(sum(minutos) / len(minutos), 1) if minutos else None,
-            "ultimo": ult}
+            "ultimo": ult, "ultimas": [_pasada(x) for x in runs[:40]]}
+
+
+def _pasada(x):
+    """[inicio UTC al minuto, resultado, minutos, evento] de una ejecución."""
+    res = x.get("conclusion") or x.get("status") or "?"
+    try:
+        ini = datetime.fromisoformat(x["created_at"].replace("Z", "+00:00"))
+        fin = datetime.fromisoformat(x["updated_at"].replace("Z", "+00:00"))
+        dur = round((fin - ini).total_seconds() / 60, 1)
+    except Exception:
+        dur = None
+    return [x.get("created_at", "")[:16], res, dur, x.get("event", "")]
 
 
 # Workflows cuyo cron GitHub se salta casi siempre (medido: precios ~3-4 al día, votos ~4 al día). Se juzgan por frescura
@@ -179,6 +200,9 @@ def choques(ws):
 
 
 # ---------- 2. Tokens de los bots con IA (rama «datos») ----------
+BOTS_DIA = {}
+
+
 def bots_ia():
     registros = []
     for url, ruta in ((f"{RAW}/noticias/noticias.json", "uso"), (f"{RAW}/uso/chat.json", None), (f"{RAW}/uso/documentos.json", None),
@@ -202,6 +226,13 @@ def bots_ia():
                 p[f"cache_lec_{ventana}"] += e.get("cache_lectura", 0) or 0
                 p[f"cache_esc_{ventana}"] += e.get("cache_escritura", 0) or 0
                 p[f"llamadas_{ventana}"] += 1
+    dias_t = defaultdict(lambda: defaultdict(int))
+    for e in registros:
+        f = e.get("fecha", "")[:10]
+        if f and (AHORA.date() - datetime.fromisoformat(f).date()).days < 30:
+            dias_t[f][e.get("origen", "?")] += (e.get("entrada", 0) or 0) + (e.get("salida", 0) or 0)
+    BOTS_DIA.clear()
+    BOTS_DIA.update({k: dict(v) for k, v in sorted(dias_t.items())})
     return {k: dict(v) for k, v in sorted(por.items())}
 
 
@@ -279,6 +310,7 @@ def frescura():
         return {}
     its = sorted(d.get("items", []), key=lambda x: -(x.get("dias") or 0))
     return {"generado": d.get("generado"), "resumen": d.get("resumen"),
+            "todas": [[i.get("archivo"), i.get("dias"), i.get("semaforo"), i.get("fecha_dato")] for i in its],
             "mas_viejas": [{k: i.get(k) for k in ("archivo", "dias", "semaforo", "fecha_dato")}
                            for i in its if i.get("semaforo") in ("rojo", "amarillo")][:12]}
 
@@ -418,6 +450,31 @@ def tareas_programadas(ses):
     return out
 
 
+PESADOS = ["docs/orbita/index.html", "docs/movil/data.json", "docs/movil/seguimiento.json", "explorador/datos.json",
+           "explorador/voces.json", "explorador/paneles.json", "explorador/precios_historico.json", "docs/sala/datos.json"]
+
+
+def pesos():
+    res = []
+    for r in PESADOS:
+        try:
+            res.append([r, os.path.getsize(os.path.join(RAIZ, *r.split("/")))])
+        except OSError:
+            pass
+    return sorted(res, key=lambda x: -x[1])
+
+
+def serie_estados(o, previa):
+    """Una letra por medición (v, a, r, g) para cada cosa vigilada; se guardan las últimas 96 (unos dos días)."""
+    L = {"verde": "v", "amarillo": "a", "rojo": "r"}
+    ahora = {f"w:{w['archivo']}": w["semaforo"] for w in o["workflows"] if w["modo"] == "programado"}
+    ahora.update({f"t:{t['id']}": t["estado"] for t in o["tareas"]})
+    ahora.update({f"f:{f['ruta']}": f["estado"] for f in o["fuentes"]})
+    ahora["pages"] = o["pages"].get("estado")
+    ahora["worker"] = o["cloudflare"].get("estado")
+    return {k: (previa.get(k, "") + L.get(v, "g"))[-96:] for k, v in ahora.items()}
+
+
 def construir(con_sesiones=True, nube=False):
     ws = meta_workflows()
     ruta_salida = os.path.join(RAIZ, "docs", "sala", "datos.json") if nube else SALIDA
@@ -441,6 +498,13 @@ def construir(con_sesiones=True, nube=False):
             out["sesiones"] = pub["sesiones"]
             out["sesiones_origen"] = "foto local del " + pub["generado"]
     out["tareas"] = tareas_programadas(out.get("sesiones"))
+    out["bots_dia"] = dict(BOTS_DIA)
+    out["pesos"] = pesos()
+    try:
+        previa = json.load(open(ruta_salida, encoding="utf8")).get("serie", {})
+    except Exception:
+        previa = {}
+    out["serie"] = serie_estados(out, previa)
     try:   # serie corta para las mini-gráficas: un punto por medición (máx. 500)
         hist = json.load(open(ruta_salida, encoding="utf8")).get("historial", [])
     except Exception:

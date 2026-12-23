@@ -1,165 +1,374 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sala de control</title>
-<link rel="icon" type="image/png" href="icono.png"><meta name="theme-color" content="#070a12">
+<link rel="icon" type="image/png" href="icono.png"><meta name="theme-color" content="#060913">
 <style>
-:root{--bg:#070a12;--p:#111726;--p2:#171f33;--l:#26304a;--tx:#e9ecf5;--mu:#8d97b3;--ok:#2fe08f;--av:#ffd166;--ro:#ff5d6c;--gr:#5b657f;--az:#4ea8ff;--na:#ff9f43;--mo:#b794f6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 500px at 15% -10%,#14204a55,transparent),radial-gradient(900px 500px at 100% 0,#2a144a40,transparent),var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#070a12cc;border-bottom:1px solid var(--l);padding:10px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{font-weight:700;font-size:18px;letter-spacing:.2px;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;font-size:20px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;font-weight:600;font-size:13px;border:1px solid}
-.pill.ok{color:var(--ok);border-color:#2fe08f55;background:#2fe08f14}.pill.av{color:var(--av);border-color:#ffd16655;background:#ffd16614}.pill.ro{color:var(--ro);border-color:#ff5d6c66;background:#ff5d6c18}
-.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:pulso 2s infinite}@keyframes pulso{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+:root{color-scheme:dark;--bg:#060913;--p:#0f1627;--p2:#16203a;--l:#25314f;--tx:#eef1fa;--mu:#9aa6c6;--fa:#66729a;--ok:#2fe08f;--av:#ffc857;--ro:#ff5d6c;--gr:#4b567a;--az:#4ea8ff;--cy:#38e1ff;--na:#ff9f43;--mo:#b794f6;--ro2:#ff7ac6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:14px/1.45 "Segoe UI Variable",system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;background:
+ radial-gradient(1100px 600px at 8% -12%,#1d3a8a55,transparent 60%),radial-gradient(900px 600px at 105% 0,#5b1f7a40,transparent 60%),radial-gradient(900px 700px at 50% 120%,#0b5d6b33,transparent 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#8aa0ff0a 1px,transparent 1px),linear-gradient(90deg,#8aa0ff0a 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 70%)}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+/* menú */
+#lat{position:sticky;top:0;height:100vh;padding:14px 10px;border-right:1px solid var(--l);background:#080c19cc;backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:4px;z-index:25}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:4px 8px 14px}
+.logo i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--cy),#6f5bff);color:#06101c;font-size:19px}
+#nav{display:flex;flex-direction:column;gap:3px;overflow:auto}
+#nav a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;color:var(--mu);cursor:pointer;user-select:none;white-space:nowrap;border:1px solid transparent}
+#nav a i{font-style:normal;width:20px;text-align:center}
+#nav a:hover{color:var(--tx);background:#ffffff0a}
+#nav a.on{color:var(--tx);background:linear-gradient(90deg,#4ea8ff30,#4ea8ff0a);border-color:#4ea8ff55;font-weight:600}
+#nav a b{margin-left:auto;background:var(--ro);color:#fff;border-radius:99px;font-size:10.5px;padding:1px 7px}#nav a b.av{background:var(--av);color:#1b1300}#nav a b.n{background:#2b3658;color:var(--mu)}
+.pie{margin-top:auto;font-size:11px;color:var(--fa);padding:8px}
+/* cabecera */
+header{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:11px 20px;background:#060913d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+header h1{font-size:19px;margin:0;font-weight:700}
 .sp{flex:1}.mu{color:var(--mu);font-size:12px}
-input.b{background:var(--p);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:7px 12px;width:210px;outline:0}input.b:focus{border-color:var(--az)}
-button,.btn{background:var(--p2);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;text-decoration:none}button:hover,.btn:hover{border-color:var(--az)}
-nav{display:flex;gap:4px;padding:10px 22px 0;overflow-x:auto}nav a{padding:8px 15px;border-radius:10px 10px 0 0;color:var(--mu);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;user-select:none}nav a:hover{color:var(--tx)}nav a.on{color:var(--tx);border-color:var(--az);background:#ffffff08}
-nav a b{background:var(--ro);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;margin-left:5px}nav a b.av{background:var(--av);color:#111}
-main{padding:16px 22px 60px;max-width:1500px;margin:auto}
-.v{display:none;animation:ent .25s}.v.on{display:block}@keyframes ent{from{opacity:0;transform:translateY(6px)}}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--mu);margin:22px 0 10px;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-.k{background:linear-gradient(160deg,var(--p2),var(--p));border:1px solid var(--l);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;cursor:pointer;transition:.15s}.k:hover{transform:translateY(-2px);border-color:#3a4870}
-.k::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--ok))}
-.k small{color:var(--mu);display:block}.k b{font-size:30px;font-weight:650;letter-spacing:-.5px}.k b em{font-style:normal;font-size:16px;color:var(--mu);font-weight:400}.k span{display:block;color:var(--mu);font-size:12px;margin-top:2px}
-.k svg{position:absolute;right:10px;bottom:8px;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
-.c{background:var(--p);border:1px solid var(--l);border-radius:13px;padding:10px 12px;border-left:4px solid var(--c,var(--ok));cursor:pointer;transition:.12s;position:relative}.c:hover{transform:translateY(-2px);background:var(--p2)}
-.c.verde{--c:var(--ok)}.c.amarillo{--c:var(--av);background:#201c10}.c.rojo{--c:var(--ro);background:#2a1317;animation:alerta 2.4s infinite}.c.gris{--c:var(--gr);opacity:.78}
-@keyframes alerta{50%{box-shadow:0 0 0 1px #ff5d6c88,0 0 18px #ff5d6c33}}
-.c .t{display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:13px}.ia{background:var(--mo);color:#12081f;border-radius:5px;padding:0 6px;font-size:10px;font-weight:700;height:16px;line-height:16px}
-.bar{height:6px;background:#222b42;border-radius:4px;margin:8px 0 5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--c,var(--ok));transition:width .6s}
-.c .s{font-size:12px;color:#b7bfd6}.c .m{font-size:11px;color:var(--gr);margin-top:2px;font-family:ui-monospace,monospace}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.chip{padding:5px 12px;border-radius:99px;border:1px solid var(--l);background:var(--p);cursor:pointer;font-size:12px;user-select:none}.chip.on{border-color:var(--az);color:var(--az);background:#4ea8ff14}
-.al{background:linear-gradient(90deg,#ff5d6c22,transparent);border:1px solid #ff5d6c55;border-radius:12px;padding:9px 13px;margin-bottom:8px;cursor:pointer}.al.av{background:linear-gradient(90deg,#ffd16620,transparent);border-color:#ffd16655}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}.pn{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:12px 16px}
-.br{display:grid;grid-template-columns:170px 1fr;gap:1px 12px;margin:9px 0;align-items:center;cursor:pointer}.br:hover span{color:var(--az)}.br span{font-size:12.5px}.br u{grid-column:2;text-decoration:none;color:var(--mu);font-size:11px}
-.tr{height:10px;background:#222b42;border-radius:6px;display:flex;overflow:hidden}.tr i{display:block;transition:width .6s}.e{background:var(--az)}.s2{background:var(--na)}
-.fb{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:10px}.fb i{font-style:normal;text-align:center;color:#07101a;font-weight:700;line-height:26px}
-table{border-collapse:collapse;width:100%;font-size:12.5px}th{text-align:left;color:var(--mu);font-weight:600;padding:7px 8px;border-bottom:1px solid var(--l);cursor:pointer;user-select:none;position:sticky;top:0;background:var(--p)}td{padding:6px 8px;border-bottom:1px solid #1a2238}tr:hover td{background:#ffffff06}
-.dr{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:#0c1120f2;backdrop-filter:blur(14px);border-left:1px solid var(--l);z-index:40;transform:translateX(105%);transition:.25s;padding:20px;overflow:auto}.dr.on{transform:none}
-.dr h3{margin:0 0 4px;font-size:18px}.dr dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:14px 0}.dr dt{color:var(--mu)}.dr dd{margin:0;word-break:break-word}.x{position:absolute;right:14px;top:12px}
-.chip2{display:inline-block;background:#1b2440;border-radius:99px;padding:3px 10px;margin:2px;font-size:11.5px}.empty{color:var(--mu);padding:14px}
-footer{color:var(--gr);font-size:12px;text-align:center;padding:30px}
-@media(max-width:700px){header{padding:8px 12px}main{padding:12px}.two{grid-template-columns:1fr}.br{grid-template-columns:110px 1fr}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;font-weight:700;font-size:13px;border:1px solid;cursor:pointer}
+.pill.ok{color:var(--ok);border-color:#2fe08f66;background:#2fe08f16}.pill.av{color:var(--av);border-color:#ffc85766;background:#ffc85716}.pill.ro{color:var(--ro);border-color:#ff5d6c77;background:#ff5d6c1c}.pill.gr{color:var(--mu);border-color:var(--l)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pulso 2s infinite}@keyframes pulso{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.reloj{font-variant-numeric:tabular-nums;font-size:20px;font-weight:650;letter-spacing:.5px}
+input.b{background:var(--p);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:8px 12px;width:200px;outline:0;font:inherit}input.b:focus{border-color:var(--az);box-shadow:0 0 0 3px #4ea8ff30}
+button,.btn{background:var(--p2);border:1px solid var(--l);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}button:hover,.btn:hover{border-color:var(--az)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--cy),#8b6bff);width:0}
+main{padding:18px 20px 60px}
+/* bloques */
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.pn{background:linear-gradient(165deg,#17213dcc,#0e1425e6);border:1px solid var(--l);border-radius:18px;padding:14px 16px;min-width:0;box-shadow:0 12px 30px #0005}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mu);margin:0 0 11px;font-weight:700;display:flex;align-items:center;gap:9px}
+h2 span{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400;font-size:11.5px;color:var(--fa)}
+h2.sec{margin:20px 2px 10px}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.anillo{position:relative;width:184px;height:184px;flex:none}
+.anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.anillo .c b{font-size:50px;line-height:1;font-weight:750;letter-spacing:-2px}.anillo .c small{color:var(--mu);font-size:12px}
+.hero .tx{flex:1;min-width:190px}.hero .tx h3{margin:0 0 6px;font-size:23px;line-height:1.2}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}.leg div{font-size:12px;color:var(--mu)}.leg b{display:block;font-size:24px;line-height:1.1}
+.al{display:flex;gap:10px;align-items:flex-start;border:1px solid #ff5d6c66;background:linear-gradient(90deg,#ff5d6c26,#ff5d6c08);border-radius:13px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.al.av{border-color:#ffc85755;background:linear-gradient(90deg,#ffc85724,#ffc85708)}.al.ok{border-color:#2fe08f55;background:linear-gradient(90deg,#2fe08f20,#2fe08f06);cursor:default}
+.al.in{border-color:#4ea8ff44;background:linear-gradient(90deg,#4ea8ff1c,#4ea8ff05)}
+.al i{font-style:normal;font-size:16px}.al b{display:block;font-size:13.5px}.al small{color:var(--mu)}
+.kpi{cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}.kpi:hover{transform:translateY(-3px);border-color:var(--c)}
+.kpi::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.kpi small{color:var(--mu);display:block;font-size:12.5px}.kpi b{display:block;font-size:36px;font-weight:720;letter-spacing:-1.2px;color:var(--tx);font-variant-numeric:tabular-nums}
+.kpi b em{font-style:normal;font-size:17px;color:var(--fa);font-weight:500;letter-spacing:0}.kpi span{display:block;font-size:12px;color:var(--mu)}
+.kpi svg{display:block;width:100%;height:34px;margin-top:6px}
+/* mosaico de estado */
+.mz{display:flex;flex-wrap:wrap;gap:6px}
+.q{width:26px;height:26px;border-radius:7px;cursor:pointer;border:1px solid #0006;background:var(--c);opacity:.92;transition:transform .12s;display:grid;place-items:center;font-size:12px;color:#06101c;font-weight:800}
+.q:hover{transform:scale(1.25);opacity:1}
+.v{--c:var(--ok)}.a{--c:var(--av)}.r{--c:var(--ro);animation:alerta 1.8s infinite}.gs{--c:var(--gr)}
+@keyframes alerta{50%{box-shadow:0 0 0 4px #ff5d6c44}}
+.fila{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px}.fila>label{font-size:12px;color:var(--mu);padding-top:5px}
+/* barras de historial */
+.hb{display:flex;gap:2px;height:24px;align-items:flex-end}.hb i{flex:1;min-width:2px;max-width:9px;border-radius:2px;background:var(--gr);height:100%}
+.hb i.v{background:var(--ok)}.hb i.a{background:var(--av)}.hb i.r{background:var(--ro);animation:none}.hb i.x{background:var(--az)}
+/* tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+.card{background:linear-gradient(165deg,#17213d,#0e1425);border:1px solid var(--l);border-radius:15px;padding:12px 14px;cursor:pointer;transition:transform .12s,border-color .12s;position:relative;overflow:hidden;min-width:0}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--ok))}
+.card:hover{transform:translateY(-3px);border-color:var(--c,var(--az))}
+.card.r{background:linear-gradient(165deg,#3a1520,#190d16)}.card.a{background:linear-gradient(165deg,#332815,#16120c)}
+.card .t{display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:13.5px}
+.card .s{font-size:12px;color:#c0c8e0;margin:5px 0}.card .m{font-size:11.5px;color:var(--fa);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:10.5px;font-weight:800;line-height:17px;height:17px;white-space:nowrap;background:#2b3658;color:var(--mu)}
+.tag.ia{background:var(--mo);color:#170b2b}.tag.ok{background:#2fe08f22;color:var(--ok)}.tag.av{background:#ffc85722;color:var(--av)}.tag.ro{background:#ff5d6c26;color:var(--ro)}.tag.az{background:#4ea8ff22;color:var(--az)}.tag.mo{background:#b794f622;color:var(--mo)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--l);background:var(--p);cursor:pointer;font-size:12.5px;user-select:none;color:var(--mu)}.chip.on{border-color:var(--az);color:var(--tx);background:#4ea8ff26}
+/* barras horizontales */
+.br{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 74px;gap:10px;align-items:center;margin:9px 0;font-size:12.5px}
+.br>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br u{text-decoration:none;color:var(--mu);font-size:11.5px;text-align:right;font-variant-numeric:tabular-nums}
+.br[data-t],.br[data-w],.br[data-f]{cursor:pointer}.br[data-t]:hover span,.br[data-w]:hover span,.br[data-f]:hover span{color:var(--az)}
+.tr{height:11px;background:#1d2744;border-radius:7px;display:flex;overflow:hidden}.tr i{display:block;height:100%}
+/* lista próxima y actividad */
+.li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid #1c2643;cursor:pointer;font-size:13px}
+.li:last-child{border:0}.li:hover{background:#ffffff07}.li small{display:block;color:var(--fa);font-size:11px}
+.li .h{font-variant-numeric:tabular-nums;color:var(--cy);font-weight:700;text-align:right;white-space:nowrap}
+.ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#1d2744;font-size:14px}
+/* línea de tiempo */
+.tl{position:relative;overflow-x:auto;overflow-y:hidden}.tl .in{min-width:760px;position:relative;padding-right:8px}
+.tlr{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center;height:27px;border-bottom:1px solid #1a2340;cursor:pointer}.tlr:hover{background:#ffffff08}
+.tlr>span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.pista{position:relative;height:100%}.pista i{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--c,var(--az))}
+.pista i.fut{background:var(--bg);border:2px solid var(--c,var(--az))}
+.ahora{position:absolute;top:0;bottom:0;width:2px;background:var(--cy);box-shadow:0 0 12px var(--cy);pointer-events:none;z-index:2}
+.eje{display:grid;grid-template-columns:210px minmax(0,1fr);font-size:11px;color:var(--fa);height:20px}.eje .pista span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+/* calendario */
+.cal{display:grid;gap:3px;align-items:center;font-size:12px;min-width:700px}
+.cal b{font-weight:500;color:var(--fa);font-size:10.5px;text-align:center}.cal span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding-right:6px}
+.cal i{height:19px;border-radius:5px;background:#161f38}.cal i.si{background:linear-gradient(160deg,#35e89a,#149a68)}.cal i.no{background:#ff5d6c30;border:1px solid #ff5d6c80}.cal i.pe{border:1px dashed var(--az)}
+/* gráficos */
+.cols{display:flex;align-items:flex-end;gap:3px;height:170px}.cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0;position:relative}
+.cols>div:hover{background:#ffffff0c}.cols i{display:block;width:100%}.cols i:first-of-type{border-radius:4px 4px 0 0}
+.xs{display:flex;justify-content:space-between;font-size:10.5px;color:var(--fa);margin-top:5px}
+.ley{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--mu);margin-top:8px}.ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.mos{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}.mos i{font-style:normal;font-size:10.5px;text-align:center;border-radius:6px;padding:6px 0;font-weight:700;color:#06101c;cursor:help;background:var(--c)}
+.dona{width:150px;height:150px;border-radius:50%;flex:none;position:relative}.dona::after{content:"";position:absolute;inset:26px;background:#111a30;border-radius:50%}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th{text-align:left;color:var(--mu);font-weight:600;padding:8px;border-bottom:1px solid var(--l);user-select:none;position:sticky;top:0;background:#121a31;white-space:nowrap}th[data-o]{cursor:pointer}td{padding:6px 8px;border-bottom:1px solid #1a2340;white-space:nowrap}tr:hover td{background:#ffffff08}
+.rec{border-left:5px solid var(--c);margin-bottom:11px}.rec .s{color:#c0c8e0;margin:7px 0;font-size:13px}.rec .acc{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.rec.hecha{opacity:.45}
+.si2{color:var(--ok);font-weight:800}.no2{color:var(--ro);font-weight:800}
+.dr{position:fixed;right:0;top:0;bottom:0;width:min(470px,100%);background:#0b1122f7;backdrop-filter:blur(16px);border-left:1px solid var(--l);z-index:40;transform:translateX(105%);transition:transform .22s;padding:20px;overflow:auto;box-shadow:-20px 0 50px #0008}.dr.on{transform:none}
+.dr h3{margin:0 40px 8px 0;font-size:19px}.dr dl{display:grid;grid-template-columns:135px 1fr;gap:6px 10px;margin:14px 0}.dr dt{color:var(--mu)}.dr dd{margin:0;word-break:break-word}.dr h2{margin-top:18px}.x{position:absolute;right:14px;top:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--p2);border:1px solid var(--az);border-radius:12px;padding:10px 18px;z-index:60;transition:transform .25s;pointer-events:none}#toast.on{transform:translate(-50%,0)}
+.empty{color:var(--mu);padding:12px}
+.entra>*{animation:ent .35s backwards}.entra>*:nth-child(2){animation-delay:.05s}.entra>*:nth-child(3){animation-delay:.1s}.entra>*:nth-child(4){animation-delay:.15s}@keyframes ent{from{transform:translateY(10px)}}
+/* modo pantalla */
+body.pantalla .app{grid-template-columns:minmax(0,1fr)}body.pantalla #lat{display:none}body.pantalla main{zoom:1.12}
+@media(max-width:1180px){.s3{grid-column:span 4}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.medio{grid-column:span 6}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}#lat{position:static;height:auto;flex-direction:row;align-items:center;padding:8px;border-right:0;border-bottom:1px solid var(--l)}.logo,.pie{display:none}#nav{flex-direction:row}header{position:static}.s3,.medio{grid-column:span 6}main{padding:12px}input.b{width:130px}}
+@media(max-width:560px){.s3,.medio{grid-column:span 12}.fila{grid-template-columns:1fr}.br{grid-template-columns:110px minmax(0,1fr) 60px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><div class="logo"><i>🎛️</i>Sala de control</div><span id="estado" class="pill ok"><span class="dot"></span><span id="estt">…</span></span><span class="sp"></span>
-<input class="b" id="q" placeholder="Buscar  ( / )" autocomplete="off"><span class="mu" id="hace"></span><button id="rec" title="Recargar datos">↻</button></header>
-<nav id="nav"></nav><main id="main"></main><aside class="dr" id="dr"></aside><footer id="pie"></footer>
+<div class="app">
+<aside id="lat"><div class="logo"><i>◎</i>Sala de control</div><nav id="nav"></nav><div class="pie" id="pie"></div></aside>
+<div>
+<header><h1 id="titulo">Centro</h1><span id="estado" class="pill ok"><span class="dot"></span><span id="estt">…</span></span><span class="sp"></span>
+<input class="b" id="q" placeholder="Buscar  ( / )" autocomplete="off"><span class="mu" id="hace"></span><button id="rec" title="Recargar datos (R)">↻</button><button id="pant" title="Modo pantalla: va pasando las vistas solo">⛶</button><span class="reloj" id="reloj"></span><div id="prog"></div></header>
+<main id="main"></main>
+</div></div>
+<aside class="dr" id="dr"></aside><div id="toast"></div>
 <script>
-let D=/*DATOS*/null, H=[]; const VIVO=/*VIVO*/false, REPO="joeldragonball-jpg/requirements.txt";
-const $=s=>document.querySelector(s), E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const COL={verde:"var(--ok)",amarillo:"var(--av)",rojo:"var(--ro)",gris:"var(--gr)"}, ORD={rojo:0,amarillo:1,verde:2,gris:3};
-const fm=n=>n>=1e6?(n/1e6).toFixed(1)+" M":n>=1e3?Math.round(n/1e3)+" k":String(Math.round(n||0));
-const hace=h=>h==null?"sin pasada medida":h<1?Math.round(h*60)+" min":h<48?Math.round(h)+" h":Math.round(h/24)+" d";
-let vista="resumen", filtro="todos", busq="", orden={k:"salida",d:-1};
-const VISTAS=[["resumen","Resumen"],["workflows","Workflows"],["tareas","Tareas programadas"],["datos","Datos que llegan"],["tokens","Tokens"],["reco","Recomendaciones"],["cola","Cola de research"]];
-function spark(ser,col,w=110,h=34){if(!ser||ser.length<2)return"";const mx=Math.max(...ser),mn=Math.min(...ser),r=(mx-mn)||1;const p=ser.map((v,i)=>[i*(w-4)/(ser.length-1)+2,h-3-(v-mn)/r*(h-8)]);
- return`<svg width="${w}" height="${h}"><polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${p.map(a=>a.join(",")).join(" ")}"/><circle cx="${p.at(-1)[0]}" cy="${p.at(-1)[1]}" r="3" fill="${col}"/></svg>`}
-function hay(...t){return !busq||t.join(" ").toLowerCase().includes(busq)}
-function calc(){const ws=D.workflows,pr=ws.filter(w=>w.modo=="programado");const n=e=>pr.filter(w=>w.semaforo==e).length;
- const ta=D.tareas||[],nt=e=>ta.filter(t=>t.estado==e).length,fu=D.fuentes||[],nf=e=>fu.filter(f=>f.estado==e).length;
- const roj=n("rojo")+nt("rojo")+nf("rojo")+(D.pages?.estado=="rojo"?1:0)+((D.cloudflare?.estado=="rojo")?1:0);
- const ama=n("amarillo")+nt("amarillo")+nf("amarillo")+(D.silenciosos||[]).length+((D.cloudflare?.estado=="amarillo")?1:0);return{ws,pr,n,ta,nt,fu,nf,roj,ama}}
-function alertas(c){const a=[];c.ws.filter(w=>w.semaforo=="rojo"||(w.semaforo=="amarillo"&&w.modo=="programado")).forEach(w=>a.push([w.semaforo,`Workflow ${w.nombre}`,w.semaforo=="rojo"?"falló o no corrió en 7 días":"va por debajo de lo esperado (GitHub salta ejecuciones)",()=>dw(w)]));
- c.ta.filter(t=>t.estado=="rojo"||t.estado=="amarillo").forEach(t=>a.push([t.estado,`Tarea ${t.titulo}`,`${t.cuando} · última ${hace(t.hace_h)}`,()=>dt(t)]));
- c.fu.filter(f=>f.estado=="rojo"||f.estado=="amarillo").forEach(f=>a.push([f.estado,`Datos: ${f.nombre}`,`último cambio ${hace(f.horas)} (se espera cada ${f.umbral_h} h)`,()=>df(f)]));
- (D.silenciosos||[]).forEach(x=>a.push(["amarillo",`Paso roto en silencio: ${x.script}`,`${x.archivo} salió en verde pero el log trae «${x.error}» (hace ${hace(x.hace_h)})`,()=>{vista="reco";pinta()}]));
- if(D.pages?.estado=="rojo"||D.pages?.estado=="amarillo")a.push([D.pages.estado,"Despliegue de Pages",D.pages.status,()=>{}]);
- if(D.cloudflare&&(D.cloudflare.estado=="rojo"||D.cloudflare.estado=="amarillo"))a.push([D.cloudflare.estado,"Cloudflare Worker (lanzador-bots)",D.cloudflare.texto,()=>{vista="datos";pinta()}]);
- (D.cola?.bots_con_problema||[]).forEach(b=>a.push(["rojo","Bot con problema",b,()=>{}]));return a.sort((x,y)=>ORD[x[0]]-ORD[y[0]])}
-function pinta(){if(!D)return;const c=calc(),al=alertas(c);
- const est=c.roj?["ro",`${c.roj} aviso${c.roj>1?"s":""} grave${c.roj>1?"s":""}`]:c.ama?["av",`${c.ama} con atención`]:["ok","Todo en orden"];
- $("#estado").className="pill "+est[0];$("#estt").textContent=est[1];
- $("#nav").innerHTML=VISTAS.map(([k,t])=>{let b="";if(k=="workflows"){const x=c.n("rojo"),y=c.n("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}
-  if(k=="tareas"){const x=c.nt("rojo"),y=c.nt("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}if(k=="datos"){const x=c.nf("rojo"),y=c.nf("amarillo");b=x?`<b>${x}</b>`:y?`<b class="av">${y}</b>`:""}
-  return`<a class="${k==vista?"on":""}" data-v="${k}">${t}${b}</a>`}).join("");
- $("#nav").onclick=e=>{const a=e.target.closest("a");if(a){vista=a.dataset.v;pinta();window.scrollTo(0,0)}};
- const R={resumen:()=>rResumen(c,al),workflows:()=>rWork(c),tareas:()=>rTar(c),datos:()=>rDatos(c),tokens:rTok,reco:rReco,cola:rCola};$("#main").innerHTML=`<div class="v on">${R[vista]()}</div>`;
- document.querySelectorAll("[data-w]").forEach(e=>e.onclick=()=>dw(D.workflows.find(w=>w.archivo==e.dataset.w)));
- document.querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>dt((D.tareas||[]).find(t=>t.id==e.dataset.t)));
- document.querySelectorAll("[data-f]").forEach(e=>e.onclick=()=>df(D.fuentes.find(f=>f.ruta==e.dataset.f)));
- document.querySelectorAll("[data-chip]").forEach(e=>e.onclick=()=>{filtro=e.dataset.chip;pinta()});
- document.querySelectorAll("[data-al]").forEach(e=>e.onclick=()=>al[+e.dataset.al][3]());
- document.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>{vista=e.dataset.go;pinta();window.scrollTo(0,0)});
- document.querySelectorAll("[data-cp]").forEach(e=>e.onclick=()=>navigator.clipboard.writeText(e.dataset.cp).then(()=>{e.textContent="✅ Copiado: pégalo en Claude"},()=>{e.textContent="No se pudo copiar"}));
- document.querySelectorAll("th[data-o]").forEach(e=>e.onclick=()=>{orden={k:e.dataset.o,d:orden.k==e.dataset.o?-orden.d:-1};pinta()});
- $("#pie").textContent=`Medido ${D.generado} · se actualiza solo cada 30 min (nube) y cada hora (sesiones desde tu PC) · sin IA y sin precios, solo tokens`}
-function kpi(t,v,sub,col,go,sp){return`<div class="k" style="--c:${col}" data-go="${go}"><small>${t}</small><b>${v}</b><span>${sub}</span>${sp||""}</div>`}
-function rResumen(c,al){const hs=H.map(p=>p.v),hv=H.map(p=>p.ta);
- const tok7=Object.values(D.bots_ia||{}).reduce((a,v)=>a+(v.entrada_7d||0)+(v.salida_7d||0),0);
- const ses=(D.sesiones||[]).filter(s=>s.tarea.startsWith("tarea programada")),cl=ses.reduce((a,s)=>a+s.cache_lec,0),ce=ses.reduce((a,s)=>a+s.cache_esc,0);
- const ncol=c.roj?COL.rojo:c.ama?COL.amarillo:COL.verde;const cf=D.cloudflare;
- return`${al.length?`<h2>Avisos (${al.length})</h2>`+al.slice(0,8).map((a,i)=>`<div class="al ${a[0]=="rojo"?"":"av"}" data-al="${i}"><b>${a[0]=="rojo"?"🔴":"🟡"} ${E(a[1])}</b> <span class="mu">· ${E(a[2])}</span></div>`).join("")+(al.length>8?`<div class="mu">… y ${al.length-8} más en sus pestañas</div>`:""):`<div class="al" style="border-color:#2fe08f55;background:linear-gradient(90deg,#2fe08f1c,transparent);cursor:default">✅ Nada que atender: todo corre dentro de lo esperado.</div>`}
- <h2>De un vistazo</h2><div class="kpis">
- ${kpi("Workflows sanos",`${c.n("verde")}<em> / ${c.pr.length}</em>`,`${c.n("rojo")} en rojo · ${c.n("amarillo")} con aviso · ${c.ws.length-c.pr.length} a mano o pausados`,c.n("rojo")?COL.rojo:c.n("amarillo")?COL.amarillo:COL.verde,"workflows",spark(hs,ncol))}
- ${kpi("Tareas de Claude a tiempo",`${c.nt("verde")}<em> / ${c.ta.length-c.nt("gris")}</em>`,`${c.nt("amarillo")} con retraso · ${c.nt("rojo")} sin correr · ${c.nt("gris")} sin pasada medida`,c.nt("rojo")?COL.rojo:c.nt("amarillo")?COL.amarillo:COL.verde,"tareas",spark(hv,COL.verde))}
- ${kpi("Datos que llegan",`${c.nf("verde")}<em> / ${c.fu.length}</em>`,`Pages: ${D.pages?.status||"?"} · ${hace(D.pages?.horas)}`,c.nf("rojo")?COL.rojo:c.nf("amarillo")?COL.amarillo:COL.verde,"datos")}
- ${kpi("Bots con IA · 7 días",fm(tok7),"tokens de entrada + salida",COL.verde.replace("--ok","--az").replace("var(--ok)","var(--az)"),"tokens")}
- ${kpi("Caché de tus tareas",ses.length?Math.round(100*cl/Math.max(1,cl+ce))+"%":"—",ses.length?`${ses.length} ejecuciones · contexto leído de caché`:"sin sesiones medidas","var(--mo)","tokens")}
- ${cf?kpi("Cloudflare Worker",cf.estado=="verde"?"Activo":cf.estado=="gris"?"?":"Revisar",E(cf.texto),COL[cf.estado],"datos"):""}</div>
- <div class="two"><div><h2>Bots con IA · 30 días</h2><div class="pn">${botsHtml(5)}</div></div><div><h2>Tareas de Claude que más contexto escriben</h2><div class="pn">${tareasTok(6)}</div></div></div>`}
-function botsHtml(n){const b=Object.entries(D.bots_ia||{}).sort((x,y)=>(y[1].entrada_30d||0)-(x[1].entrada_30d||0)).slice(0,n),mx=Math.max(1,...b.map(([,v])=>(v.entrada_30d||0)+(v.salida_30d||0)));
- return b.map(([k,v])=>`<div class="br"><span>${E(k)}</span><div class="tr"><i class="e" style="width:${100*(v.entrada_30d||0)/mx}%"></i><i class="s2" style="width:${100*(v.salida_30d||0)/mx}%"></i></div><u>${fm(v.entrada_30d||0)} entra · ${fm(v.salida_30d||0)} sale · ${v.llamadas_30d||0} llamadas</u></div>`).join("")||`<div class="empty">Sin registros.</div>`}
+let D=/*DATOS*/null; const VIVO=/*VIVO*/false, REPO="joeldragonball-jpg/requirements.txt";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], E=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LET={verde:"v",amarillo:"a",rojo:"r",gris:"gs"}, COL={verde:"var(--ok)",amarillo:"var(--av)",rojo:"var(--ro)",gris:"var(--gr)"}, ORD={rojo:0,amarillo:1,verde:2,gris:3};
+const PAL=["#4ea8ff","#ff9f43","#b794f6","#2fe08f","#38e1ff","#ff7ac6","#ffc857","#8b97ff"];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let vista="centro", filtro="todos", busq="", orden={k:"inicio",d:-1}, abierto=null, rot=null;
+const VISTAS=[["centro","◎","Centro"],["agenda","◷","Agenda"],["workflows","⚙","Bots de GitHub"],["tareas","✦","Tareas de Claude"],["datos","⛁","Datos que llegan"],["tokens","▤","Consumo"],["reco","★","Recomendaciones"],["actividad","≋","Actividad"],["cola","☰","Pendientes"]];
+const fm=n=>n>=1e9?(n/1e9).toFixed(1)+" mil M":n>=1e6?(n/1e6).toFixed(1)+" M":n>=1e3?Math.round(n/1e3)+" k":String(Math.round(n||0));
+const fmB=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";
+const hace=h=>h==null?"sin medir":h<1?Math.round(h*60)+" min":h<48?Math.round(h)+" h":Math.round(h/24)+" d";
+const dur=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+" s":s<3600?Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s":s<172800?Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")+" min":Math.round(s/86400)+" días"};
+const utc=s=>new Date(s.length<=16?s+"Z":s);
+const hm=d=>d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
+const dm=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+const cuandoF=d=>(d.toDateString()==new Date().toDateString()?"":dm(d)+" ")+hm(d);
+const limpio=n=>String(n).replace(/ \((RSS, )?sin IA\)/,"");
+const hay=(...t)=>!busq||t.join(" ").toLowerCase().includes(busq);
+/* ---------- cron ---------- */
+function campo(c,lo,hi){const s=new Set();for(let p of c.split(",")){let paso=1;if(p.includes("/")){const x=p.split("/");p=x[0];paso=+x[1]}let a,b;if(p=="*"){a=lo;b=hi}else if(p.includes("-")){[a,b]=p.split("-").map(Number)}else{a=b=+p;if(paso>1)b=hi}for(let i=a;i<=b;i+=paso)s.add(i)}return[...s].sort((x,y)=>x-y)}
+const CR={};function cron(e){if(CR[e])return CR[e];const[m,h,dom,mes,dow]=e.split(/\s+/);return CR[e]={m:campo(m,0,59),h:campo(h,0,23),dom:campo(dom,1,31),mes:campo(mes,1,12),dow:campo(dow.replace("7","0"),0,6),r1:dom!="*",r2:dow!="*"}}
+function diaOk(c,d,u){const dom=u?d.getUTCDate():d.getDate(),mes=(u?d.getUTCMonth():d.getMonth())+1,dow=u?d.getUTCDay():d.getDay();if(!c.mes.includes(mes))return false;const a=c.dom.includes(dom),b=c.dow.includes(dow);return c.r1&&c.r2?a||b:a&&b}
+function pasadas(e,desde,hasta,u,max=60){const c=cron(e),out=[];for(let i=0;;i++){const d=new Date(desde);if(u){d.setUTCDate(d.getUTCDate()+i);d.setUTCHours(0,0,0,0)}else{d.setDate(d.getDate()+i);d.setHours(0,0,0,0)}if(d>hasta||i>400)return out;if(!diaOk(c,d,u))continue;for(const h of c.h)for(const m of c.m){const t=new Date(d);u?t.setUTCHours(h,m,0,0):t.setHours(h,m,0,0);if(t>=desde&&t<=hasta){out.push(t);if(out.length>=max)return out}}}}
+function siguiente(crons,u){const ya=new Date(),fin=new Date(+ya+400*864e5);let mejor=null;for(const e of crons){const p=pasadas(e,new Date(+ya+1000),fin,u,1)[0];if(p&&(!mejor||p<mejor))mejor=p}return mejor}
+function proximos(){const L=[];(D.tareas||[]).forEach(t=>{if(t.activa===false)return;const p=siguiente([t.cron],false);if(p)L.push({t:p,n:t.titulo,k:"t",id:t.id,s:"Tarea de Claude"})});
+ D.workflows.filter(w=>w.cron.length).forEach(w=>{const p=siguiente(w.cron,true);if(p)L.push({t:p,n:limpio(w.nombre),k:"w",id:w.archivo,s:w.ia?"Bot de GitHub · usa IA":"Bot de GitHub · sin IA"})});return L.sort((a,b)=>a.t-b.t)}
+/* ---------- cálculo ---------- */
+function calc(){const ws=D.workflows,pr=ws.filter(w=>w.modo=="programado"),ta=D.tareas||[],fu=D.fuentes||[];
+ const todo=[...pr.map(w=>({g:"Bots de GitHub",k:"w",id:w.archivo,n:limpio(w.nombre),e:w.semaforo})),...ta.map(t=>({g:"Tareas de Claude",k:"t",id:t.id,n:t.titulo,e:t.estado})),...fu.map(f=>({g:"Datos",k:"f",id:f.ruta,n:f.nombre,e:f.estado}))];
+ if(D.pages)todo.push({g:"Publicación",k:"p",id:"pages",n:"Web publicada (GitHub Pages)",e:D.pages.estado});
+ if(D.cloudflare)todo.push({g:"Publicación",k:"c",id:"worker",n:"Lanzador de Cloudflare",e:D.cloudflare.estado});
+ const n=e=>todo.filter(x=>x.e==e).length,v=n("verde"),a=n("amarillo"),r=n("rojo"),sil=(D.silenciosos||[]).length,med=v+a+r;
+ const nota=med?Math.max(0,Math.round(100*(v+a*.5)/med)-sil*3):0;
+ return{ws,pr,ta,fu,todo,v,a,r,g:n("gris"),sil,med,nota,en:(g,e)=>todo.filter(x=>x.g==g&&x.e==e).length,tot:g=>todo.filter(x=>x.g==g).length}}
+function alertas(c){const a=[];c.pr.filter(w=>w.semaforo=="rojo"||w.semaforo=="amarillo").forEach(w=>a.push([w.semaforo,`Bot «${limpio(w.nombre)}»`,w.semaforo=="rojo"?"Falló la última pasada o no ha corrido en 7 días":"Va por debajo de lo esperado",["w",w.archivo]]));
+ c.ta.filter(t=>t.estado=="rojo"||t.estado=="amarillo").forEach(t=>a.push([t.estado,`Tarea «${t.titulo}»`,`${t.cuando} · última hace ${hace(t.hace_h)}`,["t",t.id]]));
+ c.fu.filter(f=>f.estado=="rojo"||f.estado=="amarillo").forEach(f=>a.push([f.estado,`Dato «${f.nombre}»`,`último cambio hace ${hace(f.horas)} · se espera cada ${f.umbral_h} h`,["f",f.ruta]]));
+ (D.silenciosos||[]).forEach(x=>a.push(["amarillo",`Paso roto sin avisar: ${x.script}`,`${x.archivo} sale en verde pero su registro trae un error (hace ${hace(x.hace_h)})`,["w",x.archivo]]));
+ if(D.pages&&["rojo","amarillo"].includes(D.pages.estado))a.push([D.pages.estado,"La web publicada",String(D.pages.status),["v","datos"]]);
+ if(D.cloudflare&&["rojo","amarillo"].includes(D.cloudflare.estado))a.push([D.cloudflare.estado,"Lanzador de Cloudflare",D.cloudflare.texto,["v","datos"]]);
+ (D.cola?.bots_con_problema||[]).forEach(b=>a.push(["rojo","Bot con problema",b,["v","actividad"]]));return a.sort((x,y)=>ORD[x[0]]-ORD[y[0]])}
+/* ---------- piezas ---------- */
+function chispa(ser,col){if(!ser||ser.length<2)return"<svg></svg>";const mx=Math.max(...ser),mn=Math.min(...ser),r=(mx-mn)||1,p=ser.map((v,i)=>`${(i*200/(ser.length-1)).toFixed(1)},${(mx==mn?17:31-(v-mn)/r*28).toFixed(1)}`).join(" ");
+ return`<svg viewBox="0 0 200 34" preserveAspectRatio="none"><polygon fill="${col}" opacity=".16" points="0,34 ${p} 200,34"/><polyline fill="none" stroke="${col}" stroke-width="2.2" vector-effect="non-scaling-stroke" points="${p}"/></svg>`}
+function serieB(k,n=48){const s=(D.serie||{})[k]||"";if(s.length<4)return"";return`<div class="hb" title="Últimas ${Math.min(n,s.length)} mediciones (una cada 30 min)">${[...s.slice(-n)].map(x=>`<i class="${x=="g"?"":x}"></i>`).join("")}</div>`}
+function pasadasB(w,n=30){const u=(w.hist?.ultimas||[]).slice(0,n).reverse();if(!u.length)return serieB("w:"+w.archivo);const mx=Math.max(.3,...u.map(x=>x[2]||0));
+ return`<div class="hb">${u.map(x=>`<i class="${x[1]=="success"?"v":x[1]=="failure"?"r":x[1]=="in_progress"||x[1]=="queued"?"x":""}" style="height:${30+70*Math.min(1,(x[2]||0)/mx)}%" title="${cuandoF(utc(x[0]))} · ${x[1]} · ${x[2]??"?"} min"></i>`).join("")}</div>`}
+const chips=op=>`<div class="chips">${op.map(([k,t])=>`<span class="chip ${filtro==k?"on":""}" data-chip="${k}">${t}</span>`).join("")}</div>`;
+const barra=(n,pct,col,txt,data="")=>`<div class="br" ${data}><span title="${E(n)}">${E(n)}</span><div class="tr"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${col}"></i></div><u>${txt}</u></div>`;
+const proxLista=(n)=>proximos().filter(x=>hay(x.n,x.s)).slice(0,n).map(x=>`<div class="li" data-${x.k}="${E(x.id)}"><div class="ic">${x.k=="t"?"✦":"⚙"}</div><div>${E(x.n)}<small>${x.s} · ${cuandoF(x.t)}</small></div><div class="h" data-cuenta="${+x.t}">${dur(x.t-Date.now())}</div></div>`).join("")||'<div class="empty">Nada programado.</div>';
+function actividad(){const L=[];D.workflows.forEach(w=>(w.hist?.ultimas||[]).forEach(x=>L.push({t:utc(x[0]),n:limpio(w.nombre),id:w.archivo,k:"w",r:x[1],d:x[2],ev:x[3],ia:w.ia})));
+ (D.sesiones||[]).forEach(s=>{const id=s.tarea.startsWith("tarea programada: ")?s.tarea.slice(18):null;L.push({t:utc(s.inicio),n:id?tit(id):"Sesión de trabajo contigo",id,k:id?"t":null,r:"sesion",s})});return L.sort((a,b)=>b.t-a.t)}
+const tit=id=>(D.tareas||[]).find(x=>x.id==id)?.titulo||id;
+const actLista=n=>actividad().filter(x=>hay(x.n)).slice(0,n).map(x=>{const i=x.r=="sesion"?["✦","az"]:x.r=="success"?["✓","ok"]:x.r=="failure"?["✕","ro"]:["…","av"];
+ return`<div class="li" ${x.k?`data-${x.k}="${E(x.id)}"`:""}><div class="ic"><span class="tag ${i[1]}">${i[0]}</span></div><div>${E(x.n)}<small>${x.r=="sesion"?`${x.s.llamadas} llamadas · ${fm(x.s.salida)} escritos`:`${x.d??"?"} min · ${x.ev=="workflow_dispatch"?"lanzado por el Worker o a mano":x.ev=="schedule"?"por horario":x.ev=="push"?"por un cambio":x.ev}`}</small></div><div class="h">${cuandoF(x.t)}</div></div>`}).join("")||'<div class="empty">Sin actividad medida todavía (llega con la próxima medición en la nube).</div>';
+function columnas(dias,claves,color,etq){const tot=dias.map(d=>claves.reduce((a,k)=>a+(d[1][k]||0),0)),mx=Math.max(1,...tot);
+ return`<div class="cols">${dias.map((d,i)=>`<div title="${E(d[0]+": "+fm(tot[i])+claves.map(k=>d[1][k]?`\n${etq(k)}: ${fm(d[1][k])}`:"").join(""))}">${claves.map(k=>d[1][k]?`<i style="height:${100*d[1][k]/mx}%;background:${color(k)}"></i>`:"").join("")}</div>`).join("")}</div>
+ <div class="xs"><span>${dias[0]?dm(new Date(dias[0][0])):""}</span><span>pico ${fm(mx)}</span><span>${dias.length?dm(new Date(dias.at(-1)[0])):""}</span></div>
+ <div class="ley">${claves.map(k=>`<span><i style="background:${color(k)}"></i>${E(etq(k))}</span>`).join("")}</div>`}
+function ultimosDias(n){const out=[];for(let i=n-1;i>=0;i--){const d=new Date(Date.now()-i*864e5);out.push(d.toLocaleDateString("sv-SE"))}return out}
+function gBots(){const dd=D.bots_dia||{},claves=Object.keys(D.bots_ia||{}).sort((a,b)=>(D.bots_ia[b].entrada_30d||0)-(D.bots_ia[a].entrada_30d||0));
+ if(!Object.keys(dd).length)return Object.entries(D.bots_ia||{}).map(([k,v],i)=>barra(k,100*(v.entrada_30d||0)/Math.max(1,...Object.values(D.bots_ia).map(x=>x.entrada_30d||0)),PAL[i%8],fm(v.entrada_30d||0))).join("");
+ return columnas(ultimosDias(30).map(d=>[d,dd[d]||{}]),claves,k=>PAL[claves.indexOf(k)%8],k=>k)}
+function porDiaSes(){const m={};(D.sesiones||[]).forEach(s=>{const d=utc(s.inicio).toLocaleDateString("sv-SE"),k=s.tarea.startsWith("tarea programada")?"prog":"manual";(m[d]=m[d]||{})[k]=(m[d]?.[k]||0)+s.salida+s.cache_esc});return ultimosDias(14).map(d=>[d,m[d]||{}])}
+const gSes=()=>columnas(porDiaSes(),["prog","manual"],k=>k=="prog"?"#2fe08f":"#b794f6",k=>k=="prog"?"Tareas programadas":"Sesiones contigo");
 function porTarea(){const p={};(D.sesiones||[]).forEach(s=>{if(!s.tarea.startsWith("tarea programada: "))return;const k=s.tarea.slice(18),a=p[k]||(p[k]={e:0,sa:0,ce:0,cl:0});a.e++;a.sa+=s.salida;a.ce+=s.cache_esc;a.cl+=s.cache_lec});return Object.entries(p).sort((x,y)=>y[1].ce-x[1].ce)}
-function tareasTok(n){const t=porTarea().slice(0,n),mx=Math.max(1,...t.map(([,v])=>v.ce));return t.map(([k,v])=>`<div class="br" data-t="${E(k)}"><span>${E((D.tareas||[]).find(x=>x.id==k)?.titulo||k)}</span><div class="tr"><i class="s2" style="width:${100*v.ce/mx}%"></i></div><u>${v.e}× · ${fm(v.ce/v.e)} de contexto nuevo por ejecución</u></div>`).join("")||`<div class="empty">Sin sesiones medidas.</div>`}
-function card(w){const h=w.hist||{},esp=w.esperadas_semana,pct=h.error?0:esp?Math.min(100,Math.round(100*(h.total_7d||0)/esp)):0;
- const sub=h.error?"sin dato (límite de la API)":esp?`${h.total_7d||0} de ${esp} esperadas · ${h.fallos||0} fallo(s)`:(h.total_7d?h.total_7d+" ejecución(es) a mano":w.modo);
- return`<div class="c ${w.semaforo}" data-w="${E(w.archivo)}"><div class="t"><span>${E(w.nombre.replace(" (sin IA)","").replace(" (RSS, sin IA)",""))}</span>${(D.silenciosos||[]).some(x=>x.archivo==w.archivo)?'<span class="ia" style="background:var(--av)" title="Tiene pasos rotos en silencio">⚠</span>':""}${w.ia?'<span class="ia">IA</span>':""}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="s">${E(sub)}</div><div class="m">${E(w.cron.join(" · ")||w.modo)}${h.min_medios>=5?" · ⏱ "+Math.round(h.min_medios)+" min":""}</div></div>`}
-function chips(op){return`<div class="chips">`+op.map(([k,t])=>`<span class="chip ${filtro==k?"on":""}" data-chip="${k}">${t}</span>`).join("")+`</div>`}
-function rWork(c){let l=[...c.ws].sort((a,b)=>ORD[a.semaforo]-ORD[b.semaforo]||a.nombre.localeCompare(b.nombre));
- const f={todos:()=>1,avisos:w=>w.semaforo=="rojo"||w.semaforo=="amarillo",ia:w=>w.ia,programados:w=>w.modo=="programado",manual:w=>w.modo!="programado"}[filtro]||(()=>1);
+function tareasTok(n){const t=porTarea().slice(0,n),mx=Math.max(1,...t.map(([,v])=>v.ce));return t.map(([k,v])=>barra(tit(k),100*v.ce/mx,"linear-gradient(90deg,#ff9f43,#ff7ac6)",fm(v.ce/v.e)+" × "+v.e,`data-t="${E(k)}"`)).join("")||'<div class="empty">Sin sesiones medidas.</div>'}
+/* ---------- vistas ---------- */
+function vCentro(){const c=calc(),al=alertas(c),R=recos().filter(r=>!hechas().includes(r.id)),C=2*Math.PI*80;
+ const col=c.r?COL.rojo:c.a||c.sil?COL.amarillo:COL.verde;
+ const frase=c.r?`${c.r} cosa${c.r>1?"s":""} necesita${c.r>1?"n":""} que la mires`:c.a||c.sil?"Funciona, con algún aviso":"Todo funciona como debe";
+ const arco=(v,color,off)=>`<circle cx="92" cy="92" r="80" fill="none" stroke="${color}" stroke-width="15" stroke-dasharray="${C*v/c.med} ${C}" stroke-dashoffset="${-C*off/c.med}"/>`;
+ const hs=(D.historial||[]).slice(-96),ses=D.sesiones||[],prog=ses.filter(s=>s.tarea.startsWith("tarea programada")),cl=prog.reduce((a,s)=>a+s.cache_lec,0),ce=prog.reduce((a,s)=>a+s.cache_esc,0);
+ const tok7=Object.values(D.bots_ia||{}).reduce((a,v)=>a+(v.entrada_7d||0)+(v.salida_7d||0),0);
+ const bd=ultimosDias(30).map(d=>Object.values((D.bots_dia||{})[d]||{}).reduce((a,b)=>a+b,0)),sd=porDiaSes().map(d=>(d[1].prog||0)+(d[1].manual||0));
+ const runs=D.workflows.reduce((a,w)=>a+(w.hist?.total_7d||0),0),fallos=D.workflows.reduce((a,w)=>a+(w.hist?.fallos||0),0);
+ const kpi=(t,v,s,color,go,sp)=>`<div class="pn kpi s3" style="--c:${color}" data-go="${go}"><small>${t}</small><b>${v}</b><span>${s}</span>${sp}</div>`;
+ const sem=(g,k)=>c.en(g,"rojo")?COL.rojo:c.en(g,"amarillo")?COL.amarillo:COL.verde;
+ const top=al.slice(0,4).map(a=>`<div class="al ${a[0]=="rojo"?"":"av"}" data-ir="${E(a[3].join("|"))}"><i>${a[0]=="rojo"?"⛔":"⚠️"}</i><div><b>${E(a[1])}</b><small>${E(a[2])}</small></div></div>`).join("")
+  ||'<div class="al ok"><i>✅</i><div><b>Nada urgente</b><small>Ningún bot, tarea ni dato está en rojo o amarillo.</small></div></div>';
+ const sug=R.slice(0,Math.max(1,4-Math.min(4,al.length))).map(r=>`<div class="al in" data-go="reco"><i>💡</i><div><b>${E(r.t)}</b><small>${E(r.a).slice(0,150)}${r.a.length>150?"…":""}</small></div></div>`).join("");
+ const grupos=["Bots de GitHub","Tareas de Claude","Datos","Publicación"].map(g=>`<div class="fila"><label>${g}<br><b style="color:${sem(g)}">${c.en(g,"verde")}/${c.tot(g)}</b></label><div class="mz">${c.todo.filter(x=>x.g==g).sort((a,b)=>ORD[a.e]-ORD[b.e]).map(x=>`<div class="q ${LET[x.e]}" data-${x.k=="p"||x.k=="c"?"go":x.k}="${x.k=="p"||x.k=="c"?"datos":E(x.id)}" title="${E(x.n)} · ${x.e}" style="${hay(x.n)?"":"opacity:.15"}">${x.e=="rojo"?"!":x.e=="amarillo"?"·":""}</div>`).join("")}</div></div>`).join("");
+ return`<div class="g"><div class="pn s5"><h2>Estado general<span title="Verdes cuentan 1 y amarillos 0,5, sobre todo lo medido; cada paso roto en silencio resta 3">¿cómo se calcula? ⓘ</span></h2><div class="hero">
+  <div class="anillo"><svg viewBox="0 0 184 184"><circle cx="92" cy="92" r="80" fill="none" stroke="#1d2744" stroke-width="15"/>${arco(c.v,COL.verde,0)}${arco(c.a,COL.amarillo,c.v)}${arco(c.r,COL.rojo,c.v+c.a)}</svg><div class="c"><b style="color:${col}" data-num="${c.nota}">${c.nota}</b><small>sobre 100</small></div></div>
+  <div class="tx"><h3>${frase}</h3><div class="mu">${c.med} cosas vigiladas · ${runs} pasadas de bots en 7 días · ${fallos} fallida${fallos==1?"":"s"}</div><div class="leg"><div><b style="color:var(--ok)">${c.v}</b>bien</div><div><b style="color:var(--av)">${c.a}</b>aviso</div><div><b style="color:var(--ro)">${c.r}</b>mal</div><div><b style="color:var(--fa)">${c.g}</b>sin medir</div></div></div></div></div>
+ <div class="pn s7"><h2>Qué mirar ahora<span>${al.length} aviso${al.length==1?"":"s"} · ${R.length} recomendaciones</span></h2>${top}${sug}</div></div>
+ <div class="g">${kpi("Bots de GitHub sanos",`${c.en("Bots de GitHub","verde")}<em> / ${c.pr.length}</em>`,`${c.ws.length-c.pr.length} más a mano o pausados`,sem("Bots de GitHub"),"workflows",chispa(hs.map(p=>p.v),sem("Bots de GitHub")))}
+  ${kpi("Tareas de Claude a tiempo",`${c.en("Tareas de Claude","verde")}<em> / ${c.ta.length-c.en("Tareas de Claude","gris")}</em>`,`${c.en("Tareas de Claude","gris")} sin pasada medida`,sem("Tareas de Claude"),"tareas",chispa(hs.map(p=>p.ta),sem("Tareas de Claude")))}
+  ${kpi("IA de los bots · 7 días",fm(tok7),"tokens · línea: 30 días",COL.verde.replace(/.*/,"var(--az)"),"tokens",chispa(bd,"#4ea8ff"))}
+  ${kpi("Caché de tus tareas",prog.length?Math.round(100*cl/Math.max(1,cl+ce))+" %":"—",`${prog.length} ejecuciones · línea: escrito por día`,"var(--mo)","tokens",chispa(sd,"#b794f6"))}</div>
+ <div class="g"><div class="pn s7"><h2>Semáforo de todo<span>toca un cuadro para ver el detalle</span></h2>${grupos}</div><div class="pn s5"><h2>Lo próximo<span>cuenta atrás en vivo</span></h2>${proxLista(6)}</div></div>
+ <div class="g"><div class="pn s7"><h2>Consumo de IA de los bots<span>30 días · por bot</span></h2>${gBots()}</div><div class="pn s5"><h2>Actividad reciente<span data-go="actividad" style="cursor:pointer;color:var(--az)">ver toda →</span></h2>${actLista(6)}</div></div>`}
+function vAgenda(){const ya=Date.now(),ini=new Date(ya-9*36e5),fin=new Date(ya+15*36e5),x=t=>100*(t-ini)/(fin-ini);
+ const filas=[];const horas=[];for(let h=new Date(Math.ceil(+ini/108e5)*108e5);h<fin;h=new Date(+h+108e5))horas.push(h);
+ (D.tareas||[]).filter(t=>t.activa!==false&&hay(t.titulo)).forEach(t=>{const fut=pasadas(t.cron,new Date(ya),fin,false,30),pas=(D.sesiones||[]).filter(s=>s.tarea=="tarea programada: "+t.id).map(s=>utc(s.inicio)).filter(d=>d>=ini&&d<=ya);
+  if(fut.length||pas.length)filas.push({n:t.titulo,k:"t",id:t.id,pas:pas.map(d=>[d,"#2fe08f"]),fut,prim:+(pas[0]||fut[0])})});
+ const bots=[];D.workflows.filter(w=>w.cron.length&&hay(w.nombre)).forEach(w=>{const fut=w.cron.flatMap(e=>pasadas(e,new Date(ya),fin,true,50)),pas=(w.hist?.ultimas||[]).map(u=>[utc(u[0]),u[1]=="success"?"#2fe08f":u[1]=="failure"?"#ff5d6c":"#4ea8ff"]).filter(u=>u[0]>=ini);
+  if(fut.length||pas.length)bots.push({n:limpio(w.nombre),k:"w",id:w.archivo,pas,fut,prim:+(fut[0]||0)})});
+ const linea=f=>`<div class="tlr" data-${f.k}="${E(f.id)}"><span>${E(f.n)}</span><div class="pista">${f.pas.map(([d,c])=>`<i style="left:${x(d)}%;--c:${c}" title="Corrió ${cuandoF(d)}"></i>`).join("")}${f.fut.map(d=>`<i class="fut" style="left:${x(d)}%" title="Prevista ${cuandoF(d)}"></i>`).join("")}</div></div>`;
+ const eje=`<div class="eje"><span></span><div class="pista">${horas.map(h=>`<span style="left:${x(h)}%">${hm(h)}</span>`).join("")}</div></div>`;
+ const bloque=(t,fs)=>`<div class="pn" style="margin-bottom:14px"><h2>${t}<span>● ya corrió · ○ prevista · la línea azul es ahora</span></h2><div class="tl"><div class="in">${eje}<div style="position:relative">${fs.sort((a,b)=>a.prim-b.prim).map(linea).join("")||'<div class="empty">Nada en esta franja.</div>'}<div style="position:absolute;left:210px;right:8px;top:0;bottom:0;pointer-events:none"><div class="ahora" style="left:${x(ya)}%"></div></div></div></div></div></div>`;
+ const dias=ultimosDias(14),cuando=new Set((D.sesiones||[]).map(s=>s.tarea.replace("tarea programada: ","")+"|"+utc(s.inicio).toLocaleDateString("sv-SE")));
+ const primera=(D.sesiones||[]).reduce((a,s)=>s.inicio<a?s.inicio:a,"9999").slice(0,10);
+ const cal=(D.tareas||[]).filter(t=>t.activa!==false&&hay(t.titulo)).map(t=>`<span data-t="${E(t.id)}">${E(t.titulo)}</span>`+dias.map((d,i)=>{const a=new Date(d+"T00:00"),b=new Date(d+"T23:59"),toca=pasadas(t.cron,a,b,false,1)[0];const si=cuando.has(t.id+"|"+d);
+  return`<i class="${si?"si":toca&&d>=primera?(toca>ya?"pe":i<13?"no":"pe"):""}" title="${E(t.titulo)} · ${dm(a)}: ${si?"corrió":toca?(toca>ya?"prevista a las "+hm(toca):"tocaba y no consta"):"no tocaba"}"></i>`}).join("")).join("");
+ return`<div class="g"><div class="pn s12"><h2>Las próximas ocho<span>cuenta atrás en vivo</span></h2><div class="grid">${proximos().slice(0,8).map(p=>`<div class="card" data-${p.k}="${E(p.id)}" style="--c:var(--cy)"><div class="t"><span>${E(p.n)}</span></div><div class="s">${p.s} · ${cuandoF(p.t)}</div><div style="font-size:24px;font-weight:700;color:var(--cy);font-variant-numeric:tabular-nums" data-cuenta="${+p.t}">${dur(p.t-ya)}</div></div>`).join("")}</div></div></div>
+ ${bloque("Tareas de Claude · de hace 9 h a dentro de 15 h",filas)}${bloque("Bots de GitHub · misma franja",bots)}
+ <div class="pn"><h2>Cumplimiento de las tareas · 14 días<span>verde corrió · rojo tocaba y no consta · punteado prevista</span></h2><div class="tl"><div class="cal" style="grid-template-columns:230px repeat(14,minmax(0,1fr))"><b></b>${dias.map(d=>`<b>${+d.slice(8)}</b>`).join("")}${cal}</div></div></div>`}
+function tarjetaW(w){const h=w.hist||{},esp=w.esperadas_semana,p=siguiente(w.cron,true);
+ const sub=h.error?"Sin dato (límite de la API de GitHub)":esp?`${h.total_7d||0} de ${esp} esperadas en 7 días · ${h.fallos||0} fallo${h.fallos==1?"":"s"}`:(h.total_7d?h.total_7d+" ejecuciones a mano en 7 días":w.modo);
+ return`<div class="card ${LET[w.semaforo]}" data-w="${E(w.archivo)}" style="--c:${COL[w.semaforo]};animation:none"><div class="t"><span>${E(limpio(w.nombre))}</span><span>${w.ia?'<span class="tag ia">IA</span>':""}</span></div><div class="s">${E(sub)}</div>${pasadasB(w)}<div class="m"><span>${h.ultimo?"Última hace "+hace(h.ultimo.hace_h):"Sin pasadas en 7 días"}${h.min_medios!=null?" · "+h.min_medios+" min":""}</span><span>${p?"Próxima "+cuandoF(p):""}</span></div></div>`}
+function vWork(){const c=calc();let l=[...c.ws].sort((a,b)=>ORD[a.semaforo]-ORD[b.semaforo]||a.nombre.localeCompare(b.nombre));
+ const f={todos:()=>1,avisos:w=>w.semaforo=="rojo"||w.semaforo=="amarillo",ia:w=>w.ia,programados:w=>w.modo=="programado",manual:w=>w.modo!="programado",lentos:w=>w.hist?.min_medios>=3}[filtro]||(()=>1);
  l=l.filter(w=>f(w)&&hay(w.nombre,w.archivo,w.cron.join(" ")));
- return chips([["todos","Todos"],["avisos","Con aviso"],["ia","Con IA"],["programados","Programados"],["manual","A mano / pausados"]])+`<div class="grid">${l.map(card).join("")||'<div class="empty">Nada coincide.</div>'}</div>`+
- ((D.choques_cron||[]).length?`<h2>Se pisan (mismo minuto UTC)</h2><div class="pn">`+Object.entries(D.choques_cron.reduce((a,[h,ls])=>{(a[ls.join(" + ")]=a[ls.join(" + ")]||[]).push(h.slice(0,5));return a},{})).map(([k,v])=>`<div style="margin:5px 0"><b>${E(k)}</b> <span class="mu">· ${v.length} coincidencias al día</span> ${v.slice(0,8).map(x=>`<span class="chip2">${x}</span>`).join("")}</div>`).join("")+`</div>`:"")}
-function rTar(c){let l=[...c.ta].sort((a,b)=>ORD[a.estado]-ORD[b.estado]||a.titulo.localeCompare(b.titulo));
+ const mins=c.ws.map(w=>[w,(w.hist?.min_medios||0)*(w.hist?.total_7d||0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10),mx=Math.max(1,...mins.map(x=>x[1])),totm=c.ws.reduce((a,w)=>a+(w.hist?.min_medios||0)*(w.hist?.total_7d||0),0);
+ const si=v=>v?'<span class="si2">✓</span>':'<span class="no2">✕</span>';
+ const hig=c.ws.filter(w=>w.higiene&&hay(w.nombre)).map(w=>`<tr data-w="${E(w.archivo)}" style="cursor:pointer"><td>${E(limpio(w.nombre))}</td><td>${si(w.higiene.permisos)}</td><td>${si(w.higiene.limite_tiempo)}</td><td>${si(w.higiene.sin_solape)}</td><td>${si(w.higiene.acciones_fijadas)}</td><td>${w.silencia_errores?'<span class="tag av">sí</span>':'<span class="tag ok">no</span>'}</td></tr>`).join("");
+ const choques=Object.entries((D.choques_cron||[]).reduce((a,[h,ls])=>{(a[ls.join(" + ")]=a[ls.join(" + ")]||[]).push(h.slice(0,5));return a},{}));
+ return chips([["todos","Todos"],["avisos","Con aviso"],["ia","Usan IA"],["programados","Programados"],["lentos","Los que más tardan"],["manual","A mano / pausados"]])+`<div class="grid">${l.map(tarjetaW).join("")||'<div class="empty">Nada coincide.</div>'}</div>
+ <div class="g" style="margin-top:14px"><div class="pn s6"><h2>Minutos de máquina · 7 días (estimado)<span>≈ ${Math.round(totm)} min</span></h2>${mins.map(([w,v])=>barra(limpio(w.nombre),100*v/mx,"linear-gradient(90deg,#38e1ff,#6f5bff)",Math.round(v)+" min",`data-w="${E(w.archivo)}"`)).join("")||'<div class="empty">Sin datos.</div>'}</div>
+ <div class="pn s6"><h2>Se pisan en el mismo minuto</h2>${choques.map(([k,v])=>`<div style="margin:8px 0"><b>${E(k)}</b><div class="mu">${v.length} veces al día · ${v.slice(0,6).join(" · ")} UTC</div></div>`).join("")||'<div class="empty">Ningún solape.</div>'}</div></div>
+ ${hig?`<div class="pn"><h2>Orden y seguridad de cada bot<span>se lee en su archivo .yml</span></h2><div style="overflow:auto"><table><tr><th>Bot</th><th>Permisos declarados</th><th>Límite de tiempo</th><th>No se solapa</th><th>Acciones fijadas</th><th>Oculta errores</th></tr>${hig}</table></div></div>`:""}`}
+function vTar(){const c=calc();let l=[...c.ta].sort((a,b)=>ORD[a.estado]-ORD[b.estado]||a.titulo.localeCompare(b.titulo));
  const f={todos:()=>1,avisos:t=>t.estado=="rojo"||t.estado=="amarillo",diarias:t=>t.periodo_h<=24,semanales:t=>t.periodo_h>24&&t.periodo_h<=170,largas:t=>t.periodo_h>170}[filtro]||(()=>1);
- l=l.filter(t=>f(t)&&hay(t.titulo,t.cuando,t.id));
- return chips([["todos","Todas"],["avisos","Con retraso"],["diarias","Diarias"],["semanales","Semanales"],["largas","Mensuales y más"]])+`<div class="grid">`+l.map(t=>`<div class="c ${t.estado}" data-t="${E(t.id)}"><div class="t"><span>${E(t.titulo)}</span></div><div class="s">${E(t.cuando)}</div><div class="m">última ${hace(t.hace_h)} · ${E(t.cron)}</div></div>`).join("")+`</div><div class="mu" style="margin-top:12px">Origen de las pasadas: ${E(D.sesiones_origen||"sin dato")}. Verde = corrió cuando tocaba.</div>`}
-function rDatos(c){const f=D.frescura||{},r=f.resumen||{},tot=Math.max(1,Object.values(r).reduce((a,b)=>a+b,0)),cf=D.cloudflare;
- return`<h2>Archivos clave (último cambio)</h2><div class="grid">${c.fu.filter(x=>hay(x.nombre,x.ruta)).map(x=>`<div class="c ${x.estado}" data-f="${E(x.ruta)}"><div class="t"><span>${E(x.nombre)}</span></div><div class="s">${x.texto?E(x.texto):hace(x.horas)+" · se espera cada "+x.umbral_h+" h"}</div><div class="m">${E(x.ruta)}</div></div>`).join("")}
- <div class="c ${D.pages?.estado||"gris"}"><div class="t"><span>Despliegue de GitHub Pages</span></div><div class="s">${E(D.pages?.status||D.pages?.texto||"?")} · ${hace(D.pages?.horas)}</div></div></div>
- ${cf?`<h2>Cloudflare · Worker lanzador-bots</h2><div class="pn"><div class="c ${cf.estado}" style="cursor:default"><div class="t"><span>${E(cf.titulo||"Lanzamientos del Worker")}</span></div><div class="s">${E(cf.texto)}</div></div>${(cf.detalle||[]).map(d=>`<div class="br" style="grid-template-columns:140px 1fr;cursor:default"><span>${E(d.nombre)}</span><div class="tr"><i class="e" style="width:${Math.min(100,d.pct)}%"></i></div><u>${E(d.texto)}</u></div>`).join("")}<div class="mu" style="margin-top:8px">Medido por los disparos «workflow_dispatch» que el Worker hace en GitHub. Para ver también peticiones y errores del propio Worker haría falta un token de lectura de Cloudflare.</div></div>`:""}
- <h2>Frescura de las capas del explorador (${f.generado||"?"})</h2><div class="pn"><div class="fb">${["verde","amarillo","rojo","gris"].map(k=>`<i style="width:${100*(r[k]||0)/tot}%;background:${COL[k]}">${r[k]||""}</i>`).join("")}</div>${(f.mas_viejas||[]).map(i=>`<span class="chip2">${E(i.archivo.replace(".json",""))} · ${i.dias} d</span>`).join("")}</div>`}
-function rTok(){const ses=[...(D.sesiones||[])];const k=orden.k;ses.sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*orden.d);
+ l=l.filter(t=>f(t)&&hay(t.titulo,t.cuando,t.id));const pt=Object.fromEntries(porTarea());
+ return chips([["todos","Todas"],["avisos","Con retraso"],["diarias","Diarias"],["semanales","Semanales"],["largas","Mensuales y más"]])+`<div class="grid">${l.map(t=>{const u=pt[t.id],p=t.activa===false?null:siguiente([t.cron],false);return`<div class="card ${LET[t.estado]}" data-t="${E(t.id)}" style="--c:${COL[t.estado]};animation:none"><div class="t"><span>${E(t.titulo)}</span><span class="tag ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[t.estado]}">${t.activa===false?"pausada":{verde:"a tiempo",amarillo:"retraso",rojo:"no corre",gris:"sin medir"}[t.estado]}</span></div><div class="s">${E(t.cuando)}</div>${serieB("t:"+t.id)}<div class="m"><span>${t.hace_h!=null?"Última hace "+hace(t.hace_h):"Sin pasada en 14 días"}</span><span>${p?"Próxima "+cuandoF(p):""}</span></div>${u?`<div class="m"><span>${u.e} en 14 d · ${fm(u.ce/u.e)} nuevo por pasada</span><span>caché ${Math.round(100*u.cl/Math.max(1,u.cl+u.ce))} %</span></div>`:""}</div>`}).join("")||'<div class="empty">Nada coincide.</div>'}</div><div class="mu" style="margin-top:12px">Pasadas medidas con: ${E(D.sesiones_origen||"sin dato")}.</div>`}
+function vDatos(){const c=calc(),f=D.frescura||{},r=f.resumen||{},cf=D.cloudflare,tot=Math.max(1,Object.values(r).reduce((a,b)=>a+b,0));
+ const cards=c.fu.filter(x=>hay(x.nombre,x.ruta)).map(x=>{const q=x.horas!=null?x.horas/x.umbral_h:0;return`<div class="card ${LET[x.estado]}" data-f="${E(x.ruta)}" style="--c:${COL[x.estado]};animation:none"><div class="t"><span>${E(x.nombre)}</span></div><div class="s">${x.texto?E(x.texto):"Cambió hace "+hace(x.horas)+" · límite "+x.umbral_h+" h"}</div><div class="tr" title="Cuánto del plazo se ha gastado"><i style="width:${Math.min(100,100*q)}%;background:${COL[x.estado]}"></i></div><div style="margin-top:7px">${serieB("f:"+x.ruta)}</div><div class="m"><span>${E(x.ruta)}</span></div></div>`}).join("");
+ const capas=(f.todas||[]).filter(x=>hay(x[0])).map(x=>`<i class="${LET[x[2]]||"gs"}" style="animation:none" title="${E(x[0])} · ${x[1]} días${x[3]?" · dato del "+E(x[3]):""}">${x[1]??"?"}d</i>`).join("");
+ const pesos=D.pesos||[],mp=Math.max(1,...pesos.map(p=>p[1]));
+ return`<h2 class="sec">Archivos clave</h2><div class="grid">${cards}</div>
+ <div class="g" style="margin-top:14px"><div class="pn s7"><h2>Frescura de las capas del tablero<span>número = días desde el último cambio · ${E(f.generado||"")}</span></h2>
+ <div class="tr" style="height:22px;margin-bottom:10px">${["verde","amarillo","rojo","gris"].map(k=>`<i style="width:${100*(r[k]||0)/tot}%;background:${COL[k]};color:#06101c;font:800 12px/22px system-ui;text-align:center">${r[k]||""}</i>`).join("")}</div>
+ ${capas?`<div class="mos">${capas}</div>`:(f.mas_viejas||[]).map(i=>`<span class="tag" style="margin:2px">${E(i.archivo.replace(".json",""))} · ${i.dias} d</span>`).join("")}</div>
+ <div class="pn s5"><h2>Publicación</h2>${D.pages?`<div class="al ${D.pages.estado=="verde"?"ok":"av"}"><i>🌐</i><div><b>GitHub Pages: ${E(D.pages.status||D.pages.texto)}</b><small>último despliegue hace ${hace(D.pages.horas)}</small></div></div>`:""}${serieB("pages")}
+ ${cf?`<h2 style="margin-top:16px">Lanzador de Cloudflare</h2><div class="al ${cf.estado=="verde"?"ok":"av"}"><i>⚡</i><div><b>${E(cf.texto)}</b><small>medido por los disparos que hace en GitHub</small></div></div>${(cf.detalle||[]).map(d=>barra(d.nombre,d.pct,"var(--az)",d.pct+" %")+`<div class="mu" style="margin:-5px 0 6px">${E(d.texto)}</div>`).join("")}`:""}</div></div>
+ ${pesos.length?`<div class="pn"><h2>Lo que más pesa al publicar<span>una web pesada tarda más en el móvil y la tablet</span></h2>${pesos.map(([a,n])=>barra(a,100*n/mp,n>5e6?"var(--av)":"var(--az)",fmB(n))).join("")}</div>`:""}`}
+function vTok(){const ses=[...(D.sesiones||[])],k=orden.k;ses.sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*orden.d);
  const th=(k,t)=>`<th data-o="${k}">${t}${orden.k==k?(orden.d<0?" ▼":" ▲"):""}</th>`;
- return`<div class="two"><div><h2>Bots con IA · 30 días</h2><div class="pn">${botsHtml(9)}</div><div class="mu" style="margin-top:6px">🟦 entrada · 🟧 salida. «Caché leída» a 0: estos bots pagan la entrada completa cada vez.</div></div>
- <div><h2>Tareas de Claude · contexto nuevo por ejecución</h2><div class="pn">${tareasTok(12)}</div></div></div>
- <h2>Sesiones (14 días) — clic en una columna para ordenar</h2><div class="pn" style="max-height:520px;overflow:auto"><table><tr><th>Sesión</th><th>Tarea</th>${th("inicio","Inicio")}${th("llamadas","Llamadas")}${th("salida","Salida")}${th("cache_esc","Caché escrita")}${th("cache_lec","Caché leída")}${th("aciertos_cache_pct","% caché")}<th>Modelo</th></tr>
- ${ses.filter(s=>hay(s.tarea,s.id)).slice(0,80).map(s=>`<tr><td>${s.id}</td><td>${E(s.tarea.replace("tarea programada: ",""))}</td><td>${s.inicio.replace("T"," ")}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${fm(s.cache_esc)}</td><td>${fm(s.cache_lec)}</td><td>${s.aciertos_cache_pct}%</td><td>${E(s.modelo)}</td></tr>`).join("")}</table></div>`}
-
-function recos(){const R=[],c=calc();
- c.pr.filter(w=>w.semaforo=="amarillo"&&w.archivo!="sala.yml"&&w.esperadas_semana&&w.hist&&!w.hist.error).forEach(w=>{const r=w.hist.total_7d||0,e=w.esperadas_semana;
-  R.push({n:2,t:`${w.nombre}: GitHub solo ejecuta ${r} de ${e} pasadas esperadas`,q:`Los crons de GitHub son «mejor esfuerzo» y se saltan ejecuciones cuando hay carga. Con ${Math.round(100*r/e)} % real, la cadencia que pone el archivo no es la que ocurre.`,a:`Opciones: (1) asumir la cadencia real y bajar el cron a lo que sí se cumple; (2) pedir al Worker de Cloudflare que lo lance, como ya hace con alertas y on-chain.`,k:"cadencia",w:w.archivo})});
- c.pr.filter(w=>w.mejor_esfuerzo_h).forEach(w=>R.push({n:0,t:`${w.nombre}: GitHub se salta casi todas sus pasadas (${w.hist?.total_7d??"?"} de ${w.esperadas_semana} en 7 d)`,q:`Aquí se juzga por frescura (verde si corrió hace menos de ${w.mejor_esfuerzo_h} h), no por el recuento teórico. Funciona, pero la cadencia que dice el cron no es la real.`,a:"Para tener la cadencia prometida: añadirlo a la lista del Worker de Cloudflare (scripts/cloudflare-lanzador-bots.js) y pegar ese código en Cloudflare.",k:"cadencia",w:w.archivo}));
- (D.silenciosos||[]).forEach(x=>R.push({n:2,t:`${x.script} falla en silencio dentro de ${x.archivo}`,q:`El workflow termina en verde porque ese paso lleva «|| true», pero el log de hace ${hace(x.hace_h)} muestra: ${x.error}. Los datos que alimenta ese paso no se están actualizando.`,a:/403/.test(x.error)?"Es un 403: la web de origen bloquea a GitHub (probado también desde el PC). Solo un navegador real entra: leerlo con Chrome o dejar la capa como manual y asumirlo.":"Abrir el log de la pasada, arreglar el script y quitar «|| true» si debe romper el workflow.",k:"silencio",w:x.archivo}));
- const pares={};(D.choques_cron||[]).forEach(([h,ls])=>{const k=ls.join(" + ");pares[k]=(pares[k]||0)+1});
- Object.entries(pares).filter(([,n])=>n>=8).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([k,n])=>R.push({n:1,t:`Se pisan ${n} veces al día: ${k}`,q:"Arrancan en el mismo minuto UTC, compiten por runners y por el push a main (rebase con conflictos).",a:"Mover uno de ellos 5–10 minutos (cambiar el minuto en su cron). Cambio de una línea, sin riesgo.",k:"choque"}));
- Object.entries(D.bots_ia||{}).filter(([,v])=>v.cache_lec_30d==0&&v.entrada_30d>200000).sort((a,b)=>b[1].entrada_30d-a[1].entrada_30d).forEach(([k,v])=>R.push({n:0,t:`Bot «${k}»: ${fm(v.entrada_30d)} tokens de entrada en 30 d (${fm(v.entrada_30d/Math.max(1,v.llamadas_30d))} por llamada)`,q:"Sus instrucciones fijas son muy cortas (menos de 250 tokens), por debajo del mínimo para usar caché de prompt: aquí la caché no ayudaría. Lo que pesa es el material que se manda en cada llamada.",a:"Los titulares ya valorados no se vuelven a mandar (comprobado en noticias.py el 23-dic). Solo se ahorraría mandando menos material, y eso recorta cobertura: decídelo tú.",k:"entrada"}));
- const pt=porTarea();const gordas=pt.filter(([,v])=>v.e>=5&&v.ce/v.e>60000);
- if(gordas.length)R.push({n:1,t:`${gordas.length} tareas de Claude escriben más de 60 k de contexto nuevo por ejecución`,q:gordas.slice(0,5).map(([k,v])=>`${(D.tareas||[]).find(x=>x.id==k)?.titulo||k} (${v.e}×, ${fm(v.ce/v.e)})`).join(" · "),a:"Candidatas a espaciar, fusionar las de tema parecido (p. ej. voces de mañana y tarde) o reducir lo que leen al arrancar. Ver la pestaña Tokens.",k:"tareas"});
- const rojas=D.frescura?.resumen?.rojo||0;if(rojas>10)R.push({n:0,t:`${rojas} capas del explorador están caducadas (rojo)`,q:"Algunas son datos anuales que no cambian y quedan en rojo solo por fecha.",a:"Separar las que son anuales de verdad (umbral más largo) de las abandonadas, para que el rojo vuelva a significar algo.",k:"frescura"});
- const sin=c.ta.filter(t=>t.estado=="gris"&&t.activa!==false).length;if(sin)R.push({n:0,t:`${sin} tareas programadas sin ninguna pasada en 14 días`,q:"Pueden ser mensuales o trimestrales (normal) o estar fallando sin que se note.",a:"Revisar en «Tareas programadas» las grises y confirmar que su cadencia es larga.",k:"tareas"});
- const par=c.ws.filter(w=>w.modo!="programado").length;if(par)R.push({n:0,t:`${par} workflows están a mano o pausados`,q:"No consumen nada, pero conviene saber que existen.",a:"Si alguno ya no se usa, borrar el archivo para tener un solo recuento (hoy MANTENIMIENTO.md y la web pueden diferir).",k:"limpieza"});
+ const tot=ses.reduce((a,s)=>({sa:a.sa+s.salida,ce:a.ce+s.cache_esc,cl:a.cl+s.cache_lec}),{sa:0,ce:0,cl:0});
+ const mod={};ses.forEach(s=>mod[s.modelo]=(mod[s.modelo]||0)+s.salida);const ml=Object.entries(mod).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mt=ml.reduce((a,x)=>a+x[1],0)||1;
+ let ac=0;const cono=ml.map(([,v],i)=>{const a=ac;ac+=100*v/mt;return`${PAL[i%8]} ${a}% ${ac}%`}).join(",");
+ const bots=Object.entries(D.bots_ia||{}).sort((a,b)=>(b[1].entrada_30d||0)-(a[1].entrada_30d||0)),mb=Math.max(1,...bots.map(([,v])=>(v.entrada_30d||0)+(v.salida_30d||0)));
+ const kp=(t,v,s,c)=>`<div class="pn kpi s3" style="--c:${c};cursor:default"><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+ return`<div class="g">${kp("Escrito por Claude · 14 días",fm(tot.sa),"tokens de salida","var(--mo)")}${kp("Contexto nuevo guardado",fm(tot.ce),"caché escrita","var(--na)")}${kp("Contexto releído barato",fm(tot.cl),"caché leída","var(--ok)")}${kp("Sesiones medidas",ses.length,`${ses.filter(s=>s.tarea.startsWith("tarea programada")).length} fueron programadas`,"var(--az)")}</div>
+ <div class="g"><div class="pn s7"><h2>Claude Code por día<span>salida + contexto nuevo</span></h2>${gSes()}</div><div class="pn s5"><h2>Qué modelo escribe<span>14 días</span></h2><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="dona" style="background:conic-gradient(${cono||"#1d2744 0 100%"})"></div><div>${ml.map(([m,v],i)=>`<div style="margin:5px 0"><span style="color:${PAL[i%8]}">■</span> ${E(m)} <b>${Math.round(100*v/mt)} %</b></div>`).join("")}</div></div></div></div>
+ <div class="g"><div class="pn s6"><h2>Bots con IA · 30 días<span><span style="color:var(--az)">■</span> entra <span style="color:var(--na)">■</span> sale</span></h2>${bots.map(([n,v])=>`<div class="br"><span>${E(n)}</span><div class="tr"><i style="width:${100*(v.entrada_30d||0)/mb}%;background:var(--az)"></i><i style="width:${100*(v.salida_30d||0)/mb}%;background:var(--na)"></i></div><u title="${v.llamadas_30d||0} llamadas">${fm((v.entrada_30d||0)+(v.salida_30d||0))}</u></div>`).join("")}<div class="mu">Los bots de la API no usan caché: pagan la entrada entera en cada llamada.</div></div>
+ <div class="pn s6"><h2>Tareas de Claude · contexto nuevo por pasada<span>× veces</span></h2>${tareasTok(12)}</div></div>
+ <div class="pn"><h2>Sesiones de 14 días<span>toca una columna para ordenar · solo contadores</span></h2><div style="max-height:460px;overflow:auto"><table><tr><th>Sesión</th><th>Tarea</th>${th("inicio","Inicio")}${th("llamadas","Llamadas")}${th("salida","Salida")}${th("cache_esc","Caché escrita")}${th("cache_lec","Caché leída")}${th("aciertos_cache_pct","% caché")}<th>Modelo</th></tr>
+ ${ses.filter(s=>hay(s.tarea,s.id,s.modelo)).slice(0,80).map(s=>`<tr><td>${E(s.id)}</td><td style="white-space:normal">${E(s.tarea.replace("tarea programada: ",""))}</td><td>${cuandoF(utc(s.inicio))}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${fm(s.cache_esc)}</td><td>${fm(s.cache_lec)}</td><td>${s.aciertos_cache_pct} %</td><td>${E(s.modelo)}</td></tr>`).join("")}</table></div></div>`}
+/* ---------- recomendaciones ---------- */
+const hechas=()=>store.get("sala_hechas")||[];
+function recos(){const R=[],c=calc(),add=(n,cat,id,t,q,a,w)=>R.push({n,cat,id,t,q,a,w});
+ c.pr.filter(w=>w.semaforo=="rojo").forEach(w=>add(2,"Fiabilidad","rojo:"+w.archivo,`Arreglar el bot «${limpio(w.nombre)}»`,"La última pasada falló o no ha corrido en 7 días.","Abrir el registro de la última ejecución en GitHub Actions y corregir el paso que falla.",w.archivo));
+ c.pr.filter(w=>w.semaforo=="amarillo"&&w.esperadas_semana&&w.hist&&!w.hist.error).forEach(w=>add(1,"Fiabilidad","cad:"+w.archivo,`${limpio(w.nombre)}: solo ${w.hist.total_7d||0} de ${w.esperadas_semana} pasadas`,"GitHub se salta horarios cuando va cargado, o algo está fallando.","Si debe ser puntual, que lo lance el Worker de Cloudflare; si no, bajar el horario a lo que de verdad se cumple.",w.archivo));
+ c.pr.filter(w=>w.mejor_esfuerzo_h).forEach(w=>add(0,"Fiabilidad","mej:"+w.archivo,`${limpio(w.nombre)}: GitHub cumple ${w.hist?.total_7d??"?"} de ${w.esperadas_semana} pasadas`,`Se da por bueno si ha corrido hace menos de ${w.mejor_esfuerzo_h} h, pero el horario escrito no es el real.`,"Para tener la frecuencia prometida, añadirlo a la lista del Worker de Cloudflare.",w.archivo));
+ (D.silenciosos||[]).forEach(x=>add(2,"Fiabilidad","sil:"+x.script,`${x.script} falla sin avisar`,`El bot sale en verde pero el registro muestra: ${x.error}`,"Arreglar el script, o dejar esa capa como manual y decirlo en la pantalla.",x.archivo));
+ c.fu.filter(f=>f.estado=="rojo"||f.estado=="amarillo").forEach(f=>add(2,"Datos","dato:"+f.ruta,`«${f.nombre}» lleva ${hace(f.horas)} sin cambiar`,`Se espera un cambio cada ${f.umbral_h} h.`,"Mirar qué bot lo escribe y su última ejecución."));
+ c.pr.filter(w=>w.hist?.min_medios>=5).forEach(w=>add(0,"Gasto","lento:"+w.archivo,`${limpio(w.nombre)} tarda ${w.hist.min_medios} min de media`,"Es de los que más máquina usan.","Mirar qué paso tarda más (descargas repetidas o sin caché de dependencias).",w.archivo));
+ const falla=c.ws.filter(w=>(w.hist?.fallos||0)>=2);falla.forEach(w=>add(1,"Fiabilidad","fallos:"+w.archivo,`${limpio(w.nombre)}: ${w.hist.fallos} fallos en 7 días`,"Aunque la última haya ido bien, se está rompiendo de forma repetida.","Comparar los registros de las pasadas fallidas: suele ser la misma fuente externa.",w.archivo));
+ [["limite_tiempo",1,"Fiabilidad","sin límite de tiempo","Si un paso se cuelga, la máquina sigue corriendo hasta 6 horas.","Añadir «timeout-minutes» al job."],
+  ["permisos",1,"Seguridad","sin permisos declarados","Reciben los permisos por defecto del repositorio, que pueden ser más de los necesarios.","Añadir un bloque «permissions» con lo mínimo (normalmente contents: read o write)."],
+  ["acciones_fijadas",1,"Seguridad","con acciones sin fijar a una versión exacta","Si alguien cambia la etiqueta de esa acción, se ejecutaría código distinto en tu repositorio.","Fijar cada «uses» al identificador completo del commit."],
+  ["sin_solape",0,"Orden","sin protección contra solaparse","Dos pasadas a la vez pueden pisarse al guardar.","Añadir «concurrency» con un nombre por bot."]].forEach(([k,n,cat,t,q,a])=>{const l=c.ws.filter(w=>w.higiene&&!w.higiene[k]);if(l.length)add(n,cat,"hig:"+k,`${l.length} bot${l.length>1?"s":""} ${t}`,q+" Son: "+l.map(w=>w.archivo).join(", ")+".",a)});
+ const pares={};(D.choques_cron||[]).forEach(([,ls])=>{const k=ls.join(" + ");pares[k]=(pares[k]||0)+1});
+ Object.entries(pares).filter(([,n])=>n>=4).sort((a,b)=>b[1]-a[1]).slice(0,3).forEach(([k,n])=>add(1,"Orden","choque:"+k,`Se pisan ${n} veces al día: ${k}`,"Arrancan en el mismo minuto y compiten por guardar en la rama principal.","Mover uno 5–10 minutos (una línea en su horario)."));
+ const horas={};(D.tareas||[]).filter(t=>t.activa!==false&&t.periodo_h<=24).forEach(t=>{const x=cron(t.cron);x.h.forEach(h=>x.m.forEach(m=>{const k=Math.floor((h*60+m)/20);(horas[k]=horas[k]||[]).push(t)}))});
+ const amont=Object.values(horas).filter(l=>l.length>=3).sort((a,b)=>b.length-a.length)[0];
+ if(amont)add(0,"Orden","amont",`${amont.length} tareas de Claude arrancan casi a la vez`,amont.map(t=>t.titulo).join(" · ")+". Comparten la cuota de la ventana de 5 horas y pueden tocar los mismos archivos.","Separarlas 20–30 minutos.");
+ const pt=porTarea(),gordas=pt.filter(([,v])=>v.e>=5&&v.ce/v.e>60000);
+ if(gordas.length)add(1,"Gasto","gordas",`${gordas.length} tareas escriben más de 60 k de contexto nuevo por pasada`,gordas.slice(0,5).map(([k,v])=>`${tit(k)} (${fm(v.ce/v.e)})`).join(" · "),"Que arranquen leyendo menos (solo PLANNING.md y lo suyo), o fusionar las de tema parecido.");
+ const tot=pt.reduce((a,[,v])=>a+v.ce,0);if(pt.length&&tot&&pt[0][1].ce/tot>.2)add(0,"Gasto","una",`«${tit(pt[0][0])}» es el ${Math.round(100*pt[0][1].ce/tot)} % del contexto de las tareas`,"Es donde un recorte se notaría más.","Revisar qué archivos abre al empezar.");
+ Object.entries(D.bots_ia||{}).filter(([,v])=>v.cache_lec_30d==0&&v.entrada_30d>200000).sort((a,b)=>b[1].entrada_30d-a[1].entrada_30d).forEach(([k,v])=>add(0,"Gasto","bot:"+k,`Bot «${k}»: ${fm(v.entrada_30d)} tokens de entrada en 30 días`,`${fm(v.entrada_30d/Math.max(1,v.llamadas_30d))} por llamada, sin caché (sus instrucciones fijas son demasiado cortas para activarla).`,"Solo se ahorra mandando menos material, y eso recorta cobertura: decisión tuya."));
+ (D.pesos||[]).filter(p=>p[1]>5e6).forEach(([a,n])=>add(0,"Web","peso:"+a,`${a} pesa ${fmB(n)}`,"Crece con cada dato nuevo y hace más lenta la carga en tablet y móvil.","Partirlo: cargar cada pestaña cuando se abre, o dejar los datos antiguos en un archivo aparte."));
+ const rojas=D.frescura?.resumen?.rojo||0;if(rojas>10)add(0,"Datos","frescas",`${rojas} capas del tablero están caducadas`,"Algunas son datos anuales que quedan en rojo solo por la fecha.","Dar un plazo más largo a las anuales, para que el rojo signifique algo.");
+ const sin=c.ta.filter(t=>t.estado=="gris"&&t.activa!==false);if(sin.length)add(0,"Orden","singris",`${sin.length} tareas sin ninguna pasada en 14 días`,sin.map(t=>t.titulo).join(" · "),"Si son mensuales es normal; si no, conviene lanzar una a mano y ver que termina.");
+ const man=c.ws.filter(w=>w.modo!="programado");if(man.length)add(0,"Orden","manual",`${man.length} bots a mano o pausados`,man.map(w=>w.archivo).join(", "),"Si alguno ya no se usa, retirar su archivo.");
+ if((D.cola?.pendientes||[]).length>=8)add(0,"Orden","cola",`${D.cola.pendientes.length} encargos de research abiertos`,"Los que llevan tiempo «en parte» tienden a quedarse así.","Cerrar primero los que están en parte antes de abrir otros.");
  return R.sort((a,b)=>b.n-a.n)}
-function rReco(){const R=recos().filter(r=>hay(r.t,r.q,r.a));const L=["Información","Conviene","Prioritario"],C=["var(--az)","var(--av)","var(--ro)"];
- return`<div class="mu" style="margin-bottom:10px">Calculado en tu navegador con los datos medidos. Son sugerencias para decidir tú; ninguna se aplica sola.</div>`+(R.map(r=>`<div class="pn" style="margin-bottom:10px;border-left:4px solid ${C[Math.min(2,r.n+(r.n==2?0:0))]}"><div style="display:flex;gap:8px;align-items:center"><span class="chip2" style="background:${C[r.n]}22;color:${C[r.n]}">${L[Math.min(r.n,2)]}</span><b>${E(r.t)}</b></div><div class="s" style="margin:6px 0;color:#b7bfd6">${E(r.q)}</div><div>👉 ${E(r.a)}</div><div style="margin-top:6px"><button data-cp="${E("Revisa esta sugerencia de la Sala de control y dime qué harías y qué archivos tocarías antes de cambiar nada. Problema: "+r.t+". "+r.q+" Propuesta: "+r.a)}">📋 Copiar para Claude</button></div>${r.w?`<div style="margin-top:6px"><a class="btn" data-w="${E(r.w)}" style="cursor:pointer">Ver workflow</a></div>`:""}</div>`).join("")||'<div class="empty">Sin sugerencias: todo dentro de lo esperado.</div>')}
-function rCola(){const p=D.cola?.pendientes||[];return`<h2>Pendientes de research (${p.length})</h2><div class="grid">${p.filter(x=>hay(x.id,x.titulo)).map(x=>`<div class="c gris" style="cursor:default;opacity:1"><div class="t"><span>${E(x.id)}</span><span class="mu">${E(x.estado)}</span></div><div class="s">${E(x.titulo)}</div></div>`).join("")||'<div class="empty">Sin pendientes.</div>'}</div>`}
-function drawer(h){$("#dr").innerHTML=`<button class="x" onclick="cerrar()">✕</button>`+h;$("#dr").classList.add("on")}function cerrar(){$("#dr").classList.remove("on")}
-function dw(w){if(!w)return;const h=w.hist||{};drawer(`<h3>${E(w.nombre)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[w.semaforo]}"><span class="dot"></span>${w.semaforo}</div>
- <dl><dt>Archivo</dt><dd>${E(w.archivo)}</dd><dt>Modo</dt><dd>${E(w.modo)}</dd><dt>Cron (UTC)</dt><dd>${E(w.cron.join(" · ")||"—")}</dd><dt>Usa IA</dt><dd>${w.ia?"sí":"no"}</dd><dt>Esperadas / 7 d</dt><dd>${w.esperadas_semana}</dd>
- <dt>Reales / 7 d</dt><dd>${h.total_7d??"?"}</dd><dt>Fallos</dt><dd>${h.fallos??"?"}</dd><dt>Cancelados</dt><dd>${h.cancelados??"?"}</dd><dt>Minutos medios</dt><dd>${h.min_medios??"—"}</dd>
- <dt>Último intento</dt><dd>${h.ultimo?E(h.ultimo.conclusion)+" hace "+hace(h.ultimo.hace_h):"—"}</dd>${h.dispatch_7d!=null?`<dt>Lanzados por el Worker</dt><dd>${h.dispatch_7d} en 7 d${h.ultimo_dispatch_h!=null?" · último hace "+hace(h.ultimo_dispatch_h):""}</dd>`:""}</dl>
- <a class="btn" target="_blank" href="https://github.com/${REPO}/actions/workflows/${w.archivo}">Ver en GitHub Actions ↗</a> <a class="btn" target="_blank" href="https://github.com/${REPO}/blob/main/.github/workflows/${w.archivo}">Ver el .yml ↗</a>`)}
-function dt(t){if(!t)return;const ses=(D.sesiones||[]).filter(s=>s.tarea=="tarea programada: "+t.id).sort((a,b)=>b.inicio.localeCompare(a.inicio));
- drawer(`<h3>${E(t.titulo)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[t.estado]}"><span class="dot"></span>${t.estado}</div><dl><dt>Cuándo</dt><dd>${E(t.cuando)}</dd><dt>Cron</dt><dd>${E(t.cron)}</dd><dt>Periodo</dt><dd>cada ~${hace(t.periodo_h)}</dd><dt>Última pasada</dt><dd>${hace(t.hace_h)}</dd></dl>
- <h2>Últimas ejecuciones medidas</h2>${ses.length?`<table><tr><th>Inicio</th><th>Llamadas</th><th>Salida</th><th>Caché</th></tr>${ses.slice(0,8).map(s=>`<tr><td>${s.inicio.replace("T"," ")}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${s.aciertos_cache_pct}%</td></tr>`).join("")}</table>`:'<div class="empty">Sin ejecuciones en los últimos 14 días.</div>'}`)}
-function df(f){if(!f)return;drawer(`<h3>${E(f.nombre)}</h3><div class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:""}[f.estado]}"><span class="dot"></span>${f.estado}</div><dl><dt>Archivo</dt><dd>${E(f.ruta)}</dd><dt>Último cambio</dt><dd>${f.horas!=null?hace(f.horas):E(f.texto)}</dd><dt>Se espera cada</dt><dd>${f.umbral_h} h</dd></dl>
- <a class="btn" target="_blank" href="https://github.com/${REPO}/commits/main/${E(f.ruta)}">Ver cambios ↗</a>`)}
-function reloj(){if(!D)return;const m=(Date.now()-Date.parse(D.generado))/60000;$("#hace").textContent="medido hace "+(m<1?"menos de 1 min":m<90?Math.round(m)+" min":hace(m/60))}
-async function carga(){if(!VIVO)return;try{const a=await fetch("datos.json?t="+Date.now());if(a.ok){D=await a.json();H=D.historial||[]}}catch(e){}pinta();reloj()}
-$("#q").oninput=e=>{busq=e.target.value.toLowerCase();pinta()};$("#rec").onclick=()=>{VIVO?carga():location.reload()};
-addEventListener("keydown",e=>{if(e.key=="/"&&document.activeElement!=$("#q")){e.preventDefault();$("#q").focus()}if(e.key=="Escape")cerrar()});
+function vReco(){const R=recos(),H=hechas(),L=["Para saber","Conviene","Prioritario"],C=["var(--az)","var(--av)","var(--ro)"],cats=[...new Set(R.map(r=>r.cat))];
+ const l=R.filter(r=>(filtro=="todos"?!H.includes(r.id):filtro=="hechas"?H.includes(r.id):r.cat==filtro&&!H.includes(r.id))&&hay(r.t,r.q,r.a,r.cat));
+ const pide=r=>`Revisa esta sugerencia de la Sala de control y dime qué harías y qué archivos tocarías antes de cambiar nada. Problema: ${r.t}. ${r.q} Propuesta: ${r.a}`;
+ const vivas=R.filter(r=>!H.includes(r.id));
+ return`<div class="g">${[2,1,0].map(n=>`<div class="pn kpi s4" style="--c:${C[n]};cursor:default"><small>${L[n]}</small><b>${vivas.filter(r=>r.n==n).length}</b><span>${["informativas","mejoras que merecen la pena","hay algo roto o en riesgo"][n]}</span></div>`).join("")}</div>
+ ${chips([["todos","Todas"],...cats.map(k=>[k,k+" · "+vivas.filter(r=>r.cat==k).length]),["hechas","Apartadas · "+R.filter(r=>H.includes(r.id)).length]])}
+ <div style="margin-bottom:12px"><button data-cp="${E("Revisa estas recomendaciones de la Sala de control, ordénalas por utilidad y dime cuáles aplicarías, sin cambiar nada todavía:\n"+l.map((r,i)=>`${i+1}. ${r.t}. ${r.a}`).join("\n"))}">📋 Copiar todas las de la lista para Claude</button></div>
+ ${l.map(r=>`<div class="pn rec" style="--c:${C[r.n]}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag ${["az","av","ro"][r.n]}">${L[r.n]}</span><span class="tag mo">${r.cat}</span><b>${E(r.t)}</b></div><div class="s">${E(r.q)}</div><div>👉 ${E(r.a)}</div><div class="acc"><button data-cp="${E(pide(r))}">📋 Copiar para Claude</button>${r.w?`<button data-w="${E(r.w)}">Ver el bot</button>`:""}<button data-ap="${E(r.id)}">${H.includes(r.id)?"↩ Recuperar":"✓ Apartar"}</button></div></div>`).join("")||'<div class="empty">Nada en esta lista.</div>'}
+ <div class="mu">Se calculan en tu navegador con lo medido. Ninguna se aplica sola. «Apartar» solo la esconde en este dispositivo.</div>`}
+function vAct(){const L=actividad(),h=Array(24).fill(0);L.filter(x=>Date.now()-x.t<7*864e5).forEach(x=>h[x.t.getHours()]++);const mx=Math.max(1,...h);
+ return`<div class="g"><div class="pn s12"><h2>A qué horas pasa todo<span>pasadas de los últimos días, por hora (España)</span></h2><div class="cols" style="height:110px">${h.map((v,i)=>`<div title="${i}:00 · ${v} pasadas"><i style="height:${100*v/mx}%;background:linear-gradient(#38e1ff,#4e5bff)"></i></div>`).join("")}</div><div class="xs"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div></div>
+ <div class="pn"><h2>Diario<span>lo último arriba</span></h2>${actLista(80)}</div>`}
+function vCola(){const p=(D.cola?.pendientes||[]).map(x=>({...x,titulo:x.titulo||String(x.estado).replace(/^\S+\s*/,"")}));
+ const est=x=>x.estado.startsWith("◐")?["en parte","av"]:["sin empezar","az"];
+ return`<h2 class="sec">Encargos de research abiertos (${p.length})</h2><div class="grid">${p.filter(x=>hay(x.id,x.titulo)).map(x=>`<div class="card gs" data-cp="${E("Haz el encargo "+x.id+" de research/COLA.md: "+x.titulo)}" style="--c:var(--${est(x)[1]})" title="Toca para copiar el encargo"><div class="t"><span>${E(x.id)}</span><span class="tag ${est(x)[1]}">${est(x)[0]}</span></div><div class="s">${E(x.titulo)}</div><div class="m"><span>toca para copiar el encargo</span></div></div>`).join("")||'<div class="empty">Sin pendientes.</div>'}</div>`}
+const R_={centro:vCentro,agenda:vAgenda,workflows:vWork,tareas:vTar,datos:vDatos,tokens:vTok,reco:vReco,actividad:vAct,cola:vCola};
+/* ---------- pintado ---------- */
+function pinta(anima){if(!D)return;const c=calc();
+ const est=c.r?["ro",`${c.r} en rojo`]:c.a||c.sil?["av",`${c.a+c.sil} con atención`]:["ok","Todo en orden"];
+ $("#estado").className="pill "+est[0];$("#estt").textContent=est[1];
+ const badge=g=>{const r=c.en(g,"rojo"),a=c.en(g,"amarillo");return r?`<b>${r}</b>`:a?`<b class="av">${a}</b>`:""};
+ const nr=recos().filter(r=>r.n&&!hechas().includes(r.id)).length;
+ const B={workflows:badge("Bots de GitHub"),tareas:badge("Tareas de Claude"),datos:badge("Datos"),reco:nr?`<b class="n">${nr}</b>`:"",cola:D.cola?.pendientes?.length?`<b class="n">${D.cola.pendientes.length}</b>`:""};
+ $("#nav").innerHTML=VISTAS.map(([k,i,t],n)=>`<a class="${k==vista?"on":""}" data-v="${k}" title="Tecla ${n+1}"><i>${i}</i>${t}${B[k]||""}</a>`).join("");
+ $("#titulo").textContent=VISTAS.find(v=>v[0]==vista)[2];
+ const m=$("#main");m.innerHTML=R_[vista]();m.classList.toggle("entra",!!anima);
+ if(anima){$("#nav a.on")?.scrollIntoView({block:"nearest",inline:"nearest"});$$("[data-num]").forEach(e=>{const f=+e.dataset.num,t0=performance.now();const paso=t=>{const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(f*(1-(1-k)**3));if(k<1)requestAnimationFrame(paso)};if(!document.hidden)requestAnimationFrame(paso)})}
+ $("#pie").innerHTML=`Medido ${cuandoF(utc(D.generado))}<br>Se mide cada 30 min en la nube.<br>Sin IA y sin precios.`}
+function ir(v){vista=v;filtro="todos";pinta(true);window.scrollTo(0,0);history.replaceState(null,"","?v="+v)}
+let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2200)}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-v],[data-cp],[data-ap],[data-chip],[data-o],[data-w],[data-t],[data-f],[data-go],[data-ir],#estado");if(!t)return;const d=t.dataset;
+ if(d.v)return ir(d.v);if(t.id=="estado")return ir("centro");
+ if(d.cp!=null)return navigator.clipboard.writeText(d.cp).then(()=>toast("Copiado: pégalo en Claude"),()=>toast("No se pudo copiar"));
+ if(d.ap!=null){const h=hechas();store.set("sala_hechas",h.includes(d.ap)?h.filter(x=>x!=d.ap):[...h,d.ap]);return pinta()}
+ if(d.chip){filtro=d.chip;return pinta()}
+ if(d.o){orden={k:d.o,d:orden.k==d.o?-orden.d:-1};return pinta()}
+ if(d.ir){const[k,id]=d.ir.split("|");return k=="v"?ir(id):abre(k,id)}
+ if(d.w)return abre("w",d.w);if(d.t)return abre("t",d.t);if(d.f)return abre("f",d.f);if(d.go)return ir(d.go)});
+/* ---------- panel de detalle ---------- */
+function cerrar(){abierto=null;$("#dr").classList.remove("on")}
+const pill=e=>`<span class="pill ${{verde:"ok",amarillo:"av",rojo:"ro",gris:"gr"}[e]||"gr"}">${e}</span>`;
+function abre(k,id){abierto=[k,id];let h="";
+ if(k=="w"){const w=D.workflows.find(x=>x.archivo==id);if(!w)return;const x=w.hist||{},p=siguiente(w.cron,true);
+  h=`<h3>${E(limpio(w.nombre))}</h3>${pill(w.semaforo)}<h2>Últimas pasadas<span>altura = duración</span></h2>${pasadasB(w,40)||'<div class="empty">Sin historial todavía.</div>'}<dl><dt>Archivo</dt><dd>${E(w.archivo)}</dd><dt>Modo</dt><dd>${E(w.modo)}</dd><dt>Próxima</dt><dd>${p?cuandoF(p)+" (hora de España)":"—"}</dd><dt>Horario (UTC)</dt><dd>${E(w.cron.join(" · ")||"—")}</dd><dt>Usa IA</dt><dd>${w.ia?"sí":"no"}</dd><dt>7 días</dt><dd>${x.total_7d??"?"} pasadas (esperadas ${w.esperadas_semana}) · fallos: ${x.fallos??"?"} · canceladas: ${x.cancelados??"?"}</dd><dt>Duración media</dt><dd>${x.min_medios??"—"} min</dd><dt>Última</dt><dd>${x.ultimo?(x.ultimo.conclusion=="success"?"bien":"falló")+", hace "+hace(x.ultimo.hace_h):"—"}</dd>${x.dispatch_7d!=null?`<dt>Lanzadas por el Worker</dt><dd>${x.dispatch_7d} en 7 d</dd>`:""}</dl>
+  <a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO}/actions/workflows/${E(w.archivo)}">Ejecuciones en GitHub ↗</a> <a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO}/blob/main/.github/workflows/${E(w.archivo)}">Ver el archivo ↗</a>`}
+ else if(k=="t"){const t=(D.tareas||[]).find(x=>x.id==id);if(!t)return;const s=(D.sesiones||[]).filter(s=>s.tarea=="tarea programada: "+id).sort((a,b)=>b.inicio.localeCompare(a.inicio)),p=siguiente([t.cron],false);
+  h=`<h3>${E(t.titulo)}</h3>${pill(t.estado)}<dl><dt>Cuándo</dt><dd>${E(t.cuando)}</dd><dt>Próxima</dt><dd>${p&&t.activa!==false?cuandoF(p)+" · en "+dur(p-Date.now()):"—"}</dd><dt>Última</dt><dd>${t.hace_h!=null?"hace "+hace(t.hace_h):"sin pasada en 14 días"}</dd><dt>Horario</dt><dd>${E(t.cron)}</dd></dl>${serieB("t:"+id,60)}
+  <h2>Ejecuciones medidas</h2>${s.length?`<table><tr><th>Inicio</th><th>Llamadas</th><th>Salida</th><th>Caché</th></tr>${s.slice(0,12).map(s=>`<tr><td>${cuandoF(utc(s.inicio))}</td><td>${s.llamadas}</td><td>${fm(s.salida)}</td><td>${s.aciertos_cache_pct} %</td></tr>`).join("")}</table>`:'<div class="empty">Ninguna en los últimos 14 días.</div>'}
+  <p><button data-cp="${E("Revisa la tarea programada «"+t.titulo+"» ("+id+"): mira su última ejecución y dime si hace lo que debe.")}">📋 Copiar para revisarla</button></p>`}
+ else{const f=D.fuentes.find(x=>x.ruta==id);if(!f)return;h=`<h3>${E(f.nombre)}</h3>${pill(f.estado)}<dl><dt>Archivo</dt><dd>${E(f.ruta)}</dd><dt>Último cambio</dt><dd>${f.horas!=null?"hace "+hace(f.horas):E(f.texto)}</dd><dt>Se espera cada</dt><dd>${f.umbral_h} h</dd></dl>${serieB("f:"+id,60)}<p><a class="btn" target="_blank" rel="noopener" href="https://github.com/${REPO}/commits/main/${E(f.ruta)}">Ver cambios ↗</a></p>`}
+ $("#dr").innerHTML=`<button class="x" id="cierra">✕</button>`+h;$("#cierra").onclick=cerrar;$("#dr").classList.add("on")}
+/* ---------- reloj, recarga y modo pantalla ---------- */
+let prox=Date.now()+60000;
+function tic(){const n=new Date();$("#reloj").textContent=n.toLocaleTimeString("es-ES");
+ $$("[data-cuenta]").forEach(e=>{const f=+e.dataset.cuenta-n;e.textContent=f>0?dur(f):"ahora"});
+ if(D){const m=(n-utc(D.generado))/60000;$("#hace").textContent="medido hace "+(m<1?"1 min":m<90?Math.round(m)+" min":hace(m/60))}
+ if(VIVO)$("#prog").style.width=Math.max(0,Math.min(100,100-(prox-n)/600))+"%"}
+async function carga(){if(!VIVO)return;prox=Date.now()+60000;try{const a=await fetch("datos.json?t="+Date.now());if(a.ok){const n=await a.json();if(n.generado!=D?.generado){D=n;pinta();toast("Datos nuevos")}}}catch(e){}}
+function pantalla(si){document.body.classList.toggle("pantalla",si);clearInterval(rot);rot=null;if(si){const v=["centro","agenda","workflows","tokens","reco"];rot=setInterval(()=>{if(!abierto)ir(v[(v.indexOf(vista)+1)%v.length])},25000);document.documentElement.requestFullscreen?.().catch(()=>{});toast("Modo pantalla: cambia cada 25 s · Esc para salir")}else if(document.fullscreenElement)document.exitFullscreen()}
+$("#pant").onclick=()=>pantalla(!rot);document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&rot)pantalla(false)});
+$("#q").oninput=e=>{busq=e.target.value.toLowerCase();pinta()};$("#rec").onclick=()=>{VIVO?carga().then(()=>toast("Al día")):location.reload()};
+addEventListener("keydown",e=>{if(e.key=="Escape"){cerrar();if(rot)pantalla(false);return}if(document.activeElement==$("#q")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=="/"){e.preventDefault();$("#q").focus()}else if(e.key=="r")$("#rec").click();else if(VISTAS[+e.key-1])ir(VISTAS[+e.key-1][0])});
 const q0=new URLSearchParams(location.search).get("v");if(q0&&VISTAS.some(v=>v[0]==q0))vista=q0;
-H=(D&&D.historial)||[];pinta();reloj();setInterval(reloj,20000);if(VIVO)setInterval(carga,60000);
+pinta(true);tic();setInterval(tic,1000);if(VIVO){setInterval(carga,60000);carga()}
 </script></html>
