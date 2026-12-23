@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-22 23:38 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-23 01:53 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** R00 Apertura del día · W08 Auditoría mensual · Gemini Cripto y regulación
-**Periódicas (próxima):** W08 12-23 · W04 12-24 · W05 12-24 · W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28 · W02 12-29 · W07 01-02 · W03 01-06
+**Periódicas (próxima):** W08 12-23 · W04 12-24 · W05 12-24⚠ · W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28⚠ · W02 12-29 · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 433 commits · 233 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 1 commits · 0 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-23): solo lo casi obligatorio
 - R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 45 días
@@ -24,11 +24,12 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-17 · `research/prompts/W05-*.md`
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
+- W01 · Tipos de interés · ~2 % · cada lunes · último 2026-12-14 · ATRASADA · `research/prompts/W01-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-18 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-18 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-19 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W07
+Hechas en este periodo: W02, W03, W04, W07
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -52,6 +53,7 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+- [alta] 2026-12-22 (1 d) · La Fed prevé más subidas de tipos en el primer semestre de 2027.
 - [media] 2026-10-25 (59 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (59 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (59 d) · sección 404
@@ -59,28 +61,27 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - [media] 2026-10-31 (53 d) · El Banco de Japón da por ganada la batalla contra la inflación y abre la puerta a subir tipos.
 - [media] 2026-11-01 (52 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
 - [media] 2026-11-03 (50 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (49 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- … y 90 más en el Seguimiento
+- … y 91 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 17 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (1) → W01 · JP (2026-10)
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (28) → rutina de cada tema (ver explorador/frescura.json) · verdes 66, amarillos 25, rojos 2, grises 1. Rojos: gestoras-13f, swift-liquidaci
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (27) → rutina de cada tema (ver explorador/frescura.json) · verdes 67, amarillos 24, rojos 2, grises 1. Rojos: gestoras-13f, swift-liquidaci
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (5) → W21 · Último dato 2026-12-18; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- ninguno
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-22); dato sin marcar como leído
 - 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ✓ revisado (hecho)
-- 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
-- 2026-12-17 · Reunión del BCE (alto) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
-- 2026-12-17 · Zona euro: IPCA definitivo de noviembre (Eurostat) (medio) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
-- 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy 4,00 %) (alto) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
-- 2026-12-18 · Reunión del Banco de Japón (medio) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
+- 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-17 · Reunión del BCE (alto) → ⏳ SIN research: decidir (EV)
+- 2026-12-17 · Zona euro: IPCA definitivo de noviembre (Eurostat) (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy 4,00 %) (alto) → ⏳ SIN research: decidir (EV)
+- 2026-12-18 · Reunión del Banco de Japón (medio) → ⏳ SIN research: decidir (EV)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
