@@ -12,6 +12,7 @@ MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
 MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b|^\d{6}-R-\d', re.I)  # 010400-R-…: fotos de archivo en blanco y negro
 # Descartadas a ojo: el título parece bueno pero la foto no sirve.
 VETADAS = {
+ 'Open Pit Mine, Near Iron Mountain Area, Utah (73262911).jpg',  # mina de hierro, no tierras raras
  '010412-R-464-018 (33442142306).jpg',
  'Maipu Avenue skyline in Florida, Buenos Aires Province.jpg',
  '010400-R-205-039 (32668753393).jpg',

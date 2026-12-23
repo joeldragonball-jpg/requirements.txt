@@ -16,7 +16,7 @@ ALIAS = {
     'Andrew Bailey': 'Andrew Bailey (banker)', 'David Solomon': 'David M. Solomon', 'Reino Unido': 'United Kingdom', 'EE. UU.': 'United States',
     'Abdelfatah al Sisi': 'Abdel Fattah el-Sisi', 'Carlos III': 'Charles III', 'Mohammed Aljadaan': 'Mohammed Al-Jadaan',
     'Príncipe Abdulaziz bin Salman': 'Abdulaziz bin Salman Al Saud', 'Banco de la Reserva de Australia': 'Reserve Bank of Australia',
-    'Banco de la Reserva de la India': 'Reserve Bank of India', 'Banco de México': 'Bank of Mexico', 'Jane Street Group': 'Jane Street Capital',
+    'Banco de la Reserva de la India': 'Reserve Bank of India', 'Banco de México': 'Bank of Mexico', 'Jane Street Group': 'Jane Street Capital', 'Daniel Katz': 'Dan Katz',
     'David Martínez': None, 'Umar Farooq': None, 'George Chen': None, 'Juan Ayuso': None, 'John Jackson': None, 'Paxos': None,
     'Travis Hill': None, 'Jonathan Gould': None, 'David Schwartz': None,
 }
