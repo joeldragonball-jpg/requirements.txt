@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-23 07:32 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-23 08:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 455 commits · 240 movimientos nuevos o reescritos · 65 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 455 commits · 242 movimientos nuevos o reescritos · 65 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-23): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 46 días
@@ -63,7 +63,7 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - … y 88 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 17 llevan más de 14 días
 - 🔴 Datos a mano: Liquidez de Japón y China (1) → W01 · JP (2026-10)
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (28) → rutina de cada tema (ver explorador/frescura.json) · verdes 66, amarillos 25, rojos 2, grises 1. Rojos: gestoras-13f, swift-liquidaci
@@ -74,7 +74,7 @@ Hechas en este periodo: W01, W02, W03, W04, W07
 - ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
-- 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-22); dato sin marcar como leído
+- 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-23); dato sin marcar como leído
 - 2026-12-15 · España: IPC definitivo de noviembre (INE) (medio) → ✓ revisado (hecho)
 - 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
 - 2026-12-17 · Reunión del BCE (alto) → ◐ rutina ejecutada (W01 del 2026-12-21); dato sin marcar como leído
