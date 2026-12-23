@@ -9,7 +9,7 @@ OUT = RAIZ / 'docs' / 'orbita' / 'img' / 't'
 IDX = RAIZ / 'docs' / 'orbita' / 'img' / 'tema.json'
 ANCHO = 900   # px de la miniatura guardada (antes 500: se veía pixelada en los banners)
 MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
-MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart', re.I)
+MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|paste|construction', re.I)
 UA = {'User-Agent': 'OrbitaPersonal/1.0 (proyecto personal de seguimiento; fotos de Wikimedia Commons)'}
 
 # slug: (etiqueta, [consultas])
