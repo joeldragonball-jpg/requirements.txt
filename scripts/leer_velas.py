@@ -119,20 +119,31 @@ def horarias(simbolo):
 
 
 def hoy(carpeta):
-    trozos, fallos = [], 0
+    trozos, fallos, leidos = [], 0, 0
+    try:        # lo leído la vez anterior: se conserva para los símbolos que fallen ahora
+        previo = json.loads((Path(carpeta) / "velas_hoy.json").read_text(encoding="utf-8"))["s"]
+    except Exception:
+        previo = {}
+
+    def linea(s, desfase, filas):
+        lineas = ",\n".join(json.dumps(x, separators=(",", ":")) for x in filas)
+        return f'{json.dumps(s)}:{{"off":{desfase},"h":[\n{lineas}\n]}}'
     for s, info in simbolos().items():
         if info["g"] not in GRUPOS_HOY and s not in SUELTOS_HOY:
             continue
         try:
             desfase, filas = horarias(s)
-            if filas:
-                lineas = ",\n".join(json.dumps(x, separators=(",", ":")) for x in filas)
-                trozos.append(f'{json.dumps(s)}:{{"off":{desfase},"h":[\n{lineas}\n]}}')
+            if not filas:
+                raise ValueError("sin velas")
+            trozos.append(linea(s, desfase, filas))
+            leidos += 1
         except Exception:
             fallos += 1
+            if s in previo:
+                trozos.append(linea(s, previo[s]["off"], previo[s]["h"]))
         time.sleep(0.2)
-    print(f"velas de 1 hora: {len(trozos)} símbolos, {fallos} fallos")
-    if trozos:      # si la fuente no responde se deja el archivo anterior
+    print(f"velas de 1 hora: {leidos} leídos, {len(trozos)} en el archivo, {fallos} fallos")
+    if leidos:      # si la fuente no responde se deja el archivo anterior
         cab = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "fuente": "Yahoo Finance (agregador, no oficial)", "nivel": "S"}
         destino = Path(carpeta)
         destino.mkdir(parents=True, exist_ok=True)

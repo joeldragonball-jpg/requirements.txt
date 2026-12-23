@@ -46,6 +46,7 @@ jobs:
 
       # 23-dic: velas de 1 hora («ayer y hoy» en los gráficos de la Órbita). No rompe el paso de precios si la fuente falla.
       - name: Velas de 1 hora
+        continue-on-error: true      # si falla o se pasa de tiempo, los precios se guardan igual
         timeout-minutes: 3
         run: python scripts/leer_velas.py --hoy rama-datos/precios
 

@@ -821,11 +821,12 @@ function velaHoras(sym){
 /* resumen «hoy» y «ayer»: el día en curso sale de las velas por horas si las hay; el cierre de cada día, de las diarias */
 function velaResumen(J,HH){
   const d=J.d||[],w=el('div');if(d.length<3)return w;
+  if(HH&&HH.f.length&&d[d.length-1][0]>HH.f[HH.f.length-1][6])HH=false;/* las horas van atrasadas: mandan las diarias */
   let S;if(HH){const m=new Map();for(const r of HH.f){const e=m.get(r[6]);if(!e)m.set(r[6],{dia:r[6],h:r[2],l:r[3],c:r[4],hora:r[0].slice(11,16)});else{e.h=Math.max(e.h,r[2]);e.l=Math.min(e.l,r[3]);e.c=r[4];e.hora=r[0].slice(11,16)}}S=[...m.values()]}
   else S=d.slice(-3).map(r=>({dia:r[0],h:r[2],l:r[3],c:r[4]}));
   if(S.length<2)return w;
   const hoy=velaES.format(new Date()).slice(0,10),u=S[S.length-1],a=S[S.length-2],enCurso=u.dia>=hoy;
-  const cierre=x=>{const r=d.find(z=>z[0]===x.dia);return r?r[4]:x.c},previo=dia=>{const k=S.findIndex(x=>x.dia===dia);if(k>0)return cierre(S[k-1]);for(let i=d.length-1;i>=0;i--)if(d[i][0]<dia)return d[i][4];return null};
+  const cierre=x=>{const r=d.find(z=>z[0]===x.dia);return r&&(!HH||d[d.length-1][0]>x.dia)?r[4]:x.c},/* una diaria del último día puede estar a medias */previo=dia=>{const k=S.findIndex(x=>x.dia===dia);if(k>0)return cierre(S[k-1]);for(let i=d.length-1;i>=0;i--)if(d[i][0]<dia)return d[i][4];return null};
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),dm=f=>f.slice(8,10)+'-'+f.slice(5,7);
   const linea=(titulo,dia,precio,base,extra)=>{const p=el('div');p.style.cssText='margin:2px 0';const b=el('b',null,titulo+' ('+dm(dia)+'): ');p.append(b,document.createTextNode(n2(precio)+' '+J.m));
     if(base){const v=(precio/base-1)*100,q=el('b',null,' '+(v>=0?'▲ +':'▼ ')+v.toLocaleString('es-ES',{maximumFractionDigits:2,minimumFractionDigits:2})+' %');q.style.color=v>=0?'#2fcf85':'#e0605a';p.append(q)}

@@ -23,7 +23,8 @@ for n,u in F.items():
             if t and t.tzinfo is None:t=t.replace(tzinfo=datetime.timezone.utc)
             if t and (now-t).total_seconds()>30*3600: continue
             out.append((t.strftime('%d %H:%M') if t else '?', html.unescape(d.get('title','')).strip()[:150]))
-        print(f"=== {n}: {len(items)} entradas, {len(out)} de las últimas 30 h")
+        sin=sum(1 for a,_ in out if a=='?')
+        print(f"=== {n}: {len(items)} entradas, {len(out)-sin} de las últimas 30 h"+(f" y {sin} sin fecha (pueden ser antiguas)" if sin else ""))
         for a,b in out[:14]: print(a,b)
     except Exception as ex:
         print(f"=== {n}: FALLO {type(ex).__name__} {str(ex)[:80]}")
