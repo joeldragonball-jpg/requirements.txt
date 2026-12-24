@@ -145,6 +145,10 @@ SERIES_CERRADAS = {
     "espana-votaciones.json": "Legislatura XV disuelta (RD 806/2026, BOE); el último Pleno con votaciones publicadas es del 2-oct-2026. La XVI necesitará serie nueva",
 }
 VIGENTE_HASTA = {
+    "espana-judicial.json": ("2027-01-08", "Titulares oficiales del Poder Judicial revisados el 24-dic; no releídos todos los casos"),
+    "hitos-redes.json": ("2027-01-07", "Hitos comprobados el 24-dic: ninguno cumplido"),
+    "dinero-digital.json": ("2027-01-07", "Ya recoge el acuerdo del euro digital del 10-dic; sin cambios posteriores hallados el 24-dic"),
+    "cbdc-blockchains.json": ("2027-01-07", "Conclusión contrastada el 24-dic (sin CBDC en cadena pública); no releídas todas las filas"),
     "elecciones.json": ("2027-01-10", "Resultados de noviembre y diciembre releídos el 24-dic; no quedan votaciones pendientes en diciembre"),
     "fertilizantes-agua.json": ("2027-01-06", "Pink Sheet de diciembre (cifras de noviembre), lo último publicado el 24-dic"),
     "espana-energia.json": ("2026-12-29", "Boletín Petrolero del 21-dic y precios de la luz hasta el 24-dic, leídos el 24"),
