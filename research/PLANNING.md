@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-24 13:43 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-24 14:32 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 499 commits · 265 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 502 commits · 265 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-24): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 47 días
@@ -51,15 +51,15 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-23 (1 d) · China estudia nuevos límites a la venta de tierras raras al exterior, incluida una prohibición total, como res
 - [alta] 2026-12-23 (1 d) · Rusia ataca Kiev, Zaporiyia y Dnipró horas antes del alto el fuego de Navidad: al menos 10 muertos y dos docen
 - [alta] 2026-12-24 (0 d) · El presidente de Ucrania, Volodímir Zelenski, propone alargar la tregua de Navidad hasta el 7 de enero, sin la
-- [alta] 2026-12-24 (0 d) · Explosiones en el Estrecho de Ormuz: tres petroleros impactados.
-- [alta] 2026-12-24 (0 d) · Un proyectil alcanza un petrolero fondeado a 22 millas náuticas al norte de Sohar (Omán) y hay varias víctimas
-- [alta] 2026-12-24 (0 d) · Yannis Stournaras, gobernador del Banco de Grecia y miembro del consejo del Banco Central Europeo, ve «muy pro
-- [alta] 2026-12-24 (0 d) · El Tesoro de EE. UU. fija las reglas para la supervisión estatal de stablecoins.
 - [media] 2026-10-25 (60 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- … y 104 más en el Seguimiento
+- [media] 2026-10-25 (60 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-25 (60 d) · sección 404
+- [media] 2026-10-28 (57 d) · EE. UU. avisa al Golfo
+- [media] 2026-10-31 (54 d) · El Banco de Japón da por ganada la batalla contra la inflación y abre la puerta a subir tipos.
+- [media] 2026-11-01 (53 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
+- … y 96 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
