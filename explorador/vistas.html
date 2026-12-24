@@ -3553,6 +3553,26 @@ function pMetodo(){
   s.append(c)}
 /* ---------- Portada «Hoy» (17-dic-2026): titular editorial, tres cosas, cinta de mercado, velas y calendario ---------- */
 const sumaDiasH=(f,k)=>{const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
+/* 24-dic · «Qué ha cambiado»: desde la última visita, 24 h o 7 días (explorador/cambios.json) */
+function cambiosHoy(){
+  const C=D.cambios;if(!C)return null;
+  const s=el('section','hoy-ctx'),cab=el('div','cad-sel'),cuerpo=el('div');
+  let previa='';try{previa=localStorage.getItem('orbita_visita_previa')||'';const u=localStorage.getItem('orbita_visita')||'';if(u&&u<HOYS){previa=u;localStorage.setItem('orbita_visita_previa',u)}localStorage.setItem('orbita_visita',HOYS)}catch(e){}
+  const hace=n=>{const d=new Date(HOYS+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)};
+  const OP=[['24 horas',hace(1)],['7 días',hace(7)]];if(previa)OP.unshift(['Desde tu última visita ('+previa.slice(8)+'/'+previa.slice(5,7)+')',previa]);
+  const pinta=lim=>{cuerpo.textContent='';const rec=l=>(l||[]).filter(x=>x.alta>lim);
+    const mv=rec(C.movimientos),vo=rec(C.voces),ci=rec(C.cifras),du=rec(C.dudas);
+    cuerpo.append(el('p','nota-v',mv.length+' hechos nuevos · '+vo.length+' declaraciones · '+ci.length+' cifras que se movieron · '+du.length+' noticias matizadas o desmentidas'));
+    const bloque=(tit,arr,pintaUno,max)=>{if(!arr.length)return;const d=document.createElement('details');d.style.margin='6px 0';d.open=tit==='Cifras que se movieron';d.append(el('summary',null,tit+' ('+arr.length+')'));const ul=el('ul');arr.slice(0,max).forEach(x=>{const li=el('li');pintaUno(li,x);ul.append(li)});d.append(ul);if(arr.length>max)d.append(el('p','nota-v','Se muestran '+max+' de '+arr.length+'.'));cuerpo.append(d)};
+    const fuente=(li,u)=>{if(!u)return;const a=el('a',null,' fuente ↗');a.href=u;a.target='_blank';a.rel='noopener noreferrer';li.append(a)};
+    bloque('Cifras que se movieron',ci,(li,x)=>li.append(el('b',null,x.que+': '),document.createTextNode(x.antes+' → '+x.despues+' ('+x.periodo+')')),15);
+    bloque('Hechos nuevos',mv,(li,x)=>{li.append(nivelBadge(x.nivel),el('b',null,' '+x.fecha+' · '+x.actor+': '),document.createTextNode(x.texto));fuente(li,x.url)},20);
+    bloque('Declaraciones nuevas',vo,(li,x)=>li.append(nivelBadge(x.nivel),el('b',null,' '+x.quien+': '),document.createTextNode(x.texto)),15);
+    bloque('Matizado, dudoso o desmentido',du,(li,x)=>{li.append(el('b',null,x.estado+': '),document.createTextNode(x.titulo+'. '+(x.con||'')));fuente(li,x.url)},12);
+    bloque('Próximas citas (8 días)',C.proximos||[],(li,x)=>{li.append(el('b',null,x.fecha+' · '),document.createTextNode(x.titulo+' (impacto '+x.impacto+')'));fuente(li,x.url)},20);
+    [...cab.children].forEach(b=>b.classList.toggle('on',b.dataset.lim===lim))};
+  OP.forEach(([n,lim])=>{const b=el('button','vela-bt',n);b.type='button';b.dataset.lim=lim;b.onclick=()=>pinta(lim);cab.append(b)});
+  s.append(el('h3',null,'Qué ha cambiado'),cab,cuerpo);pinta(OP[0][1]);return s}
 function portadaHoy(){
   const irT=id=>{try{if(window.parent&&window.parent.irVista)return window.parent.irVista(id)}catch(e){}ir(id)};
   const w=el('div','hoy'),PO=D.portada||{};
@@ -3589,6 +3609,7 @@ function portadaHoy(){
     const bt=el('button','tres-b','Ver todas las noticias →');bt.type='button';bt.onclick=e=>{e.stopPropagation();irT('noticias')};ex.append(bt);li.append(ex);
     const tg=()=>{ex.hidden=!ex.hidden;cab.querySelector('.tres-m').textContent=ex.hidden?'Ampliar ▾':'Cerrar ▴'};li.onclick=tg;li.onkeydown=e=>{if(e.key==='Enter')tg()};ol.append(li)});
   as.append(ol);hero.append(art,as);w.append(hero);
+  try{const c=cambiosHoy();if(c)w.append(c)}catch(e){}
   // contexto del día: qué han hecho las bolsas y otros titulares
   try{const cx=el('section','hoy-ctx');cx.append(el('h3',null,'Para situarse hoy'));const ul=el('ul');
     if(P){const ix=((P.indices||{}).indices||[]),mt=((P.materias||{}).materias||[]),cr=((P.mercado||{}).activos||[]);const g=(a,f)=>a.find(f);const fm=(n,v)=>v==null?null:n+' '+(v>0?'+':'')+num(v,2)+' %';

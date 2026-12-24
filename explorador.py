@@ -314,6 +314,10 @@ def _html(conceptos, publico=False):
         datos["velas"] = json.loads((RAIZ / "docs" / "orbita" / "velas" / "index.json").read_text(encoding="utf-8"))
     except Exception:
         datos["velas"] = None
+    try:                              # 24-dic: «qué ha cambiado» (scripts/construir_cambios.py, sin IA)
+        datos["cambios"] = json.loads((CARPETA / "cambios.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["cambios"] = None
     try:                              # voces: declaraciones de personas e instituciones (informes de vídeos y research)
         datos["voces"] = json.loads((CARPETA / "voces.json").read_text(encoding="utf-8"))
     except Exception:
