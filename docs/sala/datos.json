@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T16:52Z",
+ "generado": "2026-12-24T16:53Z",
  "workflows": [
   {
    "archivo": "alertas.yml",
@@ -990,7 +990,7 @@
     "min_medios": 0.3,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 15.3
+     "hace_h": 15.4
     },
     "ultimas": [
      [
@@ -1132,7 +1132,7 @@
     "min_medios": 6.7,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 66.6
+     "hace_h": 66.7
     },
     "ultimas": [
      [
@@ -2304,7 +2304,7 @@
    ],
    "cron_pausado": [],
    "ia": false,
-   "silencia_errores": false,
+   "silencia_errores": true,
    "higiene": {
     "permisos": true,
     "limite_tiempo": true,
@@ -2315,21 +2315,27 @@
    "modo": "programado",
    "creado": "2026-12-20",
    "hist": {
-    "total_7d": 125,
+    "total_7d": 126,
     "ok": 98,
     "fallos": 1,
     "cancelados": 0,
     "saltados": 0,
     "min_medios": 0.7,
     "ultimo": {
-     "conclusion": "failure",
+     "conclusion": "success",
      "hace_h": 0.0
     },
     "ultimas": [
      [
-      "2026-12-24T16:52",
+      "2026-12-24T16:53",
       "in_progress",
       0.1,
+      "push"
+     ],
+     [
+      "2026-12-24T16:52",
+      "success",
+      0.8,
       "workflow_dispatch"
      ],
      [
@@ -2559,16 +2565,11 @@
       "success",
       0.8,
       "push"
-     ],
-     [
-      "2026-12-23T13:26",
-      "success",
-      0.9,
-      "push"
      ]
     ]
    },
-   "semaforo": "rojo"
+   "mejor_esfuerzo_h": 4,
+   "semaforo": "verde"
   },
   {
    "archivo": "titulares-oficiales.yml",
@@ -4021,21 +4022,21 @@
    "nombre": "Paneles de datos",
    "ruta": "explorador/paneles.json",
    "estado": "verde",
-   "horas": 3.5,
+   "horas": 3.6,
    "umbral_h": 96
   },
   {
    "nombre": "Histórico de precios",
    "ruta": "explorador/precios_historico.json",
    "estado": "verde",
-   "horas": 3.5,
+   "horas": 3.6,
    "umbral_h": 96
   },
   {
    "nombre": "Mercados hoy",
    "ruta": "explorador/mercados.json",
    "estado": "verde",
-   "horas": 3.5,
+   "horas": 3.6,
    "umbral_h": 96
   },
   {
@@ -7215,7 +7216,7 @@
  "tareas": [
   {
    "id": "r00-cierre",
-   "titulo": "R00 · Cierre diario",
+   "titulo": "R00 · Cierre diario + volcado de hechos (W12)",
    "cron": "15 22 * * *",
    "cuando": "cada día 22:15",
    "activa": true,
@@ -7242,11 +7243,11 @@
    "titulo": "W12 · Volcado diario de hechos [P]",
    "cron": "15 23 * * *",
    "cuando": "cada día 23:15",
-   "activa": true,
+   "activa": false,
    "periodo_h": 24.0,
    "ultima": "2026-12-23T22:24",
-   "hace_h": 18.5,
-   "estado": "verde",
+   "hace_h": null,
+   "estado": "gris",
    "creada": "2026-11-09"
   },
   {
@@ -7269,7 +7270,7 @@
    "activa": true,
    "periodo_h": 168.0,
    "ultima": "2026-12-21T09:08",
-   "hace_h": 79.7,
+   "hace_h": 79.8,
    "estado": "verde",
    "creada": "2026-11-09"
   },
@@ -7329,7 +7330,7 @@
    "activa": true,
    "periodo_h": 168.0,
    "ultima": "2026-12-18T08:14",
-   "hace_h": 152.6,
+   "hace_h": 152.7,
    "estado": "verde",
    "creada": "2026-11-09"
   },
@@ -7491,7 +7492,7 @@
   },
   {
    "id": "w24-truth-social-espanol",
-   "titulo": "W24 · Truth Social en español (diario)",
+   "titulo": "W24 · Truth Social en español + lista de tareas (W28)",
    "cron": "40 7 * * *",
    "cuando": "cada día 07:40",
    "activa": true,
@@ -7716,7 +7717,7 @@
   ],
   [
    "docs/sala/datos.json",
-   199997
+   200375
   ]
  ],
  "contenido": {
@@ -8784,6 +8785,11 @@
  "cambios": [
   [
    "2026-12-24T16:53",
+   "bot",
+   "Sala de control: actualización automática (sin IA)"
+  ],
+  [
+   "2026-12-24T16:53",
    "sesion",
    "Sala de control: tareas juntadas y el guardado aguanta dos pasadas a la vez"
   ],
@@ -9276,71 +9282,66 @@
    "2026-12-23T15:27",
    "bot",
    "Sala de control: actualización automática (sin IA)"
-  ],
-  [
-   "2026-12-23T15:26",
-   "bot",
-   "Sala de control: foto de sesiones (automático, sin IA)"
   ]
  ],
  "serie": {
-  "w:alertas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:boe.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:congreso-eeuu.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:despertador.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:edgar.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:escrow.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:eventos.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:federal-register.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:lecturas-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:mantenimiento.yml": "aavvv",
-  "w:noticias.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:onchain.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvr",
-  "w:titulares-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:vigilante-paginas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:votos.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:r00-cierre": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:r00-apertura": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w12-volcado-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w01-tipos-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w13-cobertura-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w02-deuda-martes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w03-paises-miercoles": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w08-auditoria-mensual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w05-verificacion-jueves": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w06-voces-viernes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w10-energia-sabado": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w25-etf-flujos-semanal": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w14-calendario-domingo": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w15-parecido-mensual": "ggggggggggggggggggggggggggggggggggggggggg",
-  "t:w16-capas-lentas-mensual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggggg",
-  "t:w17-riesgos-trimestral": "ggggggggggggggggggggggggggggggggggggggggg",
-  "t:w18-paises-voces-trimestral": "ggggggggggggggggggggggggggggggggggggggggg",
-  "t:w19-revision-anual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvgggg",
-  "t:w20-seguimiento-voces-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w20b-seguimiento-voces-tarde": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w21-cumbres-bancos-centrales-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w22-en-curso-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w23-verificacion-noticias-diaria": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w24-truth-social-espanol": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w26-imagenes-diario": "vvvvvvvvvvvvvvvvvvvaaaavvvvvvvvvvvvvvvvvv",
-  "t:w27-noticias-sesion": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:noticias/noticias.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:precios/precios_vivos.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:precios/velas_hoy.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:explorador/paneles.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:explorador/precios_historico.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:explorador/mercados.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:docs/orbita/index.html": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:docs/movil/seguimiento.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:explorador/truth-trump.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "f:explorador/frescura.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "pages": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvavvvvvvvvvvvv",
-  "worker": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+  "w:alertas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:boe.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:congreso-eeuu.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:despertador.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:edgar.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:escrow.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:eventos.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:federal-register.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:lecturas-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:mantenimiento.yml": "aavvvv",
+  "w:noticias.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:onchain.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrv",
+  "w:titulares-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:vigilante-paginas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:votos.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:r00-cierre": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:r00-apertura": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w12-volcado-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvg",
+  "t:w01-tipos-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w13-cobertura-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w02-deuda-martes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w03-paises-miercoles": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w08-auditoria-mensual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w05-verificacion-jueves": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w06-voces-viernes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w10-energia-sabado": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w25-etf-flujos-semanal": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w14-calendario-domingo": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w15-parecido-mensual": "gggggggggggggggggggggggggggggggggggggggggg",
+  "t:w16-capas-lentas-mensual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvgggggggg",
+  "t:w17-riesgos-trimestral": "gggggggggggggggggggggggggggggggggggggggggg",
+  "t:w18-paises-voces-trimestral": "gggggggggggggggggggggggggggggggggggggggggg",
+  "t:w19-revision-anual": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvggggg",
+  "t:w20-seguimiento-voces-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w20b-seguimiento-voces-tarde": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w21-cumbres-bancos-centrales-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w22-en-curso-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w23-verificacion-noticias-diaria": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w24-truth-social-espanol": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w26-imagenes-diario": "vvvvvvvvvvvvvvvvvvvaaaavvvvvvvvvvvvvvvvvvv",
+  "t:w27-noticias-sesion": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:noticias/noticias.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:precios/precios_vivos.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:precios/velas_hoy.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:explorador/paneles.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:explorador/precios_historico.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:explorador/mercados.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:docs/orbita/index.html": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:docs/movil/seguimiento.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:explorador/truth-trump.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "f:explorador/frescura.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "pages": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvavvvvvvvvvvvvv",
+  "worker": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
  },
  "historial": [
   {
@@ -10007,10 +10008,13 @@
    "t": "2026-12-24T16:52Z",
    "v": 18,
    "ta": 21
+  },
+  {
+   "t": "2026-12-24T16:53Z",
+   "v": 19,
+   "ta": 20
   }
  ],
  "silenciosos_desde": {},
- "rojos": [
-  "Workflow Sala de control"
- ]
+ "rojos": []
 }
