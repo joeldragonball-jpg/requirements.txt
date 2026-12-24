@@ -162,7 +162,7 @@ def _pasada(x):
 
 # Workflows cuyo cron GitHub se salta casi siempre (medido: precios ~3-4 al día). Se juzgan por frescura
 # (horas máximas desde la última pasada buena), no por el recuento teórico; la web los lista en Recomendaciones.
-MEJOR_ESFUERZO = {"precios.yml": 8, "sala.yml": 4}
+MEJOR_ESFUERZO = {"precios.yml": 8}
 
 
 def fechas_workflows():
