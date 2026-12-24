@@ -358,6 +358,10 @@ def _html(conceptos, publico=False):
             datos[clave_h] = json.loads((CARPETA / arch_h).read_text(encoding="utf-8"))
         except Exception:
             datos[clave_h] = None
+    try:                              # 24-dic: enlaces caídos -> copia archivada
+        datos["rotos"] = json.loads((CARPETA / "enlaces-rotos.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["rotos"] = {}
     try:                              # 24-dic: «qué ha cambiado» (scripts/construir_cambios.py, sin IA)
         datos["cambios"] = json.loads((CARPETA / "cambios.json").read_text(encoding="utf-8"))
     except Exception:

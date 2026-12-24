@@ -18,6 +18,20 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "docs" / "sala" / "enlaces.json"
 AGENTE = "Mozilla/5.0 (comprobador de enlaces)"
+COPIAS = RAIZ / "explorador" / "enlaces-rotos.json"   # lo lee la Órbita: al pulsar, abre la copia
+# 404 a los programas pero la página existe en el navegador (comprobado el 24-dic-2026)
+ENGANAN = ("www.transportes.gob.es",)
+# raíces de API: no son páginas, el 404 es normal
+APIS = ("servicios.ine.es/wstempus", "/api/", "/statistics/1.0/", "stablecoins.llama.fi/")
+
+
+def repasa(rotos):
+    """Quita falsos rotos y escribe el mapa roto -> copia archivada (la fuente original no se borra)."""
+    buenos = [r for r in rotos if "|" not in r["url"] and urllib.parse.urlsplit(r["url"]).netloc not in ENGANAN
+              and not any(a in r["url"] for a in APIS)]
+    COPIAS.write_text(json.dumps({r["url"]: r["copia"].replace("http://", "https://", 1) for r in buenos if r["copia"]},
+                                 ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return buenos
 
 
 def recoge():
@@ -32,10 +46,11 @@ def recoge():
             for v in o:
                 baja(v, f)
         elif isinstance(o, str) and re.match(r"https?://\S+$", o) and "{" not in o:
-            urls.setdefault(o, set()).add(f)
+            for u in o.split("|"):
+                urls.setdefault(u, set()).add(f)
 
     for p in sorted((RAIZ / "explorador").glob("*.json")):
-        if p.name in ("frescura.json", "paneles.json", "cambios.json"):
+        if p.name in ("frescura.json", "paneles.json", "cambios.json", "enlaces-rotos.json"):
             continue
         try:
             baja(json.loads(p.read_text(encoding="utf-8")), p.name)
@@ -109,6 +124,7 @@ def main():
     lista = sorted(urls)[: arg("--max", 5000)]
     res = por_dominio(lista)
     rotos = [{"url": u, "en": sorted(urls[u]), "copia": copia(u)} for u in lista if res[u] == "roto"]
+    rotos = repasa(rotos)
     guardadas, tope = [], arg("--guardar", 0)
     if tope:
         movs = muestra(200)

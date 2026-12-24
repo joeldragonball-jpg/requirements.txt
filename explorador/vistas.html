@@ -3580,6 +3580,8 @@ function pHistoria(){const s=$('v-historia');s.textContent='';const c=el('div','
   T.forEach(([n],i)=>{const b=el('button','vela-bt',n);b.type='button';b.onclick=()=>pinta(i);bar.append(b)});
   const f=el('input');f.type='search';f.placeholder='Ficha de un tema: DTCC, Japón, BCE…';f.style.cssText='margin:8px 0;padding:8px 10px;width:min(360px,100%)';f.onkeydown=e=>{if(e.key==='Enter'&&f.value.trim().length>2)fichaTema(f.value.trim())};
   c.append(el('h2',null,'Historia, hilos y relaciones'),f,bar,host);s.append(c);pinta(Math.min(hiSub,T.length-1))}
+/* Enlace caído: se abre la copia de Internet Archive (scripts/salud_fuentes.py). La fuente original no se toca. */
+['click','auxclick','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;const c=(D.rotos||{})[a.getAttribute('href')];if(c){a.setAttribute('href',c);a.title='La página original ya no está; se abre la copia de Internet Archive'}},true));
 function pMetodo(){
   const s=$('v-metodo');s.textContent='';const c=el('div','caja');
   c.append(el('h2',null,'Cómo trabajamos'),el('p','nota-v','Lo que hace distinta esta página de un agregador de titulares.'));
