@@ -145,6 +145,7 @@ SERIES_CERRADAS = {
     "espana-votaciones.json": "Legislatura XV disuelta (RD 806/2026, BOE); el último Pleno con votaciones publicadas es del 2-oct-2026. La XVI necesitará serie nueva",
 }
 VIGENTE_HASTA = {
+    "cadenas-pistas.json": ("2027-01-07", "51 pistas revisadas el 24-dic; 2 fuentes sin texto y 6 cifras 13F sin recalcular"),
     "empresas-fuertes-manual.json": ("2027-01-07", "Textos de contexto; solo OpenAI revisado el 24-dic (las cifras las genera otro script)"),
     "pruebas-bancos.json": ("2027-01-05", "Comunicados releídos y ampliados el 22-dic; último hecho con fuente del 11-dic"),
     "pais-corredores.json": ("2027-01-15", "Derivado: reconstruido el 24-dic sin cambios (corredores revisados 8-dic, rumbo 16-dic)"),
