@@ -165,6 +165,16 @@ def _pasada(x):
 MEJOR_ESFUERZO = {"precios.yml": 8, "votos.yml": 12, "sala.yml": 4}
 
 
+def edad_dias(archivo):
+    """Días desde que GitHub conoce el workflow; None si no se puede saber."""
+    try:
+        r = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}", headers=_cabeceras(), timeout=20)
+        ini = datetime.fromisoformat(r.json()["created_at"].replace("Z", "+00:00"))
+        return (AHORA - ini).total_seconds() / 86400
+    except Exception:
+        return None
+
+
 def semaforo(w):
     h = w.get("hist", {})
     if "error" in h:
@@ -175,6 +185,12 @@ def semaforo(w):
     ult = h.get("ultimo")
     if ult and ult["conclusion"] == "failure":
         return "rojo"
+    if esp and tot < 0.3 * esp:   # un workflow recién creado aún no ha podido hacer las pasadas de una semana entera
+        edad = edad_dias(w["archivo"])
+        if edad is not None and edad < 7:
+            esp = esp * edad / 7
+            if tot == 0 and esp < 1:
+                return "gris"
     if tot == 0:
         return "rojo"
     if h.get("fallos", 0) / max(tot, 1) > 0.2:
