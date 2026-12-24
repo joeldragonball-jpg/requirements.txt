@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-24 01:55 UTC",
+  "generado_utc": "2026-12-24 07:15 UTC",
   "nivel": "S",
   "ventana": "2025-12-24 a 2026-12-24",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1438,
-  "incidentes_sin_red_mapeada": 178,
+  "total_incidentes_en_fuente": 1441,
+  "incidentes_sin_red_mapeada": 180,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -565,10 +565,18 @@
     },
     "bnb": {
       "base": {
-        "n": 68,
-        "importe_usd": 99900981.9,
-        "ultimo": "2026-12-18",
+        "n": 69,
+        "importe_usd": 99950981.9,
+        "ultimo": "2026-12-21",
         "casos": [
+          {
+            "fecha": "2026-12-21",
+            "nombre": "Reflecto USD (RUSD)",
+            "importe_usd": 50000,
+            "tecnica": "Spot Price Manipulation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-18",
             "nombre": "stBNB",
@@ -645,19 +653,6 @@
               "Arbitrum",
               "ethereum",
               "polygon"
-            ]
-          },
-          {
-            "fecha": "2026-11-16",
-            "nombre": "Optimizely (OPTIMJACK)",
-            "importe_usd": 2260,
-            "tecnica": "Supply Chain Attack",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Bitcoin",
-              "Litecoin",
-              "TRON",
-              "ethereum"
             ]
           }
         ]

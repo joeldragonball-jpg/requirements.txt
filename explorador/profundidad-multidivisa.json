@@ -1,37 +1,37 @@
 {
- "_actualizado": "2026-12-24T01:58Z",
+ "_actualizado": "2026-12-24T07:18Z",
  "nivel": "P (libros y nodos directos) con partes S (agregadores)",
  "aviso": "INSTANTANEA, NO TENDENCIA: la profundidad cambia cada segundo y un libro delgado no implica nada por si solo. Solo CLOB (sin AMM/pools). Pares sin ofertas o con emisor no valido quedan fuera y figuran en 'fallos'. Sin recomendaciones.",
  "metodo": "XRPL: book_offers a nodos publicos (s1.ripple.com, xrplcluster). Stellar: Horizon /order_book. Profundidad = valor en la divisa de cotizacion de las ofertas dentro de ±1 % y ±2 % del precio medio ((mejor compra + mejor venta)/2). Velocidad: muestreo de ledgers. Stablecoins: DefiLlama. Historico diario resumido en explorador/profundidad-historial.jsonl.",
  "fallos": [],
  "xrpl_dex": {
   "XRP/RLUSD": {
-   "mejor_compra": 0.7737593322801642,
-   "mejor_venta": 0.7742993192409676,
-   "precio_medio": 0.7740293257605659,
-   "spread_pct": 0.0698,
+   "mejor_compra": 0.7853250923762582,
+   "mejor_venta": 0.7859536531657152,
+   "precio_medio": 0.7856393727709867,
+   "spread_pct": 0.08,
    "cruzado": false,
    "ofertas_compra": 100,
    "ofertas_venta": 100,
-   "profundidad_1pct_compra": 72194.61,
-   "profundidad_1pct_venta": 56900.7,
-   "profundidad_2pct_compra": 72194.61,
-   "profundidad_2pct_venta": 56900.7,
+   "profundidad_1pct_compra": 68260.03,
+   "profundidad_1pct_venta": 54954.42,
+   "profundidad_2pct_compra": 68260.03,
+   "profundidad_2pct_venta": 54954.42,
    "unidad_profundidad": "USD por XRP (valor en USD)",
    "lectura": "libro con ofertas cerca del precio medio",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en USD dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/USD (Bitstamp)": {
-   "mejor_compra": 0.7513100000059082,
-   "mejor_venta": 0.8345197314111948,
-   "precio_medio": 0.7929148657085515,
-   "spread_pct": 10.4942,
+   "mejor_compra": 0.7628000000028455,
+   "mejor_venta": 0.8343603546806042,
+   "precio_medio": 0.7985801773417249,
+   "spread_pct": 8.9609,
    "cruzado": false,
    "ofertas_compra": 15,
    "ofertas_venta": 70,
@@ -43,83 +43,83 @@
    "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en USD dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/USD (GateHub)": {
-   "mejor_compra": 0.8444438688368888,
-   "mejor_venta": 0.8514921912239665,
-   "precio_medio": 0.8479680300304276,
-   "spread_pct": 0.8312,
+   "mejor_compra": 0.8454076357585295,
+   "mejor_venta": 0.8990458077099529,
+   "precio_medio": 0.8722267217342412,
+   "spread_pct": 6.1496,
    "cruzado": false,
-   "ofertas_compra": 57,
+   "ofertas_compra": 56,
    "ofertas_venta": 87,
-   "profundidad_1pct_compra": 5.31,
-   "profundidad_1pct_venta": 1.85,
-   "profundidad_2pct_compra": 5.31,
-   "profundidad_2pct_venta": 1.85,
+   "profundidad_1pct_compra": 0,
+   "profundidad_1pct_venta": 0,
+   "profundidad_2pct_compra": 0,
+   "profundidad_2pct_venta": 0,
    "unidad_profundidad": "USD por XRP (valor en USD)",
-   "lectura": "libro con ofertas cerca del precio medio",
+   "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en USD dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/EUR (GateHub)": {
-   "mejor_compra": 0.720297957104134,
+   "mejor_compra": 0.7300094153171485,
    "mejor_venta": 0.75637653920192,
-   "precio_medio": 0.738337248153027,
-   "spread_pct": 4.8865,
+   "precio_medio": 0.7431929772595343,
+   "spread_pct": 3.5478,
    "cruzado": false,
    "ofertas_compra": 67,
    "ofertas_venta": 99,
    "profundidad_1pct_compra": 0,
    "profundidad_1pct_venta": 0,
-   "profundidad_2pct_compra": 0,
-   "profundidad_2pct_venta": 0,
+   "profundidad_2pct_compra": 10661.06,
+   "profundidad_2pct_venta": 1.89,
    "unidad_profundidad": "EUR por XRP (valor en EUR)",
    "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en EUR dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/USDC (Circle)": {
-   "mejor_compra": 0.7733,
-   "mejor_venta": 0.7752999983721656,
-   "precio_medio": 0.7742999991860828,
-   "spread_pct": 0.2583,
+   "mejor_compra": 0.7847,
+   "mejor_venta": 0.7860999995337461,
+   "precio_medio": 0.785399999766873,
+   "spread_pct": 0.1783,
    "cruzado": false,
-   "ofertas_compra": 90,
+   "ofertas_compra": 93,
    "ofertas_venta": 99,
-   "profundidad_1pct_compra": 42037.56,
-   "profundidad_1pct_venta": 52551.89,
-   "profundidad_2pct_compra": 42058.88,
-   "profundidad_2pct_venta": 52551.89,
+   "profundidad_1pct_compra": 42246.09,
+   "profundidad_1pct_venta": 52376.72,
+   "profundidad_2pct_compra": 42301.98,
+   "profundidad_2pct_venta": 52376.72,
    "unidad_profundidad": "USD por XRP (valor en USD)",
    "lectura": "libro con ofertas cerca del precio medio",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rGm7WCVp9gb4jZHWTEtGUr4dd74z2XuWhE",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en USD dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/EUROP (Schuman)": {
-   "mejor_compra": 0.6413100000061465,
+   "mejor_compra": 0.6503900000094898,
    "mejor_venta": 1.0,
-   "precio_medio": 0.8206550000030732,
-   "spread_pct": 43.7078,
+   "precio_medio": 0.8251950000047449,
+   "spread_pct": 42.367,
    "cruzado": false,
    "ofertas_compra": 3,
    "ofertas_venta": 52,
@@ -131,17 +131,17 @@
    "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rMkEuRii9w9uBMQDnWV5AA43gvYZR9JxVK",
-   "ledger": 109196505,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en EUR dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/SOLO": {
-   "mejor_compra": 155.70390043888077,
+   "mejor_compra": 117.7163203366197,
    "mejor_venta": 188.64176570458403,
-   "precio_medio": 172.17283307173238,
-   "spread_pct": 19.1307,
+   "precio_medio": 153.17904302060185,
+   "spread_pct": 46.3023,
    "cruzado": false,
    "ofertas_compra": 76,
    "ofertas_venta": 79,
@@ -153,11 +153,11 @@
    "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
-   "ledger": 109196506,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en SOLO dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "XRP/BTC (Bitstamp)": {
    "mejor_compra": 1.6129032258857326e-05,
@@ -175,25 +175,25 @@
    "lectura": "spread >3 %: libro inactivo, ofertas lejos del precio de mercado; la profundidad ±1 %/±2 % sale ~0 porque el precio medio cae en un hueco",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "emisor": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-   "ledger": 109196506,
+   "ledger": 109201475,
    "fuente": "https://s1.ripple.com:51234",
    "nivel": "P",
    "metodo": "book_offers (hasta 300 ofertas por lado, saldo financiado); profundidad = suma(precio x cantidad XRP) en BTC dentro de ±1 % y ±2 % del precio medio",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   }
  },
  "xrpl_velocidad_reposo": {
-  "leido_utc": "2026-12-24T01:58Z",
+  "leido_utc": "2026-12-24T07:18Z",
   "pagos_por_dia_estimados": {
-   "valor": 427925,
-   "tx_totales_por_dia_estimadas": 2777476,
-   "pagos_en_xrp_nativo_por_dia": 270481,
+   "valor": 710469,
+   "tx_totales_por_dia_estimadas": 3560442,
+   "pagos_en_xrp_nativo_por_dia": 481743,
    "ledgers_muestreados": 11,
-   "ledgers_por_dia": 22204,
+   "ledgers_por_dia": 22265,
    "nivel": "P",
    "fuente": "https://s1.ripple.com:51234",
    "metodo": "extrapolacion: se cuentan Payment con tesSUCCESS en 11 ledgers separados 2000 (~2 h) en las ultimas ~24 h y se multiplica por ledgers/dia. Muestra pequena: orden de magnitud, no cifra exacta; incluye bots, spam y pagos de IOU",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "saldo_en_escrow": {
    "xrp": 34936611772,
@@ -201,7 +201,7 @@
    "nivel": "S",
    "fuente": "api.xrpscan.com/api/v1/balances (cuentas mas grandes) y total_coins del nodo",
    "metodo": "suma del campo escrow de las cuentas listadas; el escrow no es 'saldo inactivo' en sentido estricto: es XRP bloqueado por calendario (principalmente Ripple)",
-   "leido_utc": "2026-12-24T01:58Z"
+   "leido_utc": "2026-12-24T07:18Z"
   },
   "pct_supply_inactivo_mas_1_ano": {
    "valor": null,
@@ -210,63 +210,63 @@
  },
  "stellar_dex": {
   "XLM/USDC": {
-   "mejor_compra": 0.1143952,
-   "mejor_venta": 0.1145465,
-   "precio_medio": 0.11447085,
-   "spread_pct": 0.1322,
+   "mejor_compra": 0.116,
+   "mejor_venta": 0.116126,
+   "precio_medio": 0.116063,
+   "spread_pct": 0.1086,
    "cruzado": false,
    "ofertas_compra": 200,
    "ofertas_venta": 200,
-   "profundidad_1pct_compra": 8677.6,
-   "profundidad_1pct_venta": 96559.91,
-   "profundidad_2pct_compra": 8797.07,
-   "profundidad_2pct_venta": 108728.25,
+   "profundidad_1pct_compra": 10544.75,
+   "profundidad_1pct_venta": 84232.89,
+   "profundidad_2pct_compra": 10730.47,
+   "profundidad_2pct_venta": 97098.61,
    "unidad_profundidad": "USDC por XLM (valor en USDC)",
    "lectura": "libro con ofertas cerca del precio medio",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "fuente": "https://horizon.stellar.org",
    "nivel": "P",
-   "leido_utc": "2026-12-24T01:58Z",
+   "leido_utc": "2026-12-24T07:18Z",
    "metodo": "Horizon /order_book (200 ofertas por lado); profundidad = suma(precio x cantidad base) en USDC dentro de ±1 % y ±2 % del precio medio"
   },
   "XLM/EURC": {
-   "mejor_compra": 0.1073053,
-   "mejor_venta": 0.1081002,
-   "precio_medio": 0.10770275,
-   "spread_pct": 0.738,
+   "mejor_compra": 0.1084103,
+   "mejor_venta": 0.1090681,
+   "precio_medio": 0.10873920000000001,
+   "spread_pct": 0.6049,
    "cruzado": false,
    "ofertas_compra": 46,
    "ofertas_venta": 137,
-   "profundidad_1pct_compra": 4.58,
-   "profundidad_1pct_venta": 193.39,
-   "profundidad_2pct_compra": 4.58,
-   "profundidad_2pct_venta": 193.39,
+   "profundidad_1pct_compra": 4.7,
+   "profundidad_1pct_venta": 125.53,
+   "profundidad_2pct_compra": 4.7,
+   "profundidad_2pct_venta": 193.62,
    "unidad_profundidad": "EURC por XLM (valor en EURC)",
    "lectura": "libro con ofertas cerca del precio medio",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "fuente": "https://horizon.stellar.org",
    "nivel": "P",
-   "leido_utc": "2026-12-24T01:58Z",
+   "leido_utc": "2026-12-24T07:18Z",
    "metodo": "Horizon /order_book (200 ofertas por lado); profundidad = suma(precio x cantidad base) en EURC dentro de ±1 % y ±2 % del precio medio"
   },
   "USDC/EURC": {
-   "mejor_compra": 0.9380967,
-   "mejor_venta": 0.9385514,
-   "precio_medio": 0.9383240500000001,
-   "spread_pct": 0.0485,
+   "mejor_compra": 0.937585,
+   "mejor_venta": 0.9383439,
+   "precio_medio": 0.93796445,
+   "spread_pct": 0.0809,
    "cruzado": false,
-   "ofertas_compra": 161,
-   "ofertas_venta": 67,
-   "profundidad_1pct_compra": 62636.93,
-   "profundidad_1pct_venta": 50086.49,
-   "profundidad_2pct_compra": 64750.7,
-   "profundidad_2pct_venta": 50154.06,
+   "ofertas_compra": 152,
+   "ofertas_venta": 75,
+   "profundidad_1pct_compra": 56656.64,
+   "profundidad_1pct_venta": 50744.68,
+   "profundidad_2pct_compra": 58785.74,
+   "profundidad_2pct_venta": 50832.96,
    "unidad_profundidad": "EURC por USDC (valor en EURC)",
    "lectura": "libro con ofertas cerca del precio medio",
    "aviso_cobertura": "solo libro de ordenes (CLOB); excluye AMM/pools. Se leen hasta 200-300 ofertas por lado: si la ventana ±2 % las agota, la cifra es un minimo",
    "fuente": "https://horizon.stellar.org",
    "nivel": "P",
-   "leido_utc": "2026-12-24T01:58Z",
+   "leido_utc": "2026-12-24T07:18Z",
    "metodo": "Horizon /order_book (200 ofertas por lado); profundidad = suma(precio x cantidad base) en EURC dentro de ±1 % y ±2 % del precio medio"
   }
  },
@@ -276,7 +276,7 @@
     "top": [
      {
       "simbolo": "RLUSD",
-      "emitido": 693300474,
+      "emitido": 694035521,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
@@ -288,25 +288,25 @@
      },
      {
       "simbolo": "EURCV",
-      "emitido": 10670780,
+      "emitido": 10680022,
       "unidad": "EUR",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDC",
-      "emitido": 2489300,
+      "emitido": 1898767,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDB",
-      "emitido": 493054,
+      "emitido": 479366,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "EUROP",
-      "emitido": 360183,
+      "emitido": 360508,
       "unidad": "EUR",
       "mecanismo": "fiat-backed"
      }
@@ -318,19 +318,19 @@
     "top": [
      {
       "simbolo": "USDC",
-      "emitido": 443076095,
+      "emitido": 440855913,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "PYUSD",
-      "emitido": 106818794,
+      "emitido": 106852417,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "YLDS",
-      "emitido": 25418268,
+      "emitido": 25418227,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
@@ -342,13 +342,13 @@
      },
      {
       "simbolo": "EURCV",
-      "emitido": 16038823,
+      "emitido": 16052713,
       "unidad": "EUR",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "EURC",
-      "emitido": 3076659,
+      "emitido": 3065403,
       "unidad": "EUR",
       "mecanismo": "fiat-backed"
      }
@@ -360,79 +360,79 @@
     "top": [
      {
       "simbolo": "USDC",
-      "emitido": 5948675708,
+      "emitido": 5959256773,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDT",
-      "emitido": 1922825244,
+      "emitido": 1922652000,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDGO",
-      "emitido": 1242636900,
+      "emitido": 1242702241,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "PYUSD",
-      "emitido": 689311612,
+      "emitido": 684284658,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "SOFID",
-      "emitido": 650578050,
+      "emitido": 650769433,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USD1",
-      "emitido": 483875012,
+      "emitido": 483833837,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      }
     ],
-    "n_stablecoins": 93,
+    "n_stablecoins": 94,
     "nota": "importes en la moneda de referencia indicada en 'unidad' (USD, EUR, JPY...), sin convertir"
    },
    "Ethereum": {
     "top": [
      {
       "simbolo": "USDT",
-      "emitido": 64681856608,
+      "emitido": 64682870622,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDC",
-      "emitido": 43282791777,
+      "emitido": 43209313484,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      },
      {
       "simbolo": "USDS",
-      "emitido": 4455456657,
+      "emitido": 4453568125,
       "unidad": "USD",
       "mecanismo": "crypto-backed"
      },
      {
       "simbolo": "DAI",
-      "emitido": 2865281501,
+      "emitido": 2866855984,
       "unidad": "USD",
       "mecanismo": "crypto-backed"
      },
      {
       "simbolo": "USDe",
-      "emitido": 2692096054,
+      "emitido": 2691902516,
       "unidad": "USD",
       "mecanismo": "crypto-backed"
      },
      {
       "simbolo": "RLUSD",
-      "emitido": 2409670373,
+      "emitido": 2408981245,
       "unidad": "USD",
       "mecanismo": "fiat-backed"
      }
@@ -444,6 +444,6 @@
   "nivel": "S",
   "fuente": "https://stablecoins.llama.fi/stablecoins (DefiLlama, agregador)",
   "metodo": "campo chainCirculating.current por red, top 6 por importe. Profundidad de mercado en Solana y Ethereum no leida: exige APIs de DEX/pools concretas (no hay una sola API publica sin clave comparable al libro del XRPL o de Stellar)",
-  "leido_utc": "2026-12-24T01:58Z"
+  "leido_utc": "2026-12-24T07:18Z"
  }
 }
