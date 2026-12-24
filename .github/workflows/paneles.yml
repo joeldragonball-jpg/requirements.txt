@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30   # con 15 se cancelaba antes de guardar (las pasadas buenas ya tardaban ~14 min)
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.ref_name }}   # la punta de main: si había otra pasada delante, se parte de su resultado
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
@@ -248,8 +250,15 @@ jobs:
             python scripts/construir_seguimiento.py || true
             python scripts/construir_orbita.py || true
             git add $GENERADOS
+            # Si además choca algún dato descargado (otra pasada o una rutina lo subió antes), se queda la versión de main
+            # y este trabajo no falla: la siguiente pasada lo vuelve a descargar.
+            for f in $(git diff --name-only --diff-filter=U -- explorador); do
+              echo "::warning::Choque en $f: se conserva la versión de main"
+              git checkout --ours -- "$f" && git add -- "$f"
+            done
             git checkout -- . || true   # «rebase --continue» no admite cambios sin añadir
-            GIT_EDITOR=true git rebase --continue
+            # Si tras resolver no queda nada propio que guardar, se salta el commit vacío
+            if git diff --cached --quiet; then git rebase --skip; else GIT_EDITOR=true git rebase --continue; fi
           fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
