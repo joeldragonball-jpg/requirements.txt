@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-24 20:31 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-24 21:26 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini ETF y flujos
+**Hoy (máx. 3):** R00 Cierre del día (desde las 22:00) · Gemini ETF y flujos
 **Periódicas (próxima):** W04 12-24 · W05 12-24 · W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28 · W02 12-29 · W08 12-30 · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 541 commits · 274 movimientos nuevos o reescritos · 65 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 543 commits · 274 movimientos nuevos o reescritos · 65 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-24): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 47 días
@@ -66,7 +66,7 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · CA/stablecoins
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 17 llevan más de 14 días
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
-- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (10) → rutina de cada tema (ver explorador/frescura.json) · verdes 74, amarillos 7, rojos 0, grises 3. Amarillos: cadenas-pistas, empresas-f
+- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (4) → rutina de cada tema (ver explorador/frescura.json) · verdes 76, amarillos 1, rojos 0, grises 3. Amarillos: cadenas-pistas. Sin fecha:
 
 ## Bots con problema
 - ninguno
