@@ -246,6 +246,8 @@ def bots():
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(
                 f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}/runs?per_page=5", headers=cab), timeout=20))["workflow_runs"]
+            # Una pasada a medias no es un fallo: se mira la última terminada (paneles.yml ejecuta este script mientras él mismo corre)
+            r = [x for x in r if x["status"] == "completed"]
             # Verificación mensual gasta API: una cancelación manual (botón «Run workflow» cortado) no cuenta como fallo del bot
             if archivo in IGNORA_CANCELADA_MANUAL:
                 r = next((x for x in r if not (x["conclusion"] == "cancelled" and x["event"] == "workflow_dispatch")), r[0])
