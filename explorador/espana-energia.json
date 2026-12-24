@@ -1,9 +1,27 @@
 {
  "titulo": "España: energía (precio eléctrico, combustibles, dependencia, mix, embalses)",
  "nivel": "P",
- "leido": "2026-12-08",
+ "leido": "2026-12-24",
  "_nota": "C233. Nivel P = fuente oficial leída; S = prensa; VERIFICAR = sin cifra leída. Combustibles del Boletín Petrolero: € por litro = (€/1000 l)/1000, con impuestos. No sustituye a espana-energia-vivienda.json (REData diario). C233 (18-nov): MITECO embalses 10 y 17-nov, MIBGAS PVB, REData 1-16 nov y comprobación del Boletín Petrolero añadidos. 19-nov: CORREGIDA la media OMIE (se usaba la columna de Portugal); añadidos PVPC, mix 1-18 nov, Boletín Petrolero del 16-nov (publicado 19-nov) y MIBGAS 18-nov. AGSI+ ahora exige clave de API: gas almacenado sin cambios (16-nov). 8-dic: OMIE, PVPC y mix de noviembre completo y 1-8 dic; Boletín Petrolero del 30-nov. Gas (MIBGAS, almacenamiento) y embalses no releídos.",
  "electricidad": [
+  {
+   "nombre": "Precio mayorista (mercado diario OMIE), 1 a 24 de diciembre",
+   "valor": 184.92,
+   "unidad": "€/MWh",
+   "anio": "1-24 dic-2026",
+   "fuente": "https://www.omie.es/es/file-download?parents%5B0%5D=marginalpdbc (ficheros marginalpdbc_AAAAMMDD; columna 6 = zona España)",
+   "nivel": "P",
+   "nota": "Cálculo propio: media simple de las medias diarias. Mín. 0; máx. 310 €/MWh."
+  },
+  {
+   "nombre": "PVPC (precio horario), 1 a 23 de diciembre",
+   "valor": 223.49,
+   "unidad": "€/MWh",
+   "anio": "1-23 dic-2026",
+   "fuente": "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real",
+   "nivel": "P",
+   "nota": "Cálculo propio: media simple de las horas."
+  },
   {
    "nombre": "Precio mayorista (mercado diario OMIE), 1 a 8 de diciembre",
    "valor": 224.63,
@@ -188,6 +206,42 @@
   }
  ],
  "combustibles": [
+  {
+   "nombre": "Gasolina 95 en España (con impuestos)",
+   "valor": 1.428,
+   "unidad": "€/l",
+   "anio": "21-dic-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasolina 95, media UE-27 (con impuestos)",
+   "valor": 1.732,
+   "unidad": "€/l",
+   "anio": "21-dic-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasóleo en España (con impuestos)",
+   "valor": 1.606,
+   "unidad": "€/l",
+   "anio": "21-dic-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
+  {
+   "nombre": "Gasóleo, media UE-27 (con impuestos)",
+   "valor": 1.876,
+   "unidad": "€/l",
+   "anio": "21-dic-2026",
+   "fuente": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en (histórico de precios con impuestos)",
+   "nivel": "P",
+   "nota": "Boletín Petrolero de la UE, con impuestos."
+  },
   {
    "nombre": "Gasolina 95 en España (con impuestos)",
    "valor": 1.497,

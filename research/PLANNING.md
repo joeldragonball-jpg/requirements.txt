@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-24 18:19 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-24 18:26 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -65,9 +65,8 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W07
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · CA/stablecoins
 - 🔴 Voces: Voces sin confirmar (29) → W06 · 17 llevan más de 14 días
-- 🔴 Datos a mano: Liquidez de Japón y China (1) → W01 · JP (2026-10)
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
-- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (19) → rutina de cada tema (ver explorador/frescura.json) · verdes 72, amarillos 16, rojos 0, grises 3. Amarillos: bonos-manual, cadenas-pis
+- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (15) → rutina de cada tema (ver explorador/frescura.json) · verdes 73, amarillos 12, rojos 0, grises 3. Amarillos: cadenas-pistas, cbdc-bloc
 
 ## Bots con problema
 - ninguno

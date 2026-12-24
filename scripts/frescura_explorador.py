@@ -145,6 +145,9 @@ SERIES_CERRADAS = {
     "espana-votaciones.json": "Legislatura XV disuelta (RD 806/2026, BOE); el último Pleno con votaciones publicadas es del 2-oct-2026. La XVI necesitará serie nueva",
 }
 VIGENTE_HASTA = {
+    "elecciones.json": ("2027-01-10", "Resultados de noviembre y diciembre releídos el 24-dic; no quedan votaciones pendientes en diciembre"),
+    "fertilizantes-agua.json": ("2027-01-06", "Pink Sheet de diciembre (cifras de noviembre), lo último publicado el 24-dic"),
+    "espana-energia.json": ("2026-12-29", "Boletín Petrolero del 21-dic y precios de la luz hasta el 24-dic, leídos el 24"),
     "espana-vivienda.json": ("2027-01-05", "Deuda del 3T, hipotecas y compraventas de octubre y euríbor de noviembre: lo último publicado el 24-dic"),
     "espana-pensiones.json": ("2026-12-29", "Nómina de noviembre (27-nov), lo último publicado el 24-dic; la de diciembre sale a finales de mes"),
     "mica-registro.json": ("2027-01-02", "Registro provisional de ESMA releído el 24-dic"),
