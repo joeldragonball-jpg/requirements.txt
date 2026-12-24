@@ -178,7 +178,7 @@ def _vivienda(d):
     dc = b.get("deuda_ccaa") or {}
     if dc:
         g.append(("Deuda de las comunidades (BdE, PDE)", [f("Deuda total de las CCAA", dc.get("total_meur"), "M€", dc.get("periodo"), dc),
-                                                          f("Variación interanual", dc.get("total_var_pct"), "%", dc.get("periodo"), dc, "Frente a jun-2025 (" + str(dc.get("total_jun25_meur")) + " M€). Próxima publicación: " + str(dc.get("proxima_publicacion")))]))
+                                                          f("Variación interanual", dc.get("total_var_pct"), "%", dc.get("periodo"), dc, "Frente a un año antes (" + str(dc.get("total_1a_meur")) + " M€). Próxima publicación: " + str(dc.get("proxima_publicacion")))]))
     p = b.get("precio_vivienda_ine_ipv") or {}
     r = b.get("precio_m2_registradores") or {}
     ir = (b.get("alquiler") or {}).get("irav") or {}
@@ -205,12 +205,12 @@ def _vivienda(d):
                                       f("Tipo de interés medio (viviendas)", h.get("tipo_interes_medio_viviendas_ago26_pct"), "%", "ago-2026", h),
                                       f("  · tipo fijo", h.get("tipo_fijo_viviendas_pct"), "%", "ago-2026", h),
                                       f("  · tipo variable", h.get("tipo_variable_viviendas_pct"), "%", "ago-2026", h)]))
-    hs = h.get("viviendas_sep26") or {}
+    hs = h.get("viviendas_ultimo") or {}
     eu = b.get("euribor_12m") or {}
     if hs:
-        g.append(("Hipotecas y euríbor, último dato", [f("Hipotecas sobre viviendas", hs.get("numero"), "n.º", "sep-2026", h),
-                                                       f("Importe de hipotecas sobre viviendas", hs.get("importe_total_meur"), "M€", "sep-2026", h),
-                                                       f("Tipo de interés medio (viviendas)", h.get("tipo_interes_medio_viviendas_sep26_pct"), "%", "sep-2026", h),
+        g.append(("Hipotecas y euríbor, último dato", [f("Hipotecas sobre viviendas", hs.get("numero"), "n.º", hs.get("periodo"), h),
+                                                       f("Importe de hipotecas sobre viviendas", hs.get("importe_total_meur"), "M€", hs.get("periodo"), h),
+                                                       f("Tipo de interés medio (viviendas)", hs.get("tipo_medio_pct"), "%", hs.get("periodo"), h),
                                                        f("Euríbor a 12 meses (media)", eu.get("valor_pct"), "%", eu.get("periodo"), eu)]))
     e = b.get("ejecuciones_hipotecarias") or {}
     if e:
@@ -234,7 +234,7 @@ def _vivienda(d):
 
 def _tabla_vivienda(d):
     rg = ((d.get("bloques") or {}).get("deuda_ccaa") or {}).get("regiones") or []
-    return [{"ccaa": r.get("ccaa"), "deuda": r.get("deuda_pde_jun26_meur"), "deuda_1a": r.get("deuda_pde_jun25_meur"), "var": r.get("var_interanual_pct"),
+    return [{"ccaa": r.get("ccaa"), "deuda": r.get("deuda_pde_meur"), "deuda_1a": r.get("deuda_pde_1a_meur"), "var": r.get("var_interanual_pct"),
              "pct_pib": r.get("deuda_sobre_pib2025_pct_calculado"), "pct_bde": r.get("deuda_sobre_pib_pct_bde_nota"),
              "ipv": r.get("ipv_2t26_var_anual_pct"), "ipva": r.get("ipva_alquiler_2024_var_pct")} for r in rg]
 

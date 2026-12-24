@@ -1,7 +1,7 @@
 {
  "id": "espana-macro",
  "titulo": "España: pack macro (IPC, EPA, afiliación, salarios, SMI, PIB)",
- "leido": "2026-12-22",
+ "leido": "2026-12-24",
  "nivel": "P",
  "unidad": "Cada registro lleva su propia unidad: % = porcentaje, pp = puntos porcentuales, miles de personas, personas, € = euros. Cifras como número puro.",
  "nota": "Leído en la API oficial del INE (servicios.ine.es/wstempus, tablas y códigos de serie indicados), la nota de la Seguridad Social del 4-nov-2026 y el BOE-A-2026-3815. Lo que no se pudo leer en fuente oficial va como null y [VERIFICAR]. Es información, no recomendación.",
@@ -1245,42 +1245,54 @@
  },
  "pib": {
   "periodo": "3T-2026",
-  "publicado": "2026-10-30",
   "tabla_ine": "67824 (CNTR, volumen encadenado)",
   "nivel": "P",
   "valores": [
    {
     "nombre": "PIB, variación trimestral (corregido de estacionalidad y calendario)",
-    "valor": 0.63,
+    "valor": 0.7,
     "unidad": "%",
     "anterior": {
      "periodo": "2T-2026",
-     "valor": 0.66
+     "valor": 0.67
     },
-    "serie_ine": "CNTR6653"
+    "serie_ine": "CNTR6653",
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 0.57
+    }
    },
    {
     "nombre": "PIB, variación anual (corregido de estacionalidad y calendario)",
-    "valor": 2.66,
+    "valor": 2.75,
     "unidad": "%",
     "anterior": {
      "periodo": "2T-2026",
-     "valor": 2.59
+     "valor": 2.61
     },
-    "serie_ine": "CNTR6654"
+    "serie_ine": "CNTR6654",
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 2.4
+    }
    },
    {
     "nombre": "PIB, variación anual (serie original, sin corregir)",
-    "valor": 2.62,
+    "valor": 2.73,
     "unidad": "%",
     "anterior": {
      "periodo": "2T-2026",
-     "valor": 2.72
+     "valor": 2.67
     },
-    "serie_ine": "CNTR6723"
+    "serie_ine": "CNTR6723",
+    "hace_un_anio": {
+     "periodo": "3T-2025",
+     "valor": 2.51
+    }
    }
   ],
-  "nota": "Contabilidad Nacional Trimestral del INE leída en la API; las revisiones posteriores quedan [VERIFICAR]."
+  "nota": "Contabilidad Nacional Trimestral del INE leída en la API; las revisiones posteriores quedan [VERIFICAR].",
+  "leido": "2026-12-24"
  },
  "pendiente": [
   "Balanza de pagos (Banco de España): sin leer.",

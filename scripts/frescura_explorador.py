@@ -145,6 +145,10 @@ SERIES_CERRADAS = {
     "espana-votaciones.json": "Legislatura XV disuelta (RD 806/2026, BOE); el último Pleno con votaciones publicadas es del 2-oct-2026. La XVI necesitará serie nueva",
 }
 VIGENTE_HASTA = {
+    "espana-macro.json": ("2027-01-15", "API del INE releída el 24-dic: es lo último publicado; el IPC de diciembre sale a mediados de enero"),
+    "ocde-bis.json": ("2027-01-08", "Último dato publicado por la OCDE y el BIS, releído el 24-dic"),
+    "indicadores-historia.json": ("2027-01-05", "Series mensuales releídas en diciembre: acaban en noviembre"),
+    "deuda-fmi.json": ("2027-04-15", "FMI WEO de octubre de 2026; la siguiente edición completa es en abril"),
     "etf-13f.json": ("2027-02-16", "13F del 3T; el del 4T se presenta hasta mediados de febrero"),
     "swift-liquidacion.json": ("2027-01-05", "Última edición publicada: 26-nov (datos de octubre), comprobado en swift.com el 24-dic"),
     "gestoras-13f.json": ("2027-02-16", "Fichas sobre el 13F del 3T; el del 4T se presenta hasta mediados de febrero"),

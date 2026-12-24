@@ -5823,7 +5823,7 @@ function pEspana(){
       /* C127 · en Macro solo el primer grupo abierto (8 grupos abiertos pesaban ~3.400 px) */
       S.grupos.forEach((g,gi)=>addT(k,bloque(g.grupo,null,{nivel:S.nivel,t:'Leído '+f10(S.leido)+' · cada fila lleva su fecha, nivel y fuente'},tabla(colsF,g.filas),g.filas.length<=8&&(sec!=='macro'||gi===0)),(sec==='macro'&&gi>0)?1:0));
       if(sec==='vivienda'&&(S.ccaa||[]).length){
-        const cc=[{t:'Comunidad',f:r=>r.ccaa},{t:'Deuda jun-26 (M€)',n:1,f:r=>fv(r.deuda)},{t:'Deuda jun-25 (M€)',n:1,f:r=>fv(r.deuda_1a)},{t:'Var. anual (%)',n:1,f:r=>fv(r.var)},{t:'Deuda/PIB 2025 (%, cálculo propio)',n:1,f:r=>fv(r.pct_pib)},{t:'Vivienda 2T-26, var. anual (%)',n:1,f:r=>fv(r.ipv)},{t:'Alquiler 2024, var. (%)',n:1,f:r=>fv(r.ipva)}];
+        const cc=[{t:'Comunidad',f:r=>r.ccaa},{t:'Deuda sep-26 (M€)',n:1,f:r=>fv(r.deuda)},{t:'Deuda sep-25 (M€)',n:1,f:r=>fv(r.deuda_1a)},{t:'Var. anual (%)',n:1,f:r=>fv(r.var)},{t:'Deuda/PIB 2025 (%, cálculo propio)',n:1,f:r=>fv(r.pct_pib)},{t:'Vivienda 2T-26, var. anual (%)',n:1,f:r=>fv(r.ipv)},{t:'Alquiler 2024, var. (%)',n:1,f:r=>fv(r.ipva)}];
         addT(k,bloque('Comunidades: deuda y precio de la vivienda',null,{nivel:'P',t:'BdE be1309 (deuda PDE) e INE (IPV, IPVA) · deuda/PIB es aproximación propia; la ratio oficial del BdE puede diferir'},tabla(cc,S.ccaa),false))}
     }
     const SP=CF.pensiones;
