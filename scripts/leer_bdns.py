@@ -183,6 +183,9 @@ def main():
                                      "mayores_beneficiarios", "concentracion", "mayores_concesiones")}
         previo.setdefault("ventanas_adicionales", {})[a.anexo] = extra
         out = previo
+    elif SALIDA.exists():  # no borrar los bloques añadidos a mano (ventanas, notas) al sustituir la ventana principal
+        previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+        out.update({k: v for k, v in previo.items() if k not in out})
     SALIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK {SALIDA} · {total[0]:,} concesiones · {total[1]/1e6:,.0f} M€", file=sys.stderr)
 
