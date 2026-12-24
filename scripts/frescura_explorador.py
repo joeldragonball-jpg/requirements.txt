@@ -146,6 +146,7 @@ SERIES_CERRADAS = {
 }
 VIGENTE_HASTA = {
     "etf-13f.json": ("2027-02-16", "13F del 3T; el del 4T se presenta hasta mediados de febrero"),
+    "gestoras-13f.json": ("2027-02-16", "Fichas sobre el 13F del 3T; el del 4T se presenta hasta mediados de febrero"),
     "espana-empleados.json": ("2027-01-31", "Última edición: enero 2026; la de julio 2026 no estaba publicada el 22-dic"),
     "espana-recaudacion.json": ("2027-01-05", "Último informe AEAT volcado: octubre; el de noviembre sale a finales de diciembre"),
     "indicadores-historia-manual.json": ("2027-03-31", "Cierres anuales de 2025; el de 2026 no se publica antes de 2027"),

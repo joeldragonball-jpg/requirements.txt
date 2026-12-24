@@ -3431,15 +3431,25 @@ function pFondos(){
   const MP=(id,nom,fam,tit)=>{if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id,nom,fn:()=>nMercados(fam),pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},tit})};
   if(D.mercados&&(D.mercados.filas||[]).length)sec.push({id:'mercado',nom:'Mercado: bolsas, materias primas y cripto',tit:'Bolsas, materias primas, cripto y divisas en una sola vista (pulsa «Ver velas» en cualquier fila)',pie:{nivel:'S',t:'Yahoo Finance, CoinGecko, BCE, DefiLlama y alternative.me · leído '+(D.mercados.leido||'')},fn:()=>{const w=el('div');w.append(nMercados(['Índices','Volatilidad','Materias','Cripto','Sentimiento','Dólar']));
     if(D.velas&&D.velas.simbolos){const G={};Object.entries(D.velas.simbolos).forEach(([k,v])=>{(G[v.g||'Otros']=G[v.g||'Otros']||[]).push([k,v])});
-      w.append(el('h3',null,'Todos los valores con velas ('+Object.keys(D.velas.simbolos).length+'), por grupo: último cierre y variación de 1 día'));
+      w.append(el('h3',null,'Todos los valores con velas ('+Object.keys(D.velas.simbolos).length+'), por grupo: cierre, rentabilidades y rango de 52 semanas'));
       Object.keys(G).sort((x,y)=>G[y].length-G[x].length).forEach(g=>{const dt=document.createElement('details');dt.style.margin='6px 0';dt.append(el('summary',null,g+' ('+G[g].length+')'));const bx=el('div');bx.style.margin='8px 0';let cargado=false;
         dt.addEventListener('toggle',()=>{if(!dt.open||cargado)return;cargado=true;const L=G[g].slice().sort((x,y)=>(x[1].n||x[0]).localeCompare(y[1].n||y[0])),res={};
-          const pinta=()=>{bx.textContent='';const t=el('table','emp-t'),h=el('tr');['Valor','Mercado','Último cierre','1 día','1 semana','1 mes','Velas'].forEach((x,i)=>{const th=el('th',null,x);if(i>=2&&i<6)th.style.textAlign='right';h.append(th)});t.append(h);
-            L.forEach(([k,v])=>{const r=res[k],tr=el('tr');const tn=el('td');tn.append(el('b',null,v.n||k),document.createTextNode(' '),el('small',null,k));tr.append(tn,el('td',null,v.x==='CCC'?'Cripto':(v.x||'—')));
+          let orden=null,sentido=-1;
+          const pinta=()=>{bx.textContent='';const t=el('table','emp-t'),h=el('tr');
+            const COL=[['Valor',k=>k[1].n||k[0]],['Mercado'],['Último cierre'],['1 día','d1'],['1 semana','d5'],['1 mes','d21'],['3 meses','m3'],['En el año','ytd'],['12 meses','a1'],['Rango 52 s.','pos'],['Desde el máximo','max'],['Velas']];
+            COL.forEach(([x,c],i)=>{const th=el('th',null,x+(c&&orden===i?(sentido<0?' ▼':' ▲'):''));if(i>=2&&i<11&&i!==9)th.style.textAlign='right';if(c){th.style.cursor='pointer';th.title='Ordenar';th.onclick=()=>{sentido=orden===i?-sentido:(i?-1:1);orden=i;pinta()}}h.append(th)});t.append(h);
+            const F=L.slice();if(orden!=null){const c=COL[orden][1],val=typeof c==='function'?c:e=>{const r=res[e[0]];return r&&r[c]!=null?r[c]:null};F.sort((x,y)=>{const a=val(x),b=val(y);if(a==null)return 1;if(b==null)return -1;return (typeof a==='string'?a.localeCompare(b):a-b)*sentido})}
+            F.forEach(([k,v])=>{const r=res[k],tr=el('tr');const tn=el('td');tn.append(el('b',null,v.n||k),document.createTextNode(' '),el('small',null,k));tr.append(tn,el('td',null,v.x==='CCC'?'Cripto':(v.x||'—')));
               const c=(x,pc)=>{const td=el('td',null,x==null?'—':pc?(x>0?'+':'')+num(x,1)+' %':num(x,Math.abs(x)<10?3:2));td.style.textAlign='right';if(pc&&x!=null)td.style.color=x<0?'var(--baja)':'var(--sube)';return td};
-              tr.append(c(r&&r.c),c(r&&r.d1,1),c(r&&r.d5,1),c(r&&r.d21,1));const tb=el('td');const b=el('button','vela-bt','Ver velas');b.type='button';b.onclick=()=>verVelas(k);tb.append(b);tr.append(tb);t.append(tr)});bx.append(scrollX(t))};
+              tr.append(c(r&&r.c),c(r&&r.d1,1),c(r&&r.d5,1),c(r&&r.d21,1),c(r&&r.m3,1),c(r&&r.ytd,1),c(r&&r.a1,1));
+              const tp=el('td');if(r&&r.pos!=null){const s=el('span');s.style.whiteSpace='nowrap';s.append(barra(r.pos,r.pos<25?'var(--baja)':r.pos>75?'var(--sube)':'#959595'),document.createTextNode(' '+r.pos));s.title='Mínimo de 52 semanas '+num(r.min,Math.abs(r.min)<10?3:2)+' · máximo '+num(r.hi,Math.abs(r.hi)<10?3:2);tp.append(s)}else tp.textContent='—';
+              tr.append(tp,c(r&&r.max,1));const tb=el('td');const b=el('button','vela-bt','Ver velas');b.type='button';b.onclick=()=>verVelas(k);tb.append(b);tr.append(tb);t.append(tr)});bx.append(scrollX(t),el('p','nota-v','«Rango 52 s.»: dónde está el último cierre entre el mínimo (0) y el máximo (100) de los últimos 12 meses. Cierres en moneda local, sin dividendos. Pulsa un encabezado para ordenar.'))};
           bx.append(el('p','nota-v','Cargando cierres…'));
-          Promise.all(L.map(([k,v])=>velaPide(v.f).then(j=>{const d=j.d||[],n=d.length;if(n<2)return;const cc=d.map(x=>x[4]),pc=m=>n>m?(cc[n-1]/cc[n-1-m]-1)*100:null;res[k]={c:cc[n-1],d1:pc(1),d5:pc(5),d21:pc(21)}}).catch(()=>null))).then(pinta)});
+          Promise.all(L.map(([k,v])=>velaPide(v.f).then(j=>{const d=j.d||[],n=d.length;if(n<2)return;const cc=d.map(x=>x[4]),u=cc[n-1],pc=m=>n>m?(u/cc[n-1-m]-1)*100:null;
+            const atras=dias=>{const x=new Date(d[n-1][0]+'T00:00:00Z');x.setUTCDate(x.getUTCDate()-dias);return x.toISOString().slice(0,10)},desde=lim=>{for(let i=n-1;i>=0;i--)if(d[i][0]<=lim)return (u/d[i][4]-1)*100;return null};
+            const r={c:u,d1:pc(1),d5:pc(5),d21:pc(21),m3:desde(atras(91)),ytd:desde((+d[n-1][0].slice(0,4)-1)+'-12-31'),a1:desde(atras(365))};
+            if(d[0][0]<=atras(350)){const a=d.filter(x=>x[0]>atras(365)),hi=Math.max(...a.map(x=>x[2])),lo=Math.min(...a.map(x=>x[3]));if(hi>lo){r.hi=hi;r.min=lo;r.pos=Math.round(100*(u-lo)/(hi-lo));r.max=(u/hi-1)*100}}
+            res[k]=r}).catch(()=>null))).then(pinta)});
         dt.append(bx);w.append(dt)})}
     if(B&&(B.indices||[]).length){w.append(el('h3',null,'Rentabilidad de los índices a 1 día, 1 semana, 1 mes, 3 meses, en el año y a 12 meses'),nBolsas())}return w}});
   const pEtf=paneles.find(x=>/^Fondos cripto/.test(x.tit));
