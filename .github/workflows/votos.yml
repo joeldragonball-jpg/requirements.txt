@@ -1,8 +1,9 @@
 name: Votos de noticias
 
 on:
-  schedule:
-    - cron: "11,26,41,56 * * * *"   # cada 15 min, sin coincidir con las :23 del bot de noticias
+  # Horario pausado el 24-dic-2026: el bot de noticias ya copia los votos en cada pasada (unas 200 a la semana).
+  # schedule:
+    # - cron: "11,26,41,56 * * * *"
   workflow_dispatch:                 # botón "Run workflow" para lanzarlo a mano
 
 permissions:

@@ -160,9 +160,9 @@ def _pasada(x):
     return [x.get("created_at", "")[:16], res, dur, x.get("event", "")]
 
 
-# Workflows cuyo cron GitHub se salta casi siempre (medido: precios ~3-4 al día, votos ~4 al día). Se juzgan por frescura
+# Workflows cuyo cron GitHub se salta casi siempre (medido: precios ~3-4 al día). Se juzgan por frescura
 # (horas máximas desde la última pasada buena), no por el recuento teórico; la web los lista en Recomendaciones.
-MEJOR_ESFUERZO = {"precios.yml": 8, "votos.yml": 12, "sala.yml": 4}
+MEJOR_ESFUERZO = {"precios.yml": 8, "sala.yml": 4}
 
 
 def fechas_workflows():
@@ -401,7 +401,7 @@ def pages():
 
 def cloudflare():
     """Worker de Cloudflare «lanzador-bots»: se mide por los disparos workflow_dispatch que hace en GitHub (sin token de Cloudflare)."""
-    objetivos = [("alertas.yml", "Alertas de precio", 336, 2.0), ("onchain.yml", "Vigilancia on-chain", 336, 2.0), ("paneles.yml", "Paneles (L-V 3 al día)", 15, 60.0)]
+    objetivos = [("alertas.yml", "Alertas de precio", 336, 2.0), ("onchain.yml", "Vigilancia on-chain", 336, 2.0), ("paneles.yml", "Paneles (L-V 3 al día)", 15, 60.0), ("sala.yml", "Sala de control (cada hora)", 168, 3.0)]
     desde = (AHORA - timedelta(days=7)).strftime("%Y-%m-%d")
     det, peor, hubo_error = [], 0, False
     for arch, nom, esp, max_h in objetivos:
@@ -420,6 +420,8 @@ def cloudflare():
                 h = round((AHORA - t).total_seconds() / 3600, 1)
         except Exception:
             hubo_error = True
+            continue
+        if arch == "sala.yml" and n < 24:   # hasta que el Worker nuevo esté desplegado solo hay lanzamientos a mano: no es un fallo
             continue
         nivel = 0 if (h is not None and h <= max_h) else 1 if (h is not None and h <= max_h * 4) else 2
         peor = max(peor, nivel)

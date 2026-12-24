@@ -22,6 +22,8 @@ export default {
     }
     // Precios (sin IA): una vez por hora, en el minuto 30. El cron de GitHub solo lo ejecuta 3-4 veces al día (medido en la Sala de control).
     if (t.getUTCMinutes() === 30) lanzar.push({ archivo: "precios.yml", inputs: undefined });
+    // Sala de control (sin IA): una vez por hora. Su cron solo se cumplía unas 2 veces al día y, con el PC apagado, no había subidas que la refrescaran.
+    if (t.getUTCMinutes() === 30) lanzar.push({ archivo: "sala.yml", inputs: undefined });
     // Noticias: cada hora en punto (el cron de GitHub solo lo ejecutaba 5-6 veces al día). prueba=false es obligatorio: por defecto el workflow manda noticias de prueba.
     if (t.getUTCMinutes() === 0) lanzar.push({ archivo: "noticias.yml", inputs: { prueba: "false" } });
     for (const bot of lanzar) {
