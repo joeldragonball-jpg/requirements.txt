@@ -1,10 +1,10 @@
 {
- "foto": "2026-12-24T06:51Z",
+ "foto": "2026-12-24T16:52Z",
  "fuente": "list_scheduled_tasks de la app de Claude; la hora real de cada pasada sale de las transcripciones",
  "tareas": [
   {
    "id": "r00-cierre",
-   "titulo": "R00 · Cierre diario",
+   "titulo": "R00 · Cierre diario + volcado de hechos (W12)",
    "cron": "15 22 * * *",
    "cuando": "cada día 22:15",
    "activa": true
@@ -21,7 +21,7 @@
    "titulo": "W12 · Volcado diario de hechos [P]",
    "cron": "15 23 * * *",
    "cuando": "cada día 23:15",
-   "activa": true
+   "activa": false
   },
   {
    "id": "w01-tipos-lunes",
@@ -165,7 +165,7 @@
   },
   {
    "id": "w24-truth-social-espanol",
-   "titulo": "W24 · Truth Social en español (diario)",
+   "titulo": "W24 · Truth Social en español + lista de tareas (W28)",
    "cron": "40 7 * * *",
    "cuando": "cada día 07:40",
    "activa": true

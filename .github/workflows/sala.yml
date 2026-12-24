@@ -49,6 +49,12 @@ jobs:
           git commit -m "Sala de control: actualización automática (sin IA)"
           for i in 1 2 3; do
             git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            # Dos pasadas a la vez chocan en los archivos generados: manda la recién construida (en un rebase es «theirs»).
+            if [ -d .git/rebase-merge ]; then
+              git checkout --theirs -- docs/sala/index.html docs/sala/datos.json && git add docs/sala/index.html docs/sala/datos.json \
+                && GIT_EDITOR=true git rebase --continue && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+              git rebase --abort || true
+            fi
             sleep 5
           done
           exit 1
