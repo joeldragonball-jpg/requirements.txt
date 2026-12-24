@@ -475,6 +475,89 @@ def serie_estados(o, previa):
     return {k: (previa.get(k, "") + L.get(v, "g"))[-96:] for k, v in ahora.items()}
 
 
+# ---------- 6. Contenido del tablero y cambios del proyecto (solo recuentos, sin IA) ----------
+COLECCIONES = [  # (nombre, archivo en explorador/, clave, campo de fecha o None)
+    ("Noticias y movimientos", "datos.json", "movimientos", "fecha"),
+    ("Voces", "voces.json", "voces", "cuando"),
+    ("Cumbres celebradas", "cumbres.json", "cumbres", "fecha"),
+    ("Citas por venir", "cumbres.json", "proximas", None),
+    ("Calendario oficial", "calendario-oficial.json", "eventos", None),
+    ("Archivo de noticias del bot", "noticias-archivo.json", "archivadas", "fecha"),
+    ("Mensajes de Truth Social", "truth-trump.json", "posts", "fecha"),
+    ("Pruebas de bancos", "pruebas-bancos.json", "hechos", "fecha"),
+    ("Leyes de España", "espana-leyes.json", "leyes", None),
+    ("Casos judiciales", "espana-judicial.json", "casos", None),
+    ("Celdas de regulación", "regulacion.json", "celdas", None),
+    ("Bancos de la EBA", "bancos-eba.json", "bancos", None),
+    ("Bancos centrales", "bancos-centrales.json", "bancos", None),
+    ("Fichas de activos", "fichas-activos.json", "fichas", None),
+    ("Gestoras (13F)", "gestoras-13f.json", "gestoras", None),
+    ("Pistas sobre cadenas", "cadenas-pistas.json", "pistas", None),
+]
+
+
+def contenido(previa):
+    hoy = AHORA.date()
+    hasta = hoy.isoformat()
+    lista, por_dia = [], {}
+    for nombre, archivo, clave, campo in COLECCIONES:
+        try:
+            items = json.load(open(os.path.join(RAIZ, "explorador", archivo), encoding="utf8"))[clave]
+        except Exception:
+            continue
+        c = {"n": nombre, "archivo": archivo, "total": len(items), "n7": None, "n30": None, "ultima": None}
+        if campo:
+            f = [str(x.get(campo) or "")[:10] for x in items if isinstance(x, dict)]
+            f = [x for x in f if re.match(r"\d{4}-\d{2}-\d{2}$", x) and x <= hasta]
+            if f:
+                d7, d30 = (hoy - timedelta(days=6)).isoformat(), (hoy - timedelta(days=29)).isoformat()
+                c.update({"n7": sum(x >= d7 for x in f), "n30": sum(x >= d30 for x in f), "ultima": max(f)})
+                for x in f:
+                    if x >= d30:
+                        dia = por_dia.setdefault(x, {})
+                        dia[nombre] = dia.get(nombre, 0) + 1
+        lista.append(c)
+    hist = dict(previa)
+    if not hist:
+        try:
+            hist = json.load(open(os.path.join(RAIZ, "docs", "sala", "contenido_inicial.json"), encoding="utf8"))
+        except Exception:
+            hist = {}
+    hist[hasta] = {c["n"]: c["total"] for c in lista}
+    return {"lista": lista, "por_dia": por_dia}, {k: hist[k] for k in sorted(hist)[-90:]}
+
+
+def pendientes_mundo():
+    """Lo que falta por comprobar, lo que se queda viejo y las próximas fechas, leído de PLANNING.md."""
+    try:
+        t = open(os.path.join(RAIZ, "research", "PLANNING.md"), encoding="utf8").read()
+    except Exception:
+        return {}
+
+    def sec(titulo):
+        m = re.search("## " + titulo + r"[^\n]*\n(.*?)(?=\n## |\Z)", t, re.S)
+        return [l[2:].strip() for l in (m.group(1).splitlines() if m else []) if l.startswith("- ")]
+
+    ver = sec("Verificaciones pendientes con antig")
+    mas = next((int(m.group(1)) for l in ver for m in [re.match(r"… y (\d+) más", l)] if m), 0)
+    ver = [l + "…" if len(l.split(" · ", 1)[-1]) >= 110 else l for l in ver if not l.startswith("…") and l != "ninguna"]
+    return {"verificar": ver, "verificar_total": len(ver) + mas, "viejo": sec("Qué se está quedando viejo"),
+            "fechas": sec("Próximas fechas clave")}
+
+
+def cambios():
+    r = _get(f"https://api.github.com/repos/{REPO}/commits", params={"sha": "main", "per_page": 100}, headers=_cabeceras())
+    if not r.ok:
+        return []
+    res = []
+    for c in r.json():
+        msg = c["commit"]["message"].split("\n")[0][:180]
+        autor = c["commit"]["author"]["name"]
+        quien = "bot" if "[bot]" in autor or "automátic" in msg.lower() else "rutina" if re.match(r"(Rutina|Noticias por sesión|Imágenes de la Órbita|W\d\d\b|R00\b)", msg) else "sesion"
+        res.append([c["commit"]["committer"]["date"][:16], quien, msg])
+    return res
+
+
 def construir(con_sesiones=True, nube=False):
     ws = meta_workflows()
     ruta_salida = os.path.join(RAIZ, "docs", "sala", "datos.json") if nube else SALIDA
@@ -500,6 +583,13 @@ def construir(con_sesiones=True, nube=False):
     out["tareas"] = tareas_programadas(out.get("sesiones"))
     out["bots_dia"] = dict(BOTS_DIA)
     out["pesos"] = pesos()
+    try:
+        hc = json.load(open(ruta_salida, encoding="utf8")).get("contenido_hist", {})
+    except Exception:
+        hc = {}
+    out["contenido"], out["contenido_hist"] = contenido(hc)
+    out["mundo"] = pendientes_mundo()
+    out["cambios"] = cambios()
     try:
         previa = json.load(open(ruta_salida, encoding="utf8")).get("serie", {})
     except Exception:

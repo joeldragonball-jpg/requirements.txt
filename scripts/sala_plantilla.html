@@ -135,7 +135,7 @@ const LET={verde:"v",amarillo:"a",rojo:"r",gris:"gs"}, COL={verde:"var(--ok)",am
 const PAL=["#4ea8ff","#ff9f43","#b794f6","#2fe08f","#38e1ff","#ff7ac6","#ffc857","#8b97ff"];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let vista="centro", filtro="todos", busq="", orden={k:"inicio",d:-1}, abierto=null, rot=null;
-const VISTAS=[["centro","◎","Centro"],["agenda","◷","Agenda"],["workflows","⚙","Bots de GitHub"],["tareas","✦","Tareas de Claude"],["datos","⛁","Datos que llegan"],["tokens","▤","Consumo"],["reco","★","Recomendaciones"],["actividad","≋","Actividad"],["cola","☰","Pendientes"]];
+const VISTAS=[["centro","◎","Centro"],["contenido","▦","Contenido"],["agenda","◷","Agenda"],["workflows","⚙","Bots de GitHub"],["tareas","✦","Tareas de Claude"],["datos","⛁","Datos que llegan"],["tokens","▤","Consumo"],["reco","★","Recomendaciones"],["actividad","≋","Actividad"],["cambios","✎","Cambios"],["cola","☰","Pendientes"]];
 const fm=n=>n>=1e9?(n/1e9).toFixed(1)+" mil M":n>=1e6?(n/1e6).toFixed(1)+" M":n>=1e3?Math.round(n/1e3)+" k":String(Math.round(n||0));
 const fmB=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";
 const hace=h=>h==null?"sin medir":h<1?Math.round(h*60)+" min":h<48?Math.round(h)+" h":Math.round(h/24)+" d";
@@ -219,6 +219,8 @@ function vCentro(){const c=calc(),al=alertas(c),R=recos().filter(r=>!hechas().in
   ${kpi("IA de los bots · 7 días",fm(tok7),"tokens · línea: 30 días",COL.verde.replace(/.*/,"var(--az)"),"tokens",chispa(bd,"#4ea8ff"))}
   ${kpi("Caché de tus tareas",prog.length?Math.round(100*cl/Math.max(1,cl+ce))+" %":"—",`${prog.length} ejecuciones · línea: escrito por día`,"var(--mo)","tokens",chispa(sd,"#b794f6"))}</div>
  <div class="g"><div class="pn s7"><h2>Semáforo de todo<span>toca un cuadro para ver el detalle</span></h2>${grupos}</div><div class="pn s5"><h2>Lo próximo<span>cuenta atrás en vivo</span></h2>${proxLista(6)}</div></div>
+ ${D.contenido?`<div class="g"><div class="pn s7"><h2>Contenido del tablero<span data-go="contenido" style="cursor:pointer;color:var(--az)">ver todo →</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${D.contenido.lista.slice(0,6).map(c=>`<div class="card" data-go="contenido" style="--c:var(--az)"><div class="s" style="margin:0">${E(c.n)}</div><div style="font-size:27px;font-weight:720">${nf(c.total)}</div>${sube(delta(c))}</div>`).join("")}</div></div>
+ <div class="pn s5"><h2>Últimos cambios<span data-go="cambios" style="cursor:pointer;color:var(--az)">ver todos →</span></h2>${(D.cambios||[]).filter(x=>x[1]!="bot").slice(0,4).map(([f,q,m])=>`<div class="li" data-go="cambios"><div class="ic">${QUIEN[q][2]}</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${E(m)}">${E(m)}<small>${QUIEN[q][0]}</small></div><div class="h">${cuandoF(utc(f))}</div></div>`).join("")||'<div class="empty">Sin cambios medidos.</div>'}</div></div>`:""}
  <div class="g"><div class="pn s7"><h2>Consumo de IA de los bots<span>30 días · por bot</span></h2>${gBots()}</div><div class="pn s5"><h2>Actividad reciente<span data-go="actividad" style="cursor:pointer;color:var(--az)">ver toda →</span></h2>${actLista(6)}</div></div>`}
 function vAgenda(){const ya=Date.now(),ini=new Date(ya-9*36e5),fin=new Date(ya+15*36e5),x=t=>100*(t-ini)/(fin-ini);
  const filas=[];const horas=[];for(let h=new Date(Math.ceil(+ini/108e5)*108e5);h<fin;h=new Date(+h+108e5))horas.push(h);
@@ -318,11 +320,41 @@ function vReco(){const R=recos(),H=hechas(),L=["Para saber","Conviene","Priorita
  <div class="mu">Se calculan en tu navegador con lo medido. Ninguna se aplica sola. «Apartar» solo la esconde en este dispositivo.</div>`}
 function vAct(){const L=actividad(),h=Array(24).fill(0);L.filter(x=>Date.now()-x.t<7*864e5).forEach(x=>h[x.t.getHours()]++);const mx=Math.max(1,...h);
  return`<div class="g"><div class="pn s12"><h2>A qué horas pasa todo<span>pasadas de los últimos días, por hora (España)</span></h2><div class="cols" style="height:110px">${h.map((v,i)=>`<div title="${i}:00 · ${v} pasadas"><i style="height:${100*v/mx}%;background:linear-gradient(#38e1ff,#4e5bff)"></i></div>`).join("")}</div><div class="xs"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div></div></div>
+ <div class="pn" style="margin-bottom:14px"><h2>Fallos recientes<span>pasadas que terminaron mal</span></h2>${fallos().slice(0,12).map(x=>`<div class="li" data-w="${E(x.id)}"><div class="ic"><span class="tag ro">✕</span></div><div>${E(x.n)}<small>${x.d??"?"} min</small></div><div class="h">${cuandoF(x.t)}</div></div>`).join("")||'<div class="al ok"><i>✅</i><div><b>Ningún fallo en las pasadas medidas</b></div></div>'}</div>
  <div class="pn"><h2>Diario<span>lo último arriba</span></h2>${actLista(80)}</div>`}
 function vCola(){const p=(D.cola?.pendientes||[]).map(x=>({...x,titulo:x.titulo||String(x.estado).replace(/^\S+\s*/,"")}));
  const est=x=>x.estado.startsWith("◐")?["en parte","av"]:["sin empezar","az"];
  return`<h2 class="sec">Encargos de research abiertos (${p.length})</h2><div class="grid">${p.filter(x=>hay(x.id,x.titulo)).map(x=>`<div class="card gs" data-cp="${E("Haz el encargo "+x.id+" de research/COLA.md: "+x.titulo)}" style="--c:var(--${est(x)[1]})" title="Toca para copiar el encargo"><div class="t"><span>${E(x.id)}</span><span class="tag ${est(x)[1]}">${est(x)[0]}</span></div><div class="s">${E(x.titulo)}</div><div class="m"><span>toca para copiar el encargo</span></div></div>`).join("")||'<div class="empty">Sin pendientes.</div>'}</div>`}
-const R_={centro:vCentro,agenda:vAgenda,workflows:vWork,tareas:vTar,datos:vDatos,tokens:vTok,reco:vReco,actividad:vAct,cola:vCola};
+/* ---------- contenido del tablero ---------- */
+const dias0=()=>Object.keys(D.contenido_hist||{}).sort();
+function hace7(n){const k=dias0(),lim=new Date(Date.now()-7*864e5).toLocaleDateString("sv-SE"),d=k.filter(x=>x<=lim).at(-1);return d?D.contenido_hist[d][n]:null}
+const delta=c=>{const a=hace7(c.n);return a==null?null:c.total-a};
+const sube=d=>d==null?"":d>0?`<span class="tag ok">+${d} en 7 d</span>`:d<0?`<span class="tag av">${d} en 7 d</span>`:'<span class="tag">igual en 7 d</span>';
+const nf=n=>n.toLocaleString("es-ES");
+function cardC(c){const ser=dias0().map(d=>D.contenido_hist[d][c.n]).filter(x=>x!=null);
+ return`<div class="card" style="--c:var(--az);cursor:default"><div class="t"><span>${E(c.n)}</span>${sube(delta(c))}</div><div style="font-size:30px;font-weight:720;letter-spacing:-1px">${nf(c.total)}</div>${chispa(ser,"#4ea8ff")}<div class="m"><span>${c.ultima?"Último dato "+dm(new Date(c.ultima)):E(c.archivo)}</span><span>${c.n7!=null?c.n7+" con fecha de esta semana":""}</span></div></div>`}
+const liMundo=(l,ic,col)=>l.filter(x=>hay(x)).map(x=>`<div class="li" data-cp="${E("Comprueba esto en la fuente original y dime qué es hecho y qué no: "+x)}" title="Toca para copiar el encargo"><div class="ic" style="color:var(--${col})">${ic}</div><div>${E(x)}</div><div></div></div>`).join("")||'<div class="empty">Nada.</div>';
+function vCont(){const C=D.contenido?.lista||[],M=D.mundo||{};if(!C.length)return'<div class="pn"><div class="empty">El recuento llega con la próxima medición en la nube.</div></div>';
+ const tot=C.reduce((a,c)=>a+c.total,0),d7=C.reduce((a,c)=>a+(delta(c)||0),0),n7=C.reduce((a,c)=>a+(c.n7||0),0),hist=dias0().map(d=>[d,{t:Object.values(D.contenido_hist[d]).reduce((a,b)=>a+b,0)}]);
+ const pd=D.contenido.por_dia||{},claves=C.filter(c=>c.n7!=null).map(c=>c.n);
+ const kp=(t,v,s,c)=>`<div class="pn kpi s3" style="--c:${c};cursor:default"><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+ return`<div class="g">${kp("Fichas y datos en el tablero",nf(tot),`en ${C.length} colecciones`,"var(--az)")}${kp("Han crecido en 7 días",(d7>=0?"+":"")+nf(d7),"diferencia neta","var(--ok)")}${kp("Con fecha de esta semana",nf(n7),"noticias, voces, mensajes…","var(--mo)")}${kp("Por comprobar",nf(M.verificar_total||0),"noticias sin contrastar y [VERIFICAR]","var(--av)")}</div>
+ <div class="g"><div class="pn s6"><h2>Cómo crece el tablero<span>total por día, 6 semanas</span></h2>${columnas(hist.slice(-42),["t"],()=>"#38e1ff",()=>"Total")}</div>
+ <div class="pn s6"><h2>Qué entra cada día<span>por la fecha del hecho · 30 días</span></h2>${columnas(ultimosDias(30).map(d=>[d,pd[d]||{}]),claves,k=>PAL[claves.indexOf(k)%8],k=>k)}</div></div>
+ <h2 class="sec">Colecciones</h2><div class="grid">${C.filter(c=>hay(c.n,c.archivo)).map(cardC).join("")}</div>
+ <div class="g" style="margin-top:14px"><div class="pn s7"><h2>Por comprobar<span>toca para copiar el encargo</span></h2>${liMundo(M.verificar||[],"?","av")}${(M.verificar_total||0)>(M.verificar||[]).length?`<div class="mu">… y ${M.verificar_total-M.verificar.length} más en el Seguimiento.</div>`:""}</div>
+ <div class="pn s5"><h2>Se está quedando viejo</h2>${liMundo((M.viejo||[]).map(x=>x.replace(/^\S+ /,"")),"⏳","na")}<h2 style="margin-top:16px">Próximas fechas clave</h2>${(M.fechas||[]).filter(x=>hay(x)).map(x=>{const[f,...r]=x.split(" · ");return`<div class="li" style="cursor:default"><div class="ic">📅</div><div>${E(r.join(" · "))}</div><div class="h">${/^\d{4}-/.test(f)?dm(new Date(f)):E(f)}</div></div>`}).join("")||'<div class="empty">Sin fechas.</div>'}</div></div>`}
+/* ---------- cambios del proyecto ---------- */
+const QUIEN={sesion:["Contigo","mo","💬"],rutina:["Rutina de Claude","ok","✦"],bot:["Bot automático","az","⚙"]};
+function listaCambios(l){let dia="";return l.map(([f,q,msg])=>{const d=utc(f),k=d.toDateString(),cab=k!=dia?`<h2 class="sec">${d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</h2>`:"";dia=k;const[n,c,i]=QUIEN[q]||QUIEN.bot;
+ return`${cab}<div class="li" style="cursor:default"><div class="ic">${i}</div><div style="white-space:normal">${E(msg)}<small><span class="tag ${c}">${n}</span></small></div><div class="h">${hm(d)}</div></div>`}).join("")||'<div class="empty">Sin cambios medidos todavía.</div>'}
+function vCamb(){const L=D.cambios||[],h24=L.filter(c=>Date.now()-utc(c[0])<864e5),n=q=>h24.filter(c=>c[1]==q).length;
+ const f=filtro=="todos"?L:L.filter(c=>c[1]==filtro);
+ const kp=(t,v,c)=>`<div class="pn kpi s4" style="--c:${c};cursor:default"><small>${t} · últimas 24 h</small><b>${v}</b></div>`;
+ return`<div class="g">${kp("Cambios hechos contigo",n("sesion"),"var(--mo)")}${kp("Por rutinas de Claude",n("rutina"),"var(--ok)")}${kp("Por bots automáticos",n("bot"),"var(--az)")}</div>
+ ${chips([["todos","Todos"],["sesion","Contigo"],["rutina","Rutinas"],["bot","Bots"]])}<div class="pn">${listaCambios(f.filter(c=>hay(c[2])))}<div class="mu" style="margin-top:8px">Los últimos ${L.length} guardados en la rama principal.</div></div>`}
+function fallos(){return actividad().filter(x=>x.r=="failure")}
+const R_={centro:vCentro,contenido:vCont,cambios:vCamb,agenda:vAgenda,workflows:vWork,tareas:vTar,datos:vDatos,tokens:vTok,reco:vReco,actividad:vAct,cola:vCola};
 /* ---------- pintado ---------- */
 function pinta(anima){if(!D)return;const c=calc();
  const est=c.r?["ro",`${c.r} en rojo`]:c.a||c.sil?["av",`${c.a+c.sil} con atención`]:["ok","Todo en orden"];
@@ -330,7 +362,7 @@ function pinta(anima){if(!D)return;const c=calc();
  const badge=g=>{const r=c.en(g,"rojo"),a=c.en(g,"amarillo");return r?`<b>${r}</b>`:a?`<b class="av">${a}</b>`:""};
  const nr=recos().filter(r=>r.n&&!hechas().includes(r.id)).length;
  const B={workflows:badge("Bots de GitHub"),tareas:badge("Tareas de Claude"),datos:badge("Datos"),reco:nr?`<b class="n">${nr}</b>`:"",cola:D.cola?.pendientes?.length?`<b class="n">${D.cola.pendientes.length}</b>`:""};
- $("#nav").innerHTML=VISTAS.map(([k,i,t],n)=>`<a class="${k==vista?"on":""}" data-v="${k}" title="Tecla ${n+1}"><i>${i}</i>${t}${B[k]||""}</a>`).join("");
+ $("#nav").innerHTML=VISTAS.map(([k,i,t],n)=>`<a class="${k==vista?"on":""}" data-v="${k}" ${n<10?`title="Tecla ${(n+1)%10}"`:""}><i>${i}</i>${t}${B[k]||""}</a>`).join("");
  $("#titulo").textContent=VISTAS.find(v=>v[0]==vista)[2];
  const m=$("#main");m.innerHTML=R_[vista]();m.classList.toggle("entra",!!anima);
  if(anima){$("#nav a.on")?.scrollIntoView({block:"nearest",inline:"nearest"});$$("[data-num]").forEach(e=>{const f=+e.dataset.num,t0=performance.now();const paso=t=>{const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(f*(1-(1-k)**3));if(k<1)requestAnimationFrame(paso)};if(!document.hidden)requestAnimationFrame(paso)})}
@@ -365,10 +397,10 @@ function tic(){const n=new Date();$("#reloj").textContent=n.toLocaleTimeString("
  if(D){const m=(n-utc(D.generado))/60000;$("#hace").textContent="medido hace "+(m<1?"1 min":m<90?Math.round(m)+" min":hace(m/60))}
  if(VIVO)$("#prog").style.width=Math.max(0,Math.min(100,100-(prox-n)/600))+"%"}
 async function carga(){if(!VIVO)return;prox=Date.now()+60000;try{const a=await fetch("datos.json?t="+Date.now());if(a.ok){const n=await a.json();if(n.generado!=D?.generado){D=n;pinta();toast("Datos nuevos")}}}catch(e){}}
-function pantalla(si){document.body.classList.toggle("pantalla",si);clearInterval(rot);rot=null;if(si){const v=["centro","agenda","workflows","tokens","reco"];rot=setInterval(()=>{if(!abierto)ir(v[(v.indexOf(vista)+1)%v.length])},25000);document.documentElement.requestFullscreen?.().catch(()=>{});toast("Modo pantalla: cambia cada 25 s · Esc para salir")}else if(document.fullscreenElement)document.exitFullscreen()}
+function pantalla(si){document.body.classList.toggle("pantalla",si);clearInterval(rot);rot=null;if(si){const v=["centro","contenido","agenda","workflows","tokens","reco"];rot=setInterval(()=>{if(!abierto)ir(v[(v.indexOf(vista)+1)%v.length])},25000);document.documentElement.requestFullscreen?.().catch(()=>{});toast("Modo pantalla: cambia cada 25 s · Esc para salir")}else if(document.fullscreenElement)document.exitFullscreen()}
 $("#pant").onclick=()=>pantalla(!rot);document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&rot)pantalla(false)});
 $("#q").oninput=e=>{busq=e.target.value.toLowerCase();pinta()};$("#rec").onclick=()=>{VIVO?carga().then(()=>toast("Al día")):location.reload()};
-addEventListener("keydown",e=>{if(e.key=="Escape"){cerrar();if(rot)pantalla(false);return}if(document.activeElement==$("#q")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=="/"){e.preventDefault();$("#q").focus()}else if(e.key=="r")$("#rec").click();else if(VISTAS[+e.key-1])ir(VISTAS[+e.key-1][0])});
+addEventListener("keydown",e=>{if(e.key=="Escape"){cerrar();if(rot)pantalla(false);return}if(document.activeElement==$("#q")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=="/"){e.preventDefault();$("#q").focus()}else if(e.key=="r")$("#rec").click();else if(/^\d$/.test(e.key)){const n=e.key=="0"?9:+e.key-1;if(VISTAS[n])ir(VISTAS[n][0])}});
 const q0=new URLSearchParams(location.search).get("v");if(q0&&VISTAS.some(v=>v[0]==q0))vista=q0;
 pinta(true);tic();setInterval(tic,1000);if(VIVO){setInterval(carga,60000);carga()}
 </script></html>
