@@ -1,0 +1,25 @@
+{
+ "nota": "Cadenas causa → efecto. Cada paso enseña los hechos fechados más recientes que encajan (se actualiza solo). «hecho»: el paso se ve en los datos; «razonado»: el enlace con el paso anterior es un razonamiento, no está demostrado.",
+ "hilos": [
+  {"titulo": "Guerra y energía → precios → tipos", "pasos": [
+   {"paso": "Ataques y tensión en Ormuz", "enlace": "hecho", "rx": "Ormuz|petrolero|hut[ií]"},
+   {"paso": "El petróleo se mueve", "enlace": "razonado", "rx": "\\bBrent\\b|\\bWTI\\b|OPEP"},
+   {"paso": "La energía llega a la inflación", "enlace": "razonado", "rx": "IPCA?\\b|inflaci[oó]n|precios industriales"},
+   {"paso": "Los bancos centrales deciden tipos", "enlace": "razonado", "rx": "tipo (clave|oficial|de dep[oó]sito)|sube los tipos|mantiene los tipos|25 pb"},
+   {"paso": "La deuda se encarece", "enlace": "razonado", "rx": "bono (alem[aá]n|a 10 a[ñn]os)|rendimiento|subasta|deuda p[uú]blica"}]},
+  {"titulo": "Stablecoins: de la ley al uso", "pasos": [
+   {"paso": "Ley GENIUS (EE. UU.) y MiCA (UE)", "enlace": "hecho", "rx": "GENIUS|MiCA"},
+   {"paso": "Los reguladores escriben las normas de detalle", "enlace": "hecho", "rx": "(OCC|FDIC|Tesoro|ESMA|EBA).{0,120}stablecoin"},
+   {"paso": "Gestoras y bancos montan productos", "enlace": "razonado", "rx": "(fondo|gestora|banco).{0,120}(stablecoin|reservas de emisores)"},
+   {"paso": "Uso y volumen", "enlace": "razonado", "rx": "capitalizaci[oó]n de las stablecoins|volumen.{0,60}stablecoin|USDC|RLUSD"}]},
+  {"titulo": "Tokenización: de la infraestructura al mercado", "pasos": [
+   {"paso": "La infraestructura del mercado anuncia", "enlace": "hecho", "rx": "DTCC|DTC\\b|Euroclear|Clearstream"},
+   {"paso": "Bancos y pagos se conectan", "enlace": "razonado", "rx": "Swift.{0,160}(libro|blockchain|tokeniz)|dep[oó]sitos tokenizados"},
+   {"paso": "Normas que lo permiten", "enlace": "razonado", "rx": "(SEC|FCA|ESMA).{0,160}tokeniz"},
+   {"paso": "Activos tokenizados emitidos", "enlace": "razonado", "rx": "tokenizad[oa]s?.{0,80}(M\\$|millones|emite|emisi[oó]n)"}]},
+  {"titulo": "Criptografía poscuántica", "pasos": [
+   {"paso": "Estándares y avisos oficiales", "enlace": "hecho", "rx": "NIST|CNSA|NSA\\b|CISA"},
+   {"paso": "Plazos para bancos y gobiernos", "enlace": "razonado", "rx": "(BIS|BCE|G7|Comisi[oó]n).{0,160}(cu[aá]ntic|quantum)"},
+   {"paso": "Respuesta de las redes", "enlace": "razonado", "rx": "post-?cu[aá]ntic|poscu[aá]ntic|quantum|firma.{0,40}cu[aá]ntic"}]}
+ ]
+}

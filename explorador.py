@@ -215,6 +215,45 @@ PALABRAS_NORMA = ("cftc", "fincen", "comentarios", "ley ", "impuesto", "reglamen
                   "sec:", "mica", "clarity", "reporte", "carf")
 
 
+VACIAS = set("reunion datos sobre segundo primer tercer evento plazo nueva nuevo entre hasta desde estados unidos zona euro septiembre octubre noviembre diciembre enero febrero".split())
+
+
+def _pasados(hoy_iso, movimientos, dias=21):
+    """«Esperado frente a ocurrido»: citas ya pasadas y hechos de esos días que comparten palabras del título (coincidencia automática)."""
+    try:
+        with open(RAIZ / "eventos" / "calendario.toml", "rb") as fh:
+            crudos = tomllib.load(fh).get("eventos", [])
+    except Exception:
+        return []
+
+    def llano(t):
+        return "".join(c for c in unicodedata.normalize("NFD", str(t).lower()) if unicodedata.category(c) != "Mn")
+
+    def claves(t):
+        return {w for w in re.findall(r"[a-z0-9]{3,}", llano(t)) if w not in VACIAS and not w.isdigit()}
+
+    hoy, out = date.fromisoformat(hoy_iso), []
+    for e in crudos:
+        try:
+            ini, fin = date.fromisoformat(e["fecha"]), date.fromisoformat(e.get("hasta", e["fecha"]))
+        except Exception:
+            continue
+        if not (hoy - timedelta(days=dias) <= fin < hoy) or e.get("impacto") == "bajo":
+            continue
+        k = claves(e.get("titulo", ""))
+        cand = []
+        for m in movimientos:
+            f = str(m.get("fecha", ""))
+            if ini.isoformat() <= f <= (fin + timedelta(days=1)).isoformat():
+                comunes = k & claves("%s %s" % (m.get("actor"), m.get("texto")))
+                if len(comunes) >= 2 or (comunes and len(k) == 1):
+                    cand.append((len(comunes), f, m))
+        cand.sort(key=lambda x: (-x[0], x[1]))
+        out.append({"ini": ini.isoformat(), "titulo": str(e.get("titulo", ""))[:150], "esperado": _limpiar(str(e.get("detalle", "")))[:300],
+                    "hechos": [{"fecha": f, "actor": m.get("actor"), "texto": m.get("texto"), "url": m.get("url"), "nivel": m.get("nivel")} for _, f, m in cand[:3]]})
+    return sorted(out, key=lambda x: x["ini"], reverse=True)
+
+
 @st.cache_data(ttl=600, show_spinner=False)
 def _calendario(hoy_iso, version_codigo=""):
     """Eventos futuros del calendario, clasificados por tema y asignados a una capa del mapa."""
@@ -314,6 +353,11 @@ def _html(conceptos, publico=False):
         datos["velas"] = json.loads((RAIZ / "docs" / "orbita" / "velas" / "index.json").read_text(encoding="utf-8"))
     except Exception:
         datos["velas"] = None
+    for clave_h, arch_h in (("historia", "historia.json"), ("hilos", "hilos.json")):
+        try:                          # 24-dic: series largas, cronología e hilos causa-efecto
+            datos[clave_h] = json.loads((CARPETA / arch_h).read_text(encoding="utf-8"))
+        except Exception:
+            datos[clave_h] = None
     try:                              # 24-dic: «qué ha cambiado» (scripts/construir_cambios.py, sin IA)
         datos["cambios"] = json.loads((CARPETA / "cambios.json").read_text(encoding="utf-8"))
     except Exception:
@@ -346,7 +390,7 @@ def _html(conceptos, publico=False):
             datos["verificados"] += [e for e in _ev if isinstance(e, dict)]
         except Exception:
             pass
-    for clave, archivo in (("calificaciones", "calificaciones"), ("deuda_fmi", "deuda-fmi"), ("valoracion", "valoracion"), ("reservas", "reservas"), ("rwa_cadena_manual", "rwa-por-cadena-manual"), ("cbdc_blockchains", "cbdc-blockchains"), ("paises_fichas", "paises"), ("estabilidad", "estabilidad"), ("elecciones", "elecciones"), ("hitos_petroleo", "hitos_petroleo"), ("espana", "espana"), ("espana_presupuesto", "espana-presupuesto"), ("fertilizantes_agua", "fertilizantes-agua"), ("espana_recaudacion", "espana-recaudacion"), ("espana_pagos", "espana-pagos"), ("espana_leyes", "espana-leyes"), ("fichas_activos", "fichas-activos"), ("chips_manual", "chips-manual"), ("espana_contratacion", "espana-contratacion"), ("espana_subvenciones", "espana-subvenciones"),("espana_empresas", "espana-empresas"), ("espana_politica", "espana-politica"), ("espana_votaciones", "espana-votaciones"),("espana_empleados", "espana-empleados"), ("espana_mortalidad", "espana-mortalidad"), ("espana_judicial", "espana-judicial"), ("seguridad_eurostat", "seguridad-eurostat"),("precios_historico", "precios_historico"), ("indicadores_historia", "indicadores-historia"), ("mandatos", "mandatos"), ("precios_r00", "precios_r00"), ("cadenas", "cadenas"), ("escenarios_redes", "escenarios-redes"), ("cadenas_onchain", "cadenas-onchain"), ("mica_registro", "mica-registro"), ("eeuu_fiscal", "eeuu-fiscal"), ("ocde_bis", "ocde-bis"), ("etf_flujos", "etf-flujos"), ("espana_energia", "espana-energia-vivienda"), ("calendario_oficial", "calendario-oficial"), ("conflictos_gdelt", "conflictos-gdelt"), ("liquidez_manual", "liquidez-manual"), ("corredores_liquidez", "corredores-liquidez"), ("pais_corredores", "pais-corredores"), ("ley_eeuu", "ley-eeuu"), ("leyes_pais", "leyes-pais"), ("truth_trump", "truth-trump"), ("profundidad_multidivisa", "profundidad-multidivisa"), ("swift_liquidacion", "swift-liquidacion"), ("cadenas_validadores", "cadenas-validadores"), ("cadenas_incidentes", "cadenas-incidentes"), ("cadenas_gobernanza", "cadenas-gobernanza"), ("comparativa_liquidacion", "comparativa-liquidacion"), ("pruebas_bancos", "pruebas-bancos"), ("empresas_redes", "empresas-redes"), ("aporta_redes", "aporta-redes"), ("interconexion", "interconexion"), ("rendimientos", "rendimientos"), ("tokenizado", "tokenizado"), ("cadenas_pistas", "cadenas-pistas"), ("tokenizacion_instituciones", "tokenizacion-instituciones"), ("etf_13f", "etf-13f"), ("etf_13f_2t_edgar", "etf-13f-2T-edgar"), ("bolsas", "bolsas"), ("mercados", "mercados"), ("gestoras_13f", "gestoras-13f"), ("reservas_oficiales", "reservas-oficiales"), ("hitos_redes", "hitos-redes"), ("vigilante_paginas", "vigilante-paginas"), ("frescura", "frescura"), ("senales", "senales"), ("portada", "portada"), ("relaciones", "relaciones"), ("composicion", "composicion")):   # precios_historico: cierres diarios para «Ver reacción» de la línea de tiempo (scripts/actualizar_precios_historico.py)
+    for clave, archivo in (("calificaciones", "calificaciones"), ("deuda_fmi", "deuda-fmi"), ("valoracion", "valoracion"), ("reservas", "reservas"), ("rwa_cadena_manual", "rwa-por-cadena-manual"), ("cbdc_blockchains", "cbdc-blockchains"), ("paises_fichas", "paises"), ("estabilidad", "estabilidad"), ("elecciones", "elecciones"), ("hitos_petroleo", "hitos_petroleo"), ("espana", "espana"), ("espana_presupuesto", "espana-presupuesto"), ("fertilizantes_agua", "fertilizantes-agua"), ("espana_recaudacion", "espana-recaudacion"), ("espana_pagos", "espana-pagos"), ("espana_leyes", "espana-leyes"), ("fichas_activos", "fichas-activos"), ("chips_manual", "chips-manual"), ("espana_contratacion", "espana-contratacion"), ("espana_subvenciones", "espana-subvenciones"),("espana_empresas", "espana-empresas"), ("espana_politica", "espana-politica"), ("espana_votaciones", "espana-votaciones"),("espana_empleados", "espana-empleados"), ("espana_mortalidad", "espana-mortalidad"), ("espana_judicial", "espana-judicial"), ("seguridad_eurostat", "seguridad-eurostat"),("precios_historico", "precios_historico"), ("indicadores_historia", "indicadores-historia"), ("mandatos", "mandatos"), ("precios_r00", "precios_r00"), ("cadenas", "cadenas"), ("cadenas_historial", "cadenas-historial"), ("cuantica_calendario", "cuantica-calendario"), ("escenarios_redes", "escenarios-redes"), ("cadenas_onchain", "cadenas-onchain"), ("mica_registro", "mica-registro"), ("eeuu_fiscal", "eeuu-fiscal"), ("ocde_bis", "ocde-bis"), ("etf_flujos", "etf-flujos"), ("espana_energia", "espana-energia-vivienda"), ("calendario_oficial", "calendario-oficial"), ("conflictos_gdelt", "conflictos-gdelt"), ("liquidez_manual", "liquidez-manual"), ("corredores_liquidez", "corredores-liquidez"), ("pais_corredores", "pais-corredores"), ("ley_eeuu", "ley-eeuu"), ("leyes_pais", "leyes-pais"), ("truth_trump", "truth-trump"), ("profundidad_multidivisa", "profundidad-multidivisa"), ("swift_liquidacion", "swift-liquidacion"), ("cadenas_validadores", "cadenas-validadores"), ("cadenas_incidentes", "cadenas-incidentes"), ("cadenas_gobernanza", "cadenas-gobernanza"), ("comparativa_liquidacion", "comparativa-liquidacion"), ("pruebas_bancos", "pruebas-bancos"), ("empresas_redes", "empresas-redes"), ("aporta_redes", "aporta-redes"), ("interconexion", "interconexion"), ("rendimientos", "rendimientos"), ("tokenizado", "tokenizado"), ("cadenas_pistas", "cadenas-pistas"), ("tokenizacion_instituciones", "tokenizacion-instituciones"), ("etf_13f", "etf-13f"), ("etf_13f_2t_edgar", "etf-13f-2T-edgar"), ("bolsas", "bolsas"), ("mercados", "mercados"), ("gestoras_13f", "gestoras-13f"), ("reservas_oficiales", "reservas-oficiales"), ("hitos_redes", "hitos-redes"), ("vigilante_paginas", "vigilante-paginas"), ("frescura", "frescura"), ("senales", "senales"), ("portada", "portada"), ("relaciones", "relaciones"), ("composicion", "composicion")):   # precios_historico: cierres diarios para «Ver reacción» de la línea de tiempo (scripts/actualizar_precios_historico.py)
         try:                          # tablas de los paneles de datos (solo lectura); sin el archivo, esa tabla no sale
             datos[clave] = json.loads((CARPETA / f"{archivo}.json").read_text(encoding="utf-8"))
         except Exception:
@@ -395,7 +439,7 @@ def _html(conceptos, publico=False):
         datos["espana_cifras"] = None
     datos["biblioteca"] = rel.get("_totales", {})
     hoy = date.today().isoformat()
-    datos["calendario"] = {"hoy": hoy, "temas": TEMAS, "eventos": _calendario(hoy, _version())}
+    datos["calendario"] = {"hoy": hoy, "temas": TEMAS, "eventos": _calendario(hoy, _version()), "pasados": _pasados(hoy, datos.get("movimientos", []))}
     datos["novedades"] = _novedades(hoy)
     # Dentro de <script type="application/json"> hay que evitar que el texto cierre la etiqueta
     texto = json.dumps(datos, ensure_ascii=False, allow_nan=False).replace("</", "<\\/").replace("<!--", "<\\!--")

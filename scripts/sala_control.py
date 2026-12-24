@@ -493,6 +493,8 @@ COLECCIONES = [  # (nombre, archivo en explorador/, clave, campo de fecha o None
     ("Fichas de activos", "fichas-activos.json", "fichas", None),
     ("Gestoras (13F)", "gestoras-13f.json", "gestoras", None),
     ("Pistas sobre cadenas", "cadenas-pistas.json", "pistas", None),
+    ("Qué ha cambiado", "cambios.json", "movimientos", None),
+    ("Series históricas", "historia.json", "series", None),
 ]
 
 
@@ -517,6 +519,14 @@ def contenido(previa):
                         dia = por_dia.setdefault(x, {})
                         dia[nombre] = dia.get(nombre, 0) + 1
         lista.append(c)
+    flujos = {}
+    carpeta = os.path.join(RAIZ, ".github", "workflows")
+    for y in sorted(os.listdir(carpeta)):
+        if y.endswith(".yml"):
+            flujos[y[:-4]] = open(os.path.join(carpeta, y), encoding="utf8").read()
+    for c in lista:
+        quien = [n for n, t in flujos.items() if "explorador/" + c["archivo"] in t]
+        c["quien"] = "bot: " + ", ".join(quien) if quien else "sesiones y rutinas de Claude (a mano)"
     hist = dict(previa)
     if not hist:
         try:

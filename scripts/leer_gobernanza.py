@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "explorador" / "cadenas-gobernanza.json"
 NODO = "https://s1.ripple.com:51234/"
-REPOS = {"xrpl": ["XRPLF/rippled"], "stellar": ["stellar/stellar-core"], "ethereum": ["ethereum/go-ethereum", "prysmaticlabs/prysm"],
+REPOS = {"bitcoin": ["bitcoin/bitcoin"], "xrpl": ["XRPLF/rippled"], "stellar": ["stellar/stellar-core"], "ethereum": ["ethereum/go-ethereum", "prysmaticlabs/prysm"],
          "solana": ["anza-xyz/agave"], "hedera": ["hashgraph/hedera-services"], "avalanche": ["ava-labs/avalanchego"],
          "algorand": ["algorand/go-algorand"], "iota": ["iotaledger/iota"], "xdc": ["XinFinOrg/XDPoSChain"],
          "bnb": ["bnb-chain/bsc"], "polygon": ["0xPolygon/bor"]}
