@@ -1,18 +1,18 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-24 05:49 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-24 07:13 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** R00 Apertura del día · W05 Verificación por lotes · W04 ETF y flujos
+**Hoy (máx. 3):** W05 Verificación por lotes · W04 ETF y flujos · Gemini ETF y flujos
 **Periódicas (próxima):** W04 12-24 · W05 12-24⚠ · W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28 · W02 12-29 · W08 12-30 · W07 01-02 · W03 01-06
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-24) · C340 (12-24) · C341 (12-24) · C342 (12-24) · C68B (12-24) · C230 (12-25) · C245 (12-25)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 487 commits · 252 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 493 commits · 263 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-24): solo lo casi obligatorio
-- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 46 días
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 47 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -56,12 +56,12 @@ Hechas en este periodo: W01, W02, W03, W07
 - [alta] 2026-12-23 (1 d) · Rusia ataca Kiev, Zaporiyia y Dnipró horas antes del alto el fuego de Navidad: al menos 10 muertos y dos docen
 - [alta] 2026-12-23 (1 d) · China estudia nuevos límites a la venta de tierras raras al exterior, incluida una prohibición total, como res
 - [alta] 2026-12-23 (1 d) · Donald Trump dice al Wall Street Journal que la ley de chips aprobada por el Congreso «probablemente causará u
+- [alta] 2026-12-23 (1 d) · Tres petroleros reciben ataques con drones el miércoles 23-dic en aguas de Irak, cerca de Basora. El Ministeri
+- [alta] 2026-12-23 (1 d) · Empieza la tregua de Navidad entre Rusia y Ucrania: 48 horas desde las 22:01 (hora de España) del miércoles 23
+- [alta] 2026-12-24 (0 d) · EE. UU. y China alargan seis meses su tregua comercial, hasta el 10-jul-2027; vencía el 10-ene. La anuncia el 
 - [media] 2026-10-25 (60 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (60 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-25 (60 d) · sección 404
-- [media] 2026-10-28 (57 d) · EE. UU. avisa al Golfo
-- [media] 2026-10-31 (54 d) · El Banco de Japón da por ganada la batalla contra la inflación y abre la puerta a subir tipos.
-- … y 99 más en el Seguimiento
+- … y 108 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
@@ -73,7 +73,7 @@ Hechas en este periodo: W01, W02, W03, W07
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (6) → W21 · Último dato 2026-12-18; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
 ## Bots con problema
-- ninguno
+- Paneles de datos
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-14 · Cumbre del G20 en Miami (medio) → ◐ rutina ejecutada (W03 del 2026-12-23); dato sin marcar como leído
