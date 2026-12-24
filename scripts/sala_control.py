@@ -165,14 +165,23 @@ def _pasada(x):
 MEJOR_ESFUERZO = {"precios.yml": 8, "votos.yml": 12, "sala.yml": 4}
 
 
-def edad_dias(archivo):
-    """Días desde que GitHub conoce el workflow; None si no se puede saber."""
+def fechas_workflows():
+    """Día en que GitHub dio de alta cada workflow (una sola petición)."""
     try:
-        r = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}", headers=_cabeceras(), timeout=20)
-        ini = datetime.fromisoformat(r.json()["created_at"].replace("Z", "+00:00"))
-        return (AHORA - ini).total_seconds() / 86400
+        r = _get(f"https://api.github.com/repos/{REPO}/actions/workflows", params={"per_page": 100}, headers=_cabeceras(), timeout=20)
+        return {os.path.basename(x["path"]): x["created_at"] for x in r.json()["workflows"]}
     except Exception:
-        return None
+        return {}
+
+
+def fechas_tareas():
+    """Día en que se creó cada tarea programada de la app (solo se puede saber en el PC, por su archivo SKILL.md)."""
+    out = {}
+    for p in glob.glob(os.path.join(os.path.expanduser("~"), ".claude", "scheduled-tasks", "*", "SKILL.md")):
+        e = os.stat(p)
+        ini = getattr(e, "st_birthtime", e.st_ctime)
+        out[os.path.basename(os.path.dirname(p))] = datetime.fromtimestamp(ini, timezone.utc).date().isoformat()
+    return out
 
 
 def semaforo(w):
@@ -186,7 +195,9 @@ def semaforo(w):
     if ult and ult["conclusion"] == "failure":
         return "rojo"
     if esp and tot < 0.3 * esp:   # un workflow recién creado aún no ha podido hacer las pasadas de una semana entera
-        edad = edad_dias(w["archivo"])
+        edad = None
+        if w.get("creado"):
+            edad = (AHORA.date() - datetime.fromisoformat(w["creado"]).date()).days + 0.5
         if edad is not None and edad < 7:
             esp = esp * edad / 7
             if tot == 0 and esp < 1:
@@ -591,7 +602,13 @@ def construir(con_sesiones=True, nube=False):
         previo = {w["archivo"]: w["hist"] for w in json.load(open(ruta_salida, encoding="utf8"))["workflows"]}
     except Exception:
         previo = {}
+    try:   # la fecha de alta no cambia: se guarda la última conocida si GitHub no responde
+        antes = {w["archivo"]: w.get("creado") for w in json.load(open(ruta_salida, encoding="utf8"))["workflows"]}
+    except Exception:
+        antes = {}
+    altas = fechas_workflows()
     for w in ws:
+        w["creado"] = altas.get(w["archivo"], "")[:10] or antes.get(w["archivo"])
         w["hist"] = historial(w["archivo"])
         if "error" in w["hist"] and "error" not in previo.get(w["archivo"], {"error": 1}):
             w["hist"] = dict(previo[w["archivo"]], antigua=True)
@@ -606,7 +623,8 @@ def construir(con_sesiones=True, nube=False):
         if pub:
             out["sesiones"] = pub["sesiones"]
             out["sesiones_origen"] = "foto local del " + pub["generado"]
-    out["tareas"] = tareas_programadas(out.get("sesiones"))
+    creadas = fechas_tareas() if not nube else (sesiones_publicadas() or {}).get("tareas_creadas", {})
+    out["tareas"] = [{**t, "creada": creadas.get(t["id"])} for t in tareas_programadas(out.get("sesiones"))]
     out["bots_dia"] = dict(BOTS_DIA)
     out["pesos"] = pesos()
     try:
@@ -750,7 +768,7 @@ def sesiones_para_publicar():
         if not x["tarea"].startswith("tarea programada: "):
             x["tarea"] = "sesión interactiva"
         res.append(x)
-    return {"generado": AHORA.isoformat()[:16] + "Z", "sesiones": res}
+    return {"generado": AHORA.isoformat()[:16] + "Z", "sesiones": res, "tareas_creadas": fechas_tareas()}
 
 
 if __name__ == "__main__":
