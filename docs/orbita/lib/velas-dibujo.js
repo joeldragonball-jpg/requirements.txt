@@ -13,6 +13,8 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   const F=[...new Map(T.map(r=>[r[0],r])).values()].sort((x,y)=>x[0]<y[0]?-1:1);
   const barra=el('div');barra.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';
   const marco=el('div');marco.style.cssText='position:relative;height:min(62vh,760px);min-height:360px';
+  /* en tablet: una sola fila de botones deslizable y el gráfico llena lo que queda */
+  const alto=+host.dataset.alto||0;
   host.append(barra,marco);
   const chart=LWC.createChart(marco,{autoSize:true,
     layout:{background:{type:'solid',color:'#0b0b0c'},textColor:'#a0a0a5',attributionLogo:true,panes:{separatorColor:'#3a3a3e'}},
@@ -87,6 +89,11 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   for(const k in AUTO){const bt=el('button','cad-bt',AUTO[k][0]);bt.type='button';bt.classList.toggle('on',on[k]);
     bt.onclick=()=>{on[k]=!on[k];bt.classList.toggle('on',on[k]);try{localStorage.setItem('orbita-auto',JSON.stringify(on))}catch(e){}calcula()};fila.append(bt)}
   const bh=el('button','cad-bt','❓ Cómo se usa');bh.type='button';bh.onclick=()=>{const v=ayuda.style.display==='none';ayuda.style.display=v?'block':'none';bh.classList.toggle('on',v)};fila.append(bh);
+  if(alto){
+    for(const b of [...fila.children])barra.append(b);fila.remove();
+    Object.assign(barra.style,{flexWrap:'nowrap',overflowX:'auto',marginBottom:'4px'});for(const b of barra.children){b.style.flex='0 0 auto';b.style.whiteSpace='nowrap'}
+    marco.style.height=Math.max(320,alto-barra.offsetHeight-6)+'px';
+  }
   let espera=0;chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{clearTimeout(espera);espera=setTimeout(calcula,250)});
 
   const tip=el('div');tip.style.cssText='position:absolute;display:none;z-index:5;pointer-events:none;max-width:min(320px,86%);background:#0d1424;color:#dedee1;border:1px solid #494949;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45';

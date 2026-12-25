@@ -856,7 +856,7 @@ function verVelas(sym){
   const caja=el('div');caja.style.cssText='background:#0b0b0c;border:1px solid #3a3a3e;border-radius:12px;padding:12px;width:min(1840px,100%);height:min(100%,96vh);max-height:100%;overflow:auto;box-sizing:border-box';
   caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');caja.setAttribute('aria-label','Gráfico de velas');
   const cerrar=()=>{velaDibujoFin();capa.remove();document.removeEventListener('keydown',tecla)},tecla=e=>{if(e.key==='Escape'&&!velaDibujoOcupado())cerrar()};
-  document.addEventListener('keydown',tecla);capa.addEventListener('click',e=>{if(e.target===capa)cerrar()});
+  capa.cerrar=cerrar;document.addEventListener('keydown',tecla);capa.addEventListener('click',e=>{if(e.target===capa)cerrar()});
   const bar=el('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px';
   const sel=el('select');sel.setAttribute('aria-label','Elegir valor');sel.style.cssText='background:#1a1a1c;color:#dedee1;border:1px solid #3a3a3e;border-radius:8px;padding:6px;font:inherit;max-width:100%';
   const grupos={};for(const k in S)(grupos[S[k].g]=grupos[S[k].g]||[]).push(k);
@@ -868,12 +868,30 @@ function verVelas(sym){
   const bd=el('button','cad-bt','✏️ Gráfico interactivo');bd.type='button';bd.classList.toggle('on',velaDibuja);bd.onclick=()=>{velaDibuja=!velaDibuja;bd.classList.toggle('on',velaDibuja);if(J)pinta()};bar.append(bd);
   let turno=0;
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
-  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');caja.append(bar,res,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');
+  /* 26-dic: en tablet la ventana ocupa todo bajo la fila de pestañas y el gráfico va arriba; el resto, deslizando */
+  const lleno=window.innerWidth<=1400;
+  if(lleno)caja.append(bar,info,host,res,comp,per,ctx,rel,pie);else caja.append(bar,res,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  if(lleno){
+    const sec=$('v-'+tab),fila=sec&&[...sec.querySelectorAll('.pills')].find(p=>p.offsetParent);let arriba=0;
+    if(fila){fila.scrollIntoView({block:'start',behavior:'auto'});const r=fila.getBoundingClientRect();if(r.bottom>0&&r.bottom<window.innerHeight*.3)arriba=Math.ceil(r.bottom)+4}
+    Object.assign(capa.style,{top:arriba+'px',padding:'0',background:'#0b0b0c'});
+    Object.assign(caja.style,{width:'100%',height:'100%',border:'0',borderRadius:'0',padding:'4px 8px'});
+    Object.assign(bar.style,{display:'flex',flexWrap:'nowrap',overflowX:'auto',gap:'6px',alignItems:'center'});
+    for(const b of bar.children)b.style.flex='0 0 auto';
+    x.style.marginLeft='0';bar.prepend(x);
+    const sel=bar.querySelector('select');if(sel)Object.assign(sel.style,{width:'170px',minWidth:'0',flex:'0 0 170px'});
+    const inter=[...bar.children].find(b=>b.textContent.includes('interactivo'));if(inter){inter.textContent='✏️ Interactivo';if(sel)sel.after(inter)}info.style.margin='2px 0';
+  }
+  /* alto que queda para el gráfico dentro de la ventana */
+  const libre=()=>Math.floor(caja.clientHeight-(host.getBoundingClientRect().top-caja.getBoundingClientRect().top+caja.scrollTop)-6);
+  let gira=0;const alGirar=()=>{if(!capa.isConnected){window.removeEventListener('resize',alGirar);return}clearTimeout(gira);gira=setTimeout(()=>{if(J&&!velaDibujoOcupado())pinta()},300)};
+  if(lleno)window.addEventListener('resize',alGirar);
   let J=null,HH=null;/* HH: null = cargando, false = sin velas por horas */
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
   const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4)+(f.length>10?' '+f.slice(11,16):'');
   function pinta(){
-    const este=++turno;velaDibujoFin();
+    const este=++turno;velaDibujoFin();if(lleno)info.style.display=velaDibuja?'none':'';
     for(const k in bts)bts[k].classList.toggle('on',k===velaRango);
     let [serie,n]=RANGOS[velaRango],F,aviso='';host.textContent='';
     if(serie==='h'){
@@ -888,11 +906,11 @@ function verVelas(sym){
         if(serie==='d')i=T.findIndex(r=>r[0]>=e.f);else{for(let k=0;k<T.length;k++){if(T[k][0]<=e.f)i=k;else break}if(i===T.length-1){const t=new Date(T[i][0]+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+dias);if(e.f>t.toISOString().slice(0,10))i=-1}}
         if(i>=0)(not[T[i][0]]=not[T[i][0]]||[]).push(e)}
       info.textContent='Cargando el gráfico interactivo…';
-      velaLibs().then(()=>{if(este!==turno||!capa.isConnected)return;velaDibujo(host,T,desde,serie,sym,J,not,info);
+      velaLibs().then(()=>{if(este!==turno||!capa.isConnected)return;if(lleno)host.dataset.alto=libre();velaDibujo(host,T,desde,serie,sym,J,not,info);
         pie.textContent=aviso+'Rueda o pellizco para acercar, arrastra para moverte. Los dibujos se guardan en este navegador. La tabla de noticias está en el gráfico normal. Fuente: '+(serie==='h'?HH.fuente:D.velas.fuente+', leído '+D.velas.leido)+', nivel S. Gráfico: TradingView Lightweight Charts™ 5.4.0 (Apache 2.0); dibujo: lightweight-charts-drawing 0.12.2 (MIT, deepentropy). Informativo, no es recomendación.'
       }).catch(()=>{if(este===turno)info.textContent='No se pudo cargar el gráfico interactivo. Pulsa otra vez el botón para volver al normal.'});return}
     const hayVol=F.filter(r=>r[5]>0).length>F.length*.6;
-    const W=Math.max(340,Math.min(1780,host.clientWidth||1100)),H=Math.max(300,Math.min(820,Math.round(window.innerHeight*(window.innerWidth>=1300?.64:.58)))),L=8,R=68,T=8,B=22,HV=hayVol?Math.round((H-T-B)*.22):0,HP=H-T-B-HV-(hayVol?10:0);
+    const W=Math.max(340,Math.min(1780,host.clientWidth||1100)),H=lleno?Math.max(300,libre()):Math.max(300,Math.min(820,Math.round(window.innerHeight*(window.innerWidth>=1300?.64:.58)))),L=8,R=68,T=8,B=22,HV=hayVol?Math.round((H-T-B)*.22):0,HP=H-T-B-HV-(hayVol?10:0);
     let mn=Math.min(...F.map(r=>r[3])),mx=Math.max(...F.map(r=>r[2]));if(mx===mn){mx+=1;mn-=1}
     const m=(mx-mn)*.04;mn-=m;mx+=m;const vx=Math.max(1,...F.map(r=>r[5]));
     const paso=(W-L-R)/F.length,an=Math.max(1,Math.min(14,paso*.7)),X=i=>L+(i+.5)*paso,Y=v=>T+(mx-v)/(mx-mn)*HP;
@@ -1070,7 +1088,7 @@ function vivoCargar(){
     const y=document.scrollingElement?document.scrollingElement.scrollTop:0;pintarTodo();if(document.scrollingElement)document.scrollingElement.scrollTop=y});
   clearTimeout(vivoCargar.t);vivoCargar.t=setTimeout(vivoCargar,300000)}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,vistos=new Set();
-function ir(id){if(!TABS.some(t=>t[0]===id))id='resumen';/* una pestaña que no existe en la dirección (?v=…) no rompe la página */const cambia=tab!==id;tab=id;if(!listo)return;if(cambia){document.querySelectorAll('.pop-v').forEach(p=>p.remove());if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
+function ir(id){if(!TABS.some(t=>t[0]===id))id='resumen';/* una pestaña que no existe en la dirección (?v=…) no rompe la página */const cambia=tab!==id;tab=id;if(!listo)return;if(cambia){const vc=document.getElementById('velas-capa');if(vc&&vc.cerrar)vc.cerrar();document.querySelectorAll('.pop-v').forEach(p=>p.remove());if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
   const sec=$('v-'+id);sec.classList.remove('ent','fx');void sec.offsetWidth;const primera=!vistos.has(id);
   if(!RM){sec.classList.add('ent');if(primera){sec.classList.add('fx');clearTimeout(sec.tfx);sec.tfx=setTimeout(()=>sec.classList.remove('fx'),1800)}}
   pintarTodo();if(primera){vistos.add(id);contar(sec)}}
@@ -3492,7 +3510,7 @@ function pFondos(){
   if(!sec.some(x=>x.id===fbSub))fbSub=sec[0].id;
   const cab=el('div','caja cab-capa');
     const pills=el('div','pills');
-  for(const x of sec){const p=el('div','pill'+(x.id===fbSub?' on':''),x.nom);p.onclick=()=>{fbSub=x.id;pFondos();s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};pills.append(p)}
+  for(const x of sec){const p=el('div','pill'+(x.id===fbSub?' on':''),x.nom);p.onclick=()=>{const vc=document.getElementById('velas-capa');if(vc&&vc.cerrar)vc.cerrar();fbSub=x.id;pFondos();s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})};pills.append(p)}
   s.append(pills);
   const cont=el('div','caja');
   const act=sec.find(x=>x.id===fbSub);
