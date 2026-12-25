@@ -1,19 +1,19 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-25 07:33 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-25 08:25 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W06 Voces y predicciones · W09 Resumen semanal · Gemini Bulos y desmentidos de la semana
+**Hoy (máx. 3):** Gemini Bulos y desmentidos de la semana
 **Periódicas (próxima):** W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28⚠ · W02 12-29 · W08 12-30 · W05 12-31 · W07 01-02 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 558 commits · 284 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 560 commits · 284 movimientos nuevos o reescritos · 65 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2026-12-25): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 48 días
-- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-12-18 · `research/prompts/W09-*.md`
+- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2026-12-25 · `research/prompts/W09-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Bulos y desmentidos de la semana** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -25,10 +25,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
 - W01 · Tipos de interés · ~2 % · cada lunes · último 2026-12-14 · ATRASADA · `research/prompts/W01-*.md`
-- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-18 · `research/prompts/W06-*.md`
-- W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-18 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-19 · `research/prompts/W10-*.md`
-Hechas en este periodo: W02, W03, W04, W05, W07
+Hechas en este periodo: W02, W03, W04, W05, W06, W07, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -65,7 +63,7 @@ Hechas en este periodo: W02, W03, W04, W05, W07
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · CA/stablecoins
-- 🔴 Voces: Voces sin confirmar (29) → W06 · 19 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (25) → W06 · 17 llevan más de 14 días
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 - 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (5) → rutina de cada tema (ver explorador/frescura.json) · verdes 74, amarillos 2, rojos 0, grises 3. Amarillos: aporta-redes, composicion.
 
@@ -103,11 +101,11 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - #2 · 2026-12-31 · Patrick McHenry, citado por Despeja La X
 - #3 · 2026-12-31 · Patrick Witt (Casa Blanca), citado por Despeja La X
 - #6 · 2026-12-31 · Mercados de predicción (Polymarket / Kalshi)
-- #16 · 2026-12-31 · Consorcio Qivalis (37 bancos europeos), según prensa
 - #17 · 2026-12-31 · EIA (STEO de octubre de 2026)
 - #26 · 2026-12-31 · WSJ (citado por Khaleej Times), fuentes oficiales anónimas
 - #29 · 2026-12-31 · Sudhakar Dalela (secretario de Relaciones Económicas de India), según prensa
 - #30 · 2026-12-31 · Donald Trump (citado por prensa india)
+- #39 · 2026-12-31 · AEAT (Plan de Control Tributario 2026, BOE-A-2026-5843)
 
 ## Próximas fechas clave
 - 2026-12-30 · España: IPC adelantado de diciembre (INE)
