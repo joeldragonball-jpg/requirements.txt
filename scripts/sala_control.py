@@ -703,6 +703,10 @@ def pasos_silenciosos(ws):
                 for n in z.namelist():
                     lineas = z.read(n).decode("utf8", "ignore").splitlines()
                     for i, ln in enumerate(lineas):
+                        m = re.search(r"##\[warning\]Paso fallido: ([\w.\-]+)", ln)   # aviso propio del workflow (paneles.yml)
+                        if m and (m.group(1), "paso fallido") not in vistos:
+                            vistos.add((m.group(1), "paso fallido"))
+                            res.append({"archivo": w["archivo"], "script": m.group(1), "error": "el paso falló y el resto siguió", "run": run["id"], "hace_h": round((AHORA - datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))).total_seconds() / 3600, 1)})
                         if "Traceback (most recent call last)" not in ln:
                             continue
                         bloque = lineas[i + 1:i + 40]

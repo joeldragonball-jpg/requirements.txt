@@ -29,6 +29,7 @@ jobs:
       # El script solo usa la biblioteca estándar. Si una fuente falla conserva el dato anterior y sale con 1.
       # C201: rellena sin IA ni claves el paro/IPC/PIB de EE. UU. (FRED) y el tipo de Suecia (Riksbank); si falla, conserva lo anterior.
       - name: Automatizar datos manuales
+        id: manuales
         continue-on-error: true
         run: python scripts/automatizar_manuales.py
 
@@ -73,17 +74,20 @@ jobs:
 
       # 17-dic: mide cuánto se mueven juntos los pares de explorador/relaciones.json con las velas de arriba. Sin IA ni claves.
       - name: Medir relaciones entre valores
+        id: relaciones
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/medir_relaciones.py
 
       # Mercados hoy (6-dic, C222): une precios, bolsas, divisas y curva del Tesoro en explorador/mercados.json explorador/etf-comparativa.json. Sin IA, sin claves y sin red.
       - name: Construir Mercados hoy
+        id: mercados
         continue-on-error: true
         run: python scripts/construir_mercados.py
 
       # ETF de BTC, ETH, XRP y SOL comparados: precios + segunda fuente de XRP (xrp-insights.com/data). El CSV de SoSoValue lo actualiza la rutina W25 en Chrome.
       - name: Construir ETF comparados
+        id: etf
         continue-on-error: true
         run: python scripts/construir_etf_comparativa.py
 
@@ -93,6 +97,7 @@ jobs:
 
       # Noticias del bot (nota ≥ 7, últimas 72 h) como movimientos de la Órbita con caducidad (C35). Sin IA ni red.
       - name: Colgar las noticias en la Órbita
+        id: noticias
         continue-on-error: true
         run: python scripts/noticias_a_orbita.py
 
@@ -104,21 +109,26 @@ jobs:
 
       # 25-nov: tráfico diario en Ormuz (IMF PortWatch). Sin IA ni claves; si falla conserva lo anterior.
       - name: Leer tráfico de Ormuz (PortWatch)
+        id: ormuz
         continue-on-error: true
         run: python scripts/leer_portwatch.py
 
       # 25-nov: lectores que ya existían pero no corrían solos (auditoría de automatizaciones). Sin IA ni claves; cada uno con tope
       # de tiempo y continue-on-error: si una fuente falla, conserva el archivo anterior y el resto del trabajo sigue.
       - name: Leer rendimientos DeFi, incidentes, on-chain y validadores
+        id: defi_onchain
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          python scripts/leer_rendimientos.py || true
-          python scripts/leer_incidentes.py || true
-          python scripts/leer_onchain.py || true
-          python scripts/leer_validadores.py || true
+          f=0
+          python scripts/leer_rendimientos.py || { echo "::warning::Paso fallido: leer_rendimientos.py"; f=1; }
+          python scripts/leer_incidentes.py || { echo "::warning::Paso fallido: leer_incidentes.py"; f=1; }
+          python scripts/leer_onchain.py || { echo "::warning::Paso fallido: leer_onchain.py"; f=1; }
+          python scripts/leer_validadores.py || { echo "::warning::Paso fallido: leer_validadores.py"; f=1; }
+          exit $f
 
       - name: Leer liquidez global (Fed, BCE, BoJ, PBoC)
+        id: liquidez
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/leer_liquidez.py
@@ -126,29 +136,36 @@ jobs:
       # 26-nov: más lectores oficiales que existían sin automatizar (calendario oficial, Congreso, Eurostat, ESMA, gobernanza de cadenas,
       # liquidez de tokens, energía/vivienda y mortalidad de España). Probados uno a uno en local (2-48 s); sin IA ni claves.
       - name: Leer calendario oficial, Congreso, Eurostat, ESMA, gobernanza, tokens, energía y mortalidad
+        id: oficiales
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          python scripts/leer_calendario_oficial.py || true
+          f=0
+          python scripts/leer_calendario_oficial.py || { echo "::warning::Paso fallido: leer_calendario_oficial.py"; f=1; }
           # 21-dic: leer_votaciones_congreso.py y leer_congreso.py fuera: congreso.es da 403 a Actions (WAF). Refresco manual con Chrome:
           #   python scripts/leer_congreso.py --desde CARPETA (ver memoria congreso-votaciones-bloqueo-waf).
-          python scripts/leer_seguridad_eurostat.py || true
-          python scripts/leer_esma_mica.py || true
-          python scripts/leer_gobernanza.py || true
-          python scripts/leer_liquidez_tokens.py || true
-          python scripts/leer_espana_energia.py || true
-          python scripts/leer_mortalidad_ine.py || true
+          python scripts/leer_seguridad_eurostat.py || { echo "::warning::Paso fallido: leer_seguridad_eurostat.py"; f=1; }
+          python scripts/leer_esma_mica.py || { echo "::warning::Paso fallido: leer_esma_mica.py"; f=1; }
+          python scripts/leer_gobernanza.py || { echo "::warning::Paso fallido: leer_gobernanza.py"; f=1; }
+          python scripts/leer_liquidez_tokens.py || { echo "::warning::Paso fallido: leer_liquidez_tokens.py"; f=1; }
+          python scripts/leer_espana_energia.py || { echo "::warning::Paso fallido: leer_espana_energia.py"; f=1; }
+          python scripts/leer_mortalidad_ine.py || { echo "::warning::Paso fallido: leer_mortalidad_ine.py"; f=1; }
+          exit $f
 
       - name: Leer comparativa de liquidación, profundidad de mercado y pagos públicos de España
+        id: comparativa
         continue-on-error: true
         timeout-minutes: 10
         run: |
-          python scripts/leer_comparativa.py || true
-          python scripts/leer_profundidad.py || true
-          timeout 240 python scripts/leer_pagos_espana.py || true
+          f=0
+          python scripts/leer_comparativa.py || { echo "::warning::Paso fallido: leer_comparativa.py"; f=1; }
+          python scripts/leer_profundidad.py || { echo "::warning::Paso fallido: leer_profundidad.py"; f=1; }
+          timeout 240 python scripts/leer_pagos_espana.py || { echo "::warning::Paso fallido: leer_pagos_espana.py"; f=1; }
+          exit $f
 
       # 7-dic: reservas por moneda (FMI COFER), Brent (FRED) y rublo (Banco de Rusia). Sin IA ni claves; si falla conserva lo anterior.
       - name: Leer reservas por moneda, Brent y rublo
+        id: reservas
         continue-on-error: true
         timeout-minutes: 4
         env:
@@ -156,12 +173,14 @@ jobs:
         run: python scripts/leer_reservas_oficiales.py
 
       - name: Leer OCDE y BIS (indicadores de países)
+        id: ocde_bis
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/leer_ocde_bis.py
 
       # 2-dic: deuda diaria, MTS y COT de EE. UU. (Treasury + CFTC). Semanal basta: solo los lunes. Sin IA ni claves; si falla conserva lo anterior.
       - name: Leer la fiscalidad de EE. UU. (solo lunes)
+        id: fiscal_eeuu
         continue-on-error: true
         timeout-minutes: 5
         run: |
@@ -174,6 +193,7 @@ jobs:
       # 3-dic: sanciones OFAC (lista SDN). Sin IA ni claves, una descarga de ~6 s; escribe solo conteos en explorador/ofac-sdn.json
       # y explorador/ofac-estado.json. Si falla o la lista sale rara (<10.000 registros, categoría vacía) no escribe nada.
       - name: Leer OFAC SDN
+        id: ofac
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -184,6 +204,7 @@ jobs:
       # del archivo publico trumpstruth.org. Lo descarga curl con su identificacion normal (el cliente de Python recibe 403;
       # decision de Joel 3-dic). Si falla o el feed sale raro (<10 posts), no escribe nada.
       - name: Leer Truth Social (archivo publico)
+        id: truth
         continue-on-error: true
         timeout-minutes: 2
         env:
@@ -262,7 +283,17 @@ jobs:
           fi
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Avisar si alguna fuente falló
-        if: steps.datos.outcome == 'failure' || steps.movil.outcome == 'failure' || steps.valoracion.outcome == 'failure' || steps.seguimiento.outcome == 'failure'
+      # 26-dic: cualquier paso que falle (aunque el trabajo siga) se anota como aviso; la Sala de control busca «Paso fallido:» en el registro.
+      - name: Avisar de los pasos fallidos
+        if: always()
+        env:
+          PASOS: ${{ toJSON(steps) }}
+          PYTHONIOENCODING: utf-8
         run: |
-          echo "::warning::Alguna fuente falló; se conservó el dato anterior de esa parte. Revisa el registro del paso «Descargar los datos»."
+          python - <<'EOF'
+          import json, os
+          malos = [k for k, v in json.loads(os.environ["PASOS"]).items() if v.get("outcome") == "failure"]
+          for k in malos:
+              print(f"::warning::Paso fallido: {k}")
+          print("Pasos fallidos:", ", ".join(malos) or "ninguno")
+          EOF
