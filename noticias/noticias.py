@@ -103,8 +103,14 @@ def asegurar_rama():
     print(f"Creada la rama '{RAMA_DATOS}' para guardar las noticias.")
 
 
+def sin_datos_personales(noticias):
+    """La rama 'datos' es PÚBLICA. "por_que" y "actualiza_apuntes" se escriben mirando tu cartera, tu plan y tus apuntes:
+    van solo a tu Telegram y aquí se guardan vacíos (también en las noticias antiguas). Las manuales no llevan esos datos."""
+    return [n if n.get("origen") == "manual" else {**n, "por_que": "", "actualiza_apuntes": ""} for n in noticias]
+
+
 def guardar_db(db, sha, motivo):
-    db["noticias"] = db["noticias"][-MAX_GUARDADAS:]
+    db["noticias"] = sin_datos_personales(db["noticias"][-MAX_GUARDADAS:])
     db["vistos"] = db["vistos"][-MAX_VISTOS:]
     db["urg_vistos"] = db["urg_vistos"][-500:]
     db["envios"] = db["envios"][-60:]

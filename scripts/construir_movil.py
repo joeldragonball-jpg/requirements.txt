@@ -144,7 +144,7 @@ def noticias(n=20):
         x["fecha"] = x.get("fecha") or x.get("fecha_envio") or x.get("fecha_noticia") or ""
     lista.sort(key=lambda x: x["fecha"], reverse=True)
     limpio = lambda s: "" if re.search(r"cartera|tesis|tu XRP|tu XLM", s, re.I) else s
-    return [{"titulo": x["titulo"], "resumen": limpio(x.get("resumen", "")), "por_que": limpio(x.get("por_que", "")), "tema": x["tema"], "nota": int(x["puntuacion"]),
+    return [{"titulo": x["titulo"], "resumen": limpio(x.get("resumen", "")), "por_que": limpio(x.get("por_que", "")) if x.get("origen") == "manual" else "", "tema": x["tema"], "nota": int(x["puntuacion"]),
              "fuente": x["fuente"], "fecha": x["fecha"][:16], "url": x["url"]} for x in lista[:n]]
 
 

@@ -1918,7 +1918,8 @@ if 8 in _SEL:
                     st.markdown(f"**{md(r.titulo)}** {voto}")
                     st.caption(f"{r.tema} · ⭐ {r.puntuacion}/10 · {r.fecha_envio:%d/%m/%Y %H:%M} · {md(r.fuente)}")
                     st.markdown(md(r.resumen))
-                    st.markdown(f"💡 *{md(r.por_que)}*")
+                    if r.por_que:  # las del bot se guardan sin él: la rama 'datos' es pública
+                        st.markdown(f"💡 *{md(r.por_que)}*")
                     st.markdown(enlace("Leer la noticia completa →", r.url))
 
             def grupo_noticias(nombre, g):
