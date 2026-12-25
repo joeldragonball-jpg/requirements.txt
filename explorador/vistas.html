@@ -838,6 +838,16 @@ function velaResumen(J,HH){
   w.style.cssText='background:#141416;border:1px solid #2f2f32;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:14px;line-height:1.5';
   return w}
 let velaRango='Ayer y hoy';
+/* 25-dic · gráfico interactivo (zoom y dibujo): la librería pesa 440 KB y se carga solo al pedirlo, de docs/orbita/lib/ */
+let velaDibuja=false,velaDib=null,VELA_LIBS=null;
+function velaDibujoFin(){if(!velaDib)return;velaDib.cerrando=true;try{velaDib.dib.destroy()}catch(e){}try{velaDib.chart.remove()}catch(e){}velaDib=null}
+/* Esc suelta primero la herramienta o la selección; solo sin ellas cierra la ventana */
+function velaDibujoOcupado(){return !!(velaDib&&(velaDib.dib.tool()||velaDib.dib.selection().length||velaDib.dib.selection().size))}
+function velaLibs(){
+  const carga=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();ko()};document.head.append(s)});
+  const una=f=>carga('lib/'+f).catch(()=>carga('https://joeldragonball-jpg.github.io/requirements.txt/orbita/lib/'+f));
+  if(!VELA_LIBS)VELA_LIBS=una('lightweight-charts-5.4.0.standalone.production.js').then(()=>una('lightweight-charts-drawing-0.12.2.umd.js')).then(()=>una('velas-dibujo.js')).catch(e=>{VELA_LIBS=null;throw e});
+  return VELA_LIBS}
 function verVelas(sym){
   const S=D.velas.simbolos,NS='http://www.w3.org/2000/svg';
   const sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
@@ -845,7 +855,7 @@ function verVelas(sym){
   const capa=el('div');capa.id='velas-capa';capa.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(3,6,18,.82);display:flex;align-items:center;justify-content:center;padding:2vh 2vw';
   const caja=el('div');caja.style.cssText='background:#0b0b0c;border:1px solid #3a3a3e;border-radius:12px;padding:12px;width:min(1840px,100%);height:min(100%,96vh);max-height:100%;overflow:auto;box-sizing:border-box';
   caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');caja.setAttribute('aria-label','Gráfico de velas');
-  const cerrar=()=>{capa.remove();document.removeEventListener('keydown',tecla)},tecla=e=>{if(e.key==='Escape')cerrar()};
+  const cerrar=()=>{velaDibujoFin();capa.remove();document.removeEventListener('keydown',tecla)},tecla=e=>{if(e.key==='Escape'&&!velaDibujoOcupado())cerrar()};
   document.addEventListener('keydown',tecla);capa.addEventListener('click',e=>{if(e.target===capa)cerrar()});
   const bar=el('div');bar.style.cssText='display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px';
   const sel=el('select');sel.setAttribute('aria-label','Elegir valor');sel.style.cssText='background:#1a1a1c;color:#dedee1;border:1px solid #3a3a3e;border-radius:8px;padding:6px;font:inherit;max-width:100%';
@@ -855,20 +865,32 @@ function verVelas(sym){
   const RANGOS={'Ayer y hoy':['h',2],'5 días':['h',5],'1M':['d',22],'3M':['d',66],'6M':['d',130],'1A':['d',260],'2A':['d',9999],'5A sem.':['w',260],'10A sem.':['w',9999],'Mensual':['mes',9999]};
   const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
   const rel=el('div');let todas=false;const br=el('button','cad-bt','🔗 Relaciones de todos los valores');br.type='button';br.onclick=()=>{todas=!todas;br.classList.toggle('on',todas);pintaRel()};bar.append(br);
+  const bd=el('button','cad-bt','✏️ Gráfico interactivo');bd.type='button';bd.classList.toggle('on',velaDibuja);bd.onclick=()=>{velaDibuja=!velaDibuja;bd.classList.toggle('on',velaDibuja);if(J)pinta()};bar.append(bd);
+  let turno=0;
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
   const info=el('p','nota-v','Cargando…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');caja.append(bar,res,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
   let J=null,HH=null;/* HH: null = cargando, false = sin velas por horas */
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES');
   const fd=f=>f.slice(8,10)+'-'+f.slice(5,7)+'-'+f.slice(2,4)+(f.length>10?' '+f.slice(11,16):'');
   function pinta(){
+    const este=++turno;velaDibujoFin();
     for(const k in bts)bts[k].classList.toggle('on',k===velaRango);
     let [serie,n]=RANGOS[velaRango],F,aviso='';host.textContent='';
     if(serie==='h'){
-      if(HH===null){info.textContent='Cargando las velas por horas…';return}
       if(HH){const ses=[...new Set(HH.f.map(r=>r[6]))].slice(-n);F=HH.f.filter(r=>ses.includes(r[6]))}
-      else{serie='d';F=(J.d||[]).slice(-n);aviso='Este valor no tiene velas por horas: se enseñan las diarias. '}
+      /* 25-dic: sin velas por horas (o mientras llegan) se pintan 3 meses diarios; antes no salía nada y luego solo 2 o 5 velas */
+      else{serie='d';F=(J.d||[]).slice(-66);aviso=HH===null?'Cargando las velas por horas; mientras, las diarias de 3 meses. ':'Este valor no tiene velas por horas: se enseñan las diarias de 3 meses. '}
     }else F=(J[serie]||[]).slice(-n);
     if(!F.length){info.textContent='Sin velas para este periodo.';return}
+    if(velaDibuja){const T=serie==='h'?HH.f:J[serie]||[],desde=Math.max(0,T.length-F.length),not={},dias=serie==='w'?7:31;
+      /* noticias sobre toda la serie, por fecha de vela; las anteriores a la primera vela no se amontonan en ella */
+      for(const e of (serie==='h'||!T.length?[]:J.__not||[])){if(e.f<T[0][0])continue;let i=-1;
+        if(serie==='d')i=T.findIndex(r=>r[0]>=e.f);else{for(let k=0;k<T.length;k++){if(T[k][0]<=e.f)i=k;else break}if(i===T.length-1){const t=new Date(T[i][0]+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+dias);if(e.f>t.toISOString().slice(0,10))i=-1}}
+        if(i>=0)(not[T[i][0]]=not[T[i][0]]||[]).push(e)}
+      info.textContent='Cargando el gráfico interactivo…';
+      velaLibs().then(()=>{if(este!==turno||!capa.isConnected)return;velaDibujo(host,T,desde,serie,sym,J,not,info);
+        pie.textContent=aviso+'Rueda o pellizco para acercar, arrastra para moverte. Los dibujos se guardan en este navegador. La tabla de noticias está en el gráfico normal. Fuente: '+(serie==='h'?HH.fuente:D.velas.fuente+', leído '+D.velas.leido)+', nivel S. Gráfico: TradingView Lightweight Charts™ 5.4.0 (Apache 2.0); dibujo: lightweight-charts-drawing 0.12.2 (MIT, deepentropy). Informativo, no es recomendación.'
+      }).catch(()=>{if(este===turno)info.textContent='No se pudo cargar el gráfico interactivo. Pulsa otra vez el botón para volver al normal.'});return}
     const hayVol=F.filter(r=>r[5]>0).length>F.length*.6;
     const W=Math.max(340,Math.min(1780,host.clientWidth||1100)),H=Math.max(300,Math.min(820,Math.round(window.innerHeight*(window.innerWidth>=1300?.64:.58)))),L=8,R=68,T=8,B=22,HV=hayVol?Math.round((H-T-B)*.22):0,HP=H-T-B-HV-(hayVol?10:0);
     let mn=Math.min(...F.map(r=>r[3])),mx=Math.max(...F.map(r=>r[2]));if(mx===mn){mx+=1;mn-=1}
