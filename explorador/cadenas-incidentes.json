@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-25 13:15 UTC",
+  "generado_utc": "2026-12-25 21:43 UTC",
   "nivel": "S",
   "ventana": "2025-12-25 a 2026-12-25",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1441,
-  "incidentes_sin_red_mapeada": 180,
+  "total_incidentes_en_fuente": 1448,
+  "incidentes_sin_red_mapeada": 185,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,21 @@
     },
     "ethereum": {
       "base": {
-        "n": 107,
-        "importe_usd": 247681163.49,
-        "ultimo": "2026-12-22",
+        "n": 108,
+        "importe_usd": 247915163.49,
+        "ultimo": "2026-12-25",
         "casos": [
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Sifi",
+            "importe_usd": 234000,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Optimism",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-12-22",
             "nombre": "CoTrader (Bancor LM fund)",
@@ -228,22 +239,29 @@
             "tecnica": "Arbitrary External Call",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-04",
-            "nombre": "PEAKDEFI",
-            "importe_usd": 33820,
-            "tecnica": "Reward Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
       "puentes": {
-        "n": 30,
-        "importe_usd": 367742562.378132,
-        "ultimo": "2026-12-20",
+        "n": 31,
+        "importe_usd": 371042562.378132,
+        "ultimo": "2026-12-24",
         "casos": [
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Butter Network",
+            "importe_usd": 3300000,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Arbitrum",
+              "Base",
+              "Optimism",
+              "Tron",
+              "bnb",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-12-20",
             "nombre": "Doge.gay Bridge",
@@ -323,14 +341,6 @@
             "nombre": "Vara Bridge",
             "importe_usd": 12776,
             "tecnica": "Proof Verifier Bug",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-09-27",
-            "nombre": "Fake GIWA Bridge",
-            "importe_usd": 2080000,
-            "tecnica": "Impersonation Scam",
             "recuperado_usd": null,
             "otras_redes": []
           }
@@ -658,10 +668,25 @@
         ]
       },
       "puentes": {
-        "n": 13,
-        "importe_usd": 26086797,
-        "ultimo": "2026-12-20",
+        "n": 14,
+        "importe_usd": 29386797,
+        "ultimo": "2026-12-24",
         "casos": [
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Butter Network",
+            "importe_usd": 3300000,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Arbitrum",
+              "Base",
+              "Optimism",
+              "Tron",
+              "ethereum",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-12-20",
             "nombre": "Doge.gay Bridge",
@@ -752,18 +777,6 @@
             "tecnica": "Infinite Mint",
             "recuperado_usd": null,
             "otras_redes": [
-              "ethereum"
-            ]
-          },
-          {
-            "fecha": "2026-05-15",
-            "nombre": "THORChain DEX",
-            "importe_usd": 10700000,
-            "tecnica": "Bridge Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Bitcoin",
-              "Base",
               "ethereum"
             ]
           }
@@ -918,10 +931,21 @@
     },
     "polygon": {
       "base": {
-        "n": 20,
-        "importe_usd": 16723317.47,
-        "ultimo": "2026-11-19",
+        "n": 21,
+        "importe_usd": 16957317.47,
+        "ultimo": "2026-12-25",
         "casos": [
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Sifi",
+            "importe_usd": 234000,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Optimism",
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-11-19",
             "nombre": "Fluidkey",
@@ -1016,22 +1040,29 @@
             "tecnica": "Swap Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-09-16",
-            "nombre": "Nimiq",
-            "importe_usd": 50400,
-            "tecnica": "Signature Verification Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
       "puentes": {
-        "n": 2,
-        "importe_usd": 983868,
-        "ultimo": "2026-07-26",
+        "n": 3,
+        "importe_usd": 4283868,
+        "ultimo": "2026-12-24",
         "casos": [
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Butter Network",
+            "importe_usd": 3300000,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Arbitrum",
+              "Base",
+              "Optimism",
+              "Tron",
+              "bnb",
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-07-26",
             "nombre": "ChainConnect",
