@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-25 13:20 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-25 14:31 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
 **Hoy (máx. 3):** Gemini Bulos y desmentidos de la semana
-**Periódicas (próxima):** W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28⚠ · W02 12-29 · W08 12-30 · W05 12-31⚠ · W07 01-02 · W03 01-06 · W04 01-14
+**Periódicas (próxima):** W06 12-25 · W09 12-25 · W10 12-26 · W01 12-28⚠ · W02 12-29 · W08 12-30 · W05 12-31 · W07 01-02 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Leer en Chrome el panel de Compound (tasa de ofert · C473 falta: Leer en la web oficial (HKMA/SFC, BCB/CVM, VARA/CB · C474 falta: Leer en congreso.es y los autos (403 en Confilegal · C479 falta: Regla en CLAUDE.md y memoria recomprobar-siempre-f · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 2 commits · 0 movimientos nuevos o reescritos · 66 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 575 commits · 297 movimientos nuevos o reescritos · 66 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2026-12-25): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 48 días
@@ -24,10 +24,9 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
 - W01 · Tipos de interés · ~2 % · cada lunes · último 2026-12-14 · ATRASADA · `research/prompts/W01-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-19 · `research/prompts/W10-*.md`
-Hechas en este periodo: W02, W03, W04, W06, W07, W09
+Hechas en este periodo: W02, W03, W04, W05, W06, W07, W09
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -51,7 +50,6 @@ Hechas en este periodo: W02, W03, W04, W06, W07, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-25 (0 d) · Finlandia cree «muy probable» que el objeto que derribó un caza suyo el miércoles 23-dic fuera un misil de cru
 - [media] 2026-10-25 (61 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (61 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (61 d) · sección 404
@@ -59,7 +57,8 @@ Hechas en este periodo: W02, W03, W04, W06, W07, W09
 - [media] 2026-10-31 (55 d) · El Banco de Japón da por ganada la batalla contra la inflación y abre la puerta a subir tipos.
 - [media] 2026-11-01 (54 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
 - [media] 2026-11-03 (52 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- … y 106 más en el Seguimiento
+- [media] 2026-11-04 (51 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- … y 99 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (19) → W03 · Se revisan con la rutina de países
