@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-25T23:27Z",
+ "generado": "2026-12-25T23:28Z",
  "workflows": [
   {
    "archivo": "alertas.yml",
@@ -28,7 +28,7 @@
     "min_medios": 0.4,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.4
+     "hace_h": 0.5
     },
     "ultimas": [
      [
@@ -932,7 +932,7 @@
     "min_medios": 0.4,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 10.8
+     "hace_h": 10.9
     },
     "ultimas": [
      [
@@ -1260,7 +1260,7 @@
     "min_medios": 0.8,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.4
+     "hace_h": 0.5
     },
     "ultimas": [
      [
@@ -1534,7 +1534,7 @@
     "min_medios": 0.4,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.4
+     "hace_h": 0.5
     },
     "ultimas": [
      [
@@ -1808,7 +1808,7 @@
     "min_medios": 20.8,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 1.9
+     "hace_h": 2.0
     },
     "ultimas": [
      [
@@ -2034,7 +2034,7 @@
     "min_medios": 0.9,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.9
+     "hace_h": 1.0
     },
     "ultimas": [
      [
@@ -2369,7 +2369,7 @@
    "modo": "programado",
    "creado": "2026-12-20",
    "hist": {
-    "total_7d": 196,
+    "total_7d": 197,
     "ok": 98,
     "fallos": 1,
     "cancelados": 0,
@@ -2377,13 +2377,19 @@
     "min_medios": 0.8,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.9
+     "hace_h": 0.0
     },
     "ultimas": [
      [
-      "2026-12-25T23:27",
+      "2026-12-25T23:28",
       "in_progress",
       0.1,
+      "push"
+     ],
+     [
+      "2026-12-25T23:27",
+      "success",
+      0.7,
       "push"
      ],
      [
@@ -2613,12 +2619,6 @@
       "success",
       0.8,
       "workflow_dispatch"
-     ],
-     [
-      "2026-12-25T05:27",
-      "success",
-      0.9,
-      "push"
      ]
     ]
    },
@@ -2651,7 +2651,7 @@
     "min_medios": 0.5,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 3.6
+     "hace_h": 3.7
     },
     "ultimas": [
      [
@@ -3971,21 +3971,21 @@
    "nombre": "Noticias del bot",
    "ruta": "noticias/noticias.json",
    "estado": "verde",
-   "horas": 0.4,
+   "horas": 0.5,
    "umbral_h": 9
   },
   {
    "nombre": "Precios casi en vivo",
    "ruta": "precios/precios_vivos.json",
    "estado": "verde",
-   "horas": 0.9,
+   "horas": 1.0,
    "umbral_h": 16
   },
   {
    "nombre": "Velas de 1 hora (gráficos)",
    "ruta": "precios/velas_hoy.json",
    "estado": "verde",
-   "horas": 0.9,
+   "horas": 1.0,
    "umbral_h": 16
   },
   {
@@ -4051,30 +4051,30 @@
    {
     "nombre": "Alertas de precio",
     "pct": 114,
-    "texto": "383 lanzamientos en 7 d (esperados ~336) · último hace 0.4 h",
+    "texto": "383 lanzamientos en 7 d (esperados ~336) · último hace 0.5 h",
     "n": 383,
-    "hace_h": 0.4
+    "hace_h": 0.5
    },
    {
     "nombre": "Vigilancia on-chain",
     "pct": 114,
-    "texto": "383 lanzamientos en 7 d (esperados ~336) · último hace 0.4 h",
+    "texto": "383 lanzamientos en 7 d (esperados ~336) · último hace 0.5 h",
     "n": 383,
-    "hace_h": 0.4
+    "hace_h": 0.5
    },
    {
     "nombre": "Paneles (L-V 3 al día)",
-    "pct": 140,
-    "texto": "21 lanzamientos en 7 d (esperados ~15) · último hace 1.9 h",
-    "n": 21,
-    "hace_h": 1.9
+    "pct": 147,
+    "texto": "22 lanzamientos en 7 d (esperados ~15) · último hace -0.0 h",
+    "n": 22,
+    "hace_h": -0.0
    },
    {
     "nombre": "Sala de control (cada hora)",
     "pct": 20,
-    "texto": "33 lanzamientos en 7 d (esperados ~168) · último hace 0.9 h",
+    "texto": "33 lanzamientos en 7 d (esperados ~168) · último hace 1.0 h",
     "n": 33,
-    "hace_h": 0.9
+    "hace_h": 1.0
    }
   ]
  },
@@ -7755,7 +7755,7 @@
   ],
   [
    "explorador/datos.json",
-   1069625
+   1069808
   ],
   [
    "docs/movil/seguimiento.json",
@@ -7771,7 +7771,7 @@
   ],
   [
    "docs/sala/datos.json",
-   208919
+   208971
   ]
  ],
  "contenido": {
@@ -8857,6 +8857,16 @@
  },
  "cambios": [
   [
+   "2026-12-25T23:28",
+   "sesion",
+   "Noticia Ormuz 19-dic: recoge que las fuentes no coinciden; paneles.yml avisa de los pasos fallidos y la Sala los lee"
+  ],
+  [
+   "2026-12-25T23:27",
+   "bot",
+   "Sala de control: actualización automática (sin IA)"
+  ],
+  [
    "2026-12-25T23:27",
    "bot",
    "Sala de control: foto de sesiones (automático, sin IA)"
@@ -9345,16 +9355,6 @@
    "2026-12-25T00:40",
    "bot",
    "Tablero: mantenimiento automático (sin IA)"
-  ],
-  [
-   "2026-12-25T00:31",
-   "bot",
-   "Sala de control: actualización automática (sin IA)"
-  ],
-  [
-   "2026-12-25T00:27",
-   "bot",
-   "Sala de control: actualización automática (sin IA)"
   ]
  ],
  "serie": {
@@ -9367,18 +9367,18 @@
   "w:eventos.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:federal-register.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:lecturas-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:mantenimiento.yml": "aavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:mantenimiento.yml": "aavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:noticias.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:onchain.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvrrrrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvrrrrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:titulares-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:vigilante-paginas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:r00-cierre": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:r00-apertura": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w12-volcado-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "t:w12-volcado-diario": "vvvvvvvvvvvvvvvvvvvvvvvvgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "t:w01-tipos-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w13-cobertura-lunes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w02-deuda-martes": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -9390,17 +9390,17 @@
   "t:w25-etf-flujos-semanal": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w14-calendario-domingo": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w15-parecido-mensual": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "t:w16-capas-lentas-mensual": "vvvvvvvvvvvvvvvvvvgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "t:w16-capas-lentas-mensual": "vvvvvvvvvvvvvvvvvggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "t:w17-riesgos-trimestral": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "t:w18-paises-voces-trimestral": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-  "t:w19-revision-anual": "vvvvvvvvvvvvvvvvvvvvvggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+  "t:w19-revision-anual": "vvvvvvvvvvvvvvvvvvvvgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
   "t:w20-seguimiento-voces-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w20b-seguimiento-voces-tarde": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w21-cumbres-bancos-centrales-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w22-en-curso-diario": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w23-verificacion-noticias-diaria": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w24-truth-social-espanol": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "t:w26-imagenes-diario": "vvvaaaavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "t:w26-imagenes-diario": "vvaaaavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w27-noticias-sesion": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:noticias/noticias.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:precios/precios_vivos.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -9412,8 +9412,8 @@
   "f:docs/movil/seguimiento.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:explorador/truth-trump.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:explorador/frescura.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "pages": "vvvvvvvvvvvvavvvvvvvvvvvvvvvvvavvvvvvvvvvvvvvvvvavvvvvvvvvvvvvvvvavvavvvvvvvvvvvavvvvavvvavvvvvv",
-  "worker": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+  "pages": "vvvvvvvvvvvavvvvvvvvvvvvvvvvvavvvvvvvvvvvvvvvvvavvvvvvvvvvvvvvvvavvavvvvvvvvvvvavvvvavvvavvvvvvv",
+  "worker": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
  },
  "historial": [
   {
@@ -10433,6 +10433,11 @@
   },
   {
    "t": "2026-12-25T23:27Z",
+   "v": 18,
+   "ta": 20
+  },
+  {
+   "t": "2026-12-25T23:28Z",
    "v": 18,
    "ta": 20
   }
