@@ -1,0 +1,43 @@
+name: Aviso de expedientes de la UE (sin IA)
+
+on:
+  schedule:
+    - cron: "37 7 * * 1-5"   # días laborables, 07:37 UTC
+  workflow_dispatch:
+
+concurrency: expedientes-ue
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      - name: Recuperar memoria
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: alertas/estado_expedientes_ue.json
+          key: estado-expedientes-ue-${{ github.run_id }}
+          restore-keys: estado-expedientes-ue-
+
+      - name: Mirar los expedientes
+        run: python scripts/vigilante_expedientes_ue.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      # también en rojo: hay que recordar desde cuándo no se lee nada
+      - name: Guardar memoria
+        if: always() && hashFiles('alertas/estado_expedientes_ue.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: alertas/estado_expedientes_ue.json
+          key: estado-expedientes-ue-${{ github.run_id }}
