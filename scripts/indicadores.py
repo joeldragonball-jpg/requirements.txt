@@ -12,6 +12,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fallos_lectura import SinDato  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 FMI = RAIZ / "explorador" / "deuda-fmi.json"
 MANUAL = RAIZ / "explorador" / "indicadores-manual.json"
@@ -75,11 +78,11 @@ def _bm(pais, indicador, dec=1, escala=1):
         j = _get(URL_BM.format(c=pais, i=indicador))
     except TimeoutError:                       # el Banco Mundial da timeouts sueltos: un reintento
         j = _get(URL_BM.format(c=pais, i=indicador), 30)
-    if len(j) < 2 or not j[1]:
-        raise ValueError("sin datos")
-    con = [x for x in j[1] if x.get("value") is not None]
+    if len(j) < 2:                             # el Banco Mundial devuelve así sus errores (indicador o país mal escrito)
+        raise ValueError(f"respuesta inesperada del Banco Mundial: {str(j)[:100]}")
+    con = [x for x in j[1] or [] if x.get("value") is not None]
     if not con:
-        raise ValueError("sin datos")
+        raise SinDato("sin datos")
     f = con[0]
     _ANT[0] = (round(con[1]["value"] / escala, dec), con[1]["date"]) if len(con) > 1 else None
     return round(f["value"] / escala, dec), f["date"], j[0].get("lastupdated", "")
@@ -91,9 +94,11 @@ def _fmi(pais, campo):
     i = j["anios"].index("2025")
     for p in j["paises"]:
         if p["id"] == pais:
+            if p[campo][i] is None:
+                break
             _ANT[0] = (round(p[campo][i - 1], 1), "2024") if i > 0 and p[campo][i - 1] is not None else None
             return round(p[campo][i], 1), "2025"
-    raise ValueError("país sin dato en deuda-fmi.json")
+    raise SinDato("país sin dato en deuda-fmi.json")
 
 
 def _ind(valor, unidad, fecha, fuente, nivel, definicion, periodicidad, nota=None):
@@ -121,7 +126,10 @@ def leer_indicadores(previo=None):
                 elif clave in previo_p.get(pid, {}) and previo_p[pid][clave].get("fecha") != ind[clave].get("fecha") and previo_p[pid][clave].get("valor") is not None:
                     ind[clave]["anterior"], ind[clave]["anterior_fecha"] = previo_p[pid][clave]["valor"], previo_p[pid][clave].get("fecha")
             except Exception as e:
-                fallos.append(f"{pid}/{clave}: {type(e).__name__}: {e}")
+                tipo = type(e).__name__
+                if isinstance(e, SinDato) and clave in previo_p.get(pid, {}):
+                    tipo = "SinDatoAhora"      # antes sí había dato: si sigue así, acaba siendo un fallo
+                fallos.append(f"{pid}/{clave}: {tipo}: {e}")
                 if clave in previo_p.get(pid, {}):
                     ind[clave] = previo_p[pid][clave]
 
@@ -165,6 +173,10 @@ def leer_indicadores(previo=None):
     _FIN[0] = None
     salida = [r[0] for r in res]
     fallos = [x for r in res for x in r[1]]
+    # si NINGÚN país tiene un indicador, no es que falte el dato: se ha roto el lector
+    for clave in sorted({x.split(": ")[0].split("/")[1] for x in fallos if ": SinDato" in x}):
+        if sum(f"/{clave}: SinDato" in x for x in fallos) == len(PAISES):
+            fallos.append(f"indicadores/{clave}: ValueError: ningún país tiene dato")
     return {"paises": salida, "fallos": fallos}
 
 
@@ -174,4 +186,4 @@ if __name__ == "__main__":
         print(p["id"], {k: v["valor"] for k, v in p["indicadores"].items()})
     for x in r["fallos"]:
         print("AVISO:", x)
-    sys.exit(1 if r["fallos"] else 0)
+    sys.exit(1 if any(": SinDato: " not in x for x in r["fallos"]) else 0)

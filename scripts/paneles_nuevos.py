@@ -13,6 +13,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import yahoo_diario
+from fallos_lectura import SinSeries
 
 UA = {"User-Agent": "Mozilla/5.0 (cartera-joel/1.0 uso personal)"}
 URL_YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1mo&interval=1d"
@@ -148,7 +149,7 @@ def leer_electricidad(previo=None):
     salida["nota"] = ("OMIE: media del precio marginal del mercado diario (zona España); desde 2025 son periodos de 15 min. PVPC: tarifa regulada, media horaria "
                       "de REE. Eurostat: semestral, con retraso de meses. Zonas FR/DE/IT/PT en el mercado mayorista: pendiente de ENTSO-E (C111).")
     if not (salida["omie_diario"] or salida["pvpc_diario"] or salida["eurostat"]):
-        raise ValueError("ninguna fuente de electricidad disponible")
+        raise SinSeries("ninguna fuente de electricidad disponible", salida["fallos"])
     return salida
 
 
@@ -218,7 +219,7 @@ def leer_alimentos(previo=None):
             if prev:
                 salida["futuros"].append(prev)
     if not (salida.get("fao") or salida["fred"] or salida["futuros"]):
-        raise ValueError("ninguna fuente de alimentos disponible")
+        raise SinSeries("ninguna fuente de alimentos disponible", salida["fallos"])
     return salida
 
 
@@ -252,5 +253,5 @@ def leer_chips(previo=None):
                 salida["cotizaciones"].append(prev)
     salida["nota"] = "Cotizaciones de Yahoo = nivel S (no oficial). Solo datos; sin recomendaciones."
     if not (salida["produccion"] or salida["cotizaciones"]):
-        raise ValueError("ninguna fuente de chips disponible")
+        raise SinSeries("ninguna fuente de chips disponible", salida["fallos"])
     return salida

@@ -6,11 +6,13 @@ Fuentes abiertas:
 
 Uso:  python scripts/actualizar_paneles.py
 Si una fuente falla, se conserva lo que ya había de esa fuente en paneles.json y se avisa.
+Solo sale con error si un lector se ha roto o una serie lleva demasiado sin actualizarse (ver fallos_lectura.py).
 """
 import csv
 import gzip
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -21,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_diario  # noqa: E402
+from fallos_lectura import SinDato, SinSeries, clasificar  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent.parent / "explorador" / "paneles.json"
 URL_TIC = "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt"
@@ -277,7 +280,7 @@ def leer_indices():
         except Exception as e:
             salida["fallos"].append(f"índice {simbolo}: {type(e).__name__}: {e}")
     if not salida["indices"]:
-        raise ValueError("ningún índice disponible")
+        raise SinSeries("ningún índice disponible", salida["fallos"])
     return salida
 
 
@@ -313,7 +316,7 @@ def leer_watchlist(lista=None):
         except Exception as e:
             salida["fallos"].append(f"watchlist {v.get('ticker')}: {type(e).__name__}: {e}")
     if not salida["valores"]:
-        raise ValueError("ningún valor de la watchlist disponible")
+        raise SinSeries("ningún valor de la watchlist disponible", salida["fallos"])
     return salida
 
 
@@ -341,7 +344,7 @@ def leer_tipos_bis():
         except Exception as e:
             fallos.append(f"BIS {f.get('REF_AREA')}: {type(e).__name__}: {e}")
     if not filas:
-        raise ValueError("el BIS no devolvió ningún tipo")
+        raise SinSeries("el BIS no devolvió ningún tipo", fallos)
     for m in tipos_manuales():    # el banco central leído a mano gana al BIS si su fecha es igual o posterior (el BIS va por detrás)
         for i, f in enumerate(filas):
             if f["id"] == m.get("id") and m["dato_de"] >= f["dato_de"]:
@@ -361,28 +364,33 @@ def leer_defensa():
 
     def uno(codigo):
         url = f"https://api.worldbank.org/v2/country/{codigo}/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=60&date=2014:2026"
+        error = None
         for _ in range(2):
             try:
                 peticion = urllib.request.Request(url, headers={"User-Agent": "cartera-joel/1.0 (uso personal)"})
                 with urllib.request.urlopen(peticion, timeout=30) as r:
                     datos = json.loads(r.read().decode("utf-8"))[1]
-                return codigo, sorted(((x["date"], x["value"]) for x in datos if x["value"] is not None), reverse=True)
-            except Exception:
-                pass
-        return codigo, None
+                return codigo, sorted(((x["date"], x["value"]) for x in datos or [] if x["value"] is not None), reverse=True), None
+            except Exception as e:
+                error = e
+        return codigo, None, error
     with ThreadPoolExecutor(max_workers=8) as ex:
-        res = dict(ex.map(uno, PAISES_DEFENSA))
+        res = {c: (s, e) for c, s, e in ex.map(uno, PAISES_DEFENSA)}
     filas, fallos = [], []
     for cod, nombre in PAISES_DEFENSA.items():
-        serie = res.get(cod)
+        serie, error = res[cod]
         if not serie:
-            fallos.append(f"defensa {cod}: sin datos")
+            tenia = any(p["id"] == cod for p in (PREVIO.get("defensa") or {}).get("paises", []))
+            if error is None:
+                error = SinDato("el Banco Mundial no tiene dato")
+            tipo = "SinDatoAhora" if tenia and isinstance(error, SinDato) else type(error).__name__
+            fallos.append(f"defensa {cod}: {tipo}: {error}")
             continue
         anio, valor = serie[0]
         previo = next((v for a, v in serie if int(a) <= int(anio) - 10), None)
         filas.append({"id": cod, "pais": nombre, "valor": round(valor, 2), "anio": anio, "hace_10": None if previo is None else round(previo, 2)})
     if not filas:
-        raise ValueError("el Banco Mundial no devolvió ningún país")
+        raise SinSeries("el Banco Mundial no devolvió ningún país", fallos)
     filas.sort(key=lambda x: -x["valor"])
     return {"fuente": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS", "nivel": "P", "paises": filas, "fallos": fallos}
 
@@ -422,7 +430,7 @@ def leer_credito():
         except Exception as e:
             salida["fallos"].append(f"crédito {leer.__name__}: {type(e).__name__}: {e}")
     if not salida["series"]:
-        raise ValueError("ninguna serie de crédito disponible")
+        raise SinSeries("ninguna serie de crédito disponible", salida["fallos"])
     return salida
 
 
@@ -567,7 +575,7 @@ def leer_divisas():
     except Exception as e:
         salida["fallos"].append(f"DXY: {type(e).__name__}: {e}")
     if not salida["divisas"]:
-        raise ValueError("BCE sin tipos de cambio")
+        raise SinSeries("BCE sin tipos de cambio", salida["fallos"])
     return salida
 
 
@@ -593,7 +601,7 @@ def leer_materias():
         if previo:
             salida["spot_eia"] = previo
     if not salida["materias"]:
-        raise ValueError("ninguna materia prima disponible")
+        raise SinSeries("ninguna materia prima disponible", salida["fallos"])
     return salida
 
 
@@ -791,7 +799,7 @@ def leer_inflacion():
             if pid in previo:
                 paises.append(previo[pid])
     if not paises:
-        raise RuntimeError("ninguna fuente de inflación respondió")
+        raise SinSeries("ninguna fuente de inflación respondió", fallos)
     return {"fuente": "BLS, Eurostat (zona euro y España), ONS, Statistics Canada, IBGE, BIS y FRED (PCE)", "nivel": "P", "paises": paises, "fallos": fallos}
 
 
@@ -855,7 +863,7 @@ def leer_espana_ine():
             if id_ in previo:
                 filas.append(previo[id_])
     if not filas:
-        raise RuntimeError("el INE no devolvió ninguna serie")
+        raise SinSeries("el INE no devolvió ninguna serie", fallos)
     return {"fuente": "INE, API Tempus (servicios.ine.es/wstempus)", "nivel": "P", "filas": filas, "fallos": fallos,
             "nota": "Series vivas comprobadas el 3-nov-2026. «avance» y «provisional» pueden revisarse. Pendiente [VERIFICAR]: IPCA del INE (el IPCA de España ya sale de Eurostat en «inflacion») y salarios por convenio."}
 
@@ -1024,7 +1032,7 @@ def leer_brasil():
         if "focus_selic" in previo:
             filas.append(previo["focus_selic"])
     if not filas:
-        raise RuntimeError("el BCB no devolvió ninguna serie")
+        raise SinSeries("el BCB no devolvió ninguna serie", fallos)
     return {"fuente": "Banco Central do Brasil: SGS (api.bcb.gov.br) y Olinda/Focus", "nivel": "P", "filas": filas, "fallos": fallos,
             "nota": "Focus = expectativas de mercado [ESPECULACIÓN] (previsión de analistas, no dato). Los códigos 20774 y 25499 vienen del plan de datos; su definición exacta queda [VERIFICAR] en el catálogo del BCB."}
 
@@ -1104,7 +1112,7 @@ def leer_tipos():
         if not any(f["jur"] == m["jur"] for f in filas):
             filas.append({k: m[k] for k in ("jur", "pais", "banco", "valor", "num", "ultimo_cambio", "cambio_pb", "dato_de", "fuente", "url")} | {"manual": True})
     if not filas:
-        raise ValueError("ningún tipo disponible: " + "; ".join(fallos))
+        raise SinSeries("ningún tipo disponible", fallos)
     try:    # comparación con el radar: números del texto «valor» de la celda de política monetaria
         radar = json.loads((SALIDA.parent / "regulacion.json").read_text(encoding="utf-8"))
         valores = {c["jur"]: c.get("valor") for c in radar["celdas"] if c.get("tema") == "politica"}
@@ -1400,7 +1408,7 @@ def leer_spreads():
         except Exception as e:
             salida["fallos"].append(f"spreads {sid}: {type(e).__name__}: {e}")
     if not salida["series"]:
-        raise ValueError("ningún spread disponible")
+        raise SinSeries("ningún spread disponible", salida["fallos"])
     return salida
 
 
@@ -1419,7 +1427,7 @@ def leer_estres():
         except Exception as e:
             salida["fallos"].append(f"estrés {sid}: {type(e).__name__}: {e}")
     if not salida["series"]:
-        raise ValueError("ningún índice de estrés disponible")
+        raise SinSeries("ningún índice de estrés disponible", salida["fallos"])
     return salida
 
 
@@ -1452,7 +1460,7 @@ def leer_bis_deuda():
         except Exception as e:
             salida["fallos"].append(f"BIS {tema}: {type(e).__name__}: {e} [VERIFICAR] clave alternativa por probar")
     if not salida["series"]:
-        raise ValueError("BIS sin series")
+        raise SinSeries("BIS sin series", salida["fallos"])
     return salida
 
 
@@ -1479,7 +1487,7 @@ def leer_banca():
             except Exception as e:
                 salida["fallos"].append(f"banca {sid} {grupo}: {type(e).__name__}: {e}")
     if not salida["series"]:
-        raise ValueError("BCE SUP sin series")
+        raise SinSeries("BCE SUP sin series", salida["fallos"])
     return salida
 
 
@@ -1509,7 +1517,7 @@ def leer_depeg():
                                  "fecha_max_desv": datetime.fromtimestamp(tm, timezone.utc).strftime("%Y-%m-%d"), "aviso": abs(mx) > salida["umbral_aviso"],
                                  "serie": [round(p, 4) for _, p in pts]})
     if not salida["series"]:
-        raise ValueError("depeg sin series")
+        raise SinSeries("depeg sin series", salida["fallos"])
     return salida
 
 
@@ -1542,7 +1550,7 @@ def main():
             previo = {}
     PREVIO = previo
     salida = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
-    fallos = []
+    fallos, leidos = [], set()   # fallos: (bloque, mensaje, causas)
     limite = time.monotonic() + LIMITE_S
     for clave, funcion in (("tic", leer_tic), ("stablecoins", leer_stablecoins), ("rwa", leer_rwa), ("mercado", leer_mercado), ("deuda", leer_deuda), ("bonos", leer_bonos), ("indices", leer_indices), ("watchlist", leer_watchlist), ("tipos_vivos", leer_tipos), ("tipos_bis", leer_tipos_bis), ("defensa", leer_defensa), ("liquidez", leer_liquidez), ("inflacion", leer_inflacion), ("espana_ine", leer_espana_ine), ("espana_deuda", leer_espana_deuda), ("espana_hipotecas", leer_espana_hipotecas), ("vivienda_eurostat", leer_vivienda_eurostat), ("brasil", leer_brasil), ("indicadores", leer_indicadores), ("ormuz", leer_ormuz), ("credito", leer_credito), ("materias", leer_materias), ("divisas", leer_divisas), ("energia_precios", leer_electricidad), ("alimentos", leer_alimentos), ("chips", leer_chips), ("spreads", leer_spreads), ("estres", leer_estres), ("bis_deuda", leer_bis_deuda), ("banca", leer_banca), ("depeg", leer_depeg), ("historia", leer_historia)):
         if (SOLO and clave not in SOLO) or (not SOLO and clave == "historia"):
@@ -1551,19 +1559,22 @@ def main():
             continue
         t0 = time.monotonic()
         if t0 > limite:
-            fallos.append(f"{clave}: omitido por tiempo (más de {LIMITE_S} s en total)")
+            fallos.append((clave, f"{clave}: omitido por tiempo (más de {LIMITE_S} s en total)", None))
             if clave in previo:
                 salida[clave] = previo[clave]
             continue
         try:
             salida[clave] = funcion()
             salida[clave]["leido"] = salida["leido"]
+            leidos.add(clave)     # solo cuentan los fallos de lo leído hoy, no los guardados en bloques antiguos
+            fallos += [(clave, f, None) for f in salida[clave].get("fallos", [])]
         except Exception as e:
-            fallos.append(f"{clave}: {type(e).__name__}: {e}")
+            fallos.append((clave, f"{clave}: {type(e).__name__}: {e}", getattr(e, "causas", None)))
             if clave in previo:
                 salida[clave] = previo[clave]
         print(f"[tiempo] {clave}: {time.monotonic() - t0:.1f} s")
         SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    graves, temporales, sin_dato, salida["estado_lectura"] = clasificar(fallos, previo, leidos, datetime.now(timezone.utc))
     SALIDA.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     tic = salida.get("tic")
     if tic:
@@ -1574,27 +1585,21 @@ def main():
     bo = salida.get("bonos")
     if bo:
         print("Bonos: %s; mensual 10A: %s" % (", ".join(f"{p['id']} {p['plazos'].get('10A')} ({p['fecha']})" for p in bo["paises"]), ", ".join(f"{k} {v['valor']}" for k, v in bo["mensual10"].items())))
-        fallos += bo.get("fallos", [])
     de = salida.get("deuda")
     if de:
         print("Deuda: %d países FMI; rendimientos a 10 años: %s" % (len(de["paises"]), ", ".join(f"{k} {v['valor']} % ({v['fecha']})" for k, v in de["rendimientos"].items())))
-        fallos += de.get("fallos", [])
     ix = salida.get("indices")
     if ix:
         print("Índices: " + ", ".join(f"{i['nombre']} {i['valor']:,.0f} ({i['cambio_1d']:+.2f} %, {i['fecha']})" for i in ix["indices"]))
-        fallos += ix.get("fallos", [])
     ti = salida.get("tipos_vivos")
     if ti:
         print("Tipos: " + ", ".join(f"{p['pais']} {p['valor']}" + ("" if p.get("coincide_radar") in (True, None) else " (¡no coincide con el radar: " + str(p["radar"]) + "!)") for p in ti["paises"]))
-        fallos += ti.get("fallos", [])
     inf = salida.get("inflacion")
     if inf:
         print("Inflación: " + ", ".join(f"{p['id']} {p['interanual']} % ({p['fecha']})" for p in inf["paises"]))
-        fallos += inf.get("fallos", [])
     ine = salida.get("espana_ine")
     if ine:
         print("España (INE): " + ", ".join(f"{f['id']} {f['valor']} ({f['periodo']}, {f['tipo_dato']})" for f in ine["filas"]))
-        fallos += ine.get("fallos", [])
     ed = salida.get("espana_deuda")
     if ed:
         print(f"España deuda PDE: AAPP {ed['aapp']['deuda']:,.0f} M€ ({ed['aapp']['pct_pib']} % PIB, {ed['aapp']['periodo']}); CCAA {ed['ccaa_total']['deuda']:,.0f} M€ ({ed['periodo']})")
@@ -1607,34 +1612,33 @@ def main():
     br = salida.get("brasil")
     if br:
         print("Brasil: " + ", ".join(f"{f['id']} {f.get('valor', f.get('por_anio'))}" for f in br["filas"]))
-        fallos += br.get("fallos", [])
     cr = salida.get("credito")
     if cr:
         print("Crédito: " + ", ".join(f"{s['id']} {s['valor']} ({s['fecha']})" for s in cr["series"]))
-        fallos += cr.get("fallos", [])
     ma = salida.get("materias")
     if ma:
         print("Materias primas: " + ", ".join(f"{m['nombre']} {m['valor']} ({m['cambio_1d']:+.2f} %)" for m in ma["materias"]))
-        fallos += ma.get("fallos", [])
     el = salida.get("energia_precios")
     if el:
         print("Electricidad: OMIE " + ", ".join(f"{d['fecha'][5:]} {d['media']}" for d in el["omie_diario"][-3:]) + " €/MWh")
-        fallos += el.get("fallos", [])
     al = salida.get("alimentos")
     if al:
         print(f"Alimentos: FAO {al['fao']['indices'][0]['valor']} ({al['fao']['mes']})" if al.get("fao") else "Alimentos: sin FAO")
-        fallos += al.get("fallos", [])
     ch = salida.get("chips")
     if ch:
         print("Chips: " + ", ".join(f"{c['simbolo']} {c['valor']} ({c['cambio_1d']:+.2f} %)" for c in ch["cotizaciones"]))
-        fallos += ch.get("fallos", [])
     ii = salida.get("indicadores")
     if ii:
         print("Indicadores: %d países, %d con aviso" % (len(ii["paises"]), len(ii.get("fallos", []))))
-        fallos += ii.get("fallos", [])
-    for f in fallos:
+    for f in sin_dato:
+        print("SIN DATO en la fuente (no es un fallo):", f)
+    for f in temporales:
         print("AVISO (se conserva lo anterior si existía):", f)
-    return 1 if fallos else 0
+    for f in graves:
+        print("ERROR:", f)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning::Serie rota o vieja: {f}")
+    return 1 if graves else 0
 
 
 if __name__ == "__main__":
