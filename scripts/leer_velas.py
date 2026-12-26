@@ -67,6 +67,19 @@ def simbolos():
     return out
 
 
+def vela(marca, o, h, l, c, v):
+    """Fila [marca, apertura, máximo, mínimo, cierre, volumen], o None si no hay vela.
+    Yahoo a veces solo tiene el cierre y pone a 0 lo demás (26-dic: Euro Stoxx 50 y Stoxx 600 del 24-12, dos días después seguía igual; en el
+    VIX solo la apertura). Se guarda el cierre y se deja null lo que falta: 0 aplastaba el gráfico y repetir el cierre sería inventar.
+    Solo cuenta el 0 exacto: el WTI tuvo un mínimo negativo real en abril de 2020."""
+    if None in (o, h, l, c) or c == 0:
+        return None
+    red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
+    if 0 in (o, h, l):
+        return [marca, None, None, None, red(c), int(v or 0)]
+    return [marca, red(o), red(h), red(l), red(c), int(v or 0)]
+
+
 def velas(simbolo, rango, intervalo):
     peticion = urllib.request.Request(URL.format(s=urllib.parse.quote(simbolo, safe=""), r=rango, i=intervalo),
                                       headers={"User-Agent": "Mozilla/5.0"})
@@ -84,11 +97,10 @@ def velas(simbolo, rango, intervalo):
     if intervalo == "1d" and sellos and cierres and cierres[-1] is None and precio and hora and dia(hora) == dia(sellos[-1]):
         cierres[-1] = precio
     for t, o, h, l, c, v in zip(sellos, q["open"], q["high"], q["low"], cierres, q["volume"]):
-        if None in (o, h, l, c):
-            continue
-        red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
         fecha = datetime.fromtimestamp(t + desfase, timezone.utc).date().isoformat()
-        filas[fecha] = [fecha, red(o), red(h), red(l), red(c), int(v or 0)]
+        f = vela(fecha, o, h, l, c, v)
+        if f and (f[1] is not None or fecha not in filas):      # un «solo cierre» no pisa la vela completa de la misma fecha
+            filas[fecha] = f
     return [filas[f] for f in sorted(filas)], d["meta"].get("currency") or "", d["meta"].get("fullExchangeName") or ""
 
 
@@ -111,11 +123,9 @@ def horarias(simbolo):
     with urllib.request.urlopen(peticion, timeout=20) as r:
         d = json.loads(r.read().decode("utf-8", errors="replace"))["chart"]["result"][0]
     q = d["indicators"]["quote"][0]
-    red = lambda x: round(float(x), 6 if x < 10 else 4 if x < 1000 else 2)
-    filas = [[int(t), red(o), red(h), red(l), red(c), int(v or 0)]
-             for t, o, h, l, c, v in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"])
-             if None not in (o, h, l, c)]
-    return int(d["meta"].get("gmtoffset") or 0), filas
+    filas = [vela(int(t), o, h, l, c, v)
+             for t, o, h, l, c, v in zip(d.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"], q["volume"])]
+    return int(d["meta"].get("gmtoffset") or 0), [f for f in filas if f and f[1] is not None]     # por horas, la que solo trae cierre no aporta
 
 
 def hoy(carpeta):
