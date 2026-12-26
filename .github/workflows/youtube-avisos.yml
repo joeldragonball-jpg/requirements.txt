@@ -1,0 +1,47 @@
+name: Aviso de vídeos de YouTube (sin IA)
+
+on:
+  schedule:
+    - cron: "17 6,13,20 * * *"   # 3 pasadas al día: 06:17, 13:17 y 20:17 UTC
+  workflow_dispatch:
+
+concurrency: youtube-avisos
+
+permissions:
+  contents: read
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+
+      # Segunda vía si el RSS falla. Si no se puede instalar, se sigue solo con el RSS.
+      - name: Instalar yt-dlp
+        run: pip install --quiet "yt-dlp==2026.8.19" || echo "::warning::yt-dlp no instalado; solo RSS"
+
+      - name: Recuperar memoria
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: alertas/estado_youtube.json
+          key: estado-youtube-${{ github.run_id }}
+          restore-keys: estado-youtube-
+
+      - name: Mirar los canales
+        run: python scripts/vigilante_youtube.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      # también en rojo: hay que recordar desde cuándo fallan todos los canales
+      - name: Guardar memoria
+        if: always() && hashFiles('alertas/estado_youtube.json') != ''
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: alertas/estado_youtube.json
+          key: estado-youtube-${{ github.run_id }}

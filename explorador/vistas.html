@@ -5326,10 +5326,24 @@ function bLeyEEUU(prox){
     if(!pr.length)c.append(el('p','nota-v','Sin plazos próximos: vacío.'));else{const u=el('ul','cad-lst');pr.forEach(h=>u.append(hit(h)));c.append(u)}
     const b=el('button','cad-bt','Ver el estado completo en la Matriz →');b.onclick=()=>{saltar('matriz')};c.append(b)}
   return c}
+/* 26-dic · audiencias y reuniones de comité de EE. UU. (explorador/congreso-reuniones.json, lo escribe el vigilante del Congreso) */
+function bReuniones(){
+  const C=D.congreso_reuniones,L=(C&&C.reuniones)||[];if(!L.length)return null;
+  const c=cxCaja('Congreso de EE. UU.: audiencias sobre cripto y banca','mx-reuniones');
+  c.append(el('p','nota-v',C.aviso+' Fuente: '+C.fuente+'. Último cambio: '+C._actualizado+'.'));
+  const est={Canceled:'Cancelada',Postponed:'Aplazada',Rescheduled:'Cambiada de fecha'};
+  const ficha=r=>({cab:[el('b',null,String(r.fecha||'sin fecha').replace('T',' ')+' UTC'),el('span','chip',r.camara==='senate'?'Senado':'Cámara'),el('span','chip',r.tipo||'Reunión')].concat(est[r.estado]?[el('span','chip',est[r.estado])]:[]),
+    texto:r.titulo,extra:[(r.comites||[]).join(' · '),(r.testigos||[]).length?'Testigos: '+r.testigos.join('; '):''].filter(Boolean).join(' — '),
+    pie:[cxLk(r.url,'congress.gov ↗')].concat((r.documentos||[]).slice(0,4).map((u,i)=>cxLk(u,'documento '+(i+1)+' ↗')))});
+  const prox=L.filter(r=>String(r.fecha).slice(0,10)>=HOYS).reverse(),pas=L.filter(r=>String(r.fecha).slice(0,10)<HOYS);
+  c.append(el('h3',null,'Lo que viene ('+prox.length+')'),prox.length?fichas(prox.map(ficha)):el('p','nota-v','vacío: nada convocado.'));
+  if(pas.length)c.append(cxPest([['Ocultar las pasadas',()=>el('div')],['Ver las pasadas ('+pas.length+')',()=>fichas(pas.slice(0,15).map(ficha))]]));
+  return c}
 /* 8-dic · pestaña propia: leyes por país (EE. UU. primero), quién dijo qué, conexiones y stablecoins. Antes vivía al final de la Matriz. */
 function pLeyes(){
   const s=$('v-leyes');s.textContent='';const fp=$('fpais').value;
   const lp=bLeyesPais(fp);if(lp)s.append(lp);else{const le=fp==='eeuu'?bLeyEEUU(false):null;if(le)s.append(le)}
+  if(!fp||fp==='eeuu'){const br=bReuniones();if(br)s.append(br)}
   {const bs=bStableJur();if(bs)s.append(bs)}
   if(!fp||fp==='ue'||fp==='es'){const bm=bMica();if(bm)s.append(bm)}
   if(!s.children.length)s.append(el('p','nota-v','vacío: sin leyes cargadas para este filtro.'))

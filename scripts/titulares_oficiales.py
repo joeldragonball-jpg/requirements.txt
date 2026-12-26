@@ -27,7 +27,7 @@ FEEDS = [
     ("int-bis", "BIS · comunicados", "https://www.bis.org/doclist/all_pressrels.rss"),
     ("int-fsb", "FSB · noticias", "https://www.fsb.org/feed/"),
     ("us-cftc", "CFTC · comunicados", "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"),
-    ("us-fed-discursos", "Reserva Federal · discursos", "https://www.federalreserve.gov/feeds/speeches.xml"),
+    ("us-fed-discursos", "Reserva Federal · discursos y comparecencias", "https://www.federalreserve.gov/feeds/speeches_and_testimony.xml"),
 ]
 MAX_ITEMS = 15
 
