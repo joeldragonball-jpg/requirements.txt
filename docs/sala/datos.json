@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-26T15:30Z",
+ "generado": "2026-12-26T15:31Z",
  "workflows": [
   {
    "archivo": "alertas.yml",
@@ -20,7 +20,7 @@
    "modo": "programado",
    "creado": "2026-10-04",
    "hist": {
-    "total_7d": 399,
+    "total_7d": 400,
     "ok": 100,
     "fallos": 0,
     "cancelados": 0,
@@ -28,9 +28,15 @@
     "min_medios": 0.4,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.5
+     "hace_h": 0.0
     },
     "ultimas": [
+     [
+      "2026-12-26T15:30",
+      "success",
+      0.5,
+      "workflow_dispatch"
+     ],
      [
       "2026-12-26T15:00",
       "success",
@@ -264,12 +270,6 @@
       "success",
       0.5,
       "workflow_dispatch"
-     ],
-     [
-      "2026-12-25T21:00",
-      "success",
-      0.5,
-      "workflow_dispatch"
      ]
     ]
    },
@@ -302,7 +302,7 @@
     "min_medios": 0.5,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 2.5
+     "hace_h": 2.6
     },
     "ultimas": [
      [
@@ -1515,20 +1515,20 @@
    "creado": "2026-10-07",
    "hist": {
     "total_7d": 400,
-    "ok": 98,
+    "ok": 99,
     "fallos": 0,
     "cancelados": 1,
     "saltados": 0,
     "min_medios": 0.4,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 0.5
+     "hace_h": 0.0
     },
     "ultimas": [
      [
       "2026-12-26T15:30",
-      "in_progress",
-      0.1,
+      "success",
+      0.3,
       "workflow_dispatch"
      ],
      [
@@ -2382,26 +2382,26 @@
    "creado": "2026-12-20",
    "hist": {
     "total_7d": 238,
-    "ok": 98,
+    "ok": 99,
     "fallos": 1,
     "cancelados": 0,
     "saltados": 0,
     "min_medios": 0.9,
     "ultimo": {
      "conclusion": "success",
-     "hace_h": 1.0
+     "hace_h": 0.0
     },
     "ultimas": [
      [
       "2026-12-26T15:30",
-      "pending",
-      0.1,
+      "in_progress",
+      0.5,
       "workflow_dispatch"
      ],
      [
       "2026-12-26T15:30",
-      "in_progress",
-      0.0,
+      "success",
+      0.8,
       "push"
      ],
      [
@@ -3997,14 +3997,14 @@
    "nombre": "Precios casi en vivo",
    "ruta": "precios/precios_vivos.json",
    "estado": "verde",
-   "horas": 1.0,
+   "horas": -0.0,
    "umbral_h": 16
   },
   {
    "nombre": "Velas de 1 hora (gráficos)",
    "ruta": "precios/velas_hoy.json",
    "estado": "verde",
-   "horas": 1.0,
+   "horas": -0.0,
    "umbral_h": 16
   },
   {
@@ -4091,9 +4091,9 @@
    {
     "nombre": "Sala de control (cada hora)",
     "pct": 30,
-    "texto": "51 lanzamientos en 7 d (esperados ~168) · último hace -0.0 h",
+    "texto": "51 lanzamientos en 7 d (esperados ~168) · último hace 0.0 h",
     "n": 51,
-    "hace_h": -0.0
+    "hace_h": 0.0
    }
   ]
  },
@@ -7482,7 +7482,7 @@
    "activa": true,
    "periodo_h": 168.0,
    "ultima": "2026-12-22T08:10",
-   "hace_h": 103.3,
+   "hace_h": 103.4,
    "estado": "verde",
    "creada": "2026-11-09"
   },
@@ -7494,7 +7494,7 @@
    "activa": true,
    "periodo_h": 168.0,
    "ultima": "2026-12-23T08:04",
-   "hace_h": 79.4,
+   "hace_h": 79.5,
    "estado": "verde",
    "creada": "2026-11-09"
   },
@@ -7554,7 +7554,7 @@
    "activa": true,
    "periodo_h": 168.0,
    "ultima": "2026-12-26T12:40",
-   "hace_h": 2.8,
+   "hace_h": 2.9,
    "estado": "verde",
    "creada": "2026-12-06"
   },
@@ -7710,7 +7710,7 @@
    "activa": true,
    "periodo_h": 24.0,
    "ultima": "2026-12-26T12:22",
-   "hace_h": 3.1,
+   "hace_h": 3.2,
    "estado": "verde",
    "creada": "2026-12-18"
   },
@@ -7918,7 +7918,7 @@
   ],
   [
    "docs/sala/datos.json",
-   214975
+   216304
   ],
   [
    "explorador/precios_historico.json",
@@ -9027,6 +9027,11 @@
  },
  "cambios": [
   [
+   "2026-12-26T15:31",
+   "bot",
+   "Sala de control: actualización automática (sin IA)"
+  ],
+  [
    "2026-12-26T15:30",
    "bot",
    "Sala de control: foto de sesiones (automático, sin IA)"
@@ -9520,17 +9525,12 @@
    "2026-12-26T01:49",
    "bot",
    "Paneles de datos: actualización automática (sin IA)"
-  ],
-  [
-   "2026-12-26T01:49",
-   "sesion",
-   "Sala: un bot en pausa no cuenta como roto; margen de 30 días para datos trimestrales del BIS"
   ]
  ],
  "serie": {
   "w:alertas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:boe.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:congreso-eeuu.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:congreso-eeuu.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:despertador.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:edgar.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:escrow.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
@@ -9540,13 +9540,13 @@
   "w:mantenimiento.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:noticias.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:onchain.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:paneles.yml": "vvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:precios.yml": "vvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:revision.yml": "vvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "w:sala.yml": "vvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:titulares-oficiales.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "w:vigilante-paginas.yml": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "w:youtube-avisos.yml": "r",
+  "w:youtube-avisos.yml": "rr",
   "t:r00-cierre": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:r00-apertura": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "t:w12-volcado-diario": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
@@ -9583,8 +9583,8 @@
   "f:docs/movil/seguimiento.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:explorador/truth-trump.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
   "f:explorador/frescura.json": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "pages": "vvvvvvvavvvvvvvvvvvvvvvvavvavvvvvvvvvvvavvvvavvvavvvvvvvvvvvavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
-  "worker": "vvvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+  "pages": "vvvvvvavvvvvvvvvvvvvvvvavvavvvvvvvvvvvavvvvavvvavvvvvvvvvvvavvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+  "worker": "vvvvvvvvvvvvvvvvvvvvvrvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
  },
  "historial": [
   {
@@ -10809,6 +10809,11 @@
   },
   {
    "t": "2026-12-26T15:30Z",
+   "v": 18,
+   "ta": 20
+  },
+  {
+   "t": "2026-12-26T15:31Z",
    "v": 18,
    "ta": 20
   }
