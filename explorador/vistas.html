@@ -598,6 +598,16 @@ p.resu{font:17px/1.5 var(--serif);color:var(--tx);margin:2px 4px 14px;max-width:
 .hoy-tres li.tres-i{cursor:pointer;list-style:none}.hoy-tres .tres-c{display:flex;flex-direction:column;gap:2px}.hoy-tres .tres-m{font-style:normal;font-size:var(--fs-xs);color:var(--tx2)}.hoy-tres .tres-x{margin-top:6px;padding:8px 10px;border-left:3px solid var(--lin2);background:var(--bg);font-size:var(--fs-xs)}.hoy-tres .tres-x p{margin:0 0 4px}.hoy-tres .tres-b{margin-top:6px;cursor:pointer;background:var(--s2);color:var(--tx);border:1px solid var(--tx2);border-radius:6px;padding:3px 10px}
 .emp-t td,.emp-t th{white-space:nowrap}.emp-t td:first-child{white-space:normal}
 @media(max-width:820px){.hoy-hero{grid-template-columns:1fr}}
+/* 26-dic · C503 tablet/ordenador: letra mínima, zonas táctiles y titular que no llene la pantalla */
+@media (min-width:700px) and (max-width:1500px){.hoy-h1{font-size:26px;line-height:1.2}}
+@media (min-width:900px) and (max-width:1400px){#v-espana th,#v-espana td{padding:4px;font-size:12px}}
+#v-geo{overflow-wrap:break-word}#v-geo a{overflow-wrap:anywhere}
+@media (hover:none) and (min-width:700px){
+ button.gl-q{min-height:22px!important;position:relative;flex:0 0 22px}button.gl-q::before{content:'';position:absolute;inset:-11px}
+ .hoy-mas{display:inline-flex;align-items:center;min-height:40px}
+ #v-tiempo label:has(input[type=checkbox]){display:inline-flex;align-items:center;min-height:40px}
+ #v-deuda small,#v-leyes small,#v-cumbres small,#v-geo small,#v-resumen small{font-size:max(11.5px,.85em)!important}
+}
 </style></head><body>
 <div class="barra">
 <span class="gb"><input id="gbus" type="search" placeholder="Buscar en todo o ir a una pestaña…" autocomplete="off" aria-label="Buscar en toda la Órbita"><div id="gres" hidden></div></span>
@@ -1154,7 +1164,7 @@ function vivoCargar(){
     const y=document.scrollingElement?document.scrollingElement.scrollTop:0;pintarTodo();if(document.scrollingElement)document.scrollingElement.scrollTop=y});
   clearTimeout(vivoCargar.t);vivoCargar.t=setTimeout(vivoCargar,300000)}
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,vistos=new Set();
-function ir(id){if(!TABS.some(t=>t[0]===id))id='resumen';/* una pestaña que no existe en la dirección (?v=…) no rompe la página */const cambia=tab!==id;tab=id;if(!listo)return;if(cambia){const vc=document.getElementById('velas-capa');if(vc&&vc.cerrar)vc.cerrar();document.querySelectorAll('.pop-v').forEach(p=>p.remove());glosCerrar();if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
+function ir(id){if(!TABS.some(t=>t[0]===id))id='resumen';/* una pestaña que no existe en la dirección (?v=…) no rompe la página */const cambia=tab!==id;tab=id;if(!listo)return;{const vp=$('vp-med');if(vp)vp.hidden=id!=='metodo'}if(cambia){const vc=document.getElementById('velas-capa');if(vc&&vc.cerrar)vc.cerrar();document.querySelectorAll('.pop-v').forEach(p=>p.remove());glosCerrar();if(document.scrollingElement)document.scrollingElement.scrollTop=0}ajustarFiltros(id);for(const [i] of TABS){$('v-'+i).classList.toggle('on',i===id)}
   const sec=$('v-'+id);sec.classList.remove('ent','fx');void sec.offsetWidth;const primera=!vistos.has(id);
   if(!RM){sec.classList.add('ent');if(primera){sec.classList.add('fx');clearTimeout(sec.tfx);sec.tfx=setTimeout(()=>sec.classList.remove('fx'),1800)}}
   pintarTodo();if(primera){vistos.add(id);contar(sec)}}
@@ -1287,7 +1297,7 @@ function nTic(n){
   const t=P.tic;const tot=t.total[0];
   const w=el('div');
   w.append(kpis([['$'+num(tot,0)+' mil millones','Total extranjero en '+t.meses[0],cambio((tot/t.total[12]-1)*100,'% en 12 meses')],['$'+num(t.oficial[0],0)+' mil millones','De ellos, oficiales (bancos centrales y Estados)',cambio((t.oficial[0]/t.oficial[12]-1)*100,'% en 12 meses')]]));
-  w.append(tabla([{t:'País (custodia)',f:r=>r.nombre},{t:t.meses[0]+' (mil millones de $)',n:1,f:r=>num(r.serie[0],1)},{t:'% del total',n:1,f:r=>{const s=el('span');s.append(barra(r.serie[0]/tot*100*3),document.createTextNode(' '+num(r.serie[0]/tot*100,1)+' %'));return s}},
+  w.append(tabla([{t:'País (custodia)',f:r=>r.nombre},{t:t.meses[0]+' (mil millones de $)',n:1,f:r=>num(r.serie[0],1)+' mil M$'},{t:'% del total',n:1,f:r=>{const s=el('span');s.append(barra(r.serie[0]/tot*100*3),document.createTextNode(' '+num(r.serie[0]/tot*100,1)+' %'));return s}},
     {t:'Frente a hace 6 meses',n:1,f:r=>cambio((r.serie[0]/r.serie[6]-1)*100)},{t:'Frente a hace 12 meses',n:1,f:r=>cambio((r.serie[0]/r.serie[12]-1)*100)},{t:'13 meses',f:r=>spark(r.serie.slice().reverse(),90,24)}],t.paises.slice(0,n||20)));
   return w}
 function precioStable(r){if(r.precio==null)return '—';const dev=r.ligada==='USD'?(r.precio-1)*100:0,s=el('span',Math.abs(dev)>1?'baja':'');
@@ -1428,15 +1438,16 @@ function movilSecc(s,tab){
     const f=[...c.querySelectorAll(':scope > .pills,:scope > .cal-f')];if(f.length){const d=el('details','msec-nota cerrado-por-defecto');d.dataset.keep='1';d.append(el('summary',null,'Filtros del calendario (tema, capa, país, cartera, .ics)'));f[0].before(d);f.forEach(x=>d.append(x))}
     [...c.querySelectorAll(':scope > div.mes')].forEach((m,i)=>{if(i===0)return;const h=m.previousElementSibling;if(!h||h.tagName!=='H3')return;const n=m.children.length;
       const d=el('details','msec-mes cerrado-por-defecto');d.append(el('summary',null,h.textContent.trim()+' · '+n+' fechas'));h.before(d);h.style.display='none';d.append(m)})}}
-  const ttl=c=>{const h=c.querySelector('h2,h3,summary,b,strong');let t=((h&&h.textContent)||'').replace(/\s+/g,' ').replace(/\s*[(:·—].*$/,'').trim();return t.length>26?t.slice(0,24)+'…':t};
+  const ttl=c=>{let h=c.querySelector('h2,h3,summary,b,strong');if(h){h=h.cloneNode(true);h.querySelectorAll('.cara,img,svg').forEach(x=>x.remove())}let t=((h&&h.textContent)||'').replace(/\s+/g,' ').replace(/\s*[(:·—].*$/,'').trim();const M=innerWidth>=900?44:26;return t.length>M?t.slice(0,M-2)+'…':t};
   const H=[...s.children].filter(c=>!c.matches('nav.idx,.pills,.msec-bar,.barra')&&c.textContent.trim().length>30&&ttl(c));
   if(H.length<2||tab==='voces')return;
   H.forEach(c=>c.classList.add('msec-i'));
   const bar=el('div','msec-bar'),ch=el('div','msec-ch');bar.append(ch);
-  const set=i=>{if(i<0){s.classList.remove('msec-on')}else{s.classList.add('msec-on');H.forEach((c,j)=>c.classList.toggle('msec-vis',j===i))}
+  const set=i=>{if(i>=0&&H[i].tagName==='DETAILS')H[i].open=true;if(i<0){s.classList.remove('msec-on')}else{s.classList.add('msec-on');H.forEach((c,j)=>c.classList.toggle('msec-vis',j===i))}
     [...ch.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j-1===i)));
     const y=s.getBoundingClientRect().top+(document.scrollingElement||document.documentElement).scrollTop;if(i>=0||true){const sc=document.scrollingElement||document.documentElement;if(sc.scrollTop>y)sc.scrollTo({top:Math.max(0,y),behavior:'auto'})}};
-  [['Todo',-1],...H.map((c,i)=>[ttl(c),i])].forEach(([t,i])=>{const b=el('button',null,t);b.type='button';b.onclick=()=>{set(i);b.scrollIntoView({block:'nearest',inline:'center'})};ch.append(b)});
+  const NT=H.map(c=>ttl(c));if(tab==='paises'&&NT.length>1&&NT[0]===NT[1])NT[0]='Tarjetas';
+  [['Todo',-1],...NT.map((t,i)=>[t,i])].forEach(([t,i])=>{const b=el('button',null,t);b.type='button';b.onclick=()=>{set(i);b.scrollIntoView({block:'nearest',inline:'center'})};ch.append(b)});
   const nv=s.querySelector(':scope > nav.idx');
   if(nv){const sel=el('select','msec-go');sel.setAttribute('aria-label','Ir a una sección');sel.append(new Option('Ir a…',''));
     [...nv.querySelectorAll('a')].forEach(a=>sel.append(new Option(a.textContent,a.hash.slice(1))));
@@ -2280,7 +2291,7 @@ function pTiempo(){
   let ini=new Date(Math.min(...D.movimientos.map(m=>+new Date(m.fecha))));
   if(rango!=='todo'){const x=new Date(HOY);x.setDate(x.getDate()-Number(rango));ini=x}
   const span=HOY-ini;const ruler=el('div','ruler');
-  for(let k=0;k<=4;k++)ruler.append(el('span',null,new Date(+ini+span*k/4).toISOString().slice(0,7)));
+  for(let k=0;k<=4;k++){const iso=new Date(+ini+span*k/4).toISOString();ruler.append(el('span',null,span<200*864e5?+iso.slice(8,10)+'-'+'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ')[+iso.slice(5,7)-1]:iso.slice(0,7)))}
   izq.append(ruler);
   let tot=0;const vis=[];const bq=buscaTL.trim().toLowerCase();
   for(const cp of D.capas){
@@ -2680,7 +2691,7 @@ function pMatriz(){
   izq.append(m);
   const lado=el('div','lado');
   if(!selCelda){
-    lado.append(el('b',null,'Haz clic en una celda para ver el hecho completo, lo que falta, la próxima fecha, los hitos y los informes. Pasar el ratón enseña un resumen.'));
+    lado.append(el('b',null,'Haz clic en una celda para ver el hecho completo, lo que falta, la próxima fecha, los hitos y los informes.'+(matchMedia('(hover:none)').matches?'':' Pasar el ratón enseña un resumen.')));
     const cs=R.celdas.filter(x=>x.etapa!=null&&(!fp||x.jur===fp));const cn={};cs.forEach(x=>cn[x.etapa]=(cn[x.etapa]||0)+1);
     lado.append(el('h3',null,'Celdas por etapa ('+cs.length+')'));
     for(const k in R.escala){const f=el('div');const sp=el('span','barrita');sp.style.background=COL[k];sp.style.width=Math.max(2,(cn[k]||0)/Math.max(1,cs.length)*200)+'px';f.append(document.createTextNode(k+' '+R.escala[k]+': '+(cn[k]||0)+' '),sp);lado.append(f)}
@@ -3079,7 +3090,7 @@ function pCumbres(){
     if(k.horario)host.append(el('p','nota-v','Horario (hora local → hora de España): '+k.horario));
     const ti=el('div','alt');ti.append(el('h4',null,'En una línea'),el('p',null,k.titular||''),el('p','nota-v',k.formato||''));host.append(ti);
     if((k.declaraciones||[]).length)host.append(el('h3',null,'Declaraciones (quién dijo qué, cuándo y dónde se recoge)'));
-    for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append((iconoActor(d.quien)||cara(String(d.quien||'').replace(/\s*\(.*\)/,''),34,'persona')),b2,el('b',null,' '+d.quien+' · '+d.cuando+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');m.append(document.createTextNode('Fuente: '+d.fuente+' · '),lk('abrir',d.url));it.append(m);host.append(it)}
+    for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append((iconoActor(d.quien)||cara(String(d.quien||'').replace(/\s*\(.*\)/,''),34,'persona')),b2,el('b',null,' '+d.quien+' · '+d.cuando+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');if(d.fuente)m.append(document.createTextNode('Fuente: '+d.fuente+(d.url?' · ':'')));if(d.url)m.append(lk(d.fuente?'abrir':'abrir la fuente',d.url));it.append(m);host.append(it)}
     if((k.firmado||[]).length){host.append(el('h3',null,'Lo firmado o adoptado, y cuánto concreta'));
     host.append(scrollX(tabla([{t:'Punto',f:r=>r.n+'. '+r.tema},{t:'Qué dice el texto',f:r=>r.texto},{t:'Qué concreta (y qué no)',f:r=>r.concreto},{t:'Relación con mercado',f:r=>r.mercado}],k.firmado.map((r,i)=>typeof r==='string'?{n:i+1,tema:'Comunicado',texto:r,concreto:'—',mercado:'—'}:r))))}
     if((k.bilaterales||[]).length){host.append(el('h3',null,'Las reuniones bilaterales de ese día'));for(const b of k.bilaterales){const it=el('div','item');const hd=el('div');hd.append(nv(b.nivel),el('b',null,' '+b.reunion+' · '+b.duracion));const m=el('small');m.append(document.createTextNode('Fuente: '+b.fuente+' · '),lk('abrir',b.url));it.append(hd,el('div',null,b.que_se_dijo),el('div','nota-v',b.que_no),m);host.append(it)}}
@@ -3663,7 +3674,7 @@ function pEmpresas(){
       const Y={};(F0.top||[]).forEach(x=>Y[x.t]=x.y);const sim=t=>velaSim(Y[t])||velaSim(t),abre=t=>{const k=sim(t);if(k)verVelas(k);else alert('Aún no hay gráfico de '+t+'.')};PZ.forEach(z=>{(pers[z]&&pers[z].filas||[]).forEach(r=>{(M[r.t]=M[r.t]||{t:r.t,n:r.n,pes:r.peso_inicio})[z]=r.mov_pct;if(z==='1 día')M[r.t].pes=r.peso_inicio})});
       const L=Object.values(M).sort((a,b)=>(b.pes||0)-(a.pes||0)).slice(0,20);const t=el('table','emp-t'),h=el('tr');['Empresa','Peso en el ETF'].concat(PZ.map(z=>z+' %')).forEach((x,i)=>{const th=el('th',null,x);if(i)th.style.textAlign='right';h.append(th)});t.append(h);
       L.forEach(r=>{const tr=el('tr'),td0=el('td',null,r.n.replace(/\b(INC|CORP|CORPORATION|CLASS A|CL A|PLC|SA|AG|NV|SE)\b\.?/gi,'').replace(/\s+/g,' ').trim()+' ');td0.append(el('small',null,r.t));td0.style.cursor='pointer';td0.title='Ver velas';td0.onclick=()=>{abre(r.t)};tr.append(td0);const tp=el('td',null,num(r.pes,2)+' %');tp.style.textAlign='right';tr.append(tp);
-        PZ.forEach(z=>{const v=r[z],td=el('td',null,v==null?'—':(v>0?'+':'')+num(v,1));td.style.textAlign='right';if(v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';tr.append(td)});t.append(tr)});
+        PZ.forEach(z=>{const v=r[z],td=el('td',null,v==null?'—':(v>0?'+':'')+num(v,1)+' %');td.style.textAlign='right';if(v!=null)td.style.color=v<0?'var(--baja)':'var(--sube)';tr.append(td)});t.append(tr)});
       const mp=el('div','mapa-i');mp.style.cssText='display:flex;flex-wrap:wrap;gap:3px;margin:0 0 12px';const sm=L.reduce((a,r)=>a+(r.pes||0),0)||1;
       L.forEach(r=>{const k=el('div','mi-t'),sm2=el('small',null,'calculando…');k.style.cssText='flex:'+Math.max(1,Math.round(r.pes/sm*100))+' 1 '+Math.max(64,Math.round(r.pes/sm*620))+'px;min-height:'+(r.pes/sm>.08?96:62)+'px;padding:6px 8px;border-radius:4px;cursor:pointer;color:#fff';
         const pon=m=>{k.style.background=m?(m.v<0?'rgba(214,80,70,':'rgba(60,170,120,')+Math.min(.85,.22+Math.abs(m.v)/4)+')':'rgba(140,140,140,.35)';if(m)sm2.textContent=(m.v>0?'+':'')+num(m.v,1)+' '+m.et};
@@ -3711,7 +3722,7 @@ function pHistoria(){const s=$('v-historia');s.textContent='';const c=el('div','
   const T=[];if(D.historia){T.push(['Series largas y «parecido a…»',hiSeries],['Cronología y precios',hiCrono])}if(D.hilos)T.push(['Hilos causa → efecto',hiHilos]);T.push(['Quién con qué',hiRelaciones]);
   const pinta=i=>{hiSub=i;host.textContent='';host.append(T[i][1]());[...bar.children].forEach((b,j)=>b.classList.toggle('on',j===i))};
   T.forEach(([n],i)=>{const b=el('button','vela-bt',n);b.type='button';b.onclick=()=>pinta(i);bar.append(b)});
-  const f=el('input');f.type='search';f.placeholder='Ficha de un tema: DTCC, Japón, BCE…';f.style.cssText='margin:8px 0;padding:8px 10px;width:min(360px,100%)';f.onkeydown=e=>{if(e.key==='Enter'&&f.value.trim().length>2)fichaTema(f.value.trim())};
+  const f=el('input');f.type='search';f.placeholder='Ficha de un tema: DTCC, Japón, BCE…';f.style.cssText='margin:8px 0;padding:8px 10px;width:min(360px,100%);min-height:40px;background:var(--bg);color:var(--tx);border:1px solid var(--lin);border-radius:8px;font:inherit';f.onkeydown=e=>{if(e.key==='Enter'&&f.value.trim().length>2)fichaTema(f.value.trim())};
   c.append(el('h2',null,'Historia, hilos y relaciones'),f,bar,host);s.append(c);pinta(Math.min(hiSub,T.length-1))}
 /* Enlace caído: se abre la copia de Internet Archive (scripts/salud_fuentes.py). La fuente original no se toca. */
 ['click','auxclick','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;const c=(D.rotos||{})[a.getAttribute('href')];if(c){a.setAttribute('href',c);a.title='La página original ya no está; se abre la copia de Internet Archive'}},true));
@@ -5502,8 +5513,8 @@ function pPaneles(dest){
     add(ancho(bloque('Bonos del Estado: rendimiento a cada plazo','Es el % anual que paga cada bono según su vencimiento (3 meses, 1 año, 10 años…). Si el rendimiento sube, el precio del bono baja. En pequeño, el cambio frente al día anterior en puntos básicos (100 pb = 1 punto). Las curvas no se calculan igual en cada país.',{nivel:'P',t:'Tesoro de EE. UU., Banco de Japón, BCE, Tesoro de España, AFT de Francia · leído '+P.bonos.leido},nBonos())));
     add(bloque('Tipos oficiales de los bancos centrales','El tipo con el que cada banco central presta al sistema: lo que más mueve el coste del dinero. «pb» = puntos básicos (25 pb = 0,25 puntos).',pie(P.tipos_vivos,'Bancos centrales'),nTipos()));
     add(bloque('Tipos de otros bancos centrales (BIS)',null,pie(P.tipos_bis,'BIS'),tabla([{t:'País',f:r=>r.pais},{t:'Banco central',f:r=>r.banco},{t:'Tipo oficial (% anual)',n:1,f:r=>r.valor},{t:'Dato de',f:r=>r.dato_de}],P.tipos_bis.paises)));
-    add(bloque('Deuda de EE. UU. en manos extranjeras','Cuánta deuda del Tesoro de EE. UU. custodia cada país (no es el propietario final, e incluye cambios de valor: una bajada no es necesariamente una venta). Miles de millones de dólares.',pie(P.tic,'Tesoro de EE. UU., tabla TIC'),nTic()));
-    add(bloque('Stablecoins: las mayores','Monedas digitales ligadas a una divisa (casi todas al dólar). «En circulación» es el valor emitido hoy.',pie(P.stablecoins,'DefiLlama, agregador'),nStable()));
+    add(ancho(bloque('Deuda de EE. UU. en manos extranjeras','Cuánta deuda del Tesoro de EE. UU. custodia cada país (no es el propietario final, e incluye cambios de valor: una bajada no es necesariamente una venta). Miles de millones de dólares.',pie(P.tic,'Tesoro de EE. UU., tabla TIC'),nTic())));
+    add(ancho(bloque('Stablecoins: las mayores','Monedas digitales ligadas a una divisa (casi todas al dólar). «En circulación» es el valor emitido hoy.',pie(P.stablecoins,'DefiLlama, agregador'),nStable())));
     const BR=P.brasil;
     if(BR&&BR.filas){
       const fx2=(v,d)=>v==null?'—':v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -5517,8 +5528,8 @@ function pPaneles(dest){
         el('p','nota-v',BR.nota||''));
       add(bloque('Brasil: Selic, financiación inmobiliaria y expectativas Focus','Banco Central do Brasil. SGS 25499 [VERIFICAR]: sus valores (~0,9) sugieren morosidad, no un tipo. La fecha de la Selic (2026-11-04) es posterior a la lectura: es la que publica la serie SGS 432 [VERIFICAR con el comunicado del Copom].',{nivel:BR.nivel,t:'BCB SGS y Olinda/Focus · leído '+(BR.leido||P.leido)},cont));
     }
-    add(bloque('Stablecoins en el XRPL y en Stellar',null,pie(P.stablecoins,'DefiLlama'),nCadenas()));
-    add(bloque('Protocolos RWA en DeFi','Activos del mundo real (bonos, fondos…) llevados a cadena. Ojo: es el valor bloqueado en DeFi, NO el total tokenizado.',pie(P.rwa,'DefiLlama'),nRwa()));
+    add(ancho(bloque('Stablecoins en el XRPL y en Stellar',null,pie(P.stablecoins,'DefiLlama'),nCadenas())));
+    add(ancho(bloque('Protocolos RWA en DeFi','Activos del mundo real (bonos, fondos…) llevados a cadena. Ojo: es el valor bloqueado en DeFi, NO el total tokenizado.',pie(P.rwa,'DefiLlama'),nRwa())));
     add(bloque('Precios de XRP, XLM, BTC y ETH',null,pie(P.mercado,'CoinGecko'),nMercado()));
     add(bloque('Bolsas',null,pie(P.indices,'Yahoo Finance'),nIndices()));
     add(bloque('Cartera de seguimiento (ETF y valores)',null,pie(P.vivo||P.watchlist,'Yahoo Finance'),nWatch(),false));

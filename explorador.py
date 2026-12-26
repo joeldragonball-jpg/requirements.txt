@@ -446,7 +446,7 @@ def _html(conceptos, publico=False):
     datos["calendario"] = {"hoy": hoy, "temas": TEMAS, "eventos": _calendario(hoy, _version()), "pasados": _pasados(hoy, datos.get("movimientos", []))}
     datos["novedades"] = _novedades(hoy)
     # Dentro de <script type="application/json"> hay que evitar que el texto cierre la etiqueta
-    texto = json.dumps(datos, ensure_ascii=False, allow_nan=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+    texto = json.dumps(datos, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     _vt = (CARPETA / "vistas.html").read_text(encoding="utf-8")
     try:    # fotos concretas por noticia (img/n/indice.json) incrustadas: así están antes de pintar
         _ix = CARPETA.parent / "docs" / "orbita" / "img" / "n" / "indice.json"
