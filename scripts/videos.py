@@ -36,17 +36,34 @@ def hms(seg):
     return f"{seg // 3600:d}:{seg % 3600 // 60:02d}:{seg % 60:02d}" if seg >= 3600 else f"{seg // 60:d}:{seg % 60:02d}"
 
 
+# Pistas a pedir, en orden; se para en la primera tanda que deje algún archivo. No se mezclan: pedir «es» en un vídeo en inglés es
+# pedir una traducción automática, YouTube responde 429 y yt-dlp aborta sin bajar tampoco el original (26-dic).
+TANDAS = (("--write-subs", "es.*,en.*"),             # subtítulos puestos por el canal
+          ("--write-auto-subs", "es-orig,en-orig"),  # automáticos en el idioma hablado
+          ("--write-auto-subs", "es,en"))            # por si el vídeo no marca el original
+
+
 def pedir_subtitulos(url):
+    """Devuelve (datos del vídeo, error de la descarga o "")."""
     SALIDA.mkdir(parents=True, exist_ok=True)
     plantilla = str(SALIDA / "%(id)s.%(ext)s")
-    cmd = ["yt-dlp", "--skip-download", "--no-simulate", "--no-warnings", "--write-subs", "--write-auto-subs",
-           "--sub-langs", "es.*,es,en.*,en", "--sub-format", "vtt", "-o", plantilla,
-           "--print", "%(id)s|||%(title)s|||%(channel)s|||%(upload_date)s|||%(duration_string)s", url]
-    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    linea = next((l for l in r.stdout.splitlines() if "|||" in l), None)
-    if not linea:
-        sys.exit("No pude leer el vídeo con yt-dlp:\n" + (r.stderr or r.stdout)[-600:])
-    return linea.split("|||")
+    error = ""
+    for opcion, idiomas in TANDAS:
+        cmd = ["yt-dlp", "--skip-download", "--no-simulate", "--no-warnings", opcion,
+               "--sub-langs", idiomas, "--sub-format", "vtt", "-o", plantilla,
+               "--print", "%(id)s|||%(title)s|||%(channel)s|||%(upload_date)s|||%(duration_string)s|||%(language)s", url]
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        linea = next((l for l in r.stdout.splitlines() if "|||" in l), None)
+        if not linea:
+            sys.exit("No pude leer el vídeo con yt-dlp:\n" + (r.stderr or r.stdout)[-600:])
+        datos = linea.split("|||")
+        if list(SALIDA.glob(f"{datos[0]}.*.vtt")):
+            return datos, ""
+        if r.returncode:
+            error = r.stderr.strip()[-300:]
+            if "429" in error:      # no se insiste
+                break
+    return datos, error
 
 
 def leer_vtt(ruta):
@@ -73,9 +90,11 @@ def main():
     ap.add_argument("--ventana", type=int, default=60)
     a = ap.parse_args()
 
-    vid, titulo, canal, fecha, dur = pedir_subtitulos(a.url)
+    (vid, titulo, canal, fecha, dur, idioma), error = pedir_subtitulos(a.url)
     subs = sorted(SALIDA.glob(f"{vid}.*.vtt"), key=lambda p: (not p.name.split(".")[-2].startswith("es"), p.name))
     if not subs:
+        if error:
+            sys.exit(f"No se pudieron bajar los subtítulos de '{titulo}' (puede que los tenga; prueba más tarde):\n{error}")
         sys.exit(f"El vídeo '{titulo}' no tiene subtítulos (ni manuales ni automáticos). No descargo audio sin tu permiso.")
     sub = subs[0]
     lineas = leer_vtt(sub)
@@ -87,6 +106,9 @@ def main():
 
     print(f"# {titulo}\nCanal: {canal} · {fecha} · {dur} · subtítulos: {sub.name.split('.')[-2]}\nEnlace: {a.url}")
     print(f"Transcripción completa (local, no se sube): privado/videos/{vid}.txt\n")
+    if sub.name.split(".")[-2].startswith("es") and idioma not in ("NA", "") and not idioma.startswith("es"):
+        print(f"OJO: el vídeo está en '{idioma}' y este texto es su versión en español (doblaje o traducción). "
+              f"Para citar, usa la pista original en privado/videos/{vid}.*.vtt.\n")
 
     hype = []
     print("## Tramos con citas, entrevistas u organismos (minuto → qué aparece)")

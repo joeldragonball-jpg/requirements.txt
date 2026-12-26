@@ -28,6 +28,9 @@ FEEDS = [
     ("int-fsb", "FSB · noticias", "https://www.fsb.org/feed/"),
     ("us-cftc", "CFTC · comunicados", "https://www.cftc.gov/RSS/RSSGP/rssgp.xml"),
     ("us-fed-discursos", "Reserva Federal · discursos y comparecencias", "https://www.federalreserve.gov/feeds/speeches_and_testimony.xml"),
+    # 26-dic: discursos (C502). El BIS responde 503 a veces desde GitHub: queda como "error" en el JSON, con lo anterior, y no falla el trabajo.
+    ("int-bis-discursos", "BIS · discursos de bancos centrales", "https://www.bis.org/doclist/cbspeeches.rss"),
+    ("us-sec-discursos", "SEC · discursos y declaraciones", "https://www.sec.gov/news/speeches-statements.rss"),
 ]
 MAX_ITEMS = 15
 

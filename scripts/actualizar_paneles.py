@@ -1639,6 +1639,8 @@ def main():
         print("SIN DATO en la fuente (no es un fallo):", f)
     for f in temporales:
         print("AVISO (se conserva lo anterior si existía):", f)
+        if os.environ.get("GITHUB_ACTIONS") and "HTTP Error 403" in f:   # a la vista aunque aún no sea error
+            print(f"::warning::Fuente que rechaza (403), se reintentará: {f}")
     for f in graves:
         print("ERROR:", f)
         if os.environ.get("GITHUB_ACTIONS"):
