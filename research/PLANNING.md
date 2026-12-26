@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-26 07:11 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-26 07:32 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -50,7 +50,6 @@ Hechas en este periodo: W02, W03, W04, W05, W06, W07, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2026-12-26 (0 d) · Rusia vuelve a atacar Kiev con misiles balísticos alrededor de una hora después de acabar la tregua de Navidad
 - [media] 2026-10-25 (62 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (62 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-25 (62 d) · sección 404
@@ -58,7 +57,8 @@ Hechas en este periodo: W02, W03, W04, W05, W06, W07, W09
 - [media] 2026-10-31 (56 d) · El Banco de Japón da por ganada la batalla contra la inflación y abre la puerta a subir tipos.
 - [media] 2026-11-01 (55 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
 - [media] 2026-11-03 (53 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- … y 106 más en el Seguimiento
+- [media] 2026-11-04 (52 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- … y 101 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (31) → W03 · Se revisan con la rutina de países
