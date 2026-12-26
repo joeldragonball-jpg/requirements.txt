@@ -172,6 +172,27 @@ Reglas fijas: fuente primaria en su idioma original (traducida por mí, con enla
 | V01 | Vídeo de Despeja La X (26-oct): hilo de Schwartz sobre XRPL y demanda de XRP · informe en informes/videos/2026-10-26-despeja-la-x-cto-ripple-schwartz-xrp-xrpl.md · prompt: «Tarea V01: analiza los vídeos de las URL, transcribe, informe con tabla de afirmaciones, voces, predicciones y fuentes» | generica | Sonnet | medio | S | 2 % | | hecho 30-oct (2 voces nuevas v051-v052; pendientes: post original de Schwartz en X, clip de La Salla, blog de SDF 2019) |
 | V01 | Vídeo de Despeja La X (4-nov): entrevista a Alba Puerro, ondas de Wolfe · informe en informes/videos/2026-11-04-despeja-la-x-alba-puerro-ondas-de-wolfe.md · prompt: «Tarea V01: analiza los vídeos de las URL, transcribe, informe con tabla de afirmaciones, voces, predicciones y fuentes» | generica | Sonnet | medio | S | 2 % | | hecho 4-nov (2 voces nuevas v063-v064, predicción 59; pendientes: precio BTC 3-4 nov, comunicado de JPMorgan) |
 
+## Cola hasta el martes 29-dic, 02:00 (orden del 27-dic; cupo semanal 63 %, tope 92 %)
+
+Cupo estimado a ojo. Sin subir nada sin OK de Joel.
+
+**Verificación** — 1) C504: 76 pendientes (≈6 %) · 2) C501: 9 celdas sin releer (≈2 %) · 3) C479: 15 voces; 5 de X bloqueadas sin sesión (≈1 %)
+**Actualidad** — 1) W10 energía (vencía 26-dic) · 2) W01 (28-dic) · 3) W02 (29-dic) · 4) W08 auditoría mensual (≈8 % las cuatro)
+**Research** — 1) C470: Citi, CTO de Ripple, republicanos del Senado, vídeos (≈3 %) · 2) restos de C471/C474: Tribunal de Cuentas, emisor en Stellar, custodios, Blend (≈3 %)
+**Desarrollo** (solo en rama) — 1) partir la carga de la Órbita, con C503 (≈5 %) · 2) C486: salto del futuro ES=F (<1 %)
+**Fuera de esta semana:** C483, C489, C490, C492, C494, C495.
+
+## Necesita a Joel
+
+- [ ] Subir el commit 4f15c16e (C471/C473/C474) a main.
+- [ ] C503: botoneras en desplegable o en fila deslizante, y si se publica la rama.
+- [ ] C505: subir el informe de foros y la lista de diseño (rama claude/confident-easley-096f63).
+- [ ] Petición 5 de Dependabot: queda requirements.txt (sin probar).
+- [ ] Rutinas programadas: hoy suben solas a main; decidir si siguen así con la regla nueva.
+- [ ] C477: seguridad de tus paneles (doble factor, tope de gasto, tokens).
+- [ ] C480 y voces de X: necesitan tu sesión. Bitvavo (C471): bloqueada por verificación anti-bots.
+- [ ] Gemini del día (energía y geopolítica): pegar el prompt.
+
 ## Orden sugerido para esta semana (hasta el 20-oct)
 R02P (profundo, mide coste) → según su coste, repetir en versión profunda: R01, R08, R09, R11, R12 → R00 diario → R17 (día 19). Como las versiones rápidas cuestan ~1-2 %, para aprovechar la cuota usar la versión profunda. Reserva: dejar ~10 % para una auditoría final.
 
