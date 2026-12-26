@@ -2354,10 +2354,10 @@
   {
    "fecha": "2026-11-24",
    "contiene": "S&P 7.201,09 (-0,50 %), Nasdaq 23.733,54 (-1,48 %), Dow 50.018,70; VIX 26,36. Afirmación de que fue el primer cierre del Dow sobre 50.000 contradice los cierres del 16-18-nov.",
-   "estado": "dudoso",
-   "con": "Medios [S]: prensa/agregadores; no se leyó fuente primaria.",
-   "url": "https://cappnotes.substack.com/p/closing-look-tuesday-november-24",
-   "verificado": "2026-11-26"
+   "estado": "confirmado",
+   "con": "[P/S] Series de FRED leídas (SP500, NASDAQCOM, DJIA, VIXCLS): 24-nov S&P 7.201,09, Nasdaq 23.733,54, Dow 50.018,70, VIX 26,36. Coinciden. Se confirman las cifras de cierre, no las explicaciones que las acompañaban.",
+   "url": "https://fred.stlouisfed.org/series/SP500",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-11-25",
@@ -2658,10 +2658,10 @@
   {
    "fecha": "2026-11-05",
    "contiene": "Caida de ~140.000 M$ de capitalizacion en 4 h; liquidaciones 1,7-2.000 M$/24 h; stablecoins -14.200 M$ a 30 dias (Glassnode, hasta 9-nov). Cifras con mezcla de fechas 2025/2026.",
-   "estado": "dudoso",
-   "con": "Agregadores, bufetes y blogs [S] resumidos por un subagente; varias cifras mezclan fechas de 2025 y 2026, no cotejadas en origen.",
-   "url": "https://cryptobriefing.com/crypto-market-cap-drops-140-billion/",
-   "verificado": "2026-11-26"
+   "estado": "matizado",
+   "con": "COMPATIBLE CON MATIZ. Recalculado con CoinGecko (7 mayores monedas, hora a hora): la caída máxima en 4 h del 4 al 8-nov fue de unos 121.000 M$, el 5-nov hacia las 12-16 h UTC; con el resto del mercado, ~140.000 M$ es compatible. Stablecoins: DefiLlama da unos -12.500 M$ del 10-oct al 9-nov, no -14.200 (cifra de Glassnode, no leída). Liquidaciones sin cotejar.",
+   "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart/range?vs_currency=usd&from=1793750400&to=1794096000",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-07-08",
@@ -3008,8 +3008,8 @@
    "fecha": "2026-11-27",
    "contiene": "Rendimientos a 10 años: Alemania 3,29 %, España 3,87 %, Japón 2,65 %; EE. UU. 4,91 % (FRED 24-nov).",
    "estado": "dudoso",
-   "con": "EN PARTE. [P] FRED (DGS10): 4,91 % el 24-nov, coincide. Alemania, España y Japón siguen solo con Trading Economics.",
-   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "con": "EN PARTE. [P] EE. UU. 4,91 % coincide (FRED). Alemania: Bundesbank da 3,30-3,33 % (curva cupón cero, 24-25 nov) frente a 3,29 %; Japón: Ministerio de Finanzas da 2,70-2,78 % (24-25 nov) frente a 2,65 %. Son metodologías distintas a la de Trading Economics. España sin fuente oficial leída.",
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
    "verificado": "2026-12-26"
   },
   {
@@ -3047,10 +3047,10 @@
   {
    "fecha": "2026-11-27",
    "contiene": "Interconexión: CCIP en producción en Canton y Hedera; CCTP en Ethereum, Solana y Stellar; DTCC en Canton y Besu; XRPL sin enlace contrastado en las nueve redes consultadas.",
-   "estado": "dudoso",
-   "con": "Informe de agente con docs oficiales y prensa; sin cotejo mío en Chrome.",
-   "url": "https://docs.chain.link/ccip",
-   "verificado": "2026-11-27"
+   "estado": "matizado",
+   "con": "COMPATIBLE CON MATIZ. [P] API del directorio CCIP de Chainlink (leída) lista Canton y Hedera en producción; la tabla CCTP de Circle lista Ethereum, Solana y Stellar y no XRPL. No cotejados DTCC (Canton y Besu) ni las otras siete redes. Estar listado no dice cuánto se usa.",
+   "url": "https://docs.chain.link/api/ccip/v1/chains?environment=mainnet",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-11-27",
@@ -3072,9 +3072,9 @@
    "fecha": "2026-11-27",
    "contiene": "TSMC octubre NT$586.890 M (+59,7 % interanual); capex 2026 de hiperescaladores 720.000-828.000 M$ según agregadores; norma de exportación de chips con licencia a Singapur, Malasia, Indonesia, Tailandia y Brasil sin fecha firme.",
    "estado": "dudoso",
-   "con": "Informe de agente; TSMC leído por el agente en su nota oficial, capex y norma de exportación solo en agregadores/prensa.",
-   "url": "https://investor.tsmc.com/",
-   "verificado": "2026-11-27"
+   "con": "EN PARTE. [P] TSMC (página de ingresos mensuales, leída): octubre NT$586.890 M, +59,7 % interanual, coincide. Siguen sin cotejo primario el rango de capex 2026 de los hiperescaladores y lo de la norma de exportación.",
+   "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-11-27",
@@ -3314,10 +3314,10 @@
   {
    "fecha": "2026-11-27",
    "contiene": "Capex de IA del 3T: Alphabet 51.400 M$, Amazon 77.300 M$, Meta 34.910 M$, Microsoft 39.367 M$ en sus notas o en prensa.",
-   "estado": "dudoso",
-   "con": "Informe de agente; solo Meta y Oracle leídas en nota de prensa; Alphabet y Amazon vía prensa.",
-   "url": "https://abc.xyz/investor/",
-   "verificado": "2026-11-27"
+   "estado": "confirmado",
+   "con": "[P] Notas de resultados leídas: compras de inmovilizado del 3T de Alphabet 51.355 M$, Amazon 77.259 M$ y Microsoft (1T fiscal 2027) 39.367 M$; Meta ya estaba leída. Son compras brutas de propiedad y equipo, no todo el gasto en IA.",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-11-26",
@@ -3591,9 +3591,9 @@
    "fecha": "2026-11-27",
    "contiene": "Open interest de BTC en Binance -17,7 % en dólares del 13 al 27-nov y funding en torno a 0,005-0,01 % por 8 horas.",
    "estado": "dudoso",
-   "con": "APIs públicas consultadas por un agente; no cotejadas por mí.",
-   "url": "https://www.binance.com/en/futures/BTCUSDT",
-   "verificado": "2026-11-27"
+   "con": "EN PARTE. [P] API de Binance leída: funding de BTCUSDT del 13 al 27-nov entre -0,006 % y 0,010 %, media 0,004 %, cercano a cero, coincide. El open interest no se pudo releer: la API solo da 30 días.",
+   "url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT",
+   "verificado": "2026-12-26"
   },
   {
    "fecha": "2026-11-06",
@@ -9260,6 +9260,14 @@
    "estado": "dudoso",
    "con": "Varios medios del sector coinciden (10-dic, sujeto a aprobación); en la parte visible de la lista de notas de ICE no la vi y no se abrió comunicado de Clear Street.",
    "url": "https://www.thetradenews.com/nyse-taps-clear-street-as-clearing-broker-for-tokenised-equity-ats/",
+   "verificado": "2026-12-26"
+  },
+  {
+   "fecha": "2026-10-25",
+   "contiene": "[VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, Solvexia) y cierre de BC Payments Australia",
+   "estado": "dudoso",
+   "con": "EN PARTE. [P] Ripple, nota del 11-jun-2024 (leída): la compra de Standard Custody quedó cerrada ese día. Siguen sin precio publicado hallado Palisade, Solvexia y BC Payments Australia, y sin confirmación de cierre de BC Payments (solo prensa).",
+   "url": "https://ripple.com/insights/paving-a-compliant-path-forward-ripple-closes-standard-custody-acquisition-and-appoints-jack-mcdonald-as-senior-vice-president-of-stablecoins/",
    "verificado": "2026-12-26"
   }
  ],
