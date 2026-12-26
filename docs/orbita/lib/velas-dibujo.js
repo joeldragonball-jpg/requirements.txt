@@ -2,7 +2,7 @@
    Lightweight Charts 5.4.0 (Apache 2.0, TradingView) y lightweight-charts-drawing 0.12.2 (MIT, deepentropy): licencias en esta carpeta. */
 /* host: hueco del gráfico; T: todas las velas de la serie; desde: primera vela que se enseña; not: noticias por fecha de vela */
 function velaDibujo(host,T,desde,serie,sym,J,not,info){
-  velaDibujoFin();host.textContent='';
+  velaDibujoFin();host.textContent='';if(host.menu){host.menu.remove();host.menu=null}
   const LWC=LightweightCharts,LWD=LightweightChartsDrawing;
   const n2=v=>v.toLocaleString('es-ES',{maximumFractionDigits:v<10?4:2}),
     nv=v=>v>=1e9?n2(Math.round(v/1e7)/100)+' mil M':v>=1e6?n2(Math.round(v/1e4)/100)+' M':v.toLocaleString('es-ES'),
@@ -13,9 +13,9 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   const F=[...new Map(T.map(r=>[r[0],r])).values()].sort((x,y)=>x[0]<y[0]?-1:1);
   const barra=el('div');barra.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px';
   const marco=el('div');marco.style.cssText='position:relative;height:min(62vh,760px);min-height:360px';
-  /* en tablet: una sola fila de botones deslizable y el gráfico llena lo que queda */
-  const alto=+host.dataset.alto||0;
-  host.append(barra,marco);
+  /* en tablet: las herramientas van en menús dentro de la barra de la ventana y el gráfico llena el resto */
+  const alto=+host.dataset.alto||0,fuera=alto?host.herramientas:null;
+  if(fuera){marco.style.height=Math.max(300,alto)+'px';marco.style.minHeight='0';host.append(marco)}else host.append(barra,marco);
   const chart=LWC.createChart(marco,{autoSize:true,
     layout:{background:{type:'solid',color:'#0b0b0c'},textColor:'#a0a0a5',attributionLogo:true,panes:{separatorColor:'#3a3a3e'}},
     grid:{vertLines:{color:'#1c1c1f'},horzLines:{color:'#282828'}},
@@ -39,10 +39,21 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   const dib=new LWD.DrawingManager(chart,velas,{magnet:'weak',dragToPlace:true,touchHitTolerance:22,formatLabel:l=>ETIQUETA[l.id]&&ETIQUETA[l.id](l)});
   const este=velaDib={chart,dib,cerrando:false};
   const HERR={'Mover':null,'Tendencia':'trend-line','Horizontal':'horizontal-line','Fibonacci':'fib-retracement','Rectángulo':'rectangle','Medir':'date-and-price-range'};
-  const marca=()=>{const t=dib.tool()||'';for(const b of barra.children)if('k' in b.dataset)b.classList.toggle('on',b.dataset.k===t)};
+  let lista=null;
+  const marca=()=>{const t=dib.tool()||'';if(lista)lista.value=t;for(const b of barra.children)if('k' in b.dataset)b.classList.toggle('on',b.dataset.k===t)};
   const boton=(txt,hace)=>{const b=el('button','cad-bt',txt);b.type='button';b.onclick=hace;barra.append(b);return b};
-  for(const k in HERR)boton(k,()=>{dib.cancelPending();dib.setTool(HERR[k]);marca()}).dataset.k=HERR[k]||'';
-  boton('Borrar elegido',()=>[...dib.selection()].forEach(id=>dib.remove(id)));boton('Borrar todo',()=>dib.clear());
+  const estilo='height:32px;font-size:13px;border-radius:8px;padding:0 8px;margin:0;min-height:0;background:#1a1a1c;color:#dedee1;border:1px solid #3a3a3e';
+  const borra=()=>[...dib.selection()].forEach(id=>dib.remove(id));
+  if(fuera){
+    lista=el('select');lista.setAttribute('aria-label','Herramienta de dibujo');lista.style.cssText=estilo;
+    const op=(t,v)=>{const o=el('option',null,t);o.value=v;lista.append(o)};
+    for(const k in HERR)op(k==='Mover'?'✋ Mover':'✏️ '+k,HERR[k]||'');op('🗑 Borrar el elegido','!uno');op('🗑 Borrar todo','!todo');
+    lista.onchange=()=>{const v=lista.value;if(v==='!uno')borra();else if(v==='!todo')dib.clear();else{dib.cancelPending();dib.setTool(v||null)}marca()};
+    fuera.append(lista);
+  }else{
+    for(const k in HERR)boton(k,()=>{dib.cancelPending();dib.setTool(HERR[k]);marca()}).dataset.k=HERR[k]||'';
+    boton('Borrar elegido',borra);boton('Borrar todo',()=>dib.clear());
+  }
   const clave='orbita-dibujos-'+sym+'-'+serie;
   try{const g=localStorage.getItem(clave);if(g)dib.importJSON(g)}catch(e){console.warn('dibujos no recuperados',e)}
   dib.on('change',()=>{if(!este.cerrando)try{localStorage.setItem(clave,dib.exportJSON())}catch(e){}});dib.on('tool',marca);marca();
@@ -55,7 +66,13 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   const resumen=el('div');resumen.style.cssText='font-size:13px;line-height:1.55;margin-top:8px';
   const ayuda=el('div');ayuda.style.cssText='display:none;font-size:13px;line-height:1.55;margin-bottom:10px;border:1px solid #3a3a3e;border-radius:8px;padding:10px 12px';
   for(const [t,d] of VELA_AYUDA){const q=el('p');q.style.margin='4px 0';const b=el('b');b.textContent=t+': ';q.append(b,d);ayuda.append(q)}
-  host.insertBefore(fila,marco);host.insertBefore(ayuda,marco);host.append(resumen);
+  let menu=null;
+  if(fuera){
+    menu=el('div');menu.style.cssText='display:none;position:absolute;top:42px;left:6px;width:min(420px,calc(100% - 12px));max-height:calc(100% - 48px);overflow:auto;overscroll-behavior:contain;background:#111113;border:1px solid #3a3a3e;border-radius:10px;padding:10px;z-index:20;box-sizing:border-box';
+    fila.style.marginBottom='0';ayuda.style.marginTop='8px';menu.append(fila,ayuda);host.parentNode.append(menu);host.menu=menu;marco.addEventListener('pointerdown',()=>{menu.style.display='none'},true);
+    const bm=el('button','cad-bt','📐 Líneas ▾');bm.type='button';bm.style.cssText=estilo;bm.onclick=()=>{menu.style.display=menu.style.display==='none'?'block':'none'};fuera.append(bm);
+    host.extra.prepend(resumen);
+  }else{host.insertBefore(fila,marco);host.insertBefore(ayuda,marco);host.append(resumen)}
   const titulo=el('span');titulo.textContent='Automático:';titulo.style.cssText='align-self:center;font-size:13px';fila.append(titulo);
   let perfil=null,pidePerfil=null;
   const vistas=()=>{const r=chart.timeScale().getVisibleLogicalRange();if(!r)return null;const a=Math.max(0,Math.ceil(r.from)),b=Math.min(F.length-1,Math.floor(r.to));return b-a>=8?[a,b]:null};
@@ -89,11 +106,6 @@ function velaDibujo(host,T,desde,serie,sym,J,not,info){
   for(const k in AUTO){const bt=el('button','cad-bt',AUTO[k][0]);bt.type='button';bt.classList.toggle('on',on[k]);
     bt.onclick=()=>{on[k]=!on[k];bt.classList.toggle('on',on[k]);try{localStorage.setItem('orbita-auto',JSON.stringify(on))}catch(e){}calcula()};fila.append(bt)}
   const bh=el('button','cad-bt','❓ Cómo se usa');bh.type='button';bh.onclick=()=>{const v=ayuda.style.display==='none';ayuda.style.display=v?'block':'none';bh.classList.toggle('on',v)};fila.append(bh);
-  if(alto){
-    for(const b of [...fila.children])barra.append(b);fila.remove();
-    Object.assign(barra.style,{flexWrap:'nowrap',overflowX:'auto',marginBottom:'4px'});for(const b of barra.children){b.style.flex='0 0 auto';b.style.whiteSpace='nowrap'}
-    marco.style.height=Math.max(320,alto-barra.offsetHeight-6)+'px';
-  }
   let espera=0;chart.timeScale().subscribeVisibleLogicalRangeChange(()=>{clearTimeout(espera);espera=setTimeout(calcula,250)});
 
   const tip=el('div');tip.style.cssText='position:absolute;display:none;z-index:5;pointer-events:none;max-width:min(320px,86%);background:#0d1424;color:#dedee1;border:1px solid #494949;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45';
