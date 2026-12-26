@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-26 02:56 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-26 03:05 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 654 commits · 315 movimientos nuevos o reescritos · 59 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 660 commits · 315 movimientos nuevos o reescritos · 59 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2026-12-26): solo lo casi obligatorio
 - R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 48 días
@@ -65,7 +65,7 @@ Hechas en este periodo: W02, W03, W04, W05, W06, W07, W09
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (1) → W03 · CA/stablecoins
 - 🔴 Voces: Voces sin confirmar (25) → W06 · 18 llevan más de 14 días
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
-- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (7) → rutina de cada tema (ver explorador/frescura.json) · verdes 73, amarillos 4, rojos 0, grises 3. Amarillos: aporta-redes, composicion,
+- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (7) → rutina de cada tema (ver explorador/frescura.json) · verdes 74, amarillos 4, rojos 0, grises 3. Amarillos: aporta-redes, composicion,
 
 ## Bots con problema
 - ninguno
