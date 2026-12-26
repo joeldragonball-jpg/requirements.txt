@@ -10,6 +10,8 @@ Fuentes abiertas (todas [S], agregadores):
 - alternative.me: índice de miedo y codicia cripto (Fear & Greed).
 - Yahoo Finance: Brent, WTI, gas, oro, VIX, S&P 500 y sus futuros, Nasdaq, SOXX, rendimiento del bono de EE. UU. a 10 años,
   más la tabla de seguimiento (watchlist.toml + cripto y ETF).
+  El futuro del S&P lleva además el contrato leído y su «base» (C486): cotiza con prima sobre el contado, así que su nivel NO
+  se compara con el cierre del S&P; el movimiento es su `cambio_1d` (contra el cierre anterior del mismo contrato).
 
 Uso:  python scripts/precios_vivos.py [carpeta_de_salida]      (por defecto: explorador/)
       python scripts/precios_vivos.py --r00 apertura|cierre    (lo lanza la sesión R00: guarda el primer o el último precio del día
@@ -105,7 +107,7 @@ def leer_mercado(fallos):
         try:
             d = _json(ap.URL_YAHOO.format(s=urllib.parse.quote(simbolo)))["chart"]["result"][0]
             if simbolo.endswith("=F"):   # futuros: el cambio se mide con un solo vencimiento (si no, el salto de contrato falsea la cifra)
-                pares, _ = yahoo_futuros.mismo_contrato(simbolo, d, lambda u: json.dumps(_json(u)), ap.URL_YAHOO)
+                pares, contrato = yahoo_futuros.mismo_contrato(simbolo, d, lambda u: json.dumps(_json(u)), ap.URL_YAHOO)
             else:
                 pares = yahoo_diario.cierres(d)
             if len(pares) < 2:
@@ -116,12 +118,29 @@ def leer_mercado(fallos):
                              "valor_fecha_hora": datetime.fromtimestamp(hora, timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if hora else None,
                              "_pares": pares[-8:], "simbolo": simbolo, "nombre": nombre, "unidad": unidad, "valor": round(c1, 3), "fecha": f1,
                              "cambio_1d": round((c1 / c0 - 1) * 100, 2) if clave != "us10y" else round((c1 - c0) * 100, 1)}   # el bono: puntos básicos
+            if simbolo.endswith("=F"):
+                salida[clave]["contrato"] = contrato
+                if clave == "sp500_fut" and not contrato:
+                    fallos.append("sp500_fut: contrato no identificado; el cambio puede incluir el salto de vencimiento")
         except Exception as e:
             fallos.append(f"{clave}: {type(e).__name__}: {e}")
+    anadir_base(salida)
     comprobar_segunda_fuente(salida)
     for v in salida.values():
         v.pop("_pares", None)
     return salida
+
+
+def anadir_base(salida):
+    """C486: base = futuro − contado en el último cierre anterior que tienen los dos (la prima del contrato, no un movimiento)."""
+    fut, contado = salida.get("sp500_fut"), salida.get("sp500")
+    if not (fut and contado and fut.get("contrato")):   # sin contrato, el cierre anterior puede ser de otro vencimiento
+        return
+    cierres = dict(contado["_pares"])
+    comunes = [(f, c) for f, c in fut["_pares"][:-1] if f in cierres]
+    if comunes:
+        f, c = comunes[-1]
+        fut["base"] = {"fecha": f, "puntos": round(c - cierres[f], 2), "pct": round((c / cierres[f] - 1) * 100, 2)}
 
 
 def descargar_fred(url):
@@ -195,6 +214,9 @@ def guardar_r00(salida, momento):
         "cripto": {c["simbolo"]: c["precio"] for c in salida.get("cripto", [])},
         "mercado": {k: v["valor"] for k, v in salida.get("mercado", {}).items()},
         "miedo_cripto": (salida.get("miedo_cripto") or {}).get("valor")}
+    fut = salida.get("mercado", {}).get("sp500_fut")
+    if fut:   # C486: con esto R00 lee el movimiento del futuro sin mezclarlo con su prima sobre el contado
+        dias[hoy][momento]["sp500_fut"] = {k: fut.get(k) for k in ("contrato", "cambio_1d", "base")}
     for f in sorted(dias)[:-45]:
         del dias[f]
     datos["nota"] = "Primer (apertura) y último (cierre) precio del día que fija la sesión R00; fuentes [S] (CoinGecko y Yahoo). Hora de Madrid."
@@ -235,6 +257,11 @@ def main():
     print(f"{ruta.name}: {ruta.stat().st_size // 1024} KB · XRP {x.get('XRP', {}).get('precio')} $ · "
           f"{len(salida.get('seguimiento', []))} valores · {len(salida['mercado'])} cifras de mercado · "
           f"{len((salida.get('stablecoins') or {}).get('despegadas', []))} stablecoins despegadas · fallos: {len(fallos)}")
+    fut = salida["mercado"].get("sp500_fut")
+    if fut:
+        b = fut.get("base")
+        print(f"Futuros S&P 500 ({fut['contrato'] or 'contrato sin identificar'}): {fut['cambio_1d']:+.2f} % sobre su cierre anterior"
+              + (f" · prima sobre el contado el {b['fecha']}: {b['puntos']:+.2f} puntos ({b['pct']:+.2f} %), no es subida" if b else ""))
     for f in fallos:
         print("  ⚠", f)
     if momento:
