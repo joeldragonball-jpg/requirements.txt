@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       # El script solo usa la biblioteca estándar. Si una fuente falla conserva el dato anterior; sale con 1 solo si un lector se ha roto
-      # o una serie lleva más de 7 días sin leerse (scripts/fallos_lectura.py).
+      # o una serie lleva más de 7 días sin leerse (4 si es un 403; scripts/fallos_lectura.py).
       # C201: rellena sin IA ni claves el paro/IPC/PIB de EE. UU. (FRED) y el tipo de Suecia (Riksbank); si falla, conserva lo anterior.
       - name: Automatizar datos manuales
         id: manuales

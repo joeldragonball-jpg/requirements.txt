@@ -1,14 +1,19 @@
 """Clasifica los fallos de lectura de los paneles. Sin IA, sin red.
 
-Tres casos:
+Cuatro casos:
 - SinDato: la fuente responde y no tiene ese dato (p. ej. Cuba en el Banco Mundial). No es un fallo.
 - Temporal (red, tiempo, 5xx): se conserva el dato anterior; solo es fallo si dura más de DIAS_MAX días seguidos.
-- Cualquier otra cosa (formato, 404, 403...): el lector se ha roto; fallo inmediato.
+- 403 (cortafuegos que a veces rechaza la IP de GitHub y a la pasada siguiente responde): igual que el temporal, pero con menos
+  margen (DIAS_MAX_403). No se reintenta ni se evade.
+- Cualquier otra cosa (formato, 404, 401...): el lector se ha roto; fallo inmediato.
 """
 import re
 from datetime import datetime, timedelta, timezone
 
 DIAS_MAX = 7
+# 26-dic: el Banco Central de Brasil dio 403 en una pasada (9 series a la vez) y en la siguiente respondió. 4 días cubren un fin de semana.
+DIAS_MAX_403 = 4
+BLOQUEO = re.compile(r"HTTP Error 403")
 # datos trimestrales: una caída de la fuente de unos días no cambia la cifra, así que se avisa más tarde
 DIAS_MAX_BLOQUE = {"bis_deuda": 30}
 FORMATO = "%Y-%m-%d %H:%M UTC"
@@ -46,7 +51,10 @@ def clasificar(fallos, previo, leidos, ahora):
             desde = ((previo.get(bloque) or {}).get("leido") if serie == bloque else None) or ahora.strftime(FORMATO)
         estado[clave] = {"desde": desde, "bloque": bloque}
         margen = DIAS_MAX_BLOQUE.get(bloque, DIAS_MAX)
-        if not all(TEMPORAL.search(c) for c in (causas or [mensaje])):
+        causas = causas or [mensaje]
+        if any(BLOQUEO.search(c) for c in causas):
+            margen = min(margen, DIAS_MAX_403)
+        if not all(TEMPORAL.search(c) or BLOQUEO.search(c) for c in causas):
             graves.append(f"{clave} (lector roto o dato viejo): {mensaje}")
         elif ahora - datetime.strptime(desde, FORMATO).replace(tzinfo=timezone.utc) > timedelta(days=margen):
             graves.append(f"{clave} (sin actualizarse desde {desde}, más de {margen} días): {mensaje}")
