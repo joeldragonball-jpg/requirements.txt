@@ -49,6 +49,7 @@ def traer(clave, desde, paginas=40):
                                     "fromDateTime": desde, "api_key": clave}, safe="+")
         lote = pedir(API + "?" + q).get("bills", [])
         out += lote
+        print(f"  página {p + 1}: {len(lote)} proyectos", flush=True)
         if len(lote) < 250:
             break
     return out
@@ -85,7 +86,8 @@ def main():
         return
     primera = not ESTADO.exists()
     vistos = json.loads(ESTADO.read_text(encoding="utf-8")).get("vistos", {}) if not primera else {}
-    desde = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00Z")
+    # con memoria de lo ya visto bastan 7 días (pasa dos veces al día); 30 días eran ~5.300 proyectos y con la API lenta no cabían en el tiempo del bot
+    desde = (datetime.now(timezone.utc) - timedelta(days=30 if primera else 7)).strftime("%Y-%m-%dT00:00:00Z")
     todos = traer(clave, desde)
     rel = [b for b in todos if PATRON.search(b.get("title") or "")]
     if todos:
