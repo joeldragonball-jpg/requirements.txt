@@ -1,6 +1,22 @@
 # Repaso de la Órbita en tablet horizontal (26-dic-2026)
 
-Revisadas las 21 vistas a 1280×700 y 1280×800. **Aquí solo hay propuestas: no se ha tocado `explorador/` ni `docs/orbita/`, ni se ha publicado nada.**
+Revisadas las 21 vistas a 1280×700 y 1280×800. Las capturas y medidas de este informe son de la versión publicada ese día.
+
+**Estado: los puntos 1 a 4 están aplicados en `explorador/`, sin publicar.** Falta regenerar `docs/orbita/` cuando Joel diga «sube». Los puntos 5 y 6 y los de cada sección siguen como propuesta.
+
+| Medido con dedo simulado | Antes | Ahora |
+|---|---|---|
+| Empresas, pantallas de alto (1280×800) | 56 | 4 |
+| España › Presupuesto, pantallas de alto (1280×700) | 108,8 | 36,4 |
+| Tiempo hasta ver la vela pulsada, en local | 4,4 s | 0,1-0,4 s |
+| Archivos de velas pedidos en Mercados | 230 o más | unos 60 |
+| Ancho para el contenido, de 1280 px | 1114 px | 1266 px |
+
+Cómo ha quedado:
+
+- **Empresas y grupos de valores:** un desplegable con «Anterior» y «Siguiente», y una sola ficha o tabla a la vista. Los ministerios siguen en lista, cerrados, y se abre uno cada vez. Vale también para el PC.
+- **Menú:** en tablet empieza siempre cerrado; en el PC se recuerda como se dejó.
+- **Glosario:** en la barra de arriba, o en el menú si está abierto. Por debajo de 900 px sigue flotante.
 
 Las rutas `vistas.html` y `mapa.html` son las de `explorador/`. Los números de línea valen para el commit `40c8bc4e`.
 
