@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-26 14:31 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-26 15:42 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 711 commits · 332 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 718 commits · 331 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2026-12-26): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 49 días
@@ -83,7 +83,6 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 ## Calendario: próximos 14 días de impacto y qué los cubre
 - 2026-12-30 · España: IPC adelantado de diciembre (INE) (medio) → cubre W01 (Datos macro y tipos)
 - 2026-12-31 · Cierre del ejercicio fiscal 2026 (medio) → sin rutina: valorar research EV
-- 2026-12-31 · Euro digital: objetivo de acuerdo político en el trílogo (medio) → sin rutina: valorar research EV
 - 2026-12-31 · DTCC: Collateral AppChain en producción (previsto en el 4T d (medio) → cubre W04 (ETF y flujos)
 - 2026-12-31 · Swift: libro mayor en vivo con al menos 19 bancos (previsto  (medio) → sin rutina: valorar research EV
 - 2026-12-31 · Comité de Basilea: actualización de la revisión del estándar (medio) → sin rutina: valorar research EV
@@ -93,6 +92,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
 - 2027-01-08 · UE: posible fin del plazo de ESMA para servicios con stablec (medio) → cubre W03 (Regulación por países)
 - 2027-01-08 · Empleo EE. UU. (informe de diciembre de 2026) (alto) → cubre W01 (Datos macro y tipos)
+- 2027-01-09 · EE. UU.: entra en vigor la orden de FinCEN que veta las tran (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
 - #2 · 2026-12-31 · Patrick McHenry, citado por Despeja La X
