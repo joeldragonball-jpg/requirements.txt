@@ -166,17 +166,21 @@ def reuniones(clave, vistas, max_detalles=MAX_DETALLES, hoy=None):
             if len(items) < 250:
                 break
     pendientes.sort(key=lambda t: t[0], reverse=True)
-    relevantes, avisos, hechos = [], [], 0
+    relevantes, avisos, hechos, rotas, seguidas = [], [], 0, 0, 0
     for upd, camara, x in pendientes[:max_detalles]:
         if time.monotonic() - inicio > MAX_SEGUNDOS:
             break
         try:
             d = pedir(f"{API_REUNIONES}/{congreso}/{camara}/{x.get('eventId')}?" + urllib.parse.urlencode({"format": "json", "api_key": clave}))
-        except Exception as e:     # límite o corte a medias: se conserva lo ya leído; el resto queda para la pasada siguiente
-            if not hechos:
-                raise
-            print(f"Reuniones de comité: se para tras {hechos} ({type(e).__name__}).")
-            break
+        except Exception as e:     # una ficha rota se salta (se reintenta en la pasada siguiente); el límite de la API o 3 fallos seguidos paran
+            rotas, seguidas = rotas + 1, seguidas + 1
+            print(f"Reuniones de comité: no se pudo leer {x.get('eventId')} ({type(e).__name__} {getattr(e, 'code', '')}).")
+            if getattr(e, "code", None) == 429 or seguidas >= 3:
+                if not hechos:
+                    raise
+                break
+            continue
+        seguidas = 0
         m = d.get("committeeMeeting") or {}
         hechos += 1
         ident, previa = str(x.get("eventId")), vistas.get(str(x.get("eventId"))) or ["", ""]
@@ -189,6 +193,8 @@ def reuniones(clave, vistas, max_detalles=MAX_DETALLES, hoy=None):
             if marca != previa[1] and f["fecha"][:10] >= (hoy - timedelta(days=3)).strftime("%Y-%m-%d"):
                 avisos.append(f)
         vistas[ident] = [upd, marca]
+    if rotas and not hechos:
+        raise RuntimeError(f"ninguna ficha de reunión se pudo leer ({rotas} fallos)")
     print(f"Reuniones de comité: {len(pendientes)} con novedad, {hechos} leídas, {len(relevantes)} sobre cripto o banca, {len(avisos)} avisos.")
     return relevantes, avisos
 

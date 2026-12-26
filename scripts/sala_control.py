@@ -200,7 +200,7 @@ def semaforo(w):
             edad = (AHORA.date() - datetime.fromisoformat(w["creado"]).date()).days + 0.5
         if edad is not None and edad < 7:
             esp = esp * edad / 7
-            if tot == 0 and esp < 1:
+            if tot == 0 and (esp < 1 or edad < 2):   # alta de hoy o de ayer: puede no haber llegado aún su primera hora
                 return "gris"
     if tot == 0:
         return "rojo"
