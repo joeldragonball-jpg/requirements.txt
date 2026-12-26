@@ -19,6 +19,13 @@ ALIAS = {
     'Banco de la Reserva de la India': 'Reserve Bank of India', 'Banco de México': 'Bank of Mexico', 'Jane Street Group': 'Jane Street Capital', 'Daniel Katz': 'Dan Katz',
     'David Martínez': None, 'Umar Farooq': None, 'George Chen': None, 'Juan Ayuso': None, 'John Jackson': None, 'Paxos': None,
     'Travis Hill': None, 'Jonathan Gould': None, 'David Schwartz': None,
+    # 26-dic: grafías españolas y nombres con sigla que Wikipedia no resuelve sola
+    'Kassym-Jomart Tokáyev': 'Kassym-Jomart Tokayev', 'Sadyr Japárov': 'Sadyr Japarov', 'Emomali Rahmón': 'Emomali Rahmon',
+    'Serdar Berdimuhamédov': 'Serdar Berdimuhamedow', 'Shavkat Mirziyóyev': 'Shavkat Mirziyoyev',
+    'Lorie Logan': 'Lorie K. Logan', 'Michael Waltz': 'Mike Waltz', 'Jack Smith': 'Jack Smith (lawyer)',
+    'Banco Popular de China (PBoC)': "People's Bank of China", 'Banco Nacional Suizo (SNB)': 'Swiss National Bank',
+    'Banco de Corea (BoK)': 'Bank of Korea', 'Autoridad Monetaria de Singapur (MAS)': 'Monetary Authority of Singapore',
+    'Reserva Federal (Fed)': 'Federal Reserve', 'Banco Central Europeo / Eurosistema': 'European Central Bank',
 }
 
 def norm(t):
@@ -77,7 +84,8 @@ def cands():
     # extra manual: figuras que salen en titulares
     for n in ['Donald Trump', 'Jerome Powell', 'Christine Lagarde', 'Vladimir Putin', 'Xi Jinping', 'Volodymyr Zelenskyy',
               'Narendra Modi', 'Pedro Sánchez', 'Ursula von der Leyen', 'Mark Rutte', 'António Guterres', 'Kristalina Georgieva',
-              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink', 'Andrew Bailey (banker)', 'Lisa Murkowski']:
+              'Scott Bessent', 'Paul S. Atkins', 'Michael S. Selig', 'Gary Gensler', 'Brad Garlinghouse', 'David Schwartz', 'Elon Musk', 'Larry Fink', 'Andrew Bailey (banker)', 'Lisa Murkowski',
+              'James Carville', 'Blake Miguez', 'Cayetana Álvarez de Toledo', 'Catherine Pollard']:
         c.setdefault(n, 250)
     for n in ALIAS:
         c.setdefault(n, 500 if re.match(r'Banco|Reino|EE|Jane', n) else 250)
