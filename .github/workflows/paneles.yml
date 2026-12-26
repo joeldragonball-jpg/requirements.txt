@@ -70,7 +70,7 @@ jobs:
       - name: Actualizar las velas
         id: velas
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 12   # con 460 gráficos tardó 5,3 min (26-dic)
         run: python scripts/leer_velas.py
 
       # 17-dic: mide cuánto se mueven juntos los pares de explorador/relaciones.json con las velas de arriba. Sin IA ni claves.
