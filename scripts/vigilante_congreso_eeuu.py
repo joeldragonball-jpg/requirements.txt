@@ -12,6 +12,8 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+import urllib.error
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -27,9 +29,17 @@ SLUG = {"HR": "house-bill", "S": "senate-bill", "HRES": "house-resolution", "SRE
         "HJRES": "house-joint-resolution", "SJRES": "senate-joint-resolution"}
 
 
-def pedir(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cartera-joel/1.0 (uso personal)"}), timeout=40) as r:
-        return json.loads(r.read().decode("utf-8"))
+def pedir(url, intentos=3):
+    """congress.gov se queda colgado a ratos (26-dic: TimeoutError): se reintenta antes de dar el bot por roto."""
+    for n in range(1, intentos + 1):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "cartera-joel/1.0 (uso personal)"}), timeout=40) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:
+            codigo = getattr(e, "code", None)
+            if n == intentos or (codigo and codigo < 500 and codigo != 429):   # un 4xx (clave mala, límite) no mejora solo
+                raise
+            time.sleep(15 * n)
 
 
 def traer(clave, desde, paginas=40):
