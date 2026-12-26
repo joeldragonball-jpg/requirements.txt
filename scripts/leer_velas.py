@@ -187,6 +187,9 @@ def main():
             if s in previo and (SALIDA / previo[s]["f"]).exists():
                 indice[s] = previo[s]
         time.sleep(0.4)
+    fichas = RAIZ / "explorador" / "empresas-descripciones.json"   # «qué hace cada empresa», bajo su gráfico
+    if fichas.exists():
+        (SALIDA / "descripciones.json").write_text(fichas.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     (SALIDA / "index.json").write_text(json.dumps(
         {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "fuente": "Yahoo Finance (agregador, no oficial)", "nivel": "S",
          "simbolos": indice, "fallos": fallos}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")

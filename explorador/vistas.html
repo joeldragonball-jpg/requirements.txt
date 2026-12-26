@@ -797,6 +797,16 @@ function unaAVez(etq,ops,pinta,ini){const w=el('div','una-vez'),s=el('select'),k
   ops.forEach(([v,t])=>s.append(new Option(t,v)));if(ini!=null)s.value=ini;s.onchange=()=>pinta(s.value);
   const a=el('button',null,'‹ Anterior'),b=el('button',null,'Siguiente ›');a.type=b.type='button';a.onclick=()=>k(-1);b.onclick=()=>k(1);const l=el('label',null,etq+' ');l.append(s);w.append(l,a,b);w.elige=v=>{s.value=v;pinta(v)};return w}
 /* Inversa de la composición: en qué índices y ETF está una empresa y cuánto pesa (docs/orbita/velas/pertenencia.json, todas las posiciones de los fondos leídos) */
+function velaDescripcion(sym){
+  /* 26-dic: qué hace la empresa (docs/orbita/velas/descripciones.json, copia de explorador/empresas-descripciones.json). Sin ficha, no sale nada. */
+  const host=el('div');
+  velaPide('descripciones.json').then(D2=>{const f=(D2.empresas||{})[sym];if(!f)return;
+    host.append(el('h4',null,'Qué hace '+f.nombre));
+    const p=el('p',null,f.hace);p.style.cssText='margin:2px 0 4px;line-height:1.45';host.append(p);
+    const n=el('p','nota-v','Sector: '+(f.sector||'—')+'. Resumen redactado con IA a partir de '+(f.nivel==='P'?'la web de la empresa':'Wikipedia u otra fuente secundaria')+', leído el '+(D2.leido||'—')+', sin contrastar frase por frase'+(f.verificar?' [VERIFICAR]':'')+'. ');
+    if(/^https:\/\//.test(f.fuente||'')){const a=el('a',null,'Ver la fuente');a.href=f.fuente;a.target='_blank';a.rel='noopener';n.append(a)}
+    host.append(n)}).catch(()=>{});
+  return host}
 function velaPertenencia(sym,host,J){
   host.textContent='';const S=(D.velas||{}).simbolos||{},bolsa=(J&&J.x)||(S[sym]||{}).x;
   velaPide('pertenencia.json').then(P=>{
@@ -888,7 +898,7 @@ function verVelas(sym){
   const info=el('p','nota-v','Cargando las velas de '+S[sym].n+'…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');
   /* 26-dic: en tablet la ventana ocupa todo bajo la fila de pestañas y el gráfico va arriba; el resto, deslizando */
   const lleno=window.innerWidth<=1400;
-  if(lleno)caja.append(bar,info,host,res,comp,per,ctx,rel,pie);else caja.append(bar,res,info,host,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
+  const desc=velaDescripcion(sym);if(lleno)caja.append(bar,info,host,desc,res,comp,per,ctx,rel,pie);else caja.append(bar,res,info,host,desc,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
   let selR=null,herr=null;const datos=el('div'),noti=el('div');if(lleno)document.documentElement.style.overflow='hidden';/* la página de detrás no se desliza */
   if(lleno){
     /* 26-dic (2): pantalla entera, una sola barra y sin nada que deslizar; lo demás va en «Datos» */
@@ -909,7 +919,7 @@ function verVelas(sym){
     info.style.cssText='margin:0 0 2px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px';
     host.style.cssText='flex:1 1 0;min-height:0';
     datos.style.cssText='display:none;position:absolute;top:42px;right:6px;bottom:6px;width:min(560px,calc(100% - 12px));overflow:auto;overscroll-behavior:contain;background:#111113;border:1px solid #3a3a3e;border-radius:10px;padding:10px 14px;z-index:20;box-sizing:border-box';
-    datos.append(br,noti,res,comp,per,ctx,rel,pie);caja.append(datos);
+    datos.append(br,desc,noti,res,comp,per,ctx,rel,pie);caja.append(datos);
   }
   /* alto que queda para el gráfico dentro de la ventana */
   const libre=()=>Math.floor(caja.clientHeight-(host.getBoundingClientRect().top-caja.getBoundingClientRect().top+caja.scrollTop)-6);

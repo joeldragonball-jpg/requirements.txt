@@ -1,0 +1,3576 @@
+{
+ "version": 1,
+ "leido": "2026-12-26",
+ "aviso": "Fichas cortas redactadas con IA a partir de la fuente citada (la web de la empresa, nivel P; Wikipedia u otra, nivel S) y de conocimiento general del negocio: no están contrastadas frase por frase con informes anuales y pueden quedarse anticuadas (fusiones, escisiones, cambios de nombre). «verificar» marca las que no se pudieron confirmar. El sector sale de los ficheros de posiciones de iShares y State Street (scripts/leer_sectores.py). No es una recomendación de compra o venta.",
+ "empresas": {
+  "XOM": {
+   "nombre": "ExxonMobil",
+   "sector": "Energía",
+   "hace": "Petrolera integrada de EE. UU.: extrae crudo y gas, los refina y fabrica productos químicos. Su fuerza es la escala y tener toda la cadena; sus beneficios dependen mucho del precio del petróleo.",
+   "fuente": "https://en.wikipedia.org/wiki/ExxonMobil",
+   "nivel": "S"
+  },
+  "000660.KS": {
+   "nombre": "SK Hynix",
+   "sector": "Tecnología",
+   "hace": "Fabricante surcoreano de chips de memoria (DRAM y flash). Destaca en la memoria de alto ancho de banda (HBM) que acompaña a los chips de inteligencia artificial. La memoria es un negocio muy cíclico.",
+   "fuente": "https://en.wikipedia.org/wiki/SK_Hynix",
+   "nivel": "S"
+  },
+  "2330.TW": {
+   "nombre": "TSMC",
+   "sector": "Tecnología",
+   "hace": "Fabrica en Taiwán los chips que diseñan otros (Apple, Nvidia, AMD…); no vende chips con su marca. Es el líder en los procesos de fabricación más avanzados, y su concentración en Taiwán es un riesgo geopolítico.",
+   "fuente": "https://en.wikipedia.org/wiki/TSMC",
+   "nivel": "S"
+  },
+  "AMZN": {
+   "nombre": "Amazon",
+   "sector": "Consumo discrecional",
+   "hace": "Tienda en internet y logística, más la nube (AWS), publicidad y suscripciones. La mayor parte de la gente conoce la tienda, pero AWS es una fuente clave de sus beneficios.",
+   "fuente": "https://en.wikipedia.org/wiki/Amazon_(company)",
+   "nivel": "S"
+  },
+  "META": {
+   "nombre": "Meta Platforms",
+   "sector": "Comunicaciones",
+   "hace": "Dueña de Facebook, Instagram, WhatsApp y Messenger. Gana dinero casi todo con publicidad; además gasta mucho en inteligencia artificial y en gafas y realidad virtual.",
+   "fuente": "https://en.wikipedia.org/wiki/Meta_Platforms",
+   "nivel": "S"
+  },
+  "1299.HK": {
+   "nombre": "AIA Group",
+   "sector": "Financiero",
+   "hace": "Aseguradora de Hong Kong centrada en Asia: seguros de vida, salud y ahorro. Su fuerte es una gran red de agentes en mercados asiáticos.",
+   "fuente": "https://en.wikipedia.org/wiki/AIA_Group",
+   "nivel": "S"
+  },
+  "005930.KS": {
+   "nombre": "Samsung Electronics",
+   "sector": "Tecnología",
+   "hace": "Grupo surcoreano que fabrica móviles, televisores, electrodomésticos y chips. Es de los mayores productores de memoria y además fabrica chips para terceros, donde compite con TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+   "nivel": "S"
+  },
+  "CVX": {
+   "nombre": "Chevron",
+   "sector": "Energía",
+   "hace": "Petrolera integrada de EE. UU.: producción de petróleo y gas, refino y químicos. Depende mucho del precio del crudo.",
+   "fuente": "https://en.wikipedia.org/wiki/Chevron_Corporation",
+   "nivel": "S"
+  },
+  "TSLA": {
+   "nombre": "Tesla",
+   "sector": "Consumo discrecional",
+   "hace": "Fabrica coches eléctricos y también baterías y almacenamiento de energía. Gran parte de lo que el mercado paga por ella son apuestas aún por demostrar, como la conducción autónoma y los robots.",
+   "fuente": "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+   "nivel": "S"
+  },
+  "LLY": {
+   "nombre": "Eli Lilly",
+   "sector": "Salud",
+   "hace": "Farmacéutica de EE. UU., fuerte en diabetes y obesidad (tirzepatida: Mounjaro y Zepbound). El matiz: buena parte del crecimiento depende de esa familia de fármacos.",
+   "fuente": "https://en.wikipedia.org/wiki/Eli_Lilly_and_Company",
+   "nivel": "S"
+  },
+  "AAPL": {
+   "nombre": "Apple",
+   "sector": "Tecnología",
+   "hace": "Diseña el iPhone, Mac, iPad y relojes, y vende servicios (App Store, iCloud, pagos). No fabrica casi nada ella misma: ensamblan contratistas como Foxconn y los chips los fabrica TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/Apple_Inc.",
+   "nivel": "S"
+  },
+  "SAN.MC": {
+   "nombre": "Banco Santander",
+   "sector": "Financiero",
+   "hace": "Banco español con gran presencia en Europa y América (Brasil, México, EE. UU., Reino Unido). Su fuerte es la banca de particulares y la diversificación por países, que también trae riesgo de divisa.",
+   "fuente": "https://en.wikipedia.org/wiki/Banco_Santander",
+   "nivel": "S"
+  },
+  "IBE.MC": {
+   "nombre": "Iberdrola",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica española que genera, transporta y vende electricidad, con peso de renovables. Opera además en Reino Unido, EE. UU. y Brasil; las redes reguladas le dan ingresos estables.",
+   "fuente": "https://en.wikipedia.org/wiki/Iberdrola",
+   "nivel": "S"
+  },
+  "BHP.AX": {
+   "nombre": "BHP",
+   "sector": "Materiales",
+   "hace": "Gran minera australiana: mineral de hierro, cobre y carbón siderúrgico, y desarrolla potasa. Sus resultados dependen de los precios de las materias primas y de la demanda de China.",
+   "fuente": "https://en.wikipedia.org/wiki/BHP",
+   "nivel": "S"
+  },
+  "BRK-B": {
+   "nombre": "Berkshire Hathaway",
+   "sector": "Financiero",
+   "hace": "Sociedad de cartera de Warren Buffett, hoy dirigida por Greg Abel: seguros (GEICO), ferrocarril, energía, industria y una gran cartera de acciones. Es casi un fondo con negocios propios dentro.",
+   "fuente": "https://en.wikipedia.org/wiki/Berkshire_Hathaway",
+   "nivel": "S"
+  },
+  "LIN": {
+   "nombre": "Linde",
+   "sector": "Materiales",
+   "hace": "Mayor proveedor mundial de gases industriales (oxígeno, nitrógeno, hidrógeno) para fábricas y hospitales. Su fuerte son los contratos de suministro a largo plazo.",
+   "fuente": "https://en.wikipedia.org/wiki/Linde_plc",
+   "nivel": "S"
+  },
+  "CBA.AX": {
+   "nombre": "Commonwealth Bank of Australia",
+   "sector": "Financiero",
+   "hace": "El mayor banco de Australia, muy centrado en hipotecas y banca de particulares. Depende mucho de la economía y la vivienda australianas.",
+   "fuente": "https://en.wikipedia.org/wiki/Commonwealth_Bank",
+   "nivel": "S"
+  },
+  "NEE": {
+   "nombre": "NextEra Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica de EE. UU.: la compañía regulada de Florida (FPL) y un gran negocio de renovables y almacenamiento. Muy sensible a los tipos de interés por la deuda que necesita.",
+   "fuente": "https://en.wikipedia.org/wiki/NextEra_Energy",
+   "nivel": "S"
+  },
+  "BBVA.MC": {
+   "nombre": "BBVA",
+   "sector": "Financiero",
+   "hace": "Banco español cuyo mayor negocio está fuera de España, sobre todo en México, y también Turquía y Sudamérica. Eso da crecimiento y también riesgo de divisa.",
+   "fuente": "https://en.wikipedia.org/wiki/BBVA",
+   "nivel": "S"
+  },
+  "WELL": {
+   "nombre": "Welltower",
+   "sector": "Inmobiliario",
+   "hace": "Sociedad inmobiliaria (REIT) de EE. UU. dueña de residencias de mayores y edificios sanitarios. Se beneficia del envejecimiento de la población.",
+   "fuente": "https://en.wikipedia.org/wiki/Welltower",
+   "nivel": "S"
+  },
+  "0388.HK": {
+   "nombre": "Hong Kong Exchanges and Clearing",
+   "sector": "Financiero",
+   "hace": "Opera la Bolsa de Hong Kong y sus cámaras de compensación; también la Bolsa de Metales de Londres. Gana más cuando hay mucho volumen y salidas a bolsa, a menudo de empresas chinas.",
+   "fuente": "https://en.wikipedia.org/wiki/Hong_Kong_Exchanges_and_Clearing",
+   "nivel": "S"
+  },
+  "HDFCBANK.NS": {
+   "nombre": "HDFC Bank",
+   "sector": "Financiero",
+   "hace": "El mayor banco privado de India: préstamos, depósitos, tarjetas e hipotecas. Su fuerte es la red y la banca de particulares en una economía que crece.",
+   "fuente": "https://en.wikipedia.org/wiki/HDFC_Bank",
+   "nivel": "S"
+  },
+  "WMT": {
+   "nombre": "Walmart",
+   "sector": "Consumo básico",
+   "hace": "La mayor cadena de tiendas del mundo (hipermercados y Sam's Club) y cada vez más comercio por internet. Compite por precio y volumen, con márgenes muy finos.",
+   "fuente": "https://en.wikipedia.org/wiki/Walmart",
+   "nivel": "S"
+  },
+  "SIE.DE": {
+   "nombre": "Siemens",
+   "sector": "Industria",
+   "hace": "Grupo industrial alemán: automatización de fábricas, software industrial, infraestructura de edificios y trenes. Se ha desprendido de energía (Siemens Energy) y sigue ligado a Siemens Healthineers.",
+   "fuente": "https://en.wikipedia.org/wiki/Siemens",
+   "nivel": "S"
+  },
+  "SAP.DE": {
+   "nombre": "SAP",
+   "sector": "Tecnología",
+   "hace": "Empresa alemana de software de gestión para grandes compañías (contabilidad, compras, personal). Su fuerza: cambiar de sistema es muy costoso para el cliente.",
+   "fuente": "https://en.wikipedia.org/wiki/SAP",
+   "nivel": "S"
+  },
+  "MSFT": {
+   "nombre": "Microsoft",
+   "sector": "Tecnología",
+   "hace": "Software (Windows, Office), la nube Azure, LinkedIn y videojuegos (Xbox). Muy fuerte en empresas; invierte mucho en inteligencia artificial, incluida su alianza con OpenAI.",
+   "fuente": "https://en.wikipedia.org/wiki/Microsoft",
+   "nivel": "S"
+  },
+  "NVDA": {
+   "nombre": "Nvidia",
+   "sector": "Tecnología",
+   "hace": "Diseña los procesadores gráficos que hoy mueven la inteligencia artificial, con su software CUDA como gran ventaja. No los fabrica: lo hace sobre todo TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/Nvidia",
+   "nivel": "S"
+  },
+  "ALV.DE": {
+   "nombre": "Allianz",
+   "sector": "Financiero",
+   "hace": "Aseguradora alemana (vida, salud, hogar, coche) y gestora de inversiones (PIMCO y Allianz Global Investors).",
+   "fuente": "https://en.wikipedia.org/wiki/Allianz",
+   "nivel": "S"
+  },
+  "NU": {
+   "nombre": "Nubank",
+   "sector": "Financiero",
+   "hace": "Banco digital de Brasil, sin oficinas, con tarjetas, cuentas y préstamos; también en México y Colombia. Crece rápido, pero el riesgo está en la morosidad del crédito al consumo.",
+   "fuente": "https://en.wikipedia.org/wiki/Nubank",
+   "nivel": "S"
+  },
+  "JPM": {
+   "nombre": "JPMorgan Chase",
+   "sector": "Financiero",
+   "hace": "El mayor banco de EE. UU.: banca de particulares, tarjetas, banca de inversión y gestión de activos. Su fuerte es la diversificación y el tamaño.",
+   "fuente": "https://en.wikipedia.org/wiki/JPMorgan_Chase",
+   "nivel": "S"
+  },
+  "ICICIBANK.NS": {
+   "nombre": "ICICI Bank",
+   "sector": "Financiero",
+   "hace": "Banco privado indio grande, con banca de particulares, empresas, seguros e inversión a través de filiales.",
+   "fuente": "https://en.wikipedia.org/wiki/ICICI_Bank",
+   "nivel": "S"
+  },
+  "GS": {
+   "nombre": "Goldman Sachs",
+   "sector": "Financiero",
+   "hace": "Banco de inversión de EE. UU.: asesora fusiones y salidas a bolsa, intermedia en mercados y gestiona patrimonios. Sus ingresos suben y bajan con los mercados.",
+   "fuente": "https://en.wikipedia.org/wiki/Goldman_Sachs",
+   "nivel": "S"
+  },
+  "AVGO": {
+   "nombre": "Broadcom",
+   "sector": "Tecnología",
+   "hace": "Diseña chips para redes y centros de datos, incluidos chips a medida de inteligencia artificial, y vende software de empresa (VMware). Gran parte de sus chips los fabrica TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/Broadcom",
+   "nivel": "S"
+  },
+  "GOOGL": {
+   "nombre": "Alphabet (Google)",
+   "sector": "Comunicaciones",
+   "hace": "Matriz de Google: buscador, YouTube, Android y la nube Google Cloud. Vive sobre todo de la publicidad; desarrolla sus propios chips (TPU) y la IA Gemini.",
+   "fuente": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+   "nivel": "S"
+  },
+  "JNJ": {
+   "nombre": "Johnson & Johnson",
+   "sector": "Salud",
+   "hace": "Gran empresa de salud: medicamentos y dispositivos médicos. Separó su negocio de consumo (Kenvue); arrastra pleitos por el talco.",
+   "fuente": "https://en.wikipedia.org/wiki/Johnson_%26_Johnson",
+   "nivel": "S"
+  },
+  "V": {
+   "nombre": "Visa",
+   "sector": "Financiero",
+   "hace": "Opera la red que mueve los pagos con tarjeta. No presta dinero ni asume el impago: cobra una pequeña comisión por cada operación.",
+   "fuente": "https://en.wikipedia.org/wiki/Visa_Inc.",
+   "nivel": "S"
+  },
+  "AMD": {
+   "nombre": "AMD",
+   "sector": "Tecnología",
+   "hace": "Diseña procesadores para ordenadores y servidores y chips gráficos y de IA; compite con Intel y Nvidia. No los fabrica: lo hace sobre todo TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/AMD",
+   "nivel": "S"
+  },
+  "COST": {
+   "nombre": "Costco",
+   "sector": "Consumo básico",
+   "hace": "Cadena de almacenes solo para socios. Vende con márgenes muy bajos y una parte muy importante de su beneficio viene de la cuota de socio.",
+   "fuente": "https://en.wikipedia.org/wiki/Costco",
+   "nivel": "S"
+  },
+  "AZN.L": {
+   "nombre": "AstraZeneca",
+   "sector": "Salud",
+   "hace": "Farmacéutica anglosueca, fuerte en oncología, enfermedades cardiovasculares, respiratorias y raras.",
+   "fuente": "https://en.wikipedia.org/wiki/AstraZeneca",
+   "nivel": "S"
+  },
+  "ASML.AS": {
+   "nombre": "ASML",
+   "sector": "Tecnología",
+   "hace": "Empresa neerlandesa que fabrica las máquinas de litografía para hacer chips; es la única que vende las de ultravioleta extremo (EUV), necesarias para los chips más avanzados. Las restricciones de exportación a China le afectan.",
+   "fuente": "https://en.wikipedia.org/wiki/ASML",
+   "nivel": "S"
+  },
+  "SHEL.L": {
+   "nombre": "Shell",
+   "sector": "Energía",
+   "hace": "Petrolera británica integrada, muy fuerte en gas natural licuado (GNL), además de refino y gasolineras.",
+   "fuente": "https://en.wikipedia.org/wiki/Shell_plc",
+   "nivel": "S"
+  },
+  "HSBA.L": {
+   "nombre": "HSBC",
+   "sector": "Financiero",
+   "hace": "Banco británico global con gran parte del beneficio en Hong Kong y Asia. Expuesto a la relación entre China y Occidente.",
+   "fuente": "https://en.wikipedia.org/wiki/HSBC",
+   "nivel": "S"
+  },
+  "PG": {
+   "nombre": "Procter & Gamble",
+   "sector": "Consumo básico",
+   "hace": "Productos de casa e higiene de marca: Ariel, Gillette, Pampers, Oral-B. Ventas estables porque se compran en cualquier ciclo económico.",
+   "fuente": "https://en.wikipedia.org/wiki/Procter_%26_Gamble",
+   "nivel": "S"
+  },
+  "MU": {
+   "nombre": "Micron Technology",
+   "sector": "Tecnología",
+   "hace": "Fabricante de EE. UU. de chips de memoria (DRAM, flash y HBM para IA). Fabrica sus propios chips; la memoria es un negocio muy cíclico.",
+   "fuente": "https://en.wikipedia.org/wiki/Micron_Technology",
+   "nivel": "S"
+  },
+  "ITUB4.SA": {
+   "nombre": "Itaú Unibanco",
+   "sector": "Financiero",
+   "hace": "El mayor banco privado de Brasil, con banca de particulares y empresas. Depende de la economía y los tipos brasileños.",
+   "fuente": "https://en.wikipedia.org/wiki/Ita%C3%BA_Unibanco",
+   "nivel": "S"
+  },
+  "SO": {
+   "nombre": "Southern Company",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada del sur de EE. UU.; ha construido nuevos reactores nucleares (Vogtle). Ingresos estables y mucha deuda.",
+   "fuente": "https://en.wikipedia.org/wiki/Southern_Company",
+   "nivel": "S"
+  },
+  "TTE.PA": {
+   "nombre": "TotalEnergies",
+   "sector": "Energía",
+   "hace": "Petrolera francesa que además crece en gas licuado y electricidad renovable.",
+   "fuente": "https://en.wikipedia.org/wiki/TotalEnergies",
+   "nivel": "S"
+  },
+  "VALE3.SA": {
+   "nombre": "Vale",
+   "sector": "Materiales",
+   "hace": "Minera brasileña, de las mayores del mundo en mineral de hierro; también níquel y cobre. Muy ligada a la demanda de acero de China y marcada por los desastres de sus presas.",
+   "fuente": "https://en.wikipedia.org/wiki/Vale_S.A.",
+   "nivel": "S"
+  },
+  "PLD": {
+   "nombre": "Prologis",
+   "sector": "Inmobiliario",
+   "hace": "REIT dueño de naves y centros logísticos en muchos países, que alquila a empresas de comercio y reparto.",
+   "fuente": "https://en.wikipedia.org/wiki/Prologis",
+   "nivel": "S"
+  },
+  "ABBV": {
+   "nombre": "AbbVie",
+   "sector": "Salud",
+   "hace": "Farmacéutica de EE. UU. centrada en inmunología (Skyrizi, Rinvoq), oncología, neurociencia y estética (Bótox). Tuvo que sustituir los ingresos de Humira tras perder la patente.",
+   "fuente": "https://en.wikipedia.org/wiki/AbbVie",
+   "nivel": "S"
+  },
+  "GOOG": {
+   "nombre": "Alphabet (Google), clase C",
+   "sector": "Comunicaciones",
+   "hace": "La misma empresa que GOOGL: buscador, YouTube, Android y la nube de Google, con la publicidad como ingreso principal. La clase C no da derecho a voto.",
+   "fuente": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+   "nivel": "S"
+  },
+  "KO": {
+   "nombre": "Coca-Cola",
+   "sector": "Consumo básico",
+   "hace": "Dueña de Coca-Cola, Fanta, Sprite y muchas bebidas. Vende sobre todo el concentrado y la marca; el embotellado lo hacen en gran parte socios.",
+   "fuente": "https://en.wikipedia.org/wiki/The_Coca-Cola_Company",
+   "nivel": "S"
+  },
+  "DUK": {
+   "nombre": "Duke Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada de EE. UU., en el sureste y el medio oeste. Negocio estable y muy endeudado.",
+   "fuente": "https://en.wikipedia.org/wiki/Duke_Energy",
+   "nivel": "S"
+  },
+  "COP": {
+   "nombre": "ConocoPhillips",
+   "sector": "Energía",
+   "hace": "Productora independiente de petróleo y gas de EE. UU.: extrae, pero no refina ni tiene gasolineras, así que depende más del precio del crudo.",
+   "fuente": "https://en.wikipedia.org/wiki/ConocoPhillips",
+   "nivel": "S"
+  },
+  "PETR4.SA": {
+   "nombre": "Petrobras (preferentes)",
+   "sector": "Energía",
+   "hace": "Petrolera de Brasil controlada por el Estado, fuerte en yacimientos marinos profundos (presal). La política influye en precios y dividendos. Estas son las acciones preferentes.",
+   "fuente": "https://en.wikipedia.org/wiki/Petrobras",
+   "nivel": "S"
+  },
+  "APP": {
+   "nombre": "AppLovin",
+   "sector": "Comunicaciones",
+   "hace": "Tecnología de publicidad para aplicaciones móviles: un motor de IA que coloca anuncios, sobre todo en juegos.",
+   "fuente": "https://en.wikipedia.org/wiki/AppLovin",
+   "nivel": "S"
+  },
+  "RELIANCE.NS": {
+   "nombre": "Reliance Industries",
+   "sector": "Energía",
+   "hace": "Conglomerado indio de Mukesh Ambani: refino y petroquímica, telecomunicaciones (Jio) y tiendas.",
+   "fuente": "https://en.wikipedia.org/wiki/Reliance_Industries",
+   "nivel": "S"
+  },
+  "MA": {
+   "nombre": "Mastercard",
+   "sector": "Financiero",
+   "hace": "Red de pagos con tarjeta, como Visa: cobra por cada operación y no presta el dinero.",
+   "fuente": "https://en.wikipedia.org/wiki/Mastercard",
+   "nivel": "S"
+  },
+  "2454.TW": {
+   "nombre": "MediaTek",
+   "sector": "Tecnología",
+   "hace": "Diseñador taiwanés de chips para móviles, televisores y conectividad. No tiene fábricas: fabrican terceros como TSMC.",
+   "fuente": "https://en.wikipedia.org/wiki/MediaTek",
+   "nivel": "S"
+  },
+  "SU.PA": {
+   "nombre": "Schneider Electric",
+   "sector": "Industria",
+   "hace": "Empresa francesa de gestión de la energía y automatización: material eléctrico, sistemas para edificios y centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/Schneider_Electric",
+   "nivel": "S"
+  },
+  "EQIX": {
+   "nombre": "Equinix",
+   "sector": "Inmobiliario",
+   "hace": "REIT de centros de datos neutrales donde empresas y operadores conectan sus redes entre sí.",
+   "fuente": "https://en.wikipedia.org/wiki/Equinix",
+   "nivel": "S"
+  },
+  "CAT": {
+   "nombre": "Caterpillar",
+   "sector": "Industria",
+   "hace": "Fabrica maquinaria de construcción y minería, motores y turbinas; sus generadores también se usan en centros de datos. Negocio cíclico.",
+   "fuente": "https://en.wikipedia.org/wiki/Caterpillar_Inc.",
+   "nivel": "S"
+  },
+  "GE": {
+   "nombre": "GE Aerospace",
+   "sector": "Industria",
+   "hace": "Lo que queda de General Electric: motores de avión (con Safran en CFM). Gana mucho con el mantenimiento de motores durante décadas.",
+   "fuente": "https://en.wikipedia.org/wiki/GE_Aerospace",
+   "nivel": "S"
+  },
+  "NEM": {
+   "nombre": "Newmont",
+   "sector": "Materiales",
+   "hace": "La mayor minera de oro del mundo, también con cobre. Su resultado sigue al precio del oro.",
+   "fuente": "https://en.wikipedia.org/wiki/Newmont",
+   "nivel": "S"
+  },
+  "AIR.PA": {
+   "nombre": "Airbus",
+   "sector": "Industria",
+   "hace": "Fabricante europeo de aviones comerciales (su principal negocio), helicópteros, defensa y espacio. Comparte casi en duopolio el mercado con Boeing.",
+   "fuente": "https://en.wikipedia.org/wiki/Airbus",
+   "nivel": "S"
+  },
+  "PETR3.SA": {
+   "nombre": "Petrobras (ordinarias)",
+   "sector": "Energía",
+   "hace": "Misma empresa que PETR4: petrolera de Brasil controlada por el Estado, fuerte en aguas profundas. Estas son las acciones con voto.",
+   "fuente": "https://en.wikipedia.org/wiki/Petrobras",
+   "nivel": "S"
+  },
+  "CEG": {
+   "nombre": "Constellation Energy",
+   "sector": "Servicios públicos",
+   "hace": "El mayor generador nuclear de EE. UU.; vende electricidad en mercados libres y a grandes empresas, incluidos centros de datos. No es una eléctrica regulada clásica.",
+   "fuente": "https://en.wikipedia.org/wiki/Constellation_Energy",
+   "nivel": "S"
+  },
+  "AI.PA": {
+   "nombre": "Air Liquide",
+   "sector": "Materiales",
+   "hace": "Empresa francesa de gases industriales y médicos, competidora de Linde, con contratos a largo plazo.",
+   "fuente": "https://en.wikipedia.org/wiki/Air_Liquide",
+   "nivel": "S"
+  },
+  "OR.PA": {
+   "nombre": "L'Oréal",
+   "sector": "Consumo básico",
+   "hace": "La mayor empresa de cosmética del mundo: peluquería, maquillaje, cuidado de la piel y perfumes, del gran consumo al lujo.",
+   "fuente": "https://en.wikipedia.org/wiki/L%27Or%C3%A9al",
+   "nivel": "S"
+  },
+  "AMT": {
+   "nombre": "American Tower",
+   "sector": "Inmobiliario",
+   "hace": "REIT dueño de torres de telefonía que alquila a operadores móviles de muchos países, y algunos centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/American_Tower",
+   "nivel": "S"
+  },
+  "0001.HK": {
+   "nombre": "CK Hutchison",
+   "sector": "Industria",
+   "hace": "Conglomerado de Hong Kong de la familia Li: puertos, tiendas (Watsons), telecomunicaciones e infraestructuras. La venta de parte de sus puertos se ha politizado entre China y EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/CK_Hutchison_Holdings",
+   "nivel": "S"
+  },
+  "INTC": {
+   "nombre": "Intel",
+   "sector": "Tecnología",
+   "hace": "Diseña procesadores para ordenadores y servidores y, a diferencia de casi todos sus rivales, tiene fábricas propias; intenta además fabricar para terceros, con dificultades.",
+   "fuente": "https://en.wikipedia.org/wiki/Intel",
+   "nivel": "S"
+  },
+  "SAF.PA": {
+   "nombre": "Safran",
+   "sector": "Industria",
+   "hace": "Grupo francés de motores de avión (CFM, con GE), equipamiento aeronáutico y defensa. El mantenimiento de motores es clave.",
+   "fuente": "https://en.wikipedia.org/wiki/Safran",
+   "nivel": "S"
+  },
+  "SAN.PA": {
+   "nombre": "Sanofi",
+   "sector": "Salud",
+   "hace": "Farmacéutica francesa: inmunología (Dupixent, con Regeneron), vacunas y enfermedades raras.",
+   "fuente": "https://en.wikipedia.org/wiki/Sanofi",
+   "nivel": "S"
+  },
+  "ENR.DE": {
+   "nombre": "Siemens Energy (Omterra)",
+   "sector": "Industria",
+   "hace": "Fabrica turbinas de gas, equipos de red eléctrica y aerogeneradores (Siemens Gamesa). Anunció en 2026 su cambio de nombre a Omterra. El negocio eólico le ha dado pérdidas.",
+   "fuente": "https://en.wikipedia.org/wiki/Omterra",
+   "nivel": "S"
+  },
+  "AMGN": {
+   "nombre": "Amgen",
+   "sector": "Salud",
+   "hace": "Biotecnológica de EE. UU. de medicamentos biológicos para cáncer, huesos, inflamación y enfermedades raras.",
+   "fuente": "https://en.wikipedia.org/wiki/Amgen",
+   "nivel": "S"
+  },
+  "DIS": {
+   "nombre": "Walt Disney",
+   "sector": "Comunicaciones",
+   "hace": "Cine y series (Disney, Pixar, Marvel), Disney+ y televisión (incluida ESPN), parques temáticos y cruceros. Los parques son una fuente muy importante de beneficio.",
+   "fuente": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company",
+   "nivel": "S"
+  },
+  "PM": {
+   "nombre": "Philip Morris International",
+   "sector": "Consumo básico",
+   "hace": "Tabacalera que vende Marlboro fuera de EE. UU. y apuesta por productos sin combustión (IQOS, bolsas de nicotina Zyn).",
+   "fuente": "https://en.wikipedia.org/wiki/Philip_Morris_International",
+   "nivel": "S"
+  },
+  "WBC.AX": {
+   "nombre": "Westpac",
+   "sector": "Financiero",
+   "hace": "Uno de los cuatro grandes bancos de Australia, el más antiguo, muy centrado en hipotecas.",
+   "fuente": "https://en.wikipedia.org/wiki/Westpac",
+   "nivel": "S"
+  },
+  "ANZ.AX": {
+   "nombre": "ANZ",
+   "sector": "Financiero",
+   "hace": "Uno de los cuatro grandes bancos de Australia y Nueva Zelanda, con banca de empresas en Asia.",
+   "fuente": "https://en.wikipedia.org/wiki/ANZ_(bank)",
+   "nivel": "S"
+  },
+  "VMC": {
+   "nombre": "Vulcan Materials",
+   "sector": "Materiales",
+   "hace": "Produce áridos (piedra machacada, arena y grava) para construcción en EE. UU. Las canteras cercanas a las obras son difíciles de replicar.",
+   "fuente": "https://en.wikipedia.org/wiki/Vulcan_Materials_Company",
+   "nivel": "S"
+  },
+  "HD": {
+   "nombre": "Home Depot",
+   "sector": "Consumo discrecional",
+   "hace": "La mayor cadena de bricolaje y materiales de obra, para particulares y profesionales. Depende de la vivienda y las reformas.",
+   "fuente": "https://en.wikipedia.org/wiki/Home_Depot",
+   "nivel": "S"
+  },
+  "NAB.AX": {
+   "nombre": "National Australia Bank",
+   "sector": "Financiero",
+   "hace": "Uno de los cuatro grandes bancos de Australia, con fuerte peso en préstamos a empresas.",
+   "fuente": "https://en.wikipedia.org/wiki/National_Australia_Bank",
+   "nivel": "S"
+  },
+  "ECL": {
+   "nombre": "Ecolab",
+   "sector": "Materiales",
+   "hace": "Productos y servicios de limpieza, higiene y tratamiento de agua para hoteles, restaurantes, hospitales e industria.",
+   "fuente": "https://en.wikipedia.org/wiki/Ecolab",
+   "nivel": "S"
+  },
+  "MLM": {
+   "nombre": "Martin Marietta",
+   "sector": "Materiales",
+   "hace": "Áridos, cemento y materiales pesados para construcción en EE. UU.; vive de las obras públicas y privadas.",
+   "fuente": "https://en.wikipedia.org/wiki/Martin_Marietta_Materials",
+   "nivel": "S"
+  },
+  "DTE.DE": {
+   "nombre": "Deutsche Telekom",
+   "sector": "Comunicaciones",
+   "hace": "Operadora alemana de telecomunicaciones; su activo más importante es T-Mobile US, que controla.",
+   "fuente": "https://en.wikipedia.org/wiki/Deutsche_Telekom",
+   "nivel": "S"
+  },
+  "SHW": {
+   "nombre": "Sherwin-Williams",
+   "sector": "Materiales",
+   "hace": "Pinturas y recubrimientos, con red propia de tiendas para pintores profesionales, que es su gran ventaja.",
+   "fuente": "https://en.wikipedia.org/wiki/Sherwin-Williams",
+   "nivel": "S"
+  },
+  "RTX": {
+   "nombre": "RTX",
+   "sector": "Industria",
+   "hace": "Grupo de aeroespacio y defensa: motores Pratt & Whitney, componentes Collins y misiles y radares Raytheon.",
+   "fuente": "https://en.wikipedia.org/wiki/RTX_Corporation",
+   "nivel": "S"
+  },
+  "MRK": {
+   "nombre": "Merck (MSD)",
+   "sector": "Salud",
+   "hace": "Farmacéutica de EE. UU.; su superventas es el anticanceroso Keytruda, cuya pérdida de patente a finales de la década es el gran reto. Fuera de EE. UU. se llama MSD.",
+   "fuente": "https://en.wikipedia.org/wiki/Merck_%26_Co.",
+   "nivel": "S"
+  },
+  "TXN": {
+   "nombre": "Texas Instruments",
+   "sector": "Tecnología",
+   "hace": "Fabrica chips analógicos y microcontroladores para industria y coches, en sus propias fábricas. Miles de productos de larga vida, no chips punteros de IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Texas_Instruments",
+   "nivel": "S"
+  },
+  "BHARTIARTL.NS": {
+   "nombre": "Bharti Airtel",
+   "sector": "Comunicaciones",
+   "hace": "Operadora de telecomunicaciones india, con móvil y banda ancha en India y África.",
+   "fuente": "https://en.wikipedia.org/wiki/Bharti_Airtel",
+   "nivel": "S"
+  },
+  "AEP": {
+   "nombre": "American Electric Power",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica regulada de EE. UU. con una de las mayores redes de transporte del país.",
+   "fuente": "https://en.wikipedia.org/wiki/American_Electric_Power",
+   "nivel": "S"
+  },
+  "RR.L": {
+   "nombre": "Rolls-Royce",
+   "sector": "Industria",
+   "hace": "Motores para aviones de fuselaje ancho, defensa y sistemas de energía. No fabrica los coches Rolls-Royce (son de BMW).",
+   "fuente": "https://en.wikipedia.org/wiki/Rolls-Royce_Holdings",
+   "nivel": "S"
+  },
+  "BNP.PA": {
+   "nombre": "BNP Paribas",
+   "sector": "Financiero",
+   "hace": "El mayor banco francés: banca comercial, de inversión, seguros y gestión de activos.",
+   "fuente": "https://en.wikipedia.org/wiki/BNP_Paribas",
+   "nivel": "S"
+  },
+  "CMCSA": {
+   "nombre": "Comcast",
+   "sector": "Comunicaciones",
+   "hace": "Internet y televisión por cable en EE. UU. (Xfinity), además de NBCUniversal, parques Universal y Sky. En junio de 2026 anunció que separará NBCUniversal y Sky en otra empresa cotizada.",
+   "fuente": "https://en.wikipedia.org/wiki/Comcast",
+   "nivel": "S"
+  },
+  "MC.PA": {
+   "nombre": "LVMH",
+   "sector": "Consumo discrecional",
+   "hace": "El mayor grupo de lujo: Louis Vuitton, Dior, champán y coñac, joyería (Tiffany) y tiendas Sephora. Controlado por la familia Arnault.",
+   "fuente": "https://en.wikipedia.org/wiki/LVMH",
+   "nivel": "S"
+  },
+  "MCD": {
+   "nombre": "McDonald's",
+   "sector": "Consumo discrecional",
+   "hace": "Cadena de comida rápida. La mayoría de locales son franquicias: gana sobre todo con alquileres y royalties.",
+   "fuente": "https://en.wikipedia.org/wiki/McDonald%27s",
+   "nivel": "S"
+  },
+  "PSA": {
+   "nombre": "Public Storage",
+   "sector": "Inmobiliario",
+   "hace": "REIT de trasteros de alquiler en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Public_Storage",
+   "nivel": "S"
+  },
+  "APD": {
+   "nombre": "Air Products",
+   "sector": "Materiales",
+   "hace": "Gases industriales (hidrógeno, oxígeno, nitrógeno); ha invertido fuerte en grandes proyectos de hidrógeno, que aumentan el riesgo.",
+   "fuente": "https://en.wikipedia.org/wiki/Air_Products",
+   "nivel": "S"
+  },
+  "FER.MC": {
+   "nombre": "Ferrovial",
+   "sector": "Industria",
+   "hace": "Construye y explota infraestructuras, sobre todo autopistas de peaje y aeropuertos; gran parte del valor está en Norteamérica. Trasladó su sede a Países Bajos.",
+   "fuente": "https://en.wikipedia.org/wiki/Ferrovial",
+   "nivel": "S"
+  },
+  "NUE": {
+   "nombre": "Nucor",
+   "sector": "Materiales",
+   "hace": "El mayor productor de acero de EE. UU., con hornos eléctricos que reciclan chatarra.",
+   "fuente": "https://en.wikipedia.org/wiki/Nucor",
+   "nivel": "S"
+  },
+  "CRH": {
+   "nombre": "CRH",
+   "sector": "Materiales",
+   "hace": "Materiales de construcción (cemento, áridos, asfalto) con la mayor parte del negocio en Norteamérica.",
+   "fuente": "https://en.wikipedia.org/wiki/CRH_plc",
+   "nivel": "S"
+  },
+  "SPG": {
+   "nombre": "Simon Property Group",
+   "sector": "Inmobiliario",
+   "hace": "REIT de centros comerciales y outlets, sobre todo en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Simon_Property_Group",
+   "nivel": "S"
+  },
+  "UNH": {
+   "nombre": "UnitedHealth",
+   "sector": "Salud",
+   "hace": "La mayor aseguradora médica de EE. UU. (UnitedHealthcare) y servicios sanitarios, farmacia y datos (Optum). Muy expuesta a la regulación.",
+   "fuente": "https://en.wikipedia.org/wiki/UnitedHealth_Group",
+   "nivel": "S"
+  },
+  "ULVR.L": {
+   "nombre": "Unilever",
+   "sector": "Consumo básico",
+   "hace": "Productos de consumo de marca: Dove, Knorr, Hellmann's, detergentes. Fuerte en países emergentes; separó el negocio de helados.",
+   "fuente": "https://en.wikipedia.org/wiki/Unilever",
+   "nivel": "S"
+  },
+  "CSL.AX": {
+   "nombre": "CSL",
+   "sector": "Salud",
+   "hace": "Biotecnológica australiana: medicamentos derivados del plasma sanguíneo y vacunas contra la gripe.",
+   "fuente": "https://en.wikipedia.org/wiki/CSL_Limited",
+   "nivel": "S"
+  },
+  "WMB": {
+   "nombre": "Williams Companies",
+   "sector": "Energía",
+   "hace": "Gasoductos y tratamiento de gas natural en EE. UU.; cobra por transportar, menos expuesta al precio del gas.",
+   "fuente": "https://en.wikipedia.org/wiki/Williams_Companies",
+   "nivel": "S"
+  },
+  "ADI": {
+   "nombre": "Analog Devices",
+   "sector": "Tecnología",
+   "hace": "Chips analógicos y de señal para industria, coche y comunicaciones. Combina fábricas propias y externas.",
+   "fuente": "https://en.wikipedia.org/wiki/Analog_Devices",
+   "nivel": "S"
+  },
+  "MO": {
+   "nombre": "Altria",
+   "sector": "Consumo básico",
+   "hace": "Tabacalera que vende Marlboro solo en EE. UU.; negocio en declive en volumen, sostenido subiendo precios y con dividendo alto.",
+   "fuente": "https://en.wikipedia.org/wiki/Altria",
+   "nivel": "S"
+  },
+  "PSX": {
+   "nombre": "Phillips 66",
+   "sector": "Energía",
+   "hace": "Refina petróleo, transporta y procesa hidrocarburos, hace químicos y tiene gasolineras. No extrae crudo como negocio principal.",
+   "fuente": "https://en.wikipedia.org/wiki/Phillips_66",
+   "nivel": "S"
+  },
+  "TRV": {
+   "nombre": "Travelers",
+   "sector": "Financiero",
+   "hace": "Aseguradora de EE. UU. de daños: empresas, coche y hogar. Las catástrofes naturales pesan en sus resultados.",
+   "fuente": "https://en.wikipedia.org/wiki/The_Travelers_Companies",
+   "nivel": "S"
+  },
+  "AMS.MC": {
+   "nombre": "Amadeus",
+   "sector": "Consumo discrecional",
+   "hace": "Tecnología española para viajes: sistema de reservas que usan agencias y aerolíneas y software para aeropuertos y hoteles. Depende del volumen de viajes.",
+   "fuente": "https://en.wikipedia.org/wiki/Amadeus_IT_Group",
+   "nivel": "S"
+  },
+  "MUV2.DE": {
+   "nombre": "Munich Re",
+   "sector": "Financiero",
+   "hace": "Reaseguradora alemana, de las mayores del mundo: asegura a las aseguradoras. Las grandes catástrofes le afectan.",
+   "fuente": "https://en.wikipedia.org/wiki/Munich_Re",
+   "nivel": "S"
+  },
+  "VZ": {
+   "nombre": "Verizon",
+   "sector": "Comunicaciones",
+   "hace": "Gran operadora de móvil e internet de EE. UU. Negocio maduro, con mucha deuda y dividendo alto.",
+   "fuente": "https://en.wikipedia.org/wiki/Verizon",
+   "nivel": "S"
+  },
+  "QCOM": {
+   "nombre": "Qualcomm",
+   "sector": "Tecnología",
+   "hace": "Diseña chips para móviles y cobra licencias por sus patentes de telefonía. No tiene fábricas.",
+   "fuente": "https://en.wikipedia.org/wiki/Qualcomm",
+   "nivel": "S"
+  },
+  "TTWO": {
+   "nombre": "Take-Two Interactive",
+   "sector": "Comunicaciones",
+   "hace": "Editora de videojuegos: GTA (Rockstar), NBA 2K y juegos móviles (Zynga). Muy dependiente del éxito de sus grandes sagas.",
+   "fuente": "https://en.wikipedia.org/wiki/Take-Two_Interactive",
+   "nivel": "S"
+  },
+  "ITX.MC": {
+   "nombre": "Inditex",
+   "sector": "Consumo discrecional",
+   "hace": "Dueño de Zara, Pull&Bear, Massimo Dutti y Bershka. Su fuerte es pasar muy rápido del diseño a la tienda; producción en gran parte subcontratada.",
+   "fuente": "https://en.wikipedia.org/wiki/Inditex",
+   "nivel": "S"
+  },
+  "VMRK": {
+   "nombre": "Vivmark Residential",
+   "sector": "Inmobiliario",
+   "hace": "REIT de apartamentos en alquiler en EE. UU., antes llamado Equity Residential.",
+   "fuente": "https://en.wikipedia.org/wiki/Vivmark_Residential",
+   "nivel": "S"
+  },
+  "0002.HK": {
+   "nombre": "CLP Holdings",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica de Hong Kong (China Light and Power), con activos en China, Australia e India.",
+   "fuente": "https://en.wikipedia.org/wiki/CLP_Group",
+   "nivel": "S"
+  },
+  "0669.HK": {
+   "nombre": "Techtronic Industries",
+   "sector": "Industria",
+   "hace": "Fabricante de herramientas eléctricas (Milwaukee, Ryobi) y productos de limpieza; vende mucho en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Techtronic_Industries",
+   "nivel": "S"
+  },
+  "CL": {
+   "nombre": "Colgate-Palmolive",
+   "sector": "Consumo básico",
+   "hace": "Higiene bucal y personal, limpieza y comida para mascotas (Hill's). Muy presente en países emergentes.",
+   "fuente": "https://en.wikipedia.org/wiki/Colgate-Palmolive",
+   "nivel": "S"
+  },
+  "0016.HK": {
+   "nombre": "Sun Hung Kai Properties",
+   "sector": "Inmobiliario",
+   "hace": "Una de las mayores promotoras inmobiliarias de Hong Kong: vivienda, centros comerciales y oficinas.",
+   "fuente": "https://en.wikipedia.org/wiki/Sun_Hung_Kai_Properties",
+   "nivel": "S"
+  },
+  "MPWR": {
+   "nombre": "Monolithic Power Systems",
+   "sector": "Tecnología",
+   "hace": "Diseña chips de gestión de la energía (incluidos los que alimentan servidores de IA); fabrica con terceros.",
+   "fuente": "https://en.wikipedia.org/wiki/Monolithic_Power_Systems",
+   "nivel": "S"
+  },
+  "VTR": {
+   "nombre": "Ventas",
+   "sector": "Inmobiliario",
+   "hace": "REIT de residencias de mayores, edificios médicos y de investigación.",
+   "fuente": "https://en.wikipedia.org/wiki/Ventas_(company)",
+   "nivel": "S"
+  },
+  "STLD": {
+   "nombre": "Steel Dynamics",
+   "sector": "Materiales",
+   "hace": "Siderúrgica de EE. UU. con hornos eléctricos de chatarra; también invierte en aluminio.",
+   "fuente": "https://en.wikipedia.org/wiki/Steel_Dynamics",
+   "nivel": "S"
+  },
+  "VLO": {
+   "nombre": "Valero Energy",
+   "sector": "Energía",
+   "hace": "Refinadora independiente: convierte crudo en gasolina y gasóleo, y produce combustibles renovables. Vive del margen de refino.",
+   "fuente": "https://en.wikipedia.org/wiki/Valero_Energy",
+   "nivel": "S"
+  },
+  "MPC": {
+   "nombre": "Marathon Petroleum",
+   "sector": "Energía",
+   "hace": "Refinadora de petróleo de EE. UU. y oleoductos a través de MPLX. Depende del margen de refino.",
+   "fuente": "https://en.wikipedia.org/wiki/Marathon_Petroleum",
+   "nivel": "S"
+  },
+  "TGT": {
+   "nombre": "Target",
+   "sector": "Consumo básico",
+   "hace": "Cadena de grandes almacenes de descuento en EE. UU., con ropa y hogar además de alimentación.",
+   "fuente": "https://en.wikipedia.org/wiki/Target_Corporation",
+   "nivel": "S"
+  },
+  "O": {
+   "nombre": "Realty Income",
+   "sector": "Inmobiliario",
+   "hace": "REIT de locales comerciales alquilados a un solo inquilino con contratos largos; conocido por pagar dividendo mensual.",
+   "fuente": "https://en.wikipedia.org/wiki/Realty_Income",
+   "nivel": "S"
+  },
+  "D": {
+   "nombre": "Dominion Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica regulada de Virginia y las Carolinas; su zona concentra muchos centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/Dominion_Energy",
+   "nivel": "S"
+  },
+  "T": {
+   "nombre": "AT&T",
+   "sector": "Comunicaciones",
+   "hace": "Operadora de móvil y fibra de EE. UU. Vendió sus aventuras en televisión y cine para volver a las telecomunicaciones.",
+   "fuente": "https://en.wikipedia.org/wiki/AT%26T",
+   "nivel": "S"
+  },
+  "REP.MC": {
+   "nombre": "Repsol",
+   "sector": "Energía",
+   "hace": "Petrolera y energética española: extracción, refino, gasolineras, químicos y electricidad.",
+   "fuente": "https://en.wikipedia.org/wiki/Repsol",
+   "nivel": "S"
+  },
+  "2388.HK": {
+   "nombre": "BOC Hong Kong",
+   "sector": "Financiero",
+   "hace": "Banco de Hong Kong, filial de Bank of China; es uno de los que emiten billetes en la ciudad y compensa yuanes.",
+   "fuente": "https://en.wikipedia.org/wiki/Bank_of_China_(Hong_Kong)",
+   "nivel": "S"
+  },
+  "LT.NS": {
+   "nombre": "Larsen & Toubro",
+   "sector": "Industria",
+   "hace": "Gran grupo indio de ingeniería y construcción, con defensa y filiales tecnológicas.",
+   "fuente": "https://en.wikipedia.org/wiki/Larsen_%26_Toubro",
+   "nivel": "S"
+  },
+  "MDLZ": {
+   "nombre": "Mondelez",
+   "sector": "Consumo básico",
+   "hace": "Galletas y chocolate: Oreo, Milka, Toblerone. El precio del cacao afecta a sus márgenes.",
+   "fuente": "https://en.wikipedia.org/wiki/Mondelez_International",
+   "nivel": "S"
+  },
+  "7203.T": {
+   "nombre": "Toyota",
+   "sector": "Consumo discrecional",
+   "hace": "El mayor fabricante de coches del mundo por ventas; fuerte en híbridos y lento en eléctricos puros. También vende Lexus.",
+   "fuente": "https://en.wikipedia.org/wiki/Toyota",
+   "nivel": "S"
+  },
+  "PEP": {
+   "nombre": "PepsiCo",
+   "sector": "Consumo básico",
+   "hace": "Pepsi y otras bebidas, y además aperitivos (Lay's, Doritos), que son una parte muy importante del negocio.",
+   "fuente": "https://en.wikipedia.org/wiki/PepsiCo",
+   "nivel": "S"
+  },
+  "PPG": {
+   "nombre": "PPG Industries",
+   "sector": "Materiales",
+   "hace": "Pinturas y recubrimientos industriales, para aviones, coches y edificios.",
+   "fuente": "https://en.wikipedia.org/wiki/PPG_Industries",
+   "nivel": "S"
+  },
+  "8306.T": {
+   "nombre": "Mitsubishi UFJ Financial",
+   "sector": "Financiero",
+   "hace": "El mayor grupo bancario de Japón; tiene una participación importante en Morgan Stanley. Se beneficia de la subida de tipos en Japón.",
+   "fuente": "https://en.wikipedia.org/wiki/MUFG",
+   "nivel": "S"
+  },
+  "WES.AX": {
+   "nombre": "Wesfarmers",
+   "sector": "Consumo discrecional",
+   "hace": "Conglomerado australiano: cadenas Bunnings (bricolaje), Kmart y otras, además de químicos, litio y salud.",
+   "fuente": "https://en.wikipedia.org/wiki/Wesfarmers",
+   "nivel": "S"
+  },
+  "FCX": {
+   "nombre": "Freeport-McMoRan",
+   "sector": "Materiales",
+   "hace": "Gran minera de cobre, con oro y molibdeno; su mina de Grasberg (Indonesia) es clave. Sigue al precio del cobre.",
+   "fuente": "https://en.wikipedia.org/wiki/Freeport-McMoRan",
+   "nivel": "S"
+  },
+  "CBRE": {
+   "nombre": "CBRE",
+   "sector": "Inmobiliario",
+   "hace": "La mayor consultora de inmuebles comerciales: intermedia alquileres y ventas y gestiona edificios. Presta servicios; no es principalmente propietaria.",
+   "fuente": "https://en.wikipedia.org/wiki/CBRE_Group",
+   "nivel": "S"
+  },
+  "MQG.AX": {
+   "nombre": "Macquarie",
+   "sector": "Financiero",
+   "hace": "Grupo financiero australiano, muy conocido por invertir y gestionar infraestructuras; también banca y materias primas.",
+   "fuente": "https://en.wikipedia.org/wiki/Macquarie_Group",
+   "nivel": "S"
+  },
+  "CCI": {
+   "nombre": "Crown Castle",
+   "sector": "Inmobiliario",
+   "hace": "REIT de infraestructura de comunicaciones en EE. UU., sobre todo torres de telefonía que alquila a operadores.",
+   "fuente": "https://en.wikipedia.org/wiki/Crown_Castle",
+   "nivel": "S"
+  },
+  "TJX": {
+   "nombre": "TJX",
+   "sector": "Consumo discrecional",
+   "hace": "Tiendas de ropa y hogar con descuento (TJ Maxx, TK Maxx, Marshalls): compra excedentes de marcas y los vende barato.",
+   "fuente": "https://en.wikipedia.org/wiki/TJX",
+   "nivel": "S"
+  },
+  "TMUS": {
+   "nombre": "T-Mobile US",
+   "sector": "Comunicaciones",
+   "hace": "Operadora de móvil de EE. UU.; su accionista de control es Deutsche Telekom.",
+   "fuente": "https://en.wikipedia.org/wiki/T-Mobile_US",
+   "nivel": "S"
+  },
+  "CABK.MC": {
+   "nombre": "CaixaBank",
+   "sector": "Financiero",
+   "hace": "El mayor banco por cuota en España tras absorber Bankia; banca y seguros. El Estado español sigue siendo accionista. También opera en Portugal (BPI).",
+   "fuente": "https://en.wikipedia.org/wiki/CaixaBank",
+   "nivel": "S"
+  },
+  "LYV": {
+   "nombre": "Live Nation",
+   "sector": "Comunicaciones",
+   "hace": "Organiza conciertos, gestiona recintos y vende entradas (Ticketmaster). Su dominio le ha traído pleitos de competencia en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Live_Nation_Entertainment",
+   "nivel": "S"
+  },
+  "EOG": {
+   "nombre": "EOG Resources",
+   "sector": "Energía",
+   "hace": "Productora de petróleo y gas de esquisto en EE. UU.; no refina.",
+   "fuente": "https://en.wikipedia.org/wiki/EOG_Resources",
+   "nivel": "S"
+  },
+  "TMO": {
+   "nombre": "Thermo Fisher",
+   "sector": "Salud",
+   "hace": "Vende instrumentos, reactivos y servicios a laboratorios, farmacéuticas y hospitales. Es el proveedor de la ciencia más que quien descubre fármacos.",
+   "fuente": "https://en.wikipedia.org/wiki/Thermo_Fisher_Scientific",
+   "nivel": "S"
+  },
+  "CS.PA": {
+   "nombre": "AXA",
+   "sector": "Financiero",
+   "hace": "Aseguradora francesa internacional: daños, vida y salud.",
+   "fuente": "https://en.wikipedia.org/wiki/Axa",
+   "nivel": "S"
+  },
+  "GEV": {
+   "nombre": "GE Vernova",
+   "sector": "Industria",
+   "hace": "La rama de energía escindida de General Electric: turbinas de gas, equipos de red eléctrica y aerogeneradores. Se beneficia del auge de demanda eléctrica; la eólica ha dado pérdidas.",
+   "fuente": "https://en.wikipedia.org/wiki/GE_Vernova",
+   "nivel": "S"
+  },
+  "AENA.MC": {
+   "nombre": "Aena",
+   "sector": "Industria",
+   "hace": "Gestiona los aeropuertos españoles y participa en otros en el extranjero. El Estado tiene el 51 %; las tarifas aeroportuarias están reguladas y también gana con tiendas y aparcamientos.",
+   "fuente": "https://es.wikipedia.org/wiki/Aena",
+   "nivel": "S"
+  },
+  "KLAC": {
+   "nombre": "KLA",
+   "sector": "Tecnología",
+   "hace": "Máquinas que inspeccionan y miden obleas para detectar defectos en la fabricación de chips. No fabrica chips.",
+   "fuente": "https://en.wikipedia.org/wiki/KLA_Corporation",
+   "nivel": "S"
+  },
+  "NXPI": {
+   "nombre": "NXP Semiconductors",
+   "sector": "Tecnología",
+   "hace": "Chips para coches, industria y pagos sin contacto. Empresa neerlandesa, antigua filial de Philips.",
+   "fuente": "https://en.wikipedia.org/wiki/NXP_Semiconductors",
+   "nivel": "S"
+  },
+  "DLR": {
+   "nombre": "Digital Realty",
+   "sector": "Inmobiliario",
+   "hace": "REIT de centros de datos en muchos países, que alquila a nubes y empresas.",
+   "fuente": "https://en.wikipedia.org/wiki/Digital_Realty",
+   "nivel": "S"
+  },
+  "BAC": {
+   "nombre": "Bank of America",
+   "sector": "Financiero",
+   "hace": "Uno de los mayores bancos de EE. UU.: particulares, gestión de patrimonios (Merrill) y banca de inversión. Muy sensible a los tipos de interés.",
+   "fuente": "https://en.wikipedia.org/wiki/Bank_of_America",
+   "nivel": "S"
+  },
+  "SRE": {
+   "nombre": "Sempra",
+   "sector": "Servicios públicos",
+   "hace": "Compañía de redes de gas y electricidad en California y Texas, con infraestructura de gas natural licuado.",
+   "fuente": "https://en.wikipedia.org/wiki/Sempra",
+   "nivel": "S"
+  },
+  "BATS.L": {
+   "nombre": "British American Tobacco",
+   "sector": "Consumo básico",
+   "hace": "Tabacalera británica (Lucky Strike, Dunhill, Camel en EE. UU.) que impulsa vapeo y nicotina oral.",
+   "fuente": "https://en.wikipedia.org/wiki/British_American_Tobacco",
+   "nivel": "S"
+  },
+  "0823.HK": {
+   "nombre": "Link REIT",
+   "sector": "Inmobiliario",
+   "hace": "El mayor REIT de Asia por tamaño de cartera en Hong Kong: centros comerciales de barrio y aparcamientos, además de activos fuera.",
+   "fuente": "https://en.wikipedia.org/wiki/Link_REIT",
+   "nivel": "S"
+  },
+  "MNST": {
+   "nombre": "Monster Beverage",
+   "sector": "Consumo básico",
+   "hace": "Bebidas energéticas (Monster). Coca-Cola es accionista y distribuye gran parte.",
+   "fuente": "https://en.wikipedia.org/wiki/Monster_Beverage",
+   "nivel": "S"
+  },
+  "KMB": {
+   "nombre": "Kimberly-Clark",
+   "sector": "Consumo básico",
+   "hace": "Pañales (Huggies), pañuelos (Kleenex) y papel higiénico. En noviembre de 2026 completó la compra de Kenvue (la antigua rama de consumo de Johnson & Johnson).",
+   "fuente": "https://en.wikipedia.org/wiki/Kimberly-Clark",
+   "nivel": "S"
+  },
+  "SBIN.NS": {
+   "nombre": "State Bank of India",
+   "sector": "Financiero",
+   "hace": "El mayor banco de India, de mayoría estatal.",
+   "fuente": "https://en.wikipedia.org/wiki/State_Bank_of_India",
+   "nivel": "S"
+  },
+  "NFLX": {
+   "nombre": "Netflix",
+   "sector": "Comunicaciones",
+   "hace": "Plataforma de vídeo en streaming por suscripción, con publicidad en los planes baratos; produce contenidos propios.",
+   "fuente": "https://en.wikipedia.org/wiki/Netflix",
+   "nivel": "S"
+  },
+  "MRVL": {
+   "nombre": "Marvell Technology",
+   "sector": "Tecnología",
+   "hace": "Diseña chips para centros de datos y redes, incluidos chips a medida para grandes nubes. No tiene fábricas.",
+   "fuente": "https://en.wikipedia.org/wiki/Marvell_Technology",
+   "nivel": "S"
+  },
+  "XEL": {
+   "nombre": "Xcel Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada en el centro y oeste de EE. UU., con mucha eólica.",
+   "fuente": "https://en.wikipedia.org/wiki/Xcel_Energy",
+   "nivel": "S"
+  },
+  "IFX.DE": {
+   "nombre": "Infineon",
+   "sector": "Tecnología",
+   "hace": "Fabricante alemán de chips de potencia y para coches; fuerte en la gestión de electricidad.",
+   "fuente": "https://en.wikipedia.org/wiki/Infineon_Technologies",
+   "nivel": "S"
+  },
+  "EXR": {
+   "nombre": "Extra Space Storage",
+   "sector": "Inmobiliario",
+   "hace": "REIT de trasteros de alquiler en EE. UU.; también gestiona los de terceros.",
+   "fuente": "https://en.wikipedia.org/wiki/Extra_Space_Storage",
+   "nivel": "S"
+  },
+  "IRM": {
+   "nombre": "Iron Mountain",
+   "sector": "Inmobiliario",
+   "hace": "Custodia documentos y datos de empresas y crece en centros de datos. Es un REIT.",
+   "fuente": "https://en.wikipedia.org/wiki/Iron_Mountain_(company)",
+   "nivel": "S"
+  },
+  "ETR": {
+   "nombre": "Entergy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica regulada del sur de EE. UU. (Luisiana, Arkansas, Misisipi, Texas), con centrales nucleares.",
+   "fuente": "https://en.wikipedia.org/wiki/Entergy",
+   "nivel": "S"
+  },
+  "2317.TW": {
+   "nombre": "Foxconn (Hon Hai)",
+   "sector": "Tecnología",
+   "hace": "El mayor ensamblador de electrónica del mundo: monta iPhone y servidores de IA para otras marcas. Vende fabricación, con márgenes bajos.",
+   "fuente": "https://en.wikipedia.org/wiki/Foxconn",
+   "nivel": "S"
+  },
+  "BP.L": {
+   "nombre": "BP",
+   "sector": "Energía",
+   "hace": "Petrolera británica integrada: producción, refino y gasolineras. Ha rebajado su giro a las renovables para volver al petróleo y gas.",
+   "fuente": "https://en.wikipedia.org/wiki/BP",
+   "nivel": "S"
+  },
+  "TRGP": {
+   "nombre": "Targa Resources",
+   "sector": "Energía",
+   "hace": "Infraestructura de gas natural y líquidos del gas en EE. UU. (tratamiento, transporte y exportación).",
+   "fuente": "https://en.wikipedia.org/wiki/Targa_Resources",
+   "nivel": "S"
+  },
+  "AXP": {
+   "nombre": "American Express",
+   "sector": "Financiero",
+   "hace": "Tarjetas para clientes de alto gasto. A diferencia de Visa, ella misma emite, presta y asume el riesgo de impago.",
+   "fuente": "https://en.wikipedia.org/wiki/American_Express",
+   "nivel": "S"
+  },
+  "SLB": {
+   "nombre": "SLB (antes Schlumberger)",
+   "sector": "Energía",
+   "hace": "La mayor empresa de servicios para petroleras: tecnología para perforar y producir. No posee el petróleo; depende de cuánto inviertan sus clientes.",
+   "fuente": "https://en.wikipedia.org/wiki/SLB",
+   "nivel": "S"
+  },
+  "DB1.DE": {
+   "nombre": "Deutsche Börse",
+   "sector": "Financiero",
+   "hace": "Gestora de la Bolsa de Fráncfort, el mercado de derivados Eurex y la custodia Clearstream.",
+   "fuente": "https://en.wikipedia.org/wiki/Deutsche_B%C3%B6rse",
+   "nivel": "S"
+  },
+  "KMI": {
+   "nombre": "Kinder Morgan",
+   "sector": "Energía",
+   "hace": "Gasoductos y oleoductos en Norteamérica; cobra por transportar.",
+   "fuente": "https://en.wikipedia.org/wiki/Kinder_Morgan",
+   "nivel": "S"
+  },
+  "AXISBANK.NS": {
+   "nombre": "Axis Bank",
+   "sector": "Financiero",
+   "hace": "Banco privado indio, de los grandes: particulares y empresas.",
+   "fuente": "https://en.wikipedia.org/wiki/Axis_Bank",
+   "nivel": "S"
+  },
+  "EMBJ3.SA": {
+   "nombre": "Embraer",
+   "sector": "Industria",
+   "hace": "Fabricante brasileño de aviones regionales, jets privados y militares (C-390).",
+   "fuente": "https://en.wikipedia.org/wiki/Embraer",
+   "nivel": "S"
+  },
+  "B3SA3.SA": {
+   "nombre": "B3",
+   "sector": "Financiero",
+   "hace": "La bolsa de Brasil: acciones, derivados y registro de activos. Casi un monopolio en su país.",
+   "fuente": "https://en.wikipedia.org/wiki/B3_(stock_exchange)",
+   "nivel": "S"
+  },
+  "0006.HK": {
+   "nombre": "Power Assets",
+   "sector": "Servicios públicos",
+   "hace": "Holding de redes y generación eléctrica y de gas, con buena parte en Reino Unido y Australia; del grupo CK.",
+   "fuente": "https://en.wikipedia.org/wiki/Power_Assets_Holdings",
+   "nivel": "S"
+  },
+  "PKG": {
+   "nombre": "Packaging Corporation of America",
+   "sector": "Materiales",
+   "hace": "Cartón ondulado y papel en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Packaging_Corporation_of_America",
+   "nivel": "S"
+  },
+  "WEGE3.SA": {
+   "nombre": "WEG",
+   "sector": "Industria",
+   "hace": "Fabricante brasileño de motores eléctricos, transformadores y automatización; exporta a muchos países.",
+   "fuente": "https://en.wikipedia.org/wiki/WEG_S.A.",
+   "nivel": "S"
+  },
+  "1113.HK": {
+   "nombre": "CK Asset",
+   "sector": "Inmobiliario",
+   "hace": "Promotora y propietaria inmobiliaria de la familia Li, con pubs en Reino Unido e inversiones en infraestructuras.",
+   "fuente": "https://en.wikipedia.org/wiki/CK_Asset_Holdings",
+   "nivel": "S"
+  },
+  "EXC": {
+   "nombre": "Exelon",
+   "sector": "Servicios públicos",
+   "hace": "Gran distribuidora eléctrica y gasista regulada de EE. UU.; separó la generación (Constellation).",
+   "fuente": "https://en.wikipedia.org/wiki/Exelon",
+   "nivel": "S"
+  },
+  "BAYN.DE": {
+   "nombre": "Bayer",
+   "sector": "Salud",
+   "hace": "Farmacéutica y de agroquímicos y semillas (compró Monsanto). Los pleitos por el glifosato (Roundup) pesan mucho.",
+   "fuente": "https://en.wikipedia.org/wiki/Bayer",
+   "nivel": "S"
+  },
+  "INFY.NS": {
+   "nombre": "Infosys",
+   "sector": "Tecnología",
+   "hace": "Gran empresa india de servicios informáticos y consultoría para clientes de todo el mundo.",
+   "fuente": "https://en.wikipedia.org/wiki/Infosys",
+   "nivel": "S"
+  },
+  "CSCO": {
+   "nombre": "Cisco",
+   "sector": "Tecnología",
+   "hace": "Equipos de redes (routers, conmutadores), ciberseguridad y software (Splunk).",
+   "fuente": "https://en.wikipedia.org/wiki/Cisco",
+   "nivel": "S"
+  },
+  "GSK.L": {
+   "nombre": "GSK",
+   "sector": "Salud",
+   "hace": "Farmacéutica británica, fuerte en vacunas y VIH. Separó su negocio de consumo (Haleon).",
+   "fuente": "https://en.wikipedia.org/wiki/GSK_plc",
+   "nivel": "S"
+  },
+  "NTGY.MC": {
+   "nombre": "Naturgy",
+   "sector": "Servicios públicos",
+   "hace": "Energética española de gas y electricidad, con redes en España y Latinoamérica.",
+   "fuente": "https://en.wikipedia.org/wiki/Naturgy",
+   "nivel": "S"
+  },
+  "IBM": {
+   "nombre": "IBM",
+   "sector": "Tecnología",
+   "hace": "Software de empresa (incluido Red Hat), consultoría y grandes ordenadores; invierte en computación cuántica.",
+   "fuente": "https://en.wikipedia.org/wiki/IBM",
+   "nivel": "S"
+  },
+  "SAB.MC": {
+   "nombre": "Banco Sabadell",
+   "sector": "Financiero",
+   "hace": "Banco español centrado en empresas y pymes. Sobrevivió a la opa hostil de BBVA y vendió su filial británica TSB.",
+   "fuente": "https://en.wikipedia.org/wiki/Banco_Sabadell",
+   "nivel": "S",
+   "verificar": true
+  },
+  "IFF": {
+   "nombre": "International Flavors & Fragrances",
+   "sector": "Materiales",
+   "hace": "Crea aromas, sabores e ingredientes para alimentos, perfumes y productos de consumo.",
+   "fuente": "https://en.wikipedia.org/wiki/International_Flavors_%26_Fragrances",
+   "nivel": "S"
+  },
+  "AMAT": {
+   "nombre": "Applied Materials",
+   "sector": "Tecnología",
+   "hace": "Vende las máquinas que depositan y trabajan capas en las obleas de chips. No fabrica chips; depende de la inversión de sus clientes.",
+   "fuente": "https://en.wikipedia.org/wiki/Applied_Materials",
+   "nivel": "S"
+  },
+  "SW": {
+   "nombre": "Smurfit Westrock",
+   "sector": "Materiales",
+   "hace": "Embalajes de cartón ondulado y papel en Europa y América.",
+   "fuente": "https://en.wikipedia.org/wiki/Smurfit_Westrock",
+   "nivel": "S"
+  },
+  "BBDC4.SA": {
+   "nombre": "Banco Bradesco",
+   "sector": "Financiero",
+   "hace": "Uno de los grandes bancos privados de Brasil, con un importante negocio de seguros.",
+   "fuente": "https://en.wikipedia.org/wiki/Banco_Bradesco",
+   "nivel": "S"
+  },
+  "LOW": {
+   "nombre": "Lowe's",
+   "sector": "Consumo discrecional",
+   "hace": "Segunda gran cadena de bricolaje de EE. UU., rival de Home Depot.",
+   "fuente": "https://en.wikipedia.org/wiki/Lowe%27s",
+   "nivel": "S"
+  },
+  "UNP": {
+   "nombre": "Union Pacific",
+   "sector": "Industria",
+   "hace": "Ferrocarril de mercancías del oeste de EE. UU. Las vías son imposibles de replicar; acordó comprar Norfolk Southern.",
+   "fuente": "https://en.wikipedia.org/wiki/Union_Pacific_Corporation",
+   "nivel": "S"
+  },
+  "ED": {
+   "nombre": "Consolidated Edison",
+   "sector": "Servicios públicos",
+   "hace": "Suministra electricidad, gas y vapor en Nueva York y alrededores; negocio regulado.",
+   "fuente": "https://en.wikipedia.org/wiki/Consolidated_Edison",
+   "nivel": "S"
+  },
+  "KOTAKBANK.NS": {
+   "nombre": "Kotak Mahindra Bank",
+   "sector": "Financiero",
+   "hace": "Banco privado indio con seguros, inversión y gestión de activos.",
+   "fuente": "https://en.wikipedia.org/wiki/Kotak_Mahindra_Bank",
+   "nivel": "S"
+  },
+  "ABEV3.SA": {
+   "nombre": "Ambev",
+   "sector": "Consumo básico",
+   "hace": "Cervecera y de bebidas líder en Brasil y Latinoamérica; la controla AB InBev.",
+   "fuente": "https://en.wikipedia.org/wiki/Ambev",
+   "nivel": "S"
+  },
+  "6501.T": {
+   "nombre": "Hitachi",
+   "sector": "Industria",
+   "hace": "Conglomerado japonés reorientado a redes eléctricas, trenes, sistemas digitales e industria.",
+   "fuente": "https://en.wikipedia.org/wiki/Hitachi",
+   "nivel": "S"
+  },
+  "DHL.DE": {
+   "nombre": "DHL Group",
+   "sector": "Industria",
+   "hace": "Logística y paquetería internacional y correo alemán.",
+   "fuente": "https://en.wikipedia.org/wiki/DHL_Group",
+   "nivel": "S"
+  },
+  "VST": {
+   "nombre": "Vistra",
+   "sector": "Servicios públicos",
+   "hace": "Genera electricidad (gas, nuclear, carbón, baterías) y la vende a clientes en mercados libres de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Vistra_Corp.",
+   "nivel": "S"
+  },
+  "DBK.DE": {
+   "nombre": "Deutsche Bank",
+   "sector": "Financiero",
+   "hace": "El mayor banco alemán: banca de inversión, empresas, particulares y gestión de activos (DWS).",
+   "fuente": "https://en.wikipedia.org/wiki/Deutsche_Bank",
+   "nivel": "S"
+  },
+  "6758.T": {
+   "nombre": "Sony",
+   "sector": "Consumo discrecional",
+   "hace": "Japonesa de PlayStation, música, cine y sensores de imagen para móviles. Hoy pesa más el entretenimiento que la electrónica.",
+   "fuente": "https://en.wikipedia.org/wiki/Sony",
+   "nivel": "S"
+  },
+  "0003.HK": {
+   "nombre": "Hong Kong and China Gas (Towngas)",
+   "sector": "Servicios públicos",
+   "hace": "Suministra gas en Hong Kong, donde es el único proveedor por tubería, y en muchas ciudades de China.",
+   "fuente": "https://en.wikipedia.org/wiki/The_Hong_Kong_and_China_Gas_Company",
+   "nivel": "S"
+  },
+  "OMC": {
+   "nombre": "Omnicom",
+   "sector": "Comunicaciones",
+   "hace": "Grupo de agencias de publicidad y comunicación; compró a su rival Interpublic.",
+   "fuente": "https://en.wikipedia.org/wiki/Omnicom",
+   "nivel": "S"
+  },
+  "OKE": {
+   "nombre": "Oneok",
+   "sector": "Energía",
+   "hace": "Gasoductos y tratamiento de gas y líquidos en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Oneok",
+   "nivel": "S"
+  },
+  "AXIA3.SA": {
+   "nombre": "Axia Energia (antes Eletrobras)",
+   "sector": "Servicios públicos",
+   "hace": "La mayor eléctrica de Latinoamérica: genera sobre todo hidroeléctrica y opera gran parte de la red de transporte de Brasil. Privatizada en 2022.",
+   "fuente": "https://en.wikipedia.org/wiki/Axia_Energia",
+   "nivel": "S"
+  },
+  "AMCR": {
+   "nombre": "Amcor",
+   "sector": "Materiales",
+   "hace": "Envases flexibles y rígidos para alimentos, bebidas y farmacia.",
+   "fuente": "https://en.wikipedia.org/wiki/Amcor",
+   "nivel": "S"
+  },
+  "ELE.MC": {
+   "nombre": "Endesa",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica española (generación, redes y clientes); la controla la italiana Enel.",
+   "fuente": "https://en.wikipedia.org/wiki/Endesa",
+   "nivel": "S"
+  },
+  "SBUX": {
+   "nombre": "Starbucks",
+   "sector": "Consumo discrecional",
+   "hace": "Cadena de cafeterías, con locales propios y franquiciados y café envasado vendido vía Nestlé.",
+   "fuente": "https://en.wikipedia.org/wiki/Starbucks",
+   "nivel": "S"
+  },
+  "SPCX": {
+   "nombre": "SpaceX",
+   "sector": "Comunicaciones",
+   "hace": "Cohetes (Falcon, Starship) e internet por satélite (Starlink), y negocio de IA. Starlink es la parte que más ingresos recurrentes aporta.",
+   "fuente": "https://en.wikipedia.org/wiki/SpaceX",
+   "nivel": "S"
+  },
+  "FOXA": {
+   "nombre": "Fox Corporation",
+   "sector": "Comunicaciones",
+   "hace": "Televisión en EE. UU.: Fox News, deportes y el servicio gratuito Tubi. El cine de Fox se vendió a Disney.",
+   "fuente": "https://en.wikipedia.org/wiki/Fox_Corporation",
+   "nivel": "S"
+  },
+  "TSM": {
+   "nombre": "TSMC (ADR)",
+   "sector": "Tecnología",
+   "hace": "La misma TSMC, cotizando en Nueva York: fabrica los chips que diseñan otros y es el líder en los procesos más avanzados. Concentración en Taiwán, con riesgo geopolítico.",
+   "fuente": "https://en.wikipedia.org/wiki/TSMC",
+   "nivel": "S"
+  },
+  "LRCX": {
+   "nombre": "Lam Research",
+   "sector": "Tecnología",
+   "hace": "Máquinas de grabado y depósito para fabricar chips, muy importantes en memoria. No fabrica chips.",
+   "fuente": "https://en.wikipedia.org/wiki/Lam_Research",
+   "nivel": "S"
+  },
+  "DG.PA": {
+   "nombre": "Vinci",
+   "sector": "Industria",
+   "hace": "Grupo francés de concesiones (autopistas y aeropuertos) y construcción.",
+   "fuente": "https://en.wikipedia.org/wiki/Vinci_SA",
+   "nivel": "S"
+  },
+  "WDS.AX": {
+   "nombre": "Woodside Energy",
+   "sector": "Energía",
+   "hace": "Petrolera y gasista australiana, fuerte en gas natural licuado.",
+   "fuente": "https://en.wikipedia.org/wiki/Woodside_Energy",
+   "nivel": "S"
+  },
+  "GILD": {
+   "nombre": "Gilead Sciences",
+   "sector": "Salud",
+   "hace": "Biofarmacéutica líder en tratamientos del VIH; también hepatitis y oncología.",
+   "fuente": "https://en.wikipedia.org/wiki/Gilead_Sciences",
+   "nivel": "S"
+  },
+  "SBSP3.SA": {
+   "nombre": "Sabesp",
+   "sector": "Servicios públicos",
+   "hace": "Agua y saneamiento del estado de São Paulo, privatizada en 2024.",
+   "fuente": "https://en.wikipedia.org/wiki/Sabesp",
+   "nivel": "S"
+  },
+  "DOW": {
+   "nombre": "Dow",
+   "sector": "Materiales",
+   "hace": "Química de EE. UU.: plásticos y materiales básicos. Negocio cíclico. La ficha de Wikipedia leída es la de su filial operativa, The Dow Chemical Company.",
+   "fuente": "https://en.wikipedia.org/wiki/Dow_Chemical_Company",
+   "nivel": "S"
+  },
+  "WFC": {
+   "nombre": "Wells Fargo",
+   "sector": "Financiero",
+   "hace": "Gran banco de EE. UU., centrado en particulares y empresas; marcado por escándalos de cuentas falsas.",
+   "fuente": "https://en.wikipedia.org/wiki/Wells_Fargo",
+   "nivel": "S"
+  },
+  "DE": {
+   "nombre": "Deere (John Deere)",
+   "sector": "Industria",
+   "hace": "Tractores y cosechadoras, maquinaria de construcción y financiación; ligado a los ingresos del campo.",
+   "fuente": "https://en.wikipedia.org/wiki/John_Deere",
+   "nivel": "S"
+  },
+  "6098.T": {
+   "nombre": "Recruit Holdings",
+   "sector": "Industria",
+   "hace": "Japonesa de recursos humanos, dueña de Indeed y Glassdoor, además de servicios de anuncios en Japón.",
+   "fuente": "https://en.wikipedia.org/wiki/Recruit_(company)",
+   "nivel": "S"
+  },
+  "PLTR": {
+   "nombre": "Palantir",
+   "sector": "Tecnología",
+   "hace": "Software que une y analiza datos para gobiernos (defensa, inteligencia) y empresas. Su valoración en bolsa es muy exigente respecto a sus ventas.",
+   "fuente": "https://en.wikipedia.org/wiki/Palantir",
+   "nivel": "S"
+  },
+  "ACS.MC": {
+   "nombre": "ACS",
+   "sector": "Industria",
+   "hace": "Constructora y gestora de infraestructuras española; gran parte del negocio es en EE. UU. (Turner) y Australia (Cimic).",
+   "fuente": "https://en.wikipedia.org/wiki/ACS_Group",
+   "nivel": "S"
+  },
+  "SKHY": {
+   "nombre": "SK Hynix (ADR)",
+   "sector": "Tecnología",
+   "hace": "La misma SK Hynix cotizando en EE. UU.: fabricante de memoria, fuerte en HBM para IA.",
+   "fuente": "https://en.wikipedia.org/wiki/SK_Hynix",
+   "nivel": "S"
+  },
+  "BKNG": {
+   "nombre": "Booking Holdings",
+   "sector": "Consumo discrecional",
+   "hace": "Dueña de Booking.com, Priceline, Kayak y Agoda: cobra comisiones por reservas.",
+   "fuente": "https://en.wikipedia.org/wiki/Booking_Holdings",
+   "nivel": "S"
+  },
+  "GMG.AX": {
+   "nombre": "Goodman Group",
+   "sector": "Inmobiliario",
+   "hace": "Desarrolla y gestiona naves logísticas y, cada vez más, centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/Goodman_Group",
+   "nivel": "S"
+  },
+  "ABT": {
+   "nombre": "Abbott",
+   "sector": "Salud",
+   "hace": "Dispositivos médicos (como el sensor de glucosa FreeStyle Libre), diagnósticos, nutrición y genéricos.",
+   "fuente": "https://en.wikipedia.org/wiki/Abbott_Laboratories",
+   "nivel": "S"
+  },
+  "BPAC11.SA": {
+   "nombre": "BTG Pactual",
+   "sector": "Financiero",
+   "hace": "Banco de inversión y gestor de patrimonios brasileño.",
+   "fuente": "https://en.wikipedia.org/wiki/BTG_Pactual",
+   "nivel": "S"
+  },
+  "VICI": {
+   "nombre": "Vici Properties",
+   "sector": "Inmobiliario",
+   "hace": "REIT dueño de casinos y locales de ocio que alquila a largo plazo (Caesars, MGM).",
+   "fuente": "https://en.wikipedia.org/wiki/Vici_Properties",
+   "nivel": "S"
+  },
+  "TEF.MC": {
+   "nombre": "Telefónica",
+   "sector": "Comunicaciones",
+   "hace": "Operadora española (Movistar, O2, Vivo en Brasil). Ha vendido filiales en Latinoamérica para reducir deuda; el Estado español es accionista.",
+   "fuente": "https://en.wikipedia.org/wiki/Telef%C3%B3nica",
+   "nivel": "S"
+  },
+  "WEC": {
+   "nombre": "WEC Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada del medio oeste de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/WEC_Energy_Group",
+   "nivel": "S"
+  },
+  "CLNX.MC": {
+   "nombre": "Cellnex",
+   "sector": "Comunicaciones",
+   "hace": "Española dueña de torres de telefonía en Europa, que alquila a operadoras. Mucha deuda tras sus compras.",
+   "fuente": "https://en.wikipedia.org/wiki/Cellnex",
+   "nivel": "S"
+  },
+  "RIO.AX": {
+   "nombre": "Rio Tinto (Australia)",
+   "sector": "Materiales",
+   "hace": "Gran minera anglo-australiana: hierro, aluminio, cobre y litio. Muy ligada a China.",
+   "fuente": "https://en.wikipedia.org/wiki/Rio_Tinto_Group",
+   "nivel": "S"
+  },
+  "BALL": {
+   "nombre": "Ball",
+   "sector": "Materiales",
+   "hace": "Fabrica latas y envases de aluminio para bebidas.",
+   "fuente": "https://en.wikipedia.org/wiki/Ball_Corporation",
+   "nivel": "S"
+  },
+  "3711.TW": {
+   "nombre": "ASE Technology",
+   "sector": "Tecnología",
+   "hace": "Empaqueta y prueba chips que fabrican otros; es el líder mundial de ese eslabón.",
+   "fuente": "https://en.wikipedia.org/wiki/ASE_Group",
+   "nivel": "S"
+  },
+  "KDP": {
+   "nombre": "Keurig Dr Pepper",
+   "sector": "Consumo básico",
+   "hace": "Refrescos (Dr Pepper, Canada Dry) y cafeteras y cápsulas Keurig en Norteamérica. Anunció separar café y bebidas.",
+   "fuente": "https://en.wikipedia.org/wiki/Keurig_Dr_Pepper",
+   "nivel": "S",
+   "verificar": true
+  },
+  "PEG": {
+   "nombre": "PSEG",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada de Nueva Jersey, con centrales nucleares.",
+   "fuente": "https://en.wikipedia.org/wiki/Public_Service_Enterprise_Group",
+   "nivel": "S"
+  },
+  "8316.T": {
+   "nombre": "Sumitomo Mitsui Financial",
+   "sector": "Financiero",
+   "hace": "Uno de los tres grandes grupos bancarios de Japón.",
+   "fuente": "https://en.wikipedia.org/wiki/SMBC_Group",
+   "nivel": "S"
+  },
+  "NG.L": {
+   "nombre": "National Grid",
+   "sector": "Servicios públicos",
+   "hace": "Opera redes de transporte y distribución eléctrica en Reino Unido y noreste de EE. UU.; negocio regulado.",
+   "fuente": "https://en.wikipedia.org/wiki/National_Grid_plc",
+   "nivel": "S"
+  },
+  "RIO.L": {
+   "nombre": "Rio Tinto",
+   "sector": "Materiales",
+   "hace": "Gran minera anglo-australiana: mineral de hierro, aluminio, cobre y litio. Muy ligada a la demanda china.",
+   "fuente": "https://en.wikipedia.org/wiki/Rio_Tinto_Group",
+   "nivel": "S"
+  },
+  "UCG.MI": {
+   "nombre": "UniCredit",
+   "sector": "Financiero",
+   "hace": "Gran banco italiano presente en Alemania y Europa central; muy activo en intentos de compra.",
+   "fuente": "https://en.wikipedia.org/wiki/UniCredit",
+   "nivel": "S"
+  },
+  "BAS.DE": {
+   "nombre": "BASF",
+   "sector": "Materiales",
+   "hace": "La mayor química del mundo por ventas, alemana. Le afecta el precio de la energía en Europa; construye gran planta en China.",
+   "fuente": "https://en.wikipedia.org/wiki/BASF",
+   "nivel": "S"
+  },
+  "HON": {
+   "nombre": "Honeywell",
+   "sector": "Industria",
+   "hace": "Tras separar en 2026 su negocio aeroespacial, se centra en automatización de edificios e industria. La fuente leída puede no reflejar la escisión.",
+   "fuente": "https://en.wikipedia.org/wiki/Honeywell",
+   "nivel": "S",
+   "verificar": true
+  },
+  "2308.TW": {
+   "nombre": "Delta Electronics",
+   "sector": "Tecnología",
+   "hace": "Fuentes de alimentación, refrigeración y automatización; muy presente en servidores de IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Delta_Electronics",
+   "nivel": "S"
+  },
+  "CF": {
+   "nombre": "CF Industries",
+   "sector": "Materiales",
+   "hace": "Fertilizantes nitrogenados (amoniaco, urea); su gran coste es el gas natural.",
+   "fuente": "https://en.wikipedia.org/wiki/CF_Industries",
+   "nivel": "S"
+  },
+  "402340.KS": {
+   "nombre": "SK Square",
+   "sector": "Industria",
+   "hace": "Sociedad de inversión del grupo SK cuyo principal activo es su participación en SK Hynix; invierte además en tecnología. Es una forma indirecta de tener SK Hynix.",
+   "fuente": "https://ko.wikipedia.org/wiki/SK%EC%8A%A4%ED%80%98%EC%96%B4",
+   "nivel": "S"
+  },
+  "EOAN.DE": {
+   "nombre": "E.ON",
+   "sector": "Servicios públicos",
+   "hace": "Alemana de redes de electricidad y gas y venta a clientes; ya apenas genera.",
+   "fuente": "https://en.wikipedia.org/wiki/E.ON",
+   "nivel": "S"
+  },
+  "M&M.NS": {
+   "nombre": "Mahindra & Mahindra",
+   "sector": "Consumo discrecional",
+   "hace": "Coches todoterreno y tractores en India (el mayor de tractores), con filiales en tecnología y finanzas.",
+   "fuente": "https://en.wikipedia.org/wiki/Mahindra_%26_Mahindra",
+   "nivel": "S"
+  },
+  "PANW": {
+   "nombre": "Palo Alto Networks",
+   "sector": "Tecnología",
+   "hace": "Ciberseguridad: cortafuegos, seguridad en la nube y detección de amenazas.",
+   "fuente": "https://en.wikipedia.org/wiki/Palo_Alto_Networks",
+   "nivel": "S"
+  },
+  "0700.HK": {
+   "nombre": "Tencent",
+   "sector": "Comunicaciones",
+   "hace": "Tecnológica china: WeChat, videojuegos, publicidad, pagos y nube, más inversiones en otras empresas. Sujeta a la regulación de Pekín.",
+   "fuente": "https://en.wikipedia.org/wiki/Tencent",
+   "nivel": "S"
+  },
+  "EL.PA": {
+   "nombre": "EssilorLuxottica",
+   "sector": "Salud",
+   "hace": "Lentes (Essilor) y monturas y tiendas (Ray-Ban, Oakley, Sunglass Hut); fabrica con Meta gafas inteligentes.",
+   "fuente": "https://en.wikipedia.org/wiki/EssilorLuxottica",
+   "nivel": "S"
+  },
+  "BA.L": {
+   "nombre": "BAE Systems",
+   "sector": "Industria",
+   "hace": "Gran contratista británico de defensa: aviones, submarinos, electrónica militar.",
+   "fuente": "https://en.wikipedia.org/wiki/BAE_Systems",
+   "nivel": "S"
+  },
+  "CHTR": {
+   "nombre": "Charter Communications",
+   "sector": "Comunicaciones",
+   "hace": "Internet, televisión y móvil por cable en EE. UU. (marca Spectrum). Mucha deuda.",
+   "fuente": "https://en.wikipedia.org/wiki/Charter_Communications",
+   "nivel": "S"
+  },
+  "MS": {
+   "nombre": "Morgan Stanley",
+   "sector": "Financiero",
+   "hace": "Banca de inversión y, sobre todo, gestión de grandes patrimonios e inversiones.",
+   "fuente": "https://en.wikipedia.org/wiki/Morgan_Stanley",
+   "nivel": "S"
+  },
+  "IP": {
+   "nombre": "International Paper",
+   "sector": "Materiales",
+   "hace": "Embalajes de cartón y papel; compró la británica DS Smith.",
+   "fuente": "https://en.wikipedia.org/wiki/International_Paper",
+   "nivel": "S"
+  },
+  "ENGI.PA": {
+   "nombre": "Engie",
+   "sector": "Servicios públicos",
+   "hace": "Energética francesa: gas, redes, renovables y servicios; el Estado francés es accionista.",
+   "fuente": "https://en.wikipedia.org/wiki/Engie",
+   "nivel": "S"
+  },
+  "ITSA4.SA": {
+   "nombre": "Itaúsa",
+   "sector": "Financiero",
+   "hace": "Sociedad de cartera brasileña cuyo principal activo es Itaú Unibanco; comprarla es tener el banco de forma indirecta.",
+   "fuente": "https://en.wikipedia.org/wiki/Ita%C3%BAsa",
+   "nivel": "S"
+  },
+  "BKR": {
+   "nombre": "Baker Hughes",
+   "sector": "Energía",
+   "hace": "Servicios y equipos para petróleo y gas, y turbinas y compresores para gas licuado.",
+   "fuente": "https://en.wikipedia.org/wiki/Baker_Hughes",
+   "nivel": "S"
+  },
+  "6857.T": {
+   "nombre": "Advantest",
+   "sector": "Tecnología",
+   "hace": "Máquinas japonesas que prueban chips, muy demandadas para IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Advantest",
+   "nivel": "S"
+  },
+  "0027.HK": {
+   "nombre": "Galaxy Entertainment",
+   "sector": "Consumo discrecional",
+   "hace": "Casinos y hoteles en Macao; depende del turismo chino y de la regulación del juego.",
+   "fuente": "https://en.wikipedia.org/wiki/Galaxy_Entertainment_Group",
+   "nivel": "S"
+  },
+  "TER": {
+   "nombre": "Teradyne",
+   "sector": "Tecnología",
+   "hace": "Equipos de prueba de chips y robots industriales colaborativos.",
+   "fuente": "https://en.wikipedia.org/wiki/Teradyne",
+   "nivel": "S"
+  },
+  "DVN": {
+   "nombre": "Devon Energy",
+   "sector": "Energía",
+   "hace": "Productora de petróleo y gas de esquisto en EE. UU.; en mayo de 2026 compró Coterra Energy.",
+   "fuente": "https://en.wikipedia.org/wiki/Devon_Energy",
+   "nivel": "S"
+  },
+  "ETERNAL.NS": {
+   "nombre": "Eternal (antes Zomato)",
+   "sector": "Consumo discrecional",
+   "hace": "India: reparto de comida (Zomato) y entrega rápida de compras (Blinkit).",
+   "fuente": "https://en.wikipedia.org/wiki/Eternal_Limited",
+   "nivel": "S"
+  },
+  "BAJFINANCE.NS": {
+   "nombre": "Bajaj Finance",
+   "sector": "Financiero",
+   "hace": "Financiera india de préstamos al consumo y a pymes; no es un banco.",
+   "fuente": "https://en.wikipedia.org/wiki/Bajaj_Finance",
+   "nivel": "S"
+  },
+  "J36": {
+   "nombre": "Jardine Matheson",
+   "sector": "Industria",
+   "hace": "Antiguo conglomerado de Hong Kong: inmobiliario (Hongkong Land), hoteles (Mandarin Oriental), comercio y Astra en Indonesia.",
+   "fuente": "https://en.wikipedia.org/wiki/Jardines_(company)",
+   "nivel": "S"
+  },
+  "RWE.DE": {
+   "nombre": "RWE",
+   "sector": "Servicios públicos",
+   "hace": "Alemana que genera y comercia electricidad, con fuerte giro a renovables y aún centrales de lignito.",
+   "fuente": "https://en.wikipedia.org/wiki/RWE",
+   "nivel": "S"
+  },
+  "PCG": {
+   "nombre": "PG&E",
+   "sector": "Servicios públicos",
+   "hace": "Electricidad y gas en el norte de California. El riesgo de incendios causados por sus líneas la llevó a la quiebra en 2019.",
+   "fuente": "https://en.wikipedia.org/wiki/Pacific_Gas_and_Electric_Company",
+   "nivel": "S"
+  },
+  "REL.L": {
+   "nombre": "RELX",
+   "sector": "Industria",
+   "hace": "Información y análisis para científicos (Elsevier), abogados (LexisNexis) y riesgo, por suscripción.",
+   "fuente": "https://en.wikipedia.org/wiki/RELX",
+   "nivel": "S"
+  },
+  "ITC.NS": {
+   "nombre": "ITC",
+   "sector": "Consumo básico",
+   "hace": "Conglomerado indio cuyo gran negocio es el tabaco, además de alimentos, papel y agricultura.",
+   "fuente": "https://en.wikipedia.org/wiki/ITC_Limited",
+   "nivel": "S"
+  },
+  "8035.T": {
+   "nombre": "Tokyo Electron",
+   "sector": "Tecnología",
+   "hace": "Máquinas japonesas para fabricar chips (recubrimiento, grabado, limpieza). No fabrica chips.",
+   "fuente": "https://en.wikipedia.org/wiki/Tokyo_Electron",
+   "nivel": "S"
+  },
+  "ETN": {
+   "nombre": "Eaton",
+   "sector": "Industria",
+   "hace": "Gestión de energía: cuadros eléctricos, protecciones y equipos para centros de datos, industria y aviación.",
+   "fuente": "https://en.wikipedia.org/wiki/Eaton_Corporation",
+   "nivel": "S"
+  },
+  "ADP": {
+   "nombre": "ADP",
+   "sector": "Industria",
+   "hace": "Gestiona nóminas y recursos humanos para empresas.",
+   "fuente": "https://en.wikipedia.org/wiki/ADP_(company)",
+   "nivel": "S"
+  },
+  "TCL.AX": {
+   "nombre": "Transurban",
+   "sector": "Industria",
+   "hace": "Opera autopistas de peaje en Australia y Norteamérica.",
+   "fuente": "https://en.wikipedia.org/wiki/Transurban",
+   "nivel": "S"
+  },
+  "C": {
+   "nombre": "Citigroup",
+   "sector": "Financiero",
+   "hace": "Banco global de EE. UU., fuerte en pagos y servicios a multinacionales; lleva años simplificándose.",
+   "fuente": "https://en.wikipedia.org/wiki/Citigroup",
+   "nivel": "S"
+  },
+  "009150.KS": {
+   "nombre": "Samsung Electro-Mechanics",
+   "sector": "Tecnología",
+   "hace": "Componentes electrónicos (condensadores, sustratos para chips, cámaras) del grupo Samsung.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_Electro-Mechanics",
+   "nivel": "S"
+  },
+  "BN.PA": {
+   "nombre": "Danone",
+   "sector": "Consumo básico",
+   "hace": "Lácteos y alternativas vegetales, agua (Evian) y nutrición infantil y médica.",
+   "fuente": "https://en.wikipedia.org/wiki/Danone",
+   "nivel": "S"
+  },
+  "UBER": {
+   "nombre": "Uber",
+   "sector": "Industria",
+   "hace": "Plataforma que conecta pasajeros con conductores y reparte comida. No suele ser dueña de los coches.",
+   "fuente": "https://en.wikipedia.org/wiki/Uber",
+   "nivel": "S"
+  },
+  "BA": {
+   "nombre": "Boeing",
+   "sector": "Industria",
+   "hace": "Aviones comerciales, defensa y espacio. Arrastra graves problemas de calidad y seguridad del 737 MAX y mucha deuda.",
+   "fuente": "https://en.wikipedia.org/wiki/Boeing",
+   "nivel": "S"
+  },
+  "AWK": {
+   "nombre": "American Water Works",
+   "sector": "Servicios públicos",
+   "hace": "La mayor empresa privada de agua y saneamiento de EE. UU.; negocio regulado.",
+   "fuente": "https://en.wikipedia.org/wiki/American_Water_Works",
+   "nivel": "S"
+  },
+  "1308.HK": {
+   "nombre": "SITC International",
+   "sector": "Industria",
+   "hace": "Naviera y logística de Hong Kong centrada en rutas dentro de Asia.",
+   "fuente": "https://www.sitc.com/en/",
+   "nivel": "P"
+  },
+  "WOW.AX": {
+   "nombre": "Woolworths (Australia)",
+   "sector": "Consumo básico",
+   "hace": "La mayor cadena de supermercados de Australia y Nueva Zelanda. No es la Woolworths británica.",
+   "fuente": "https://en.wikipedia.org/wiki/Woolworths_Group",
+   "nivel": "S"
+  },
+  "LMT": {
+   "nombre": "Lockheed Martin",
+   "sector": "Industria",
+   "hace": "Mayor contratista de defensa de EE. UU.: caza F-35, misiles y satélites. Depende del gasto del Pentágono.",
+   "fuente": "https://en.wikipedia.org/wiki/Lockheed_Martin",
+   "nivel": "S"
+  },
+  "RHM.DE": {
+   "nombre": "Rheinmetall",
+   "sector": "Industria",
+   "hace": "Fabricante alemán de munición, blindados y defensa antiaérea; crece con el rearme europeo.",
+   "fuente": "https://en.wikipedia.org/wiki/Rheinmetall",
+   "nivel": "S"
+  },
+  "KR": {
+   "nombre": "Kroger",
+   "sector": "Consumo básico",
+   "hace": "Gran cadena de supermercados de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Kroger",
+   "nivel": "S"
+  },
+  "PFE": {
+   "nombre": "Pfizer",
+   "sector": "Salud",
+   "hace": "Farmacéutica de EE. UU.; tras el pico de la vacuna y el antiviral del covid, apuesta por oncología para reemplazarlos.",
+   "fuente": "https://en.wikipedia.org/wiki/Pfizer",
+   "nivel": "S"
+  },
+  "DHR": {
+   "nombre": "Danaher",
+   "sector": "Salud",
+   "hace": "Grupo de herramientas para laboratorios, diagnóstico y biotecnología; crece comprando empresas.",
+   "fuente": "https://en.wikipedia.org/wiki/Danaher_Corporation",
+   "nivel": "S"
+  },
+  "PH": {
+   "nombre": "Parker Hannifin",
+   "sector": "Industria",
+   "hace": "Componentes de movimiento y control (hidráulica, neumática, filtros) para industria y aviación.",
+   "fuente": "https://en.wikipedia.org/wiki/Parker_Hannifin",
+   "nivel": "S"
+  },
+  "MAR": {
+   "nombre": "Marriott",
+   "sector": "Consumo discrecional",
+   "hace": "Cadena hotelera que sobre todo franquicia y gestiona: posee pocos hoteles.",
+   "fuente": "https://en.wikipedia.org/wiki/Marriott_International",
+   "nivel": "S"
+  },
+  "ISRG": {
+   "nombre": "Intuitive Surgical",
+   "sector": "Salud",
+   "hace": "Fabrica el robot quirúrgico da Vinci y gana mucho con los instrumentos desechables de cada operación.",
+   "fuente": "https://en.wikipedia.org/wiki/Intuitive_Surgical",
+   "nivel": "S"
+  },
+  "GLE.PA": {
+   "nombre": "Société Générale",
+   "sector": "Financiero",
+   "hace": "Gran banco francés de particulares, inversión y servicios internacionales.",
+   "fuente": "https://en.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_G%C3%A9n%C3%A9rale",
+   "nivel": "S"
+  },
+  "RMS.PA": {
+   "nombre": "Hermès",
+   "sector": "Consumo discrecional",
+   "hace": "Lujo artesanal (bolsos Birkin, seda). Limita la producción a propósito y la controla la familia.",
+   "fuente": "https://en.wikipedia.org/wiki/Herm%C3%A8s",
+   "nivel": "S"
+  },
+  "BARC.L": {
+   "nombre": "Barclays",
+   "sector": "Financiero",
+   "hace": "Banco británico de particulares, tarjetas y banca de inversión.",
+   "fuente": "https://en.wikipedia.org/wiki/Barclays",
+   "nivel": "S"
+  },
+  "AEE": {
+   "nombre": "Ameren",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gasista regulada de Misuri e Illinois.",
+   "fuente": "https://en.wikipedia.org/wiki/Ameren",
+   "nivel": "S"
+  },
+  "MMM": {
+   "nombre": "3M",
+   "sector": "Industria",
+   "hace": "Adhesivos, abrasivos, seguridad laboral y miles de productos industriales (Post-it, Scotch). Arrastra grandes pleitos (PFAS, tapones de oído).",
+   "fuente": "https://en.wikipedia.org/wiki/3M",
+   "nivel": "S"
+  },
+  "LLOY.L": {
+   "nombre": "Lloyds Banking Group",
+   "sector": "Financiero",
+   "hace": "Banco muy centrado en particulares e hipotecas del Reino Unido.",
+   "fuente": "https://en.wikipedia.org/wiki/Lloyds_Banking_Group",
+   "nivel": "S"
+  },
+  "TCS.NS": {
+   "nombre": "Tata Consultancy Services",
+   "sector": "Tecnología",
+   "hace": "La mayor empresa india de servicios informáticos, del grupo Tata.",
+   "fuente": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
+   "nivel": "S"
+  },
+  "RO.SW": {
+   "nombre": "Roche",
+   "sector": "Salud",
+   "hace": "Farmacéutica suiza fuerte en oncología y diagnóstico; controla Genentech. Este valor es el bono de participación, sin voto.",
+   "fuente": "https://en.wikipedia.org/wiki/Roche",
+   "nivel": "S"
+  },
+  "SYY": {
+   "nombre": "Sysco",
+   "sector": "Consumo básico",
+   "hace": "Distribuye alimentos a restaurantes, hospitales y colegios. No confundir con Cisco.",
+   "fuente": "https://en.wikipedia.org/wiki/Sysco",
+   "nivel": "S"
+  },
+  "SBAC": {
+   "nombre": "SBA Communications",
+   "sector": "Inmobiliario",
+   "hace": "REIT dueño de torres de telefonía que alquila a operadoras.",
+   "fuente": "https://en.wikipedia.org/wiki/SBA_Communications",
+   "nivel": "S"
+  },
+  "MCHP": {
+   "nombre": "Microchip Technology",
+   "sector": "Tecnología",
+   "hace": "Microcontroladores y chips analógicos para industria y coche.",
+   "fuente": "https://en.wikipedia.org/wiki/Microchip_Technology",
+   "nivel": "S"
+  },
+  "8411.T": {
+   "nombre": "Mizuho",
+   "sector": "Financiero",
+   "hace": "Uno de los tres grandes grupos bancarios de Japón.",
+   "fuente": "https://en.wikipedia.org/wiki/Mizuho_Financial_Group",
+   "nivel": "S"
+  },
+  "H78": {
+   "nombre": "Hongkong Land",
+   "sector": "Inmobiliario",
+   "hace": "Dueña de oficinas y tiendas de lujo en el centro de Hong Kong y otras ciudades de Asia; del grupo Jardines.",
+   "fuente": "https://en.wikipedia.org/wiki/Hongkong_Land",
+   "nivel": "S"
+  },
+  "105560.KS": {
+   "nombre": "KB Financial",
+   "sector": "Financiero",
+   "hace": "Uno de los mayores grupos financieros de Corea (banco KB Kookmin, seguros, valores).",
+   "fuente": "https://en.wikipedia.org/wiki/KB_Financial_Group",
+   "nivel": "S"
+  },
+  "0288.HK": {
+   "nombre": "WH Group",
+   "sector": "Consumo básico",
+   "hace": "El mayor productor de carne de cerdo del mundo, chino, dueño de Smithfield en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/WH_Group",
+   "nivel": "S"
+  },
+  "HLT": {
+   "nombre": "Hilton",
+   "sector": "Consumo discrecional",
+   "hace": "Cadena hotelera que sobre todo franquicia y gestiona.",
+   "fuente": "https://en.wikipedia.org/wiki/Hilton_Worldwide",
+   "nivel": "S"
+  },
+  "DTE": {
+   "nombre": "DTE Energy",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica y gas regulados en Míchigan.",
+   "fuente": "https://en.wikipedia.org/wiki/DTE_Energy",
+   "nivel": "S"
+  },
+  "CPG.L": {
+   "nombre": "Compass Group",
+   "sector": "Consumo discrecional",
+   "hace": "Comedores de empresas, colegios y hospitales por contrato.",
+   "fuente": "https://en.wikipedia.org/wiki/Compass_Group",
+   "nivel": "S"
+  },
+  "QBE.AX": {
+   "nombre": "QBE Insurance",
+   "sector": "Financiero",
+   "hace": "Aseguradora y reaseguradora australiana de daños, con negocio internacional.",
+   "fuente": "https://en.wikipedia.org/wiki/QBE_Insurance",
+   "nivel": "S"
+  },
+  "BLK": {
+   "nombre": "BlackRock",
+   "sector": "Financiero",
+   "hace": "La mayor gestora de fondos del mundo (ETF iShares y software Aladdin). Cobra comisiones; el dinero gestionado es de los clientes.",
+   "fuente": "https://en.wikipedia.org/wiki/BlackRock",
+   "nivel": "S"
+  },
+  "ATO": {
+   "nombre": "Atmos Energy",
+   "sector": "Servicios públicos",
+   "hace": "Distribuidora de gas natural regulada en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Atmos_Energy",
+   "nivel": "S"
+  },
+  "1997.HK": {
+   "nombre": "Wharf REIC",
+   "sector": "Inmobiliario",
+   "hace": "Dueña de grandes centros comerciales en Hong Kong (Harbour City, Times Square).",
+   "fuente": "https://en.wikipedia.org/wiki/Wharf_Real_Estate_Investment_Company",
+   "nivel": "S"
+  },
+  "VRTX": {
+   "nombre": "Vertex Pharmaceuticals",
+   "sector": "Salud",
+   "hace": "Líder en fármacos para la fibrosis quística; desarrolla terapias génicas y para el dolor.",
+   "fuente": "https://en.wikipedia.org/wiki/Vertex_Pharmaceuticals",
+   "nivel": "S"
+  },
+  "ABNB": {
+   "nombre": "Airbnb",
+   "sector": "Consumo discrecional",
+   "hace": "Plataforma de alquiler de alojamientos entre particulares; cobra comisión y no posee las casas.",
+   "fuente": "https://en.wikipedia.org/wiki/Airbnb",
+   "nivel": "S"
+  },
+  "RCL": {
+   "nombre": "Royal Caribbean",
+   "sector": "Consumo discrecional",
+   "hace": "Operadora de cruceros (Royal Caribbean, Celebrity, Silversea). Mucha deuda y sensible al ciclo.",
+   "fuente": "https://en.wikipedia.org/wiki/Royal_Caribbean_Group",
+   "nivel": "S"
+  },
+  "OXY": {
+   "nombre": "Occidental Petroleum",
+   "sector": "Energía",
+   "hace": "Productora de petróleo y gas, sobre todo en la cuenca Pérmica; Berkshire es gran accionista.",
+   "fuente": "https://en.wikipedia.org/wiki/Occidental_Petroleum",
+   "nivel": "S"
+  },
+  "8058.T": {
+   "nombre": "Mitsubishi Corporation",
+   "sector": "Industria",
+   "hace": "Casa comercial japonesa (sogo shosha): invierte en energía, minerales, alimentación y comercio.",
+   "fuente": "https://en.wikipedia.org/wiki/Mitsubishi_Corporation",
+   "nivel": "S"
+  },
+  "IDR.MC": {
+   "nombre": "Indra",
+   "sector": "Tecnología",
+   "hace": "Tecnología española para defensa, tráfico aéreo y sistemas; el Estado es accionista. Crece con el gasto en defensa.",
+   "fuente": "https://en.wikipedia.org/wiki/Indra_Sistemas",
+   "nivel": "S"
+  },
+  "0066.HK": {
+   "nombre": "MTR Corporation",
+   "sector": "Industria",
+   "hace": "Metro de Hong Kong, de mayoría pública, que también gana desarrollando inmuebles sobre sus estaciones.",
+   "fuente": "https://en.wikipedia.org/wiki/MTR_Corporation",
+   "nivel": "S"
+  },
+  "IAG.MC": {
+   "nombre": "IAG",
+   "sector": "Industria",
+   "hace": "Grupo de Iberia, British Airways, Vueling y Aer Lingus. Muy sensible al petróleo y al ciclo.",
+   "fuente": "https://en.wikipedia.org/wiki/International_Airlines_Group",
+   "nivel": "S"
+  },
+  "ALAB": {
+   "nombre": "Astera Labs",
+   "sector": "Tecnología",
+   "hace": "Chips de conexión de datos para servidores de IA; diseña y no fabrica. Pocos clientes muy grandes.",
+   "fuente": "https://en.wikipedia.org/wiki/Astera_Labs",
+   "nivel": "S"
+  },
+  "RED.MC": {
+   "nombre": "Redeia",
+   "sector": "Servicios públicos",
+   "hace": "Opera la red de transporte eléctrico de España (Red Eléctrica), actividad regulada, además de redes fuera. El Estado es accionista.",
+   "fuente": "https://en.wikipedia.org/wiki/Red_El%C3%A9ctrica_de_Espa%C3%B1a",
+   "nivel": "S"
+  },
+  "PRIO3.SA": {
+   "nombre": "PRIO (antes PetroRio)",
+   "sector": "Energía",
+   "hace": "Petrolera independiente brasileña especializada en reactivar campos marinos maduros.",
+   "fuente": "https://pt.wikipedia.org/wiki/PRIO",
+   "nivel": "S"
+  },
+  "ISP.MI": {
+   "nombre": "Intesa Sanpaolo",
+   "sector": "Financiero",
+   "hace": "El mayor banco de Italia, con seguros y gestión de patrimonios.",
+   "fuente": "https://en.wikipedia.org/wiki/Intesa_Sanpaolo",
+   "nivel": "S"
+  },
+  "LSEG.L": {
+   "nombre": "London Stock Exchange Group",
+   "sector": "Financiero",
+   "hace": "Además de la Bolsa de Londres, vende datos financieros (antiguo Refinitiv), índices FTSE Russell y compensación. Los datos son hoy lo principal.",
+   "fuente": "https://en.wikipedia.org/wiki/London_Stock_Exchange_Group",
+   "nivel": "S"
+  },
+  "ES": {
+   "nombre": "Eversource",
+   "sector": "Servicios públicos",
+   "hace": "Eléctrica, gas y agua regulados en Nueva Inglaterra.",
+   "fuente": "https://en.wikipedia.org/wiki/Eversource_Energy",
+   "nivel": "S"
+  },
+  "SCHW": {
+   "nombre": "Charles Schwab",
+   "sector": "Financiero",
+   "hace": "Bróker y banco de EE. UU.; gana con intereses sobre el efectivo de los clientes y con comisiones de gestión.",
+   "fuente": "https://en.wikipedia.org/wiki/Charles_Schwab_Corporation",
+   "nivel": "S"
+  },
+  "8766.T": {
+   "nombre": "Tokio Marine",
+   "sector": "Financiero",
+   "hace": "Mayor aseguradora de daños de Japón, con gran negocio en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Tokio_Marine",
+   "nivel": "S"
+  },
+  "GM": {
+   "nombre": "General Motors",
+   "sector": "Consumo discrecional",
+   "hace": "Fabricante de coches (Chevrolet, GMC, Cadillac); sus camionetas grandes dan gran parte del beneficio.",
+   "fuente": "https://en.wikipedia.org/wiki/General_Motors",
+   "nivel": "S"
+  },
+  "1303.TW": {
+   "nombre": "Nan Ya Plastics",
+   "sector": "Materiales",
+   "hace": "Del grupo Formosa: plásticos, petroquímica, materiales electrónicos (laminados para circuitos) y poliéster.",
+   "fuente": "https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%9E%E5%A1%91%E8%86%A0",
+   "nivel": "S"
+  },
+  "ESS": {
+   "nombre": "Essex Property Trust",
+   "sector": "Inmobiliario",
+   "hace": "REIT de apartamentos en California y Seattle.",
+   "fuente": "https://en.wikipedia.org/wiki/Essex_Property_Trust",
+   "nivel": "S"
+  },
+  "NWG.L": {
+   "nombre": "NatWest",
+   "sector": "Financiero",
+   "hace": "Banco británico de particulares y empresas, rescatado en 2008.",
+   "fuente": "https://en.wikipedia.org/wiki/NatWest_Group",
+   "nivel": "S"
+  },
+  "NOVN.SW": {
+   "nombre": "Novartis",
+   "sector": "Salud",
+   "hace": "Farmacéutica suiza de medicamentos innovadores; separó los genéricos (Sandoz).",
+   "fuente": "https://en.wikipedia.org/wiki/Novartis",
+   "nivel": "S"
+  },
+  "FANG": {
+   "nombre": "Diamondback Energy",
+   "sector": "Energía",
+   "hace": "Productora de petróleo de esquisto en la cuenca Pérmica (Texas).",
+   "fuente": "https://en.wikipedia.org/wiki/Diamondback_Energy",
+   "nivel": "S"
+  },
+  "RDDT": {
+   "nombre": "Reddit",
+   "sector": "Comunicaciones",
+   "hace": "Red de foros por temas; gana con publicidad y vende acceso a sus datos para entrenar IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Reddit",
+   "nivel": "S"
+  },
+  "2383.TW": {
+   "nombre": "Elite Material",
+   "sector": "Tecnología",
+   "hace": "Fabrica laminados de cobre, la base de las placas de circuito, muy usados en servidores de IA.",
+   "fuente": "",
+   "nivel": "S",
+   "verificar": true
+  },
+  "DGE.L": {
+   "nombre": "Diageo",
+   "sector": "Consumo básico",
+   "hace": "Bebidas alcohólicas: Johnnie Walker, Smirnoff, Guinness, Tanqueray.",
+   "fuente": "https://en.wikipedia.org/wiki/Diageo",
+   "nivel": "S"
+  },
+  "BKT.MC": {
+   "nombre": "Bankinter",
+   "sector": "Financiero",
+   "hace": "Banco español centrado en clientes de renta media-alta y empresas; presente en Portugal e Irlanda.",
+   "fuente": "https://en.wikipedia.org/wiki/Bankinter",
+   "nivel": "S"
+  },
+  "MCK": {
+   "nombre": "McKesson",
+   "sector": "Salud",
+   "hace": "Distribuidor de medicamentos a farmacias y hospitales: mueve mucho volumen con márgenes muy bajos.",
+   "fuente": "https://en.wikipedia.org/wiki/McKesson",
+   "nivel": "S"
+  },
+  "EQTL3.SA": {
+   "nombre": "Equatorial Energia",
+   "sector": "Servicios públicos",
+   "hace": "Grupo brasileño de distribución y transmisión eléctrica y saneamiento; crece comprando concesiones para mejorarlas.",
+   "fuente": "https://pt.wikipedia.org/wiki/Equatorial_Energia",
+   "nivel": "S"
+  },
+  "9984.T": {
+   "nombre": "SoftBank Group",
+   "sector": "Comunicaciones",
+   "hace": "Holding japonés de Masayoshi Son: inversiones en tecnología (Arm, OpenAI) con mucha deuda. Su valor sube y baja con esas participaciones.",
+   "fuente": "https://en.wikipedia.org/wiki/SoftBank_Group",
+   "nivel": "S"
+  },
+  "ORLY": {
+   "nombre": "O'Reilly Automotive",
+   "sector": "Consumo discrecional",
+   "hace": "Tiendas de recambios de coche para particulares y talleres en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/O%27Reilly_Auto_Parts",
+   "nivel": "S"
+  },
+  "SUNPHARMA.NS": {
+   "nombre": "Sun Pharma",
+   "sector": "Salud",
+   "hace": "La mayor farmacéutica de India: genéricos y especialidades.",
+   "fuente": "https://en.wikipedia.org/wiki/Sun_Pharma",
+   "nivel": "S"
+  },
+  "HWM": {
+   "nombre": "Howmet Aerospace",
+   "sector": "Industria",
+   "hace": "Piezas metálicas críticas para motores de avión y turbinas; heredera de Alcoa/Arconic.",
+   "fuente": "https://en.wikipedia.org/wiki/Howmet_Aerospace",
+   "nivel": "S"
+  },
+  "9983.T": {
+   "nombre": "Fast Retailing",
+   "sector": "Consumo discrecional",
+   "hace": "Dueño de Uniqlo, ropa básica que diseña y encarga fabricar.",
+   "fuente": "https://en.wikipedia.org/wiki/Fast_Retailing",
+   "nivel": "S"
+  },
+  "LR.PA": {
+   "nombre": "Legrand",
+   "sector": "Industria",
+   "hace": "Material eléctrico y digital para edificios y centros de datos (enchufes, cableado, armarios).",
+   "fuente": "https://en.wikipedia.org/wiki/Legrand_(company)",
+   "nivel": "S"
+  },
+  "GLEN.L": {
+   "nombre": "Glencore",
+   "sector": "Materiales",
+   "hace": "Minera y comerciante de materias primas (cobre, carbón, cobalto). La parte de comercio la distingue.",
+   "fuente": "https://en.wikipedia.org/wiki/Glencore",
+   "nivel": "S"
+  },
+  "ALL.AX": {
+   "nombre": "Aristocrat Leisure",
+   "sector": "Consumo discrecional",
+   "hace": "Australiana de máquinas tragaperras y juegos para móvil.",
+   "fuente": "https://en.wikipedia.org/wiki/Aristocrat_Leisure",
+   "nivel": "S"
+  },
+  "6861.T": {
+   "nombre": "Keyence",
+   "sector": "Tecnología",
+   "hace": "Sensores y sistemas de visión para automatizar fábricas; vende directamente y externaliza la fabricación, con márgenes muy altos.",
+   "fuente": "https://en.wikipedia.org/wiki/Keyence",
+   "nivel": "S"
+  },
+  "6823.HK": {
+   "nombre": "HKT",
+   "sector": "Comunicaciones",
+   "hace": "El principal operador de telecomunicaciones de Hong Kong, filial de PCCW.",
+   "fuente": "https://en.wikipedia.org/wiki/Hong_Kong_Telecom",
+   "nivel": "S"
+  },
+  "MDT": {
+   "nombre": "Medtronic",
+   "sector": "Salud",
+   "hace": "Dispositivos médicos: corazón, neurocirugía, diabetes y cirugía.",
+   "fuente": "https://en.wikipedia.org/wiki/Medtronic",
+   "nivel": "S"
+  },
+  "DG": {
+   "nombre": "Dollar General",
+   "sector": "Consumo básico",
+   "hace": "Tiendas baratas pequeñas en zonas rurales de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Dollar_General",
+   "nivel": "S"
+  },
+  "SPGI": {
+   "nombre": "S&P Global",
+   "sector": "Financiero",
+   "hace": "Calificaciones de deuda (S&P Ratings), índices como el S&P 500 y datos financieros.",
+   "fuente": "https://en.wikipedia.org/wiki/S%26P_Global",
+   "nivel": "S"
+  },
+  "KIM": {
+   "nombre": "Kimco Realty",
+   "sector": "Inmobiliario",
+   "hace": "REIT de centros comerciales con supermercado en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Kimco_Realty",
+   "nivel": "S"
+  },
+  "2881.TW": {
+   "nombre": "Fubon Financial",
+   "sector": "Financiero",
+   "hace": "Grupo financiero taiwanés: seguros de vida, banca y valores.",
+   "fuente": "https://en.wikipedia.org/wiki/Fubon_Financial_Holding",
+   "nivel": "S"
+  },
+  "HST": {
+   "nombre": "Host Hotels",
+   "sector": "Inmobiliario",
+   "hace": "REIT dueño de hoteles de lujo que gestionan cadenas como Marriott.",
+   "fuente": "https://en.wikipedia.org/wiki/Host_Hotels_%26_Resorts",
+   "nivel": "S"
+  },
+  "GD": {
+   "nombre": "General Dynamics",
+   "sector": "Industria",
+   "hace": "Defensa (submarinos, blindados) y aviones privados Gulfstream.",
+   "fuente": "https://en.wikipedia.org/wiki/General_Dynamics",
+   "nivel": "S"
+  },
+  "PWR": {
+   "nombre": "Quanta Services",
+   "sector": "Industria",
+   "hace": "Contratista que construye y mantiene redes eléctricas y gasoductos; gana con la inversión en la red.",
+   "fuente": "https://en.wikipedia.org/wiki/Quanta_Services",
+   "nivel": "S"
+  },
+  "NST.AX": {
+   "nombre": "Northern Star",
+   "sector": "Materiales",
+   "hace": "Minera de oro australiana, con minas en Australia y Alaska.",
+   "fuente": "https://en.wikipedia.org/wiki/Northern_Star_Resources",
+   "nivel": "S"
+  },
+  "NESN.SW": {
+   "nombre": "Nestlé",
+   "sector": "Consumo básico",
+   "hace": "La mayor empresa de alimentación del mundo: café (Nescafé, Nespresso), comida para mascotas, lácteos.",
+   "fuente": "https://en.wikipedia.org/wiki/Nestl%C3%A9",
+   "nivel": "S"
+  },
+  "9988.HK": {
+   "nombre": "Alibaba",
+   "sector": "Consumo discrecional",
+   "hace": "Comercio electrónico chino (Taobao, Tmall), nube e IA. Sujeta a la regulación de Pekín y estructurada vía VIE para extranjeros.",
+   "fuente": "https://en.wikipedia.org/wiki/Alibaba_Group",
+   "nivel": "S"
+  },
+  "TKO": {
+   "nombre": "TKO Group",
+   "sector": "Comunicaciones",
+   "hace": "Dueña de la UFC (artes marciales mixtas) y la WWE (lucha libre); vende derechos y eventos.",
+   "fuente": "https://en.wikipedia.org/wiki/TKO_Group_Holdings",
+   "nivel": "S"
+  },
+  "ECHO": {
+   "nombre": "EchoStar",
+   "sector": "Comunicaciones",
+   "hace": "Telecomunicaciones por satélite y televisión (Dish), móvil (Boost). Vendió espectro a AT&T y SpaceX.",
+   "fuente": "https://en.wikipedia.org/wiki/EchoStar",
+   "nivel": "S",
+   "verificar": true
+  },
+  "ADM": {
+   "nombre": "Archer-Daniels-Midland",
+   "sector": "Consumo básico",
+   "hace": "Compra, procesa y transporta cereales y semillas en alimentos, piensos y biocombustibles.",
+   "fuente": "https://en.wikipedia.org/wiki/Archer_Daniels_Midland",
+   "nivel": "S"
+  },
+  "SGO.PA": {
+   "nombre": "Saint-Gobain",
+   "sector": "Industria",
+   "hace": "Materiales de construcción: vidrio, aislamiento, placa de yeso.",
+   "fuente": "https://en.wikipedia.org/wiki/Saint-Gobain",
+   "nivel": "S"
+  },
+  "PGR": {
+   "nombre": "Progressive",
+   "sector": "Financiero",
+   "hace": "Aseguradora de coches de EE. UU., conocida por la tarificación con datos de conducción.",
+   "fuente": "https://en.wikipedia.org/wiki/Progressive_Corporation",
+   "nivel": "S"
+  },
+  "EMR": {
+   "nombre": "Emerson Electric",
+   "sector": "Industria",
+   "hace": "Automatización industrial: válvulas, instrumentos y software de control.",
+   "fuente": "https://en.wikipedia.org/wiki/Emerson_Electric",
+   "nivel": "S"
+  },
+  "ORA.PA": {
+   "nombre": "Orange",
+   "sector": "Comunicaciones",
+   "hace": "Operadora francesa (antes France Télécom), presente en España y África.",
+   "fuente": "https://en.wikipedia.org/wiki/Orange_Group",
+   "nivel": "S"
+  },
+  "WM": {
+   "nombre": "Waste Management",
+   "sector": "Industria",
+   "hace": "Recogida, vertederos y reciclaje de residuos en Norteamérica; los vertederos propios son su gran barrera de entrada.",
+   "fuente": "https://en.wikipedia.org/wiki/Waste_Management,_Inc.",
+   "nivel": "S"
+  },
+  "BMY": {
+   "nombre": "Bristol Myers Squibb",
+   "sector": "Salud",
+   "hace": "Farmacéutica de oncología e inmunología; varios superventas pierden patente y necesita relevo.",
+   "fuente": "https://en.wikipedia.org/wiki/Bristol_Myers_Squibb",
+   "nivel": "S"
+  },
+  "068270.KS": {
+   "nombre": "Celltrion",
+   "sector": "Salud",
+   "hace": "Biosimilares (copias de medicamentos biológicos) coreanos.",
+   "fuente": "https://en.wikipedia.org/wiki/Celltrion",
+   "nivel": "S"
+  },
+  "3443.TW": {
+   "nombre": "Global Unichip",
+   "sector": "Tecnología",
+   "hace": "Ayuda a otras empresas a diseñar chips a medida que fabrica TSMC, su accionista.",
+   "fuente": "https://en.wikipedia.org/wiki/Global_Unichip_Corporation",
+   "nivel": "S"
+  },
+  "2345.TW": {
+   "nombre": "Accton",
+   "sector": "Tecnología",
+   "hace": "Fabrica equipos de red para marcas y grandes nubes; muy ligada a centros de datos de IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Accton",
+   "nivel": "S"
+  },
+  "CSX": {
+   "nombre": "CSX",
+   "sector": "Industria",
+   "hace": "Ferrocarril de mercancías del este de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/CSX_Corporation",
+   "nivel": "S"
+  },
+  "ON": {
+   "nombre": "onsemi",
+   "sector": "Tecnología",
+   "hace": "Chips de potencia (incluido carburo de silicio) y sensores para coches e industria.",
+   "fuente": "https://en.wikipedia.org/wiki/Onsemi",
+   "nivel": "S"
+  },
+  "ROST": {
+   "nombre": "Ross Stores",
+   "sector": "Consumo discrecional",
+   "hace": "Tiendas de ropa y hogar rebajados en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Ross_Stores",
+   "nivel": "S"
+  },
+  "CRWD": {
+   "nombre": "CrowdStrike",
+   "sector": "Tecnología",
+   "hace": "Ciberseguridad en la nube que protege ordenadores y servidores. Un fallo suyo en 2024 paralizó equipos en todo el mundo.",
+   "fuente": "https://en.wikipedia.org/wiki/CrowdStrike",
+   "nivel": "S"
+  },
+  "TT": {
+   "nombre": "Trane Technologies",
+   "sector": "Industria",
+   "hace": "Climatización y refrigeración de edificios y transporte, también para centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/Trane_Technologies",
+   "nivel": "S"
+  },
+  "DLTR": {
+   "nombre": "Dollar Tree",
+   "sector": "Consumo básico",
+   "hace": "Cadena de tiendas de precios bajos; vendió Family Dollar.",
+   "fuente": "https://en.wikipedia.org/wiki/Dollar_Tree",
+   "nivel": "S"
+  },
+  "DASH": {
+   "nombre": "DoorDash",
+   "sector": "Consumo discrecional",
+   "hace": "Reparto de comida y compras a domicilio; también posee Deliveroo.",
+   "fuente": "https://en.wikipedia.org/wiki/DoorDash",
+   "nivel": "S"
+  },
+  "CASY": {
+   "nombre": "Casey's",
+   "sector": "Consumo básico",
+   "hace": "Tiendas de conveniencia con gasolinera en el medio oeste de EE. UU., famosas por su pizza.",
+   "fuente": "https://en.wikipedia.org/wiki/Casey%27s",
+   "nivel": "S"
+  },
+  "3017.TW": {
+   "nombre": "Asia Vital Components",
+   "sector": "Tecnología",
+   "hace": "Sistemas de refrigeración de chips y servidores, clave en los de IA.",
+   "fuente": "https://en.wikipedia.org/wiki/Asia_Vital_Components",
+   "nivel": "S"
+  },
+  "TITAN.NS": {
+   "nombre": "Titan",
+   "sector": "Consumo discrecional",
+   "hace": "Joyería (Tanishq) y relojes en India, del grupo Tata.",
+   "fuente": "https://en.wikipedia.org/wiki/Titan_Company",
+   "nivel": "S"
+  },
+  "EQT": {
+   "nombre": "EQT",
+   "sector": "Energía",
+   "hace": "El mayor productor de gas natural de EE. UU. (cuenca de los Apalaches); muy expuesto al precio del gas.",
+   "fuente": "https://en.wikipedia.org/wiki/EQT_Corporation",
+   "nivel": "S"
+  },
+  "CB": {
+   "nombre": "Chubb",
+   "sector": "Financiero",
+   "hace": "Gran aseguradora de daños mundial, con sede en Suiza y cotizada en Nueva York.",
+   "fuente": "https://en.wikipedia.org/wiki/Chubb_Limited",
+   "nivel": "S"
+  },
+  "055550.KS": {
+   "nombre": "Shinhan Financial",
+   "sector": "Financiero",
+   "hace": "Uno de los grandes grupos financieros de Corea (banco, tarjetas, seguros).",
+   "fuente": "https://en.wikipedia.org/wiki/Shinhan_Financial_Group",
+   "nivel": "S"
+  },
+  "ADS.DE": {
+   "nombre": "Adidas",
+   "sector": "Consumo discrecional",
+   "hace": "Ropa y calzado deportivos; diseña y comercializa, la fabricación la encarga a terceros.",
+   "fuente": "https://en.wikipedia.org/wiki/Adidas",
+   "nivel": "S"
+  },
+  "MBG.DE": {
+   "nombre": "Mercedes-Benz",
+   "sector": "Consumo discrecional",
+   "hace": "Coches y furgonetas de gama alta. Separó los camiones (Daimler Truck); sufre la competencia china.",
+   "fuente": "https://en.wikipedia.org/wiki/Mercedes-Benz_Group",
+   "nivel": "S"
+  },
+  "8001.T": {
+   "nombre": "Itochu",
+   "sector": "Industria",
+   "hace": "Casa comercial japonesa, con más peso que otras en consumo (FamilyMart, textil, alimentación).",
+   "fuente": "https://en.wikipedia.org/wiki/Itochu",
+   "nivel": "S"
+  },
+  "HINDUNILVR.NS": {
+   "nombre": "Hindustan Unilever",
+   "sector": "Consumo básico",
+   "hace": "Filial india de Unilever: jabones, detergentes y alimentos de gran consumo.",
+   "fuente": "https://en.wikipedia.org/wiki/Hindustan_Unilever",
+   "nivel": "S"
+  },
+  "INVH": {
+   "nombre": "Invitation Homes",
+   "sector": "Inmobiliario",
+   "hace": "REIT de casas unifamiliares en alquiler en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Invitation_Homes",
+   "nivel": "S"
+  },
+  "ANA.MC": {
+   "nombre": "Acciona",
+   "sector": "Servicios públicos",
+   "hace": "Empresa española de energías renovables, construcción de infraestructuras y agua; la controla la familia Entrecanales.",
+   "fuente": "https://en.wikipedia.org/wiki/Acciona",
+   "nivel": "S"
+  },
+  "COL.AX": {
+   "nombre": "Coles",
+   "sector": "Consumo básico",
+   "hace": "Segunda gran cadena de supermercados de Australia.",
+   "fuente": "https://en.wikipedia.org/wiki/Coles_Group",
+   "nivel": "S"
+  },
+  "VBBR3.SA": {
+   "nombre": "Vibra Energia",
+   "sector": "Consumo discrecional",
+   "hace": "La mayor distribuidora de combustibles de Brasil (antigua BR Distribuidora de Petrobras).",
+   "fuente": "https://en.wikipedia.org/wiki/Vibra_Energia",
+   "nivel": "S"
+  },
+  "SYK": {
+   "nombre": "Stryker",
+   "sector": "Salud",
+   "hace": "Implantes ortopédicos, robot quirúrgico Mako y equipo médico.",
+   "fuente": "https://en.wikipedia.org/wiki/Stryker_Corporation",
+   "nivel": "S"
+  },
+  "REGN": {
+   "nombre": "Regeneron",
+   "sector": "Salud",
+   "hace": "Biotecnológica de EE. UU.: Dupixent (con Sanofi) y Eylea para la vista.",
+   "fuente": "https://en.wikipedia.org/wiki/Regeneron_Pharmaceuticals",
+   "nivel": "S"
+  },
+  "2303.TW": {
+   "nombre": "UMC",
+   "sector": "Tecnología",
+   "hace": "Segunda fundición de chips de Taiwán: fabrica para otros en procesos maduros, no los punteros.",
+   "fuente": "https://en.wikipedia.org/wiki/United_Microelectronics_Corporation",
+   "nivel": "S"
+  },
+  "2891.TW": {
+   "nombre": "CTBC Financial",
+   "sector": "Financiero",
+   "hace": "Grupo bancario y asegurador taiwanés.",
+   "fuente": "https://en.wikipedia.org/wiki/CTBC_Financial_Holding",
+   "nivel": "S"
+  },
+  "BXB.AX": {
+   "nombre": "Brambles",
+   "sector": "Industria",
+   "hace": "Alquila y recupera palés reutilizables (CHEP) para la cadena de suministro.",
+   "fuente": "https://en.wikipedia.org/wiki/Brambles_Limited",
+   "nivel": "S"
+  },
+  "EL": {
+   "nombre": "Estée Lauder",
+   "sector": "Consumo básico",
+   "hace": "Cosméticos de gama alta (Estée Lauder, Clinique, MAC); le afecta mucho China y las tiendas de aeropuerto.",
+   "fuente": "https://en.wikipedia.org/wiki/Est%C3%A9e_Lauder_Companies",
+   "nivel": "S"
+  },
+  "ORCL": {
+   "nombre": "Oracle",
+   "sector": "Tecnología",
+   "hace": "Bases de datos y software de empresa y, cada vez más, nube para IA, financiada con mucha deuda.",
+   "fuente": "https://en.wikipedia.org/wiki/Oracle_Corporation",
+   "nivel": "S"
+  },
+  "005380.KS": {
+   "nombre": "Hyundai Motor",
+   "sector": "Consumo discrecional",
+   "hace": "Fabricante coreano de coches (Hyundai, Genesis); controla en parte a Kia. Invierte en robótica (Boston Dynamics).",
+   "fuente": "https://en.wikipedia.org/wiki/Hyundai_Motor_Company",
+   "nivel": "S"
+  },
+  "CVS": {
+   "nombre": "CVS Health",
+   "sector": "Salud",
+   "hace": "Farmacias, aseguradora médica (Aetna) y gestión de recetas (Caremark).",
+   "fuente": "https://en.wikipedia.org/wiki/CVS_Health",
+   "nivel": "S"
+  },
+  "AAL.L": {
+   "nombre": "Anglo American",
+   "sector": "Materiales",
+   "hace": "Minera: cobre, mineral de hierro y diamantes (De Beers, en venta); acordó fusionarse con Teck.",
+   "fuente": "https://en.wikipedia.org/wiki/Anglo_American_plc",
+   "nivel": "S",
+   "verificar": true
+  },
+  "XP": {
+   "nombre": "XP",
+   "sector": "Financiero",
+   "hace": "Plataforma de inversión brasileña que compite con los bancos.",
+   "fuente": "https://en.wikipedia.org/wiki/XP_Inc.",
+   "nivel": "S"
+  },
+  "SUZB3.SA": {
+   "nombre": "Suzano",
+   "sector": "Materiales",
+   "hace": "El mayor productor mundial de celulosa de eucalipto, también papel.",
+   "fuente": "https://en.wikipedia.org/wiki/Suzano_Papel_e_Celulose",
+   "nivel": "S"
+  },
+  "ANET": {
+   "nombre": "Arista Networks",
+   "sector": "Tecnología",
+   "hace": "Equipos de red para centros de datos, muy usados en IA. Depende de unos pocos clientes grandes.",
+   "fuente": "https://en.wikipedia.org/wiki/Arista_Networks",
+   "nivel": "S"
+  },
+  "MARUTI.NS": {
+   "nombre": "Maruti Suzuki",
+   "sector": "Consumo discrecional",
+   "hace": "El mayor fabricante de coches de India; filial de la japonesa Suzuki.",
+   "fuente": "https://en.wikipedia.org/wiki/Maruti_Suzuki",
+   "nivel": "S"
+  },
+  "006400.KS": {
+   "nombre": "Samsung SDI",
+   "sector": "Tecnología",
+   "hace": "Baterías para coches eléctricos y almacenamiento, y materiales electrónicos.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_SDI",
+   "nivel": "S"
+  },
+  "STO.AX": {
+   "nombre": "Santos",
+   "sector": "Energía",
+   "hace": "Gas y petróleo australiano, con proyectos de gas natural licuado.",
+   "fuente": "https://en.wikipedia.org/wiki/Santos_Limited",
+   "nivel": "S"
+  },
+  "CVNA": {
+   "nombre": "Carvana",
+   "sector": "Consumo discrecional",
+   "hace": "Vende coches usados por internet, con sus «máquinas expendedoras» de coches. Muy volátil y endeudada.",
+   "fuente": "https://en.wikipedia.org/wiki/Carvana",
+   "nivel": "S"
+  },
+  "CME": {
+   "nombre": "CME Group",
+   "sector": "Financiero",
+   "hace": "Mayor mercado de futuros y opciones del mundo (tipos, índices, materias primas, cripto). Gana más con volatilidad.",
+   "fuente": "https://en.wikipedia.org/wiki/CME_Group",
+   "nivel": "S"
+  },
+  "4502.T": {
+   "nombre": "Takeda",
+   "sector": "Salud",
+   "hace": "La mayor farmacéutica japonesa, internacional tras comprar Shire.",
+   "fuente": "https://en.wikipedia.org/wiki/Takeda_Pharmaceutical_Company",
+   "nivel": "S"
+  },
+  "086790.KS": {
+   "nombre": "Hana Financial",
+   "sector": "Financiero",
+   "hace": "Grupo bancario coreano, fuerte en divisas.",
+   "fuente": "https://en.wikipedia.org/wiki/Hana_Financial_Group",
+   "nivel": "S"
+  },
+  "3037.TW": {
+   "nombre": "Unimicron",
+   "sector": "Tecnología",
+   "hace": "Fabrica placas de circuito y sustratos para chips avanzados.",
+   "fuente": "https://en.wikipedia.org/wiki/Unimicron",
+   "nivel": "S"
+  },
+  "2887.TW": {
+   "nombre": "TS Financial (Taishin)",
+   "sector": "Financiero",
+   "hace": "Grupo financiero taiwanés de banca y seguros; se fusionó con Shin Kong.",
+   "fuente": "https://en.wikipedia.org/wiki/TS_Financial_Holdings",
+   "nivel": "S"
+  },
+  "GGBR4.SA": {
+   "nombre": "Gerdau",
+   "sector": "Materiales",
+   "hace": "Siderúrgica brasileña con fuerte negocio en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Gerdau",
+   "nivel": "S"
+  },
+  "2882.TW": {
+   "nombre": "Cathay Financial",
+   "sector": "Financiero",
+   "hace": "El mayor holding financiero de Taiwán: seguros de vida y banco Cathay United.",
+   "fuente": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E6%B3%B0%E9%87%91%E8%9E%8D%E6%8E%A7%E8%82%A1",
+   "nivel": "S"
+  },
+  "STMPA.PA": {
+   "nombre": "STMicroelectronics",
+   "sector": "Tecnología",
+   "hace": "Fabricante franco-italiano de chips: microcontroladores, sensores y potencia para coches e industria.",
+   "fuente": "https://en.wikipedia.org/wiki/STMicroelectronics",
+   "nivel": "S"
+  },
+  "8031.T": {
+   "nombre": "Mitsui & Co.",
+   "sector": "Industria",
+   "hace": "Casa comercial japonesa, con gran peso en mineral de hierro, gas y energía.",
+   "fuente": "https://en.wikipedia.org/wiki/Mitsui_%26_Co.",
+   "nivel": "S"
+  },
+  "BSE.NS": {
+   "nombre": "BSE (Bolsa de Bombay)",
+   "sector": "Financiero",
+   "hace": "La bolsa más antigua de Asia; su competidora grande en India es la NSE.",
+   "fuente": "https://en.wikipedia.org/wiki/Bombay_Stock_Exchange",
+   "nivel": "S"
+  },
+  "HEI.DE": {
+   "nombre": "Heidelberg Materials",
+   "sector": "Materiales",
+   "hace": "Alemana de cemento, áridos y hormigón. No es HEICO, el fabricante de piezas de avión de EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/Heidelberg_Materials",
+   "nivel": "S"
+  },
+  "285A.T": {
+   "nombre": "Kioxia",
+   "sector": "Tecnología",
+   "hace": "Fabricante japonés de memoria flash (antes Toshiba Memory). Negocio muy cíclico.",
+   "fuente": "https://en.wikipedia.org/wiki/Kioxia",
+   "nivel": "S"
+  },
+  "COF": {
+   "nombre": "Capital One",
+   "sector": "Financiero",
+   "hace": "Banco de EE. UU. fuerte en tarjetas de crédito; compró Discover.",
+   "fuente": "https://en.wikipedia.org/wiki/Capital_One",
+   "nivel": "S"
+  },
+  "FRE.DE": {
+   "nombre": "Fresenius",
+   "sector": "Salud",
+   "hace": "Alemana de salud: hospitales (Helios) y productos de infusión y nutrición (Kabi).",
+   "fuente": "https://en.wikipedia.org/wiki/Fresenius_(company)",
+   "nivel": "S"
+  },
+  "HAL": {
+   "nombre": "Halliburton",
+   "sector": "Energía",
+   "hace": "Servicios para petroleras, fuerte en fracturación hidráulica en Norteamérica.",
+   "fuente": "https://en.wikipedia.org/wiki/Halliburton",
+   "nivel": "S"
+  },
+  "EVN.AX": {
+   "nombre": "Evolution Mining",
+   "sector": "Materiales",
+   "hace": "Minera de oro y cobre australiana.",
+   "fuente": "https://en.wikipedia.org/wiki/Evolution_Mining",
+   "nivel": "S"
+  },
+  "MRSH": {
+   "nombre": "Marsh McLennan",
+   "sector": "Financiero",
+   "hace": "Corredora de seguros y reaseguros y consultoría (Mercer, Oliver Wyman). No asume el riesgo asegurado.",
+   "fuente": "https://en.wikipedia.org/wiki/Marsh_McLennan",
+   "nivel": "S"
+  },
+  "ICE": {
+   "nombre": "Intercontinental Exchange",
+   "sector": "Financiero",
+   "hace": "Dueña de la Bolsa de Nueva York, mercados de futuros de energía y datos; también tecnología hipotecaria.",
+   "fuente": "https://en.wikipedia.org/wiki/Intercontinental_Exchange",
+   "nivel": "S"
+  },
+  "7011.T": {
+   "nombre": "Mitsubishi Heavy",
+   "sector": "Industria",
+   "hace": "Industria pesada japonesa: turbinas de gas, nuclear, defensa y aeroespacial. Crece con el rearme y la demanda eléctrica.",
+   "fuente": "https://en.wikipedia.org/wiki/Mitsubishi_Heavy_Industries",
+   "nivel": "S"
+  },
+  "2382.TW": {
+   "nombre": "Quanta Computer",
+   "sector": "Tecnología",
+   "hace": "Ensambla portátiles y servidores de IA para otras marcas.",
+   "fuente": "https://en.wikipedia.org/wiki/Quanta_Computer",
+   "nivel": "S"
+  },
+  "HCLTECH.NS": {
+   "nombre": "HCLTech",
+   "sector": "Tecnología",
+   "hace": "Servicios informáticos y software de origen indio.",
+   "fuente": "https://en.wikipedia.org/wiki/HCLTech",
+   "nivel": "S"
+  },
+  "MRNA": {
+   "nombre": "Moderna",
+   "sector": "Salud",
+   "hace": "Biotecnológica de ARN mensajero; sus ingresos cayeron tras la pandemia y depende de nuevos productos.",
+   "fuente": "https://en.wikipedia.org/wiki/Moderna",
+   "nivel": "S"
+  },
+  "APH": {
+   "nombre": "Amphenol",
+   "sector": "Tecnología",
+   "hace": "Conectores, cables y sensores para electrónica, coche, defensa y centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/Amphenol",
+   "nivel": "S"
+  },
+  "AZO": {
+   "nombre": "AutoZone",
+   "sector": "Consumo discrecional",
+   "hace": "Tiendas de recambios de coche en EE. UU., México y Brasil.",
+   "fuente": "https://en.wikipedia.org/wiki/AutoZone",
+   "nivel": "S"
+  },
+  "DTG.DE": {
+   "nombre": "Daimler Truck",
+   "sector": "Industria",
+   "hace": "El mayor fabricante de camiones y autobuses, escindido de Mercedes. Sigue el ciclo del transporte.",
+   "fuente": "https://en.wikipedia.org/wiki/Daimler_Truck",
+   "nivel": "S"
+  },
+  "NWSA": {
+   "nombre": "News Corp",
+   "sector": "Comunicaciones",
+   "hace": "Prensa y editorial (Wall Street Journal, The Times, HarperCollins) y portales inmobiliarios.",
+   "fuente": "https://en.wikipedia.org/wiki/News_Corp",
+   "nivel": "S"
+  },
+  "6503.T": {
+   "nombre": "Mitsubishi Electric",
+   "sector": "Industria",
+   "hace": "Equipos eléctricos, automatización, aire acondicionado y defensa.",
+   "fuente": "https://en.wikipedia.org/wiki/Mitsubishi_Electric",
+   "nivel": "S"
+  },
+  "6669.TW": {
+   "nombre": "Wiwynn",
+   "sector": "Tecnología",
+   "hace": "Fabrica servidores para grandes nubes; filial de Wistron.",
+   "fuente": "https://en.wikipedia.org/wiki/Wiwynn",
+   "nivel": "S"
+  },
+  "2885.TW": {
+   "nombre": "Yuanta Financial",
+   "sector": "Financiero",
+   "hace": "Grupo financiero taiwanés, el fuerte en intermediación bursátil, con banco y seguros.",
+   "fuente": "https://www.yuanta.com/EN/",
+   "nivel": "P"
+  },
+  "BNY": {
+   "nombre": "BNY",
+   "sector": "Financiero",
+   "hace": "El mayor custodio del mundo: guarda y administra los valores de otros.",
+   "fuente": "https://en.wikipedia.org/wiki/BNY",
+   "nivel": "S"
+  },
+  "GRMN": {
+   "nombre": "Garmin",
+   "sector": "Consumo discrecional",
+   "hace": "GPS y relojes deportivos, y aviónica y náutica. Diseña y fabrica gran parte.",
+   "fuente": "https://en.wikipedia.org/wiki/Garmin",
+   "nivel": "S"
+  },
+  "YUM": {
+   "nombre": "Yum! Brands",
+   "sector": "Consumo discrecional",
+   "hace": "Franquicias KFC, Pizza Hut y Taco Bell; en China opera aparte Yum China.",
+   "fuente": "https://en.wikipedia.org/wiki/Yum!_Brands",
+   "nivel": "S"
+  },
+  "028260.KS": {
+   "nombre": "Samsung C&T",
+   "sector": "Industria",
+   "hace": "Holding de facto del grupo Samsung: construcción, comercio, moda y participaciones (biotecnología, electrónica).",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_C%26T",
+   "nivel": "S"
+  },
+  "2327.TW": {
+   "nombre": "Yageo",
+   "sector": "Tecnología",
+   "hace": "Componentes pasivos (condensadores, resistencias).",
+   "fuente": "https://en.wikipedia.org/wiki/Yageo",
+   "nivel": "S"
+  },
+  "012330.KS": {
+   "nombre": "Hyundai Mobis",
+   "sector": "Consumo discrecional",
+   "hace": "Recambios y módulos para Hyundai y Kia; pieza central del entramado del grupo.",
+   "fuente": "https://en.wikipedia.org/wiki/Hyundai_Mobis",
+   "nivel": "S"
+  },
+  "000270.KS": {
+   "nombre": "Kia",
+   "sector": "Consumo discrecional",
+   "hace": "Fabricante coreano de coches, del grupo Hyundai.",
+   "fuente": "https://en.wikipedia.org/wiki/Kia",
+   "nivel": "S"
+  },
+  "035420.KS": {
+   "nombre": "Naver",
+   "sector": "Comunicaciones",
+   "hace": "El principal buscador coreano, comercio, pagos, nube y contenidos (Webtoon).",
+   "fuente": "https://en.wikipedia.org/wiki/Naver_Corporation",
+   "nivel": "S"
+  },
+  "FOX": {
+   "nombre": "Fox Corporation (clase B)",
+   "sector": "Comunicaciones",
+   "hace": "La misma Fox: noticias, deportes y Tubi. Esta clase sí tiene derecho a voto.",
+   "fuente": "https://en.wikipedia.org/wiki/Fox_Corporation",
+   "nivel": "S"
+  },
+  "316140.KS": {
+   "nombre": "Woori Financial",
+   "sector": "Financiero",
+   "hace": "Grupo bancario coreano.",
+   "fuente": "https://en.wikipedia.org/wiki/Woori_Financial_Group",
+   "nivel": "S"
+  },
+  "032830.KS": {
+   "nombre": "Samsung Life",
+   "sector": "Financiero",
+   "hace": "La mayor aseguradora de vida de Corea; tiene una participación grande en Samsung Electronics.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_Life_Insurance",
+   "nivel": "S"
+  },
+  "EXE": {
+   "nombre": "Expand Energy",
+   "sector": "Energía",
+   "hace": "Gran productor de gas natural (antes Chesapeake).",
+   "fuente": "https://en.wikipedia.org/wiki/Expand_Energy",
+   "nivel": "S"
+  },
+  "012450.KS": {
+   "nombre": "Hanwha Aerospace",
+   "sector": "Industria",
+   "hace": "Artillería, motores de avión y cohetes; exportadora de defensa coreana (obús K9).",
+   "fuente": "https://en.wikipedia.org/wiki/Hanwha_Aerospace",
+   "nivel": "S"
+  },
+  "207940.KS": {
+   "nombre": "Samsung Biologics",
+   "sector": "Salud",
+   "hace": "Fabrica medicamentos biológicos por encargo para otras farmacéuticas.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_Biologics",
+   "nivel": "S"
+  },
+  "373220.KS": {
+   "nombre": "LG Energy Solution",
+   "sector": "Industria",
+   "hace": "Baterías para coches eléctricos y almacenamiento; escindida de LG Chem.",
+   "fuente": "https://en.wikipedia.org/wiki/LG_Energy_Solution",
+   "nivel": "S"
+  },
+  "0939.HK": {
+   "nombre": "China Construction Bank",
+   "sector": "Financiero",
+   "hace": "Uno de los cuatro grandes bancos estatales chinos; fuerte en hipotecas e infraestructuras.",
+   "fuente": "https://en.wikipedia.org/wiki/China_Construction_Bank",
+   "nivel": "S"
+  },
+  "034020.KS": {
+   "nombre": "Doosan Enerbility",
+   "sector": "Industria",
+   "hace": "Coreana de equipos para centrales, incluidas piezas de reactores nucleares y turbinas de gas.",
+   "fuente": "https://en.wikipedia.org/wiki/Doosan_Enerbility",
+   "nivel": "S"
+  },
+  "NOVO-B.CO": {
+   "nombre": "Novo Nordisk",
+   "sector": "Salud",
+   "hace": "Farmacéutica danesa líder en diabetes y obesidad (Ozempic, Wegovy). Competencia fuerte de Lilly.",
+   "fuente": "https://en.wikipedia.org/wiki/Novo_(company)",
+   "nivel": "S"
+  },
+  "UBSG.SW": {
+   "nombre": "UBS",
+   "sector": "Financiero",
+   "hace": "Banco suizo, el mayor gestor de patrimonios; absorbió Credit Suisse en 2023.",
+   "fuente": "https://en.wikipedia.org/wiki/UBS",
+   "nivel": "S"
+  },
+  "TPL": {
+   "nombre": "Texas Pacific Land",
+   "sector": "Energía",
+   "hace": "Dueña de enormes terrenos en la cuenca Pérmica: cobra regalías por petróleo y gas y por agua. No perfora ella.",
+   "fuente": "https://en.wikipedia.org/wiki/Texas_Pacific_Land_Corporation",
+   "nivel": "S"
+  },
+  "ATI": {
+   "nombre": "ATI",
+   "sector": "Industria",
+   "hace": "Metales especiales (titanio, aleaciones de níquel) para aviación y defensa.",
+   "fuente": "https://en.wikipedia.org/wiki/Allegheny_Technologies",
+   "nivel": "S"
+  },
+  "005935.KS": {
+   "nombre": "Samsung Electronics (preferentes)",
+   "sector": "Tecnología",
+   "hace": "Misma Samsung Electronics, en acciones sin voto y normalmente con descuento.",
+   "fuente": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+   "nivel": "S"
+  },
+  "LSCC": {
+   "nombre": "Lattice Semiconductor",
+   "sector": "Tecnología",
+   "hace": "Chips programables (FPGA) pequeños y de bajo consumo; no tiene fábricas.",
+   "fuente": "https://en.wikipedia.org/wiki/Lattice_Semiconductor",
+   "nivel": "S"
+  },
+  "UTHR": {
+   "nombre": "United Therapeutics",
+   "sector": "Salud",
+   "hace": "Biotecnológica de hipertensión pulmonar; investiga órganos para trasplante.",
+   "fuente": "https://en.wikipedia.org/wiki/United_Therapeutics",
+   "nivel": "S"
+  },
+  "USFD": {
+   "nombre": "US Foods",
+   "sector": "Consumo básico",
+   "hace": "Distribuye alimentos a restaurantes y colectividades en EE. UU.",
+   "fuente": "https://en.wikipedia.org/wiki/US_Foods",
+   "nivel": "S"
+  },
+  "THC": {
+   "nombre": "Tenet Healthcare",
+   "sector": "Salud",
+   "hace": "Opera hospitales y centros de cirugía ambulatoria.",
+   "fuente": "https://en.wikipedia.org/wiki/Tenet_Healthcare",
+   "nivel": "S"
+  },
+  "ENTG": {
+   "nombre": "Entegris",
+   "sector": "Tecnología",
+   "hace": "Materiales y filtros ultrapuros para fábricas de chips.",
+   "fuente": "https://en.wikipedia.org/wiki/Entegris",
+   "nivel": "S"
+  },
+  "ROIV": {
+   "nombre": "Roivant Sciences",
+   "sector": "Salud",
+   "hace": "Sociedad que crea filiales para desarrollar fármacos; resultados dependen de ensayos.",
+   "fuente": "https://en.wikipedia.org/wiki/Roivant_Sciences",
+   "nivel": "S"
+  },
+  "FTI": {
+   "nombre": "TechnipFMC",
+   "sector": "Energía",
+   "hace": "Equipos y servicios para extraer petróleo y gas en el fondo marino.",
+   "fuente": "https://en.wikipedia.org/wiki/TechnipFMC",
+   "nivel": "S"
+  },
+  "RGLD": {
+   "nombre": "Royal Gold",
+   "sector": "Materiales",
+   "hace": "Financia minas a cambio de regalías o del derecho a comprar oro barato; no explota minas.",
+   "fuente": "https://en.wikipedia.org/wiki/Royal_Gold",
+   "nivel": "S"
+  },
+  "XPO": {
+   "nombre": "XPO",
+   "sector": "Industria",
+   "hace": "Transporte de mercancías por carretera en carga parcial (LTL) en EE. UU. y Europa.",
+   "fuente": "https://en.wikipedia.org/wiki/XPO,_Inc.",
+   "nivel": "S"
+  },
+  "WWD": {
+   "nombre": "Woodward",
+   "sector": "Industria",
+   "hace": "Sistemas de control de motores de avión y turbinas.",
+   "fuente": "https://en.wikipedia.org/wiki/Woodward,_Inc.",
+   "nivel": "S"
+  },
+  "RS": {
+   "nombre": "Reliance",
+   "sector": "Materiales",
+   "hace": "El mayor distribuidor y transformador de metales de Norteamérica. No es Reliance Industries, la india.",
+   "fuente": "https://en.wikipedia.org/wiki/Reliance,_Inc.",
+   "nivel": "S"
+  },
+  "ASML": {
+   "nombre": "ASML (Nueva York)",
+   "sector": "Tecnología",
+   "hace": "La misma ASML: máquinas de litografía para chips, única que vende las de ultravioleta extremo.",
+   "fuente": "https://en.wikipedia.org/wiki/ASML",
+   "nivel": "S"
+  },
+  "1398.HK": {
+   "nombre": "ICBC",
+   "sector": "Financiero",
+   "hace": "El mayor banco del mundo por activos, estatal chino.",
+   "fuente": "https://en.wikipedia.org/wiki/Industrial_and_Commercial_Bank_of_China",
+   "nivel": "S"
+  },
+  "ITT": {
+   "nombre": "ITT",
+   "sector": "Industria",
+   "hace": "Componentes industriales: bombas, válvulas, conectores y frenos.",
+   "fuente": "https://en.wikipedia.org/wiki/ITT_Inc.",
+   "nivel": "S"
+  },
+  "NVT": {
+   "nombre": "nVent Electric",
+   "sector": "Industria",
+   "hace": "Armarios eléctricos, conexiones y refrigeración líquida para centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/NVent_Electric",
+   "nivel": "S"
+  },
+  "SNX": {
+   "nombre": "TD Synnex",
+   "sector": "Tecnología",
+   "hace": "Distribuidor mayorista de tecnología: vende hardware y software de otras marcas, con márgenes finos.",
+   "fuente": "https://en.wikipedia.org/wiki/TD_Synnex",
+   "nivel": "S"
+  },
+  "CW": {
+   "nombre": "Curtiss-Wright",
+   "sector": "Industria",
+   "hace": "Componentes de alta ingeniería para defensa, aviación y nuclear.",
+   "fuente": "https://en.wikipedia.org/wiki/Curtiss-Wright",
+   "nivel": "S"
+  },
+  "PFGC": {
+   "nombre": "Performance Food Group",
+   "sector": "Consumo básico",
+   "hace": "Distribuidor de alimentos a restaurantes y tiendas de conveniencia.",
+   "fuente": "https://en.wikipedia.org/wiki/Performance_Food_Group",
+   "nivel": "S"
+  },
+  "MTSI": {
+   "nombre": "MACOM",
+   "sector": "Tecnología",
+   "hace": "Chips de radiofrecuencia y ópticos para telecomunicaciones, defensa y centros de datos.",
+   "fuente": "https://en.wikipedia.org/wiki/MACOM_Technology_Solutions",
+   "nivel": "S"
+  },
+  "APG": {
+   "nombre": "APi Group",
+   "sector": "Industria",
+   "hace": "Instala y mantiene sistemas contra incendios, seguridad y servicios especializados.",
+   "fuente": "https://en.wikipedia.org/wiki/APi_Group",
+   "nivel": "S"
+  },
+  "RBA": {
+   "nombre": "RB Global",
+   "sector": "Industria",
+   "hace": "Subastas y mercados de maquinaria y vehículos siniestrados (Ritchie Bros., IAA).",
+   "fuente": "https://en.wikipedia.org/wiki/RB_Global",
+   "nivel": "S"
+  },
+  "1810.HK": {
+   "nombre": "Xiaomi",
+   "sector": "Tecnología",
+   "hace": "Móviles y electrodomésticos conectados chinos, y ahora coches eléctricos.",
+   "fuente": "https://en.wikipedia.org/wiki/Xiaomi",
+   "nivel": "S"
+  },
+  "3988.HK": {
+   "nombre": "Bank of China",
+   "sector": "Financiero",
+   "hace": "Gran banco estatal chino, el más internacional de los cuatro.",
+   "fuente": "https://en.wikipedia.org/wiki/Bank_of_China",
+   "nivel": "S"
+  },
+  "1120": {
+   "nombre": "Al Rajhi Bank",
+   "sector": "Financiero",
+   "hace": "Banco saudí, uno de los mayores bancos islámicos del mundo.",
+   "fuente": "https://en.wikipedia.org/wiki/Alrajhi_Bank",
+   "nivel": "S"
+  },
+  "ALKS": {
+   "nombre": "Alkermes",
+   "sector": "Salud",
+   "hace": "Biofarmacéutica de psiquiatría y trastornos del sueño y adicciones.",
+   "fuente": "https://en.wikipedia.org/wiki/Alkermes_plc",
+   "nivel": "S"
+  },
+  "TGTX": {
+   "nombre": "TG Therapeutics",
+   "sector": "Salud",
+   "hace": "Biotecnológica con Briumvi (ublituximab) para la esclerosis múltiple; depende de ese producto.",
+   "fuente": "https://www.tgtherapeutics.com/about-us/",
+   "nivel": "P"
+  },
+  "CTRE": {
+   "nombre": "CareTrust REIT",
+   "sector": "Inmobiliario",
+   "hace": "REIT de residencias y centros de enfermería especializada que alquila a operadores, en EE. UU. y Reino Unido.",
+   "fuente": "https://www.caretrustreit.com/",
+   "nivel": "P"
+  },
+  "PRAX": {
+   "nombre": "Praxis Precision Medicines",
+   "sector": "Salud",
+   "hace": "Biotecnológica que investiga fármacos para trastornos neurológicos; sus productos aún dependen de ensayos y aprobación.",
+   "fuente": "https://praxismedicines.com/about/",
+   "nivel": "P"
+  },
+  "PTGX": {
+   "nombre": "Protagonist Therapeutics",
+   "sector": "Salud",
+   "hace": "Desarrolla fármacos basados en péptidos; empresa clínica, resultados ligados a ensayos y socios.",
+   "fuente": "https://www.protagonist-inc.com/",
+   "nivel": "P"
+  },
+  "KRYS": {
+   "nombre": "Krystal Biotech",
+   "sector": "Salud",
+   "hace": "Terapias génicas; vende Vyjuvek, para una enfermedad rara de la piel (epidermólisis bullosa).",
+   "fuente": "https://www.krystalbio.com/",
+   "nivel": "P"
+  },
+  "RHP": {
+   "nombre": "Ryman Hospitality",
+   "sector": "Inmobiliario",
+   "hace": "REIT de grandes hoteles de convenciones (Gaylord) y ocio musical (Grand Ole Opry).",
+   "fuente": "https://en.wikipedia.org/wiki/Ryman_Hospitality_Properties",
+   "nivel": "S"
+  },
+  "TXG": {
+   "nombre": "10x Genomics",
+   "sector": "Salud",
+   "hace": "Instrumentos y reactivos para analizar célula a célula; vende a laboratorios.",
+   "fuente": "https://en.wikipedia.org/wiki/10x_Genomics",
+   "nivel": "S"
+  },
+  "SYRE": {
+   "nombre": "Spyre Therapeutics",
+   "sector": "Salud",
+   "hace": "Biotecnológica clínica de anticuerpos para enfermedades inflamatorias; sin ventas todavía.",
+   "fuente": "https://spyre.com/",
+   "nivel": "P"
+  },
+  "EAT": {
+   "nombre": "Brinker International",
+   "sector": "Consumo discrecional",
+   "hace": "Restaurantes Chili's y Maggiano's.",
+   "fuente": "https://en.wikipedia.org/wiki/Brinker_International",
+   "nivel": "S"
+  },
+  "RIG": {
+   "nombre": "Transocean",
+   "sector": "Energía",
+   "hace": "Alquila plataformas de perforación en aguas profundas. Mucha deuda y muy cíclica.",
+   "fuente": "https://en.wikipedia.org/wiki/Transocean",
+   "nivel": "S"
+  },
+  "HQY": {
+   "nombre": "HealthEquity",
+   "sector": "Salud",
+   "hace": "Administra cuentas de ahorro sanitario en EE. UU.; gana con comisiones e intereses.",
+   "fuente": "https://en.wikipedia.org/wiki/HealthEquity",
+   "nivel": "S"
+  },
+  "QLYS": {
+   "nombre": "Qualys",
+   "sector": "Tecnología",
+   "hace": "Software en la nube para encontrar vulnerabilidades en sistemas.",
+   "fuente": "https://en.wikipedia.org/wiki/Qualys",
+   "nivel": "S"
+  },
+  "ZETA": {
+   "nombre": "Zeta Global",
+   "sector": "Tecnología",
+   "hace": "Plataforma de marketing con datos e IA para dirigir anuncios.",
+   "fuente": "https://en.wikipedia.org/wiki/Zeta_Global",
+   "nivel": "S"
+  },
+  "ANF": {
+   "nombre": "Abercrombie & Fitch",
+   "sector": "Consumo discrecional",
+   "hace": "Ropa joven (Abercrombie y Hollister).",
+   "fuente": "https://en.wikipedia.org/wiki/Abercrombie_%26_Fitch",
+   "nivel": "S"
+  },
+  "COMP": {
+   "nombre": "Compass",
+   "sector": "Inmobiliario",
+   "hace": "Agencia inmobiliaria de EE. UU. con su propia plataforma para agentes.",
+   "fuente": "https://en.wikipedia.org/wiki/Compass,_Inc.",
+   "nivel": "S"
+  },
+  "SLAB": {
+   "nombre": "Silicon Labs",
+   "sector": "Tecnología",
+   "hace": "Chips inalámbricos para aparatos conectados. En febrero de 2026 Texas Instruments anunció que quiere comprarla.",
+   "fuente": "https://en.wikipedia.org/wiki/Silicon_Labs",
+   "nivel": "S"
+  },
+  "RYTM": {
+   "nombre": "Rhythm Pharmaceuticals",
+   "sector": "Salud",
+   "hace": "Tratamientos para obesidades raras de origen genético (setmelanotida, Imcivree).",
+   "fuente": "https://www.rhythmtx.com/",
+   "nivel": "P"
+  },
+  "CVLT": {
+   "nombre": "Commvault",
+   "sector": "Tecnología",
+   "hace": "Software de copia de seguridad y recuperación de datos ante ciberataques.",
+   "fuente": "https://en.wikipedia.org/wiki/Commvault",
+   "nivel": "S"
+  },
+  "HNGE": {
+   "nombre": "Hinge Health",
+   "sector": "Salud",
+   "hace": "Fisioterapia digital guiada con IA para dolores musculares y articulares, que pagan sobre todo empresas y aseguradoras.",
+   "fuente": "https://www.hingehealth.com/about/",
+   "nivel": "P"
+  }
+ }
+}
