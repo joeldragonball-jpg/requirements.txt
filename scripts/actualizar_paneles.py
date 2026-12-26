@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_diario  # noqa: E402
+import yahoo_futuros  # noqa: E402
 from fallos_lectura import SinDato, SinSeries, clasificar  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent.parent / "explorador" / "paneles.json"
@@ -585,11 +586,12 @@ def leer_materias():
     for simbolo, nombre, unidad in MATERIAS:
         try:
             d = json.loads(descargar(URL_YAHOO.format(s=urllib.request.quote(simbolo)).replace("range=5d", "range=1mo")))["chart"]["result"][0]
-            pares = yahoo_diario.cierres(d)   # fecha de la sesión en hora de la bolsa (C132)
+            # un solo vencimiento: la serie continua salta de contrato y daba cambios diarios falsos
+            pares, contrato = yahoo_futuros.mismo_contrato(simbolo, d, descargar, URL_YAHOO.replace("range=5d", "range=1mo"))
             if len(pares) < 3:
                 raise ValueError("menos de 3 cierres")
             (f0, c0), (f1, c1) = pares[-2], pares[-1]
-            salida["materias"].append({"simbolo": simbolo, "nombre": nombre, "unidad": unidad, "valor": round(c1, 3), "fecha": f1,
+            salida["materias"].append({"contrato": contrato,"simbolo": simbolo, "nombre": nombre, "unidad": unidad, "valor": round(c1, 3), "fecha": f1,
                                        "cambio_1d": round((c1 / c0 - 1) * 100, 2), "cambio_1m": round((c1 / pares[0][1] - 1) * 100, 1), "desde": pares[0][0]})
         except Exception as e:
             salida["fallos"].append(f"materia {simbolo}: {type(e).__name__}: {e}")
