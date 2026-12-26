@@ -243,6 +243,10 @@ def bots():
     except Exception:
         previo = {}
     for archivo, nombre, tol in WORKFLOWS:
+        # 25-dic: un bot sin horario (pausado a propósito) no es «un bot con problema» por no haber corrido
+        wf = leer(RAIZ / ".github" / "workflows" / archivo) or ""
+        if wf and not re.search(r"^\s*-\s*cron:", wf, re.M):
+            continue
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(
                 f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}/runs?per_page=5", headers=cab), timeout=20))["workflow_runs"]

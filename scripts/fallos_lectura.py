@@ -9,6 +9,8 @@ import re
 from datetime import datetime, timedelta, timezone
 
 DIAS_MAX = 7
+# datos trimestrales: una caída de la fuente de unos días no cambia la cifra, así que se avisa más tarde
+DIAS_MAX_BLOQUE = {"bis_deuda": 30}
 FORMATO = "%Y-%m-%d %H:%M UTC"
 TEMPORAL = re.compile(r"TimeoutError|timed out|URLError|HTTP Error (304|408|425|429|5\d\d)|Connection\w*Error|RemoteDisconnected|IncompleteRead|SSLError|"
                       r"omitido por tiempo|no se pudo descargar|no llegó a tiempo|menos de \d+ cierres|pocos precios|SinDatoAhora")
@@ -43,10 +45,11 @@ def clasificar(fallos, previo, leidos, ahora):
         if not desde:   # primer fallo: un bloque entero ya sabe cuándo se leyó bien por última vez
             desde = ((previo.get(bloque) or {}).get("leido") if serie == bloque else None) or ahora.strftime(FORMATO)
         estado[clave] = {"desde": desde, "bloque": bloque}
+        margen = DIAS_MAX_BLOQUE.get(bloque, DIAS_MAX)
         if not all(TEMPORAL.search(c) for c in (causas or [mensaje])):
             graves.append(f"{clave} (lector roto o dato viejo): {mensaje}")
-        elif ahora - datetime.strptime(desde, FORMATO).replace(tzinfo=timezone.utc) > timedelta(days=DIAS_MAX):
-            graves.append(f"{clave} (sin actualizarse desde {desde}, más de {DIAS_MAX} días): {mensaje}")
+        elif ahora - datetime.strptime(desde, FORMATO).replace(tzinfo=timezone.utc) > timedelta(days=margen):
+            graves.append(f"{clave} (sin actualizarse desde {desde}, más de {margen} días): {mensaje}")
         else:
             temporales.append(mensaje)
     return graves, temporales, sin_dato, estado
