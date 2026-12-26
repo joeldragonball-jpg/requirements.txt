@@ -81,13 +81,15 @@ def main():
     import hashlib
     build = hashlib.sha1(html.encode("utf-8")).hexdigest()[:10]
     # Autoactualización (tablet instalada como app): si hay una versión nueva publicada, recarga sola una vez. Sin claves ni datos privados.
-    auto = ('<meta name="orbita-build" content="%s"><script>(function(){var B="%s";function c(){fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"})'
-            '.then(function(r){return r.text()}).then(function(h){var m=h.match(/name="orbita-build" content="([0-9a-f]+)"/);'
-            'if(m&&m[1]!==B&&!sessionStorage.getItem("orbita-rec-"+m[1])){sessionStorage.setItem("orbita-rec-"+m[1],"1");location.reload()}}).catch(function(){})}'
-            'c();document.addEventListener("visibilitychange",function(){if(!document.hidden)c()});setInterval(c,600000)})()</script>') % (build, build)
+    # 26-dic: se mira version.txt (10 letras); antes se descargaba la página entera (2,8 MB) al abrir, al volver y cada 10 min
+    auto = ('<meta name="orbita-build" content="%s"><script>(function(){var B="%s",u=0;function k(){var n=Date.now();if(n-u<60000)return;u=n;'
+            'fetch("version.txt?v="+n,{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=t.trim();'
+            'if(/^[0-9a-f]{10}$/.test(t)&&t!==B&&!sessionStorage.getItem("orbita-rec-"+t)){sessionStorage.setItem("orbita-rec-"+t,"1");location.reload()}}).catch(function(){})}'
+            'k();document.addEventListener("visibilitychange",function(){if(!document.hidden)k()});setInterval(k,600000)})()</script>') % (build, build)
     html = html.replace("<head>", "<head>" + auto + CABECERA, 1)
     SALIDA.mkdir(parents=True, exist_ok=True)
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
+    (SALIDA / "version.txt").write_text(build + "\n", encoding="utf-8", newline="\n")
     (SALIDA / "manifest.webmanifest").write_text(
         '{"name":"Órbita · Tablero de inteligencia","short_name":"Órbita","start_url":"./","scope":"./","display":"standalone",'
         '"background_color":"#050816","theme_color":"#050816","icons":[{"src":"../assets/orbita.png","sizes":"256x256","type":"image/png"}]}',

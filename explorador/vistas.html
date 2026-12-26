@@ -912,12 +912,12 @@ function verVelas(sym){
   const RANGOS={'Ayer y hoy':['h',2],'5 días':['h',5],'1M':['d',22],'3M':['d',66],'6M':['d',130],'1A':['d',260],'2A':['d',9999],'5A sem.':['w',260],'10A sem.':['w',9999],'Mensual':['mes',9999]};
   const bts={};for(const k in RANGOS){const b=el('button','cad-bt',k);b.type='button';b.onclick=()=>{velaRango=k;pinta()};bts[k]=b;bar.append(b)}
   const rel=el('div');let todas=false;const br=el('button','cad-bt','🔗 Relaciones de todos los valores');br.type='button';br.onclick=()=>{todas=!todas;br.classList.toggle('on',todas);pintaRel()};bar.append(br);
-  const bd=el('button','cad-bt','✏️ Gráfico interactivo');bd.type='button';bd.classList.toggle('on',velaDibuja);bd.onclick=()=>{velaDibuja=!velaDibuja;bd.classList.toggle('on',velaDibuja);if(J)pinta()};bar.append(bd);const btd=el('button','cad-bt','📐 Tendencias');btd.type='button';btd.classList.toggle('on',velaTend);btd.onclick=()=>{velaTend=!velaTend;try{localStorage.setItem('velaTend',velaTend?'1':'0')}catch(e){}btd.classList.toggle('on',velaTend);if(J){if(velaDibuja){velaDibuja=false;bd.classList.remove('on')}pinta()}};bar.append(btd);
+  const bd=el('button','cad-bt','✏️ Gráfico interactivo');bd.type='button';bd.classList.toggle('on',velaDibuja);bd.onclick=()=>{velaDibuja=!velaDibuja;bd.classList.toggle('on',velaDibuja);btd.classList.toggle('on',velaTend&&!velaDibuja);if(J)pinta()};bar.append(bd);const btd=el('button','cad-bt','📐 Tendencias');btd.type='button';btd.classList.toggle('on',velaTend&&!velaDibuja);btd.onclick=()=>{velaTend=velaDibuja?true:!velaTend;try{localStorage.setItem('velaTend',velaTend?'1':'0')}catch(e){}btd.classList.toggle('on',velaTend);if(J){if(velaDibuja){velaDibuja=false;bd.classList.remove('on')}pinta()}};bar.append(btd);
   let turno=0;
   const x=el('button','cad-bt','✕ Cerrar');x.type='button';x.style.marginLeft='auto';x.onclick=cerrar;bar.append(x);
   const info=el('p','nota-v','Cargando las velas de '+S[sym].n+'…'),host=el('div'),pie=el('p','nota-v'),res=el('div');const ctx=el('div'),comp=el('div'),per=el('div');
   /* 26-dic: en tablet la ventana ocupa todo bajo la fila de pestañas y el gráfico va arriba; el resto, deslizando */
-  const lleno=window.innerWidth<=1400;
+  const lleno=true;/* 26-dic: en ordenador, la misma pantalla completa que en la tablet */
   const desc=velaDescripcion(sym);if(lleno)caja.append(bar,info,host,desc,res,comp,per,ctx,rel,pie);else caja.append(bar,res,info,host,desc,comp,per,ctx,rel,pie);{const cp=velaComposicion(sym);if(cp)comp.append(cp)}function pintaRel(){rel.textContent='';rel.append(velaRelaciones(todas?null:sym))}pintaRel();capa.append(caja);document.body.append(capa);x.focus();
   let selR=null,herr=null;const datos=el('div'),noti=el('div');if(lleno)document.documentElement.style.overflow='hidden';/* la página de detrás no se desliza */
   if(lleno){
@@ -934,11 +934,11 @@ function verVelas(sym){
     const hueco=el('span');hueco.style.marginLeft='auto';
     bd.textContent='✏️ Interactivo';bd.style.cssText+=';'+comun;
     const bdt=el('button','cad-bt','ⓘ Datos');bdt.type='button';bdt.style.cssText+=';'+comun;
-    bdt.onclick=()=>{const v=datos.style.display==='none';datos.style.display=v?'block':'none';bdt.classList.toggle('on',v)};
+    bdt.onclick=()=>{const v=datos.style.display==='none';datos.style.display=v?'block':'none';bdt.classList.toggle('on',v);if(window.innerWidth>1400){host.style.marginRight=v?(datos.offsetWidth+8)+'px':'0';info.style.marginRight=host.style.marginRight;if(J&&!velaDibujoOcupado())pinta()}};
     btd.textContent='📐 Tendencias';btd.style.cssText+=';'+comun;bar.append(x,sel,selR,herr,hueco,btd,bd,bdt);
     info.style.cssText='margin:0 0 2px;flex:0 0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px';
     host.style.cssText='flex:1 1 0;min-height:0';
-    datos.style.cssText='display:none;position:absolute;top:42px;right:6px;bottom:6px;width:min(560px,calc(100% - 12px));overflow:auto;overscroll-behavior:contain;background:#111113;border:1px solid #3a3a3e;border-radius:10px;padding:10px 14px;z-index:20;box-sizing:border-box';
+    datos.style.cssText='display:none;position:absolute;top:42px;right:6px;bottom:6px;width:min('+(window.innerWidth>1400?'max(640px,44%)':'560px')+',calc(100% - 12px));overflow:auto;overscroll-behavior:contain;background:#111113;border:1px solid #3a3a3e;border-radius:10px;padding:10px 14px;z-index:20;box-sizing:border-box';
     datos.append(br,desc,noti,res,comp,per,ctx,rel,pie);caja.append(datos);
   }
   /* alto que queda para el gráfico dentro de la ventana */
