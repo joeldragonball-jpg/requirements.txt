@@ -905,7 +905,9 @@ function velaLibs(){
   const una=f=>carga('lib/'+f).catch(()=>carga('https://joeldragonball-jpg.github.io/requirements.txt/orbita/lib/'+f));
   if(!VELA_LIBS)VELA_LIBS=una('lightweight-charts-5.4.0.standalone.production.js').then(()=>una('lightweight-charts-drawing-0.12.2.umd.js')).then(()=>una('velas-dibujo.js')).catch(e=>{VELA_LIBS=null;throw e});
   return VELA_LIBS}
-function verVelas(sym){
+function verVelas(sym){/* la ventana del gráfico usa el peso en los índices */
+  const s=()=>verVelasYa(sym);if(faltan(['composicion']).length)pedir(['composicion']).then(s,s);else s()}
+function verVelasYa(sym){
   const S=D.velas.simbolos,NS='http://www.w3.org/2000/svg';
   const sv=(t,at,tx)=>{const e=document.createElementNS(NS,t);for(const k in at)e.setAttribute(k,at[k]);if(tx!=null)e.textContent=tx;return e};
   const viejo=document.getElementById('velas-capa');if(viejo)viejo.remove();
@@ -1111,9 +1113,8 @@ function gen(x){
 function lugar(j,t){const nj=R.jurisdicciones.find(x=>x.id===j),nt=R.temas.find(x=>x.id===t);return (nj?nj.nombre:j)+' · '+(nt?nt.nombre:t)}
 
 /* ---------- carga: los datos los trae la Órbita (mapa.html) en parent.DATOS; este archivo es solo una plantilla ---------- */
-function cargar(){
-  const G=window.parent&&window.parent.DATOS;
-  if(!G||!G.radar){$('estado').textContent='Sin datos: esta plantilla se abre desde la Órbita.';return}
+/* limpieza de textos al leer: vale para los datos de entrada y para los que se piden después */
+function limpiar(G){
   /* Texto visible neutro: los datos pueden traer el nombre del lector; se sustituye al leer (sin tocar la lógica ni los ficheros) */
   (function neutro(o){const f=t=>t.replace(/para Joel \(España\)/g,'para España').replace(/ de Joel/g,' de un comentario').replace(/ por Joel/g,' por el lector').replace(/Joel puede/g,'Se puede').replace(/Joel/g,'el lector');
     const w=x=>{if(Array.isArray(x)){for(let i=0;i<x.length;i++){const v=x[i];if(typeof v==='string'){if(v.indexOf('Joel')>=0)x[i]=f(v)}else if(v&&typeof v==='object')w(v)}}else if(x&&typeof x==='object'){for(const k in x){const v=x[k];if(typeof v==='string'){if(v.indexOf('Joel')>=0)x[k]=f(v)}else if(v&&typeof v==='object')w(v)}}};try{w(o)}catch(e){}})(G);
@@ -1121,6 +1122,19 @@ function cargar(){
   (function sinJerga(o){const f=t=>t.replace(/ValueError:?\s*sin dato\s*\(NaN\)/g,'sin dato').replace(/ValueError:?\s*/g,'').replace(/\bnull\b/g,'sin dato').replace(/\(NaN\)/g,'');
     const bad=t=>t.length>4&&!/^https?:/.test(t)&&/null|ValueError|NaN/.test(t);
     const w=x=>{if(Array.isArray(x)){for(let i=0;i<x.length;i++){const v=x[i];if(typeof v==='string'){if(bad(v))x[i]=f(v)}else if(v&&typeof v==='object')w(v)}}else if(x&&typeof x==='object'){for(const k in x){const v=x[k];if(typeof v==='string'){if(bad(v))x[k]=f(v)}else if(v&&typeof v==='object')w(v)}}};try{w(o)}catch(e){}})(G);
+}
+/* 27-dic · carga partida: la Órbita publicada deja fuera los datos grandes (D._aparte) y cada vista los pide al entrar.
+   Si los datos van dentro (app de escritorio, copia de prueba) no hay _aparte y no se pide nada. */
+const NECESITA={capas:['voces'],fondos:['voces'],leyes:['voces'],voces:['voces'],historia:['voces'],cumbres:['cumbres'],geo:['cumbres'],bancos:['cumbres'],cadenas:['cumbres','cadenas'],empresas:['composicion'],espana:['espana']};
+const PEDIDOS={};
+function faltan(gs){return (gs||[]).filter(g=>D&&D._aparte&&D._aparte[g]&&!D._aparte[g].ok)}
+function pedir(gs){return Promise.all(faltan(gs).map(g=>PEDIDOS[g]||(PEDIDOS[g]=fetch('datos/'+g+'.json?v='+D._aparte[g].v).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{limpiar(j);Object.assign(D,j);V=D.voces;CUM=D.cumbres;D._aparte[g].ok=true}).catch(e=>{delete PEDIDOS[g];throw e}))))}
+function avisoCarga(sec,fallo){let p=sec.querySelector(':scope>.cargando');if(!p){p=el('p','nota-v cargando');sec.prepend(p)}p.textContent=fallo?'No se pudieron cargar los datos de esta sección. Revisa la conexión. ':'Cargando los datos de esta sección…';
+  if(fallo){const b=el('button','vela-bt','Reintentar');b.type='button';b.onclick=()=>pintarTodo();p.append(b)}}
+function cargar(){
+  const G=window.parent&&window.parent.DATOS;
+  if(!G||!G.radar){$('estado').textContent='Sin datos: esta plantilla se abre desde la Órbita.';return}
+  limpiar(G);
   D=G;window.ORM=G.ormuz;R=G.radar;V=G.voces;CUM=G.cumbres;BCE=G.bancos_centrales;ENC=G.en_curso;P=G.paneles;CAL=G.calificaciones;FMI=G.deuda_fmi;VAL=G.valoracion;window.ENL=G.enlaces;BAN=G.bancos;RES=G.reservas;window.RWAM=G.rwa_cadena_manual;window.CBDCB=G.cbdc_blockchains;
   X=G.calendario?{calendario:G.calendario,docs:Object.fromEntries(G.capas.map(c=>[c.id,c.docs]))}:null;
   $('estado').textContent='Datos reales: radar '+R.revisado+' · Órbita '+(D.movimientos.map(m=>m.fecha).filter(f=>f<=HOYS).sort().pop()||D.version)+(P?' · paneles '+P.leido:'');
@@ -1222,7 +1236,9 @@ function resumenPestana(id){
   }catch(e){t=null}
   if(!t)return;
   const p=el('p','resu',t);const prim=sec.firstElementChild;sec.insertBefore(p,prim)}
-function pintarTodo(){({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,historia:pHistoria,metodo:pMetodo})[tab]();resumenPestana(tab);if(tab==='leyes'||tab==='cumbres')vigilaTarjetas('v-'+tab);if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
+function pintarTodo(){const id=tab,sec=$('v-'+id);
+  if(faltan(NECESITA[id]).length){avisoCarga(sec);pedir(NECESITA[id]).then(()=>{if(tab===id)pintarTodo()},()=>{if(tab===id)avisoCarga(sec,true)});return}
+  sec.querySelectorAll(':scope>.cargando').forEach(x=>x.remove());({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,historia:pHistoria,metodo:pMetodo})[tab]();resumenPestana(tab);if(tab==='leyes'||tab==='cumbres')vigilaTarjetas('v-'+tab);if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
   if(tab==='espana'||(tab==='paneles'&&innerWidth<700))[...$('v-'+tab).querySelectorAll('details:not(.mas):not(.cerrado-por-defecto)')].filter(d=>!d.parentElement.closest('details')).forEach((d,iD)=>{d.dataset.auto='1';let cer={};try{cer=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}')}catch(e){}const k=(tab==='paneles'?'pan:':'')+((d.querySelector('summary')||{}).textContent||'').trim().slice(0,60);const movil=innerWidth<700;d.open=cer[k]!==undefined?!cer[k]:!(d.dataset.cerr||(movil&&iD>0));const sm=d.querySelector(':scope>summary');if(sm)sm.addEventListener('click',()=>setTimeout(()=>{try{const c2=JSON.parse(localStorage.getItem('orbita-esp-cerrados')||'{}');c2[k]=d.open?0:1;localStorage.setItem('orbita-esp-cerrados',JSON.stringify(c2))}catch(e){}},0))});setTimeout(marcarScroll,60)}
 
 /* ---------- bloques de datos reutilizables (Capas y Paneles) ---------- */
@@ -1410,7 +1426,7 @@ function busquedaGlobal(){const inp=$('gbus'),res=$('gres');
   const abre=g=>{res.textContent='';let n=0;for(const [tit,items] of g){if(!items.length)continue;res.append(el('h4',null,tit));
     for(const it of items){const b=el('button');b.append(document.createTextNode(it.t));if(it.s){b.append(document.createElement('br'),el('small',null,it.s))}b.onclick=()=>{cierra();it.f()};res.append(b);n++}}
     if(!n)res.append(el('h4',null,'Sin resultados'));res.hidden=false};
-  const buscar=()=>{const raw=inp.value.trim(),q=norm(raw);
+  const buscar=()=>{const raw=inp.value.trim(),q=norm(raw);if(q&&faltan(['voces']).length)pedir(['voces']).then(()=>{if(!res.hidden)buscar()},()=>{});/* las voces llegan aparte */
     const tabs=TABS.filter(([i,t])=>!q||norm(t).includes(q)).map(([i,t])=>({t:t,s:'Abrir pestaña',f:()=>irTab(i)}));
   if(q.length>2)tabs.unshift({t:'Ficha de «'+raw.trim()+'»',s:'Todo lo guardado: hechos, voces, fechas',f:()=>fichaTema(raw.trim())});
     if(!q){abre([['Ir a',tabs]]);return}
@@ -3705,7 +3721,8 @@ function hiRelaciones(){const w=el('div'),M=hiMovs(),R={};M.forEach(m=>{(m.ent||
   const L=Object.values(R).sort((a,b)=>b.n-a.n||(a.f<b.f?1:-1));w.append(el('p','nota-v','Quién aparece con qué red o activo en los hechos guardados. Aparecer juntos no significa que lo use en producción: mira la columna «Último estado» y pulsa la ficha.'));
   if(!L.length){w.append(el('p','nota-v','Sin relaciones etiquetadas.'));return w}
   w.append(scrollX(tabla([{t:'Entidad',f:r=>{const b=el('button','vela-bt',r.e);b.type='button';b.onclick=()=>fichaTema(r.e);return b}},{t:'Red o activo',f:r=>r.a},{t:'Hechos',n:1,f:r=>r.n},{t:'Último',f:r=>r.f},{t:'Último estado',f:r=>r.est||'—'}],L.slice(0,150))));return w}
-function fichaTema(q){const re=new RegExp('(^|[^a-z0-9])'+normT(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),hay=t=>re.test(normT(t||''));
+function fichaTema(q){if(faltan(['voces']).length){pedir(['voces']).then(()=>fichaTema(q),()=>alert('No se pudieron cargar las voces. Revisa la conexión.'));return}
+  const re=new RegExp('(^|[^a-z0-9])'+normT(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),hay=t=>re.test(normT(t||''));
   const M=hiMovs().filter(m=>hay(m.actor+' '+m.texto+' '+(m.ent||[]).join(' '))),V=((D.voces||{}).voces||[]).filter(v=>hay(v.quien+' '+v.texto)).sort((a,b)=>String(a.cuando)<String(b.cuando)?1:-1),E=((D.cambios||{}).proximos||[]).filter(e=>hay(e.titulo));
   const dlg=el('dialog','ficha-tema');dlg.style.cssText='width:min(900px,94vw);max-height:88vh;overflow:auto;background:var(--bg,#111);color:inherit;border:1px solid var(--lin2,#444);border-radius:10px;padding:18px';
   const cab=el('div','cad-sel'),x=el('button','vela-bt','Cerrar'),pr=el('button','vela-bt','Imprimir o guardar PDF');x.type=pr.type='button';x.onclick=()=>{dlg.close();dlg.remove()};
