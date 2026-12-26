@@ -1,0 +1,24 @@
+# Propuesta (C502, 26-dic-2026). Una vez al mes, todo agrupado en una petición por tipo. SIN fusionado automático: se revisa a mano.
+# Las acciones siguen fijadas por SHA (Dependabot cambia el SHA y el comentario de versión a la vez).
+# No cubre lo que se instala con «pip install» escrito dentro de un workflow (p. ej. yt-dlp).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      acciones:
+        patterns: ["*"]
+
+  - package-ecosystem: "pip"
+    directories:
+      - "/"
+      - "/.github/requisitos"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 2
+    groups:
+      python:
+        patterns: ["*"]
