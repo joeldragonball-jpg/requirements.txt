@@ -176,3 +176,22 @@
 | YouTube | [paulbarronnetwork](https://www.youtube.com/@paulbarronnetwork) | Paul Barron Network | Divulgación cripto; tono de entusiasta | sí: canal existe (página del canal 200) |  |
 | YouTube | [USSEC](https://www.youtube.com/@USSEC) | U.S SEC (dudoso) | No consta como canal oficial: sin suscriptores ni vídeos visibles | dudosa: no usar [VERIFICAR canal oficial de la SEC] |  |
 
+
+## Pódcast y canales nuevos (26-dic, C500)
+
+> Detalle, sesgos y lo comprobado de cada uno: `informes/research/2026-12-26-C500-fuentes-voces.md`. Los pódcast se miran en la revisión semanal, no a diario. Una afirmación de cualquiera de ellos es pista hasta leer el documento que cita.
+
+| Plataforma | Cuenta | Quién y para qué | Sesgo / conflicto |
+|---|---|---|---|
+| YouTube | [Tokenized](https://www.youtube.com/@tokenizedpodcast) | Tokenización y pagos, semanal | Sector; patrocinadores del propio sector |
+| YouTube | [Better Markets](https://www.youtube.com/@BetterMarkets) | Voz que discrepa: banca, cripto, supervisión | Pide reglas más duras |
+| YouTube | [Patrick Boyle](https://www.youtube.com/@PBoyle) | Macro y mercados con escepticismo (el identificador @patrickboyle es otra persona) | Patrocinadores |
+| YouTube | [ChinaTalk](https://www.youtube.com/@ChinaTalkMedia) | China, tecnología y guerra | Mirada estadounidense |
+| YouTube | [Peterson Institute](https://www.youtube.com/@PetersonInstitute) | Comercio y sanciones, clips cortos (@PIIE es otra entidad) | Centro de estudios, favorable al libre comercio |
+| YouTube | [Thinking Crypto](https://www.youtube.com/@ThinkingCrypto) | Entrevistas a reguladores y consultores | Promoción y enlaces de afiliado; titulares de reclamo |
+| Pódcast | [Material Matters (SEC)](https://www.sec.gov/newsroom/podcasts/material-matters-sec-chairman-paul-atkins/feed.xml) | El presidente de la SEC con sus directores; primaria | Institucional |
+| Pódcast | [Macro Musings](https://rss.libsyn.com/shows/138806/destinations/865793.xml) | Política monetaria y reservas | Centro Mercatus, orientación de libre mercado |
+| Pódcast | [Citation Needed](https://www.citationneeded.news) | Molly White: críticas y pleitos cripto | Muy crítica con cripto |
+| Pódcast | [Unchained](https://unchainedcrypto.com) | Cripto y seguridad | Sector; patrocinadores |
+| Pódcast | [CIEN por CIEN (Banco de España)](https://anchor.fm/s/1011f2758/podcast/rss) | Economía en español; primaria | Institucional |
+| Pódcast | [XRPL Insights](https://rss.buzzsprout.com/2401861.rss) | XRPL Commons | Parte interesada |
