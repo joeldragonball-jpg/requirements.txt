@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import actualizar_paneles as ap  # noqa: E402
 import yahoo_diario  # noqa: E402
+import yahoo_futuros  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL_COINGECKO = ("https://api.coingecko.com/api/v3/simple/price?ids=ripple,stellar,bitcoin,ethereum&vs_currencies=usd"
@@ -103,7 +104,10 @@ def leer_mercado(fallos):
     for simbolo, clave, nombre, unidad in MERCADO:
         try:
             d = _json(ap.URL_YAHOO.format(s=urllib.parse.quote(simbolo)))["chart"]["result"][0]
-            pares = yahoo_diario.cierres(d)
+            if simbolo.endswith("=F"):   # futuros: el cambio se mide con un solo vencimiento (si no, el salto de contrato falsea la cifra)
+                pares, _ = yahoo_futuros.mismo_contrato(simbolo, d, lambda u: json.dumps(_json(u)), ap.URL_YAHOO)
+            else:
+                pares = yahoo_diario.cierres(d)
             if len(pares) < 2:
                 raise ValueError("menos de 2 cierres")
             (f0, c0), (f1, c1) = pares[-2], pares[-1]
