@@ -395,8 +395,12 @@ def pages():
     bs = r.json()
     t = datetime.fromisoformat(bs[0]["updated_at"].replace("Z", "+00:00"))
     fallos = sum(1 for x in bs[:3] if x.get("status") == "errored")
-    est = "rojo" if fallos >= 3 else "amarillo" if bs[0].get("status") == "errored" else "verde"
-    return {"estado": est, "status": bs[0].get("status"), "horas": round((AHORA - t).total_seconds() / 3600, 1)}
+    estado, horas = bs[0].get("status"), (AHORA - t).total_seconds() / 3600
+    est = "rojo" if fallos >= 3 else "amarillo" if estado == "errored" else "verde"
+    # con varias subidas seguidas un despliegue falla y el siguiente lo arregla: solo se avisa si sigue fallido pasados 15 min
+    if est == "amarillo" and horas < 0.25 and any(x.get("status") == "built" for x in bs[1:]):
+        est, estado = "verde", "publicando (un intento pisado por otro)"
+    return {"estado": est, "status": estado, "horas": round(horas, 1)}
 
 
 def cloudflare():
@@ -617,6 +621,10 @@ def construir(con_sesiones=True, nube=False):
         w["semaforo"] = semaforo(w)
     out = {"generado": AHORA.isoformat()[:16] + "Z", "workflows": ws, "choques_cron": choques(ws),
            "bots_ia": bots_ia(), "frescura": frescura(), "cola": cola(), "fuentes": fuentes(), "pages": pages(), "cloudflare": cloudflare(), "silenciosos": pasos_silenciosos(ws)}
+    # «Bot con problema» viene de PLANNING.md, que puede ir atrasado: manda lo que dice GitHub ahora
+    bien = {w["nombre"] for w in ws if w.get("semaforo") in ("verde", "gris")}
+    if out["cola"].get("bots_con_problema"):
+        out["cola"]["bots_con_problema"] = [b for b in out["cola"]["bots_con_problema"] if not any(n.startswith(b) for n in bien)]
     if con_sesiones and not nube:
         out["sesiones"] = sesiones()
         out["sesiones_origen"] = "local (ahora)"

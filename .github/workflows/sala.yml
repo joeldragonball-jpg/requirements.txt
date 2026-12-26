@@ -6,6 +6,15 @@ on:
   schedule:
     - cron: "18,48 * * * *"   # cada 30 min, lejos de las horas en punto
   workflow_dispatch:
+  # al terminar un bot que puede dejar avisos, se vuelve a medir: así lo arreglado desaparece enseguida
+  workflow_run:
+    types: [completed]
+    workflows:
+      - "Actualizar paneles de datos"
+      - "Aviso de eventos"
+      - "Mantenimiento del tablero"
+      - "Lecturas oficiales (PLACSP mensual, EDGAR semanal)"
+      - "Lecturas lentas (semanal y mensual)"
   push:
     paths:
       - "docs/sala/sesiones.json"
