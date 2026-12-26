@@ -1,30 +1,30 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-26 22:10 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-26 23:53 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Energía y geopolítica
-**Periódicas (próxima):** W10 12-26 · W01 12-28 · W02 12-29 · W08 12-30 · W05 12-31 · W06 01-01 · W09 01-01 · W07 01-02 · W03 01-06 · W04 01-14
+**Hoy (máx. 3):** R00 Apertura del día · Gemini Noticias XRP / XLM de las últimas 24 h
+**Periódicas (próxima):** W01 12-28 · W02 12-29 · W08 12-30 · W05 12-31⚠ · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
-**Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C230 (12-25) · C245 (12-25) · C267 (12-25) · C275 (12-25) · C331 (12-25) · C61 (12-25) · C261 (12-31)
+**Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C331 (12-25) · C61 (12-25) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 756 commits · 350 movimientos nuevos o reescritos · 76 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 785 commits · 350 movimientos nuevos o reescritos · 71 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
-## Hoy (sáb 2026-12-26): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 49 días
+## Hoy (dom 2026-12-27): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 49 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
-- Gemini del día: toca **Energía y geopolítica** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
+- Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
 - Norma: 1 consulta ligera al día (unas 15 fuentes), sin repetirla. Rutina G (C20): una rotación por día; si Gemini avisa de límite o llegas al 80 %, se para por hoy y se anota en «parada». La cuota se comparte con NotebookLM.
 - Aviso de límite (antes del 2026-10-27): Una consulta de ~47 fuentes lanzada 2-3 veces agotó el límite; la cuota ya estaba gastada en NotebookLM.
 - Aviso de límite (2026-10-27): Tras W03 Sudáfrica+Indonesia, Deep Research queda desactivado hasta las 04:00 (hora de Madrid) del 27-oct, con el uso general en ~4 %. Hizo 200+ búsquedas web aunque el prompt pedía máx. 15 fuentes: el tope del prompt no se respeta. Límite oficial de Deep Research sin confirmar; de momento, 1 Deep Research por ventana (reinicio 04:00).
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-11-25 · `research/prompts/W08-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
+- W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
+Hechas en este periodo: W01, W02, W03, W04, W06, W07, W08, W09, W10
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -38,37 +38,37 @@ Hechas en este periodo: W01, W02, W03, W04, W05, W06, W07, W09, W10
 - C483 ◐ en parte · Modelo propio pequeño de noticias (verificado frente a bulo) y velas: aplazado a · Opus L · ~ · `Sigue CLAUDE.md (español, sin recomendaciones). Revisa cuántos ejemplos etiquetados hay en eventos/verificados.json y los votos del bot, y el resultado del experimento Kronos; propone modelo abierto, coste y prueba local con 100 noticias antes de entrenar nada. Sin API de Anthropic ni descargas sin permiso.`
 
 ## Auditorías abiertas
-- B1 (Media): Buscar la URL vigente (InfoLEG / CNV); si no se lee, bajar a [VERIFICAR]. No se ha tocado: ambos archivos los 
-- B2 (Media): Leer el PDF en el navegador, fijar moneda y fecha, y añadir url; si no cuadra, bajar a S. [VERIFICAR]
-- B3 (Baja): Decidir si se añade campo estado; hoy lo cubre informes/predicciones.md.
-- B4 (Baja): Mantener [VERIFICAR] o vaciar la celda.
+- D2 (Baja): Abierto: unir en uno.
+- D3 (Baja): Abierto: voces.json lo edita otra sesión.
+- D4 (Baja): Abierto: normalizar.
+- D5 (Media): Abierto.
+- D6 (Media): Abierto: cerrarlos el 1-ene o el 2-ene.
 - Auditoría mensual W08: última semana del mes (miércoles)
 
 ## Verificaciones abiertas ([VERIFICAR]; las cierra W05 o W08)
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [media] 2026-10-25 (62 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- [media] 2026-10-25 (62 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-28 (59 d) · EE. UU. avisa al Golfo
-- [media] 2026-11-01 (55 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
-- [media] 2026-11-03 (53 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (52 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (52 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (51 d) · 31 %
-- … y 70 más en el Seguimiento
+- [media] 2026-10-25 (63 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
+- [media] 2026-10-25 (63 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-28 (60 d) · EE. UU. avisa al Golfo
+- [media] 2026-11-01 (56 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
+- [media] 2026-11-03 (54 d) · ataca objetivos iranies en el Estrecho de Ormuz
+- [media] 2026-11-04 (53 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- [media] 2026-11-04 (53 d) · Las probabilidades de CLARITY bajan al 31 %
+- [media] 2026-11-05 (52 d) · 31 %
+- … y 63 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (14) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (28) → W06 · 20 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (29) → W06 · 20 llevan más de 14 días
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
-- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (7) → rutina de cada tema (ver explorador/frescura.json) · verdes 74, amarillos 4, rojos 0, grises 3. Amarillos: aporta-redes, composicion,
+- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (9) → rutina de cada tema (ver explorador/frescura.json) · verdes 73, amarillos 6, rojos 0, grises 3. Amarillos: aporta-redes, composicion,
 
 ## Bots con problema
 - ninguno
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
-- 2026-12-16 · Reino Unido: inflación (IPC de noviembre) (medio) → ✓ revisado (hecho)
 - 2026-12-17 · Reunión del BCE (alto) → ✓ revisado (hecho)
 - 2026-12-17 · Zona euro: IPCA definitivo de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
 - 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy 4,00 %) (alto) → ✓ revisado (hecho)
