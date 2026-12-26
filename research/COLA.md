@@ -184,9 +184,9 @@ Cupo estimado a ojo. Sin subir nada sin OK de Joel.
 
 ## Necesita a Joel
 
-- [ ] Subir el commit 4f15c16e (C471/C473/C474) a main.
-- [ ] C503: botoneras en desplegable o en fila deslizante, y si se publica la rama.
-- [ ] C505: subir el informe de foros y la lista de diseño (rama claude/confident-easley-096f63).
+- [x] Subido a main el 27-dic: restos de C471/C473/C474.
+- [ ] C503: botoneras largas en desplegable o en fila deslizante (los arreglos ya están en main).
+- [x] Subidos a main el 27-dic: informe de foros y lista de diseño.
 - [ ] Petición 5 de Dependabot: queda requirements.txt (sin probar).
 - [ ] Rutinas programadas: hoy suben solas a main; decidir si siguen así con la regla nueva.
 - [ ] C477: seguridad de tus paneles (doble factor, tope de gasto, tokens).
