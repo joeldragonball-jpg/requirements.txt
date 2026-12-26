@@ -678,7 +678,7 @@ def leer_liquidez():
     global FRED_CAIDO
     m2 = {}
     try:
-        with urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=2024-01-01", headers={"User-Agent": "cartera-joel/1.0 (uso personal)"}), timeout=15) as r:
+        with urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=2024-01-01", headers={"Accept": "*/*", "User-Agent": "cartera-joel/1.0 (uso personal)"}), timeout=15) as r:
             filas = list(csv.reader(io.StringIO(r.read().decode("utf-8"))))[1:]
         m2 = {f: float(v) for f, v in filas if v not in (".", "")}
     except Exception:
@@ -703,7 +703,8 @@ def leer_liquidez():
 
 
 def _json_url(url, datos=None, cabeceras=None, t=40):
-    c = {"User-Agent": "cartera-joel/1.0 (uso personal)", **(cabeceras or {})}
+    # «Accept» no es opcional: FRED deja colgada la petición que no lo lleva (visto el 26-dic-2026)
+    c = {"User-Agent": "cartera-joel/1.0 (uso personal)", "Accept": "*/*", **(cabeceras or {})}
     with urllib.request.urlopen(urllib.request.Request(url, data=datos, headers=c), timeout=t) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -1536,7 +1537,7 @@ def leer_historia():
 
 
 FRED_CAIDO = False  # FRED no responde desde los runners de GitHub: tras el primer fallo se omite el resto
-LIMITE_S = 420  # tope total de descarga (el paso del workflow corta a los 8 min); con 200 s los últimos paneles (spreads…depeg) quedaban «omitidos por tiempo» desde el 8-nov
+LIMITE_S = 600  # tope total de descarga (el paso del workflow corta a los 12 min); con 200 s los últimos paneles (spreads…depeg) quedaban «omitidos por tiempo» desde el 8-nov
 
 
 def main():
@@ -1552,7 +1553,9 @@ def main():
     salida = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     fallos, leidos = [], set()   # fallos: (bloque, mensaje, causas)
     limite = time.monotonic() + LIMITE_S
-    for clave, funcion in (("tic", leer_tic), ("stablecoins", leer_stablecoins), ("rwa", leer_rwa), ("mercado", leer_mercado), ("deuda", leer_deuda), ("bonos", leer_bonos), ("indices", leer_indices), ("watchlist", leer_watchlist), ("tipos_vivos", leer_tipos), ("tipos_bis", leer_tipos_bis), ("defensa", leer_defensa), ("liquidez", leer_liquidez), ("inflacion", leer_inflacion), ("espana_ine", leer_espana_ine), ("espana_deuda", leer_espana_deuda), ("espana_hipotecas", leer_espana_hipotecas), ("vivienda_eurostat", leer_vivienda_eurostat), ("brasil", leer_brasil), ("indicadores", leer_indicadores), ("ormuz", leer_ormuz), ("credito", leer_credito), ("materias", leer_materias), ("divisas", leer_divisas), ("energia_precios", leer_electricidad), ("alimentos", leer_alimentos), ("chips", leer_chips), ("spreads", leer_spreads), ("estres", leer_estres), ("bis_deuda", leer_bis_deuda), ("banca", leer_banca), ("depeg", leer_depeg), ("historia", leer_historia)):
+    lectores = (("tic", leer_tic), ("stablecoins", leer_stablecoins), ("rwa", leer_rwa), ("mercado", leer_mercado), ("deuda", leer_deuda), ("bonos", leer_bonos), ("indices", leer_indices), ("watchlist", leer_watchlist), ("tipos_vivos", leer_tipos), ("tipos_bis", leer_tipos_bis), ("defensa", leer_defensa), ("liquidez", leer_liquidez), ("inflacion", leer_inflacion), ("espana_ine", leer_espana_ine), ("espana_deuda", leer_espana_deuda), ("espana_hipotecas", leer_espana_hipotecas), ("vivienda_eurostat", leer_vivienda_eurostat), ("brasil", leer_brasil), ("indicadores", leer_indicadores), ("ormuz", leer_ormuz), ("credito", leer_credito), ("materias", leer_materias), ("divisas", leer_divisas), ("energia_precios", leer_electricidad), ("alimentos", leer_alimentos), ("chips", leer_chips), ("spreads", leer_spreads), ("estres", leer_estres), ("bis_deuda", leer_bis_deuda), ("banca", leer_banca), ("depeg", leer_depeg), ("historia", leer_historia))
+    # primero lo que lleva más tiempo sin leerse: si se acaba el tiempo, no se quedan fuera siempre los mismos
+    for clave, funcion in sorted(lectores, key=lambda c: (previo.get(c[0]) or {}).get("leido") or ""):
         if (SOLO and clave not in SOLO) or (not SOLO and clave == "historia"):
             if clave in previo:
                 salida[clave] = previo[clave]

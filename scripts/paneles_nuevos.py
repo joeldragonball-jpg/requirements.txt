@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 import yahoo_diario
 from fallos_lectura import SinSeries
 
-UA = {"User-Agent": "Mozilla/5.0 (cartera-joel/1.0 uso personal)"}
+UA = {"User-Agent": "Mozilla/5.0 (cartera-joel/1.0 uso personal)", "Accept": "*/*"}
 URL_YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1mo&interval=1d"
 URL_EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{t}?format=JSON&lang=EN&{q}"
 
