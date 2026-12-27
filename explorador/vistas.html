@@ -1799,6 +1799,8 @@ function cadNom(nombre,h){const s=el('span','cad-nom');const e=(String(nombre).m
 function cadCreditos(){const d=el('details','caja mas');d.id='cad-creditos';d.append(el('summary',null,'Créditos de las imágenes'));const p=el('p','nota-v','Logos: Wikimedia Commons (cada uno sigue siendo marca de su dueño). Banderas: flagcdn.com. Donde sale el nombre en texto es que no se encontró un logo libre.');const u=el('ul','cad-lst');Object.values(CADLOGO).forEach(([f,a,l])=>{const li=el('li');const k=el('a',null,f);k.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f.replace(/ /g,'_'));k.target='_blank';k.rel='noopener noreferrer';li.append(k,document.createTextNode(' · '+a+' · '+l));u.append(li)});d.append(p,u);return d}
 const CADFU={P:'oficial',S:'prensa',V:'por comprobar'};
 function cadBarras(nv){const n={alta:3,media:2,baja:1}[nv]||0,w=el('span','cad-bars'+(n?'':' nd'));w.setAttribute('role','img');w.setAttribute('aria-label',nv||'sin dato');for(let i=0;i<3;i++)w.append(el('i',i<n?'on':''));return w}
+/* la captura que se enseña es la de la regla (C329); el juicio manual queda solo como nota */
+const capNivel=c=>{const ca=(c&&c.captura)||{};return (ca.regla?ca.regla.nivel:ca.nivel)||'incierta'};
 function cajaEnCurso(id,filtro,titulo){
   if(!ENC||!(ENC.en_curso||[]).length)return null;
   const hoy=new Date().toISOString().slice(0,10);
@@ -4487,7 +4489,7 @@ function pCadenas0(){
   const env=el('div','cad-env cad-nomov');env.append(t);cm.append(env,pan);
   // vista de móvil (< 700 px): una tarjeta por red con chips en vez de la tabla ancha; los chips abren el mismo texto completo
   const ml=el('div','cad-ml');
-  const tarjeta=c=>{const cd=el('article','cad-mc');const hh=el('div','cad-mh');const b=el('button',null,tit(c)+' · '+c.token);b.onclick=()=>abrirRed(c);hh.append(b);const ca=c.captura||{};hh.append(el('span','cad-cap '+(ca.nivel||''),'captura '+(ca.nivel||'—')));cd.append(hh);
+  const tarjeta=c=>{const cd=el('article','cad-mc');const hh=el('div','cad-mh');const b=el('button',null,tit(c)+' · '+c.token);b.onclick=()=>abrirRed(c);hh.append(b);const ca=c.captura||{};hh.append(el('span','cad-cap '+capNivel(c),'captura '+capNivel(c)));cd.append(hh);
     const pp=el('div','cad-mp');pp.hidden=true;let sel=null;const cerrar=()=>{pp.hidden=true;pp.textContent='';if(sel){sel.classList.remove('sel');sel.setAttribute('aria-expanded','false');sel=null}};
     const ch=el('div','cad-mchips');CAPS.forEach(k=>{const v=c.matriz[k.id];const x=el('button','cad-chip '+(v?'n'+(v.n||'V'):'nd')+(viej(v)?' viej':''));x.type='button';x.setAttribute('aria-expanded','false');x.append(el('span','cad-chn',cadPart(k.n)),el('b',null,v?CADFU[v.n||'V']:'sin dato'));
       x.onclick=()=>{if(sel===x){cerrar();return}cerrar();sel=x;x.classList.add('sel');x.setAttribute('aria-expanded','true');pp.append(panelCelda(c,k,v,cerrar));pp.hidden=false};ch.append(x)});cd.append(ch,pp);
@@ -4502,7 +4504,7 @@ function pCadenas0(){
     esc.append(q1,q2);tb.append(esc);
     const TK={'sí':['si','sí'],'parcial':['pa','en parte'],'mínimo':['mi','casi nada'],'no':['no','no']};
     const t2=el('table','cad-tkt'),h2=el('tr');h2.append(el('th',null,'Red · token'));CR.forEach(x=>{const th=el('th',null,x.n);th.title=x.que||'';h2.append(th)});h2.append(el('th',null,'¿Hay que comprar el token?'));t2.append(h2);
-    const orden={alta:0,media:1,baja:2,incierta:3},nivelDe=c=>{const ca=c.captura||{};return (ca.regla?ca.regla.nivel:ca.nivel)||'incierta'};
+    const orden={alta:0,media:1,baja:2,incierta:3},nivelDe=capNivel;
     const filaT=c=>{const r=el('tr'),td=el('td'),b=el('button','cad-nom');b.type='button';b.style.cssText='background:none;border:0;padding:0;color:var(--tx);font:inherit;cursor:pointer';b.append(cadLogo(c.id,tit(c).split(/[ (]/)[0],30),el('b',null,tit(c)+' · '+c.token));b.onclick=()=>abrirRed(c);td.append(b);r.append(td);
       CR.forEach(cp=>{const x=(c.capas||{})[cp.id]||{},v=TK[x.token]||['nd','sin dato'],d=el('td');const o=el('span','cad-dot '+v[0]);o.setAttribute('role','img');o.setAttribute('aria-label',cp.n+': '+v[1]);d.title=cp.n+': '+v[1]+(x.ev?' — '+x.ev:'');d.append(o,el('small',null,v[1]));r.append(d)});
       const nv=nivelDe(c),ca=c.captura||{},rg=ca.regla,d=el('td');d.append(cadBarras(nv),el('span','cad-cap '+nv,nv));if(rg){d.append(el('small',null,((rg.papel&&PAPELT[rg.papel])||rg.necesidad.replace('_',' '))+' · se gasta: '+rg.consumo.replace('_',' ')));d.title=capTip(ca)}r.append(d);return r};
@@ -4724,13 +4726,13 @@ function pCadenas0(){
   let masT=0;addEventListener('resize',()=>{clearTimeout(masT);masT=setTimeout(()=>{const h=$('cad-fichas');if(h)mas(h)},150)});
   function ficha(c){
     const dt=el('div','cad-fi');dt.id='cad-'+c.id;
-    const ca=c.captura||{};const hd=el('div','cad-fih');hd.append(cadLogo(c.id,tit(c).split(/[ (]/)[0],44),el('h3',null,(c.id==='ethereum'?'Ethereum y L2':c.nombre)+' · '+c.token),el('span','cad-cap '+(ca.nivel||''),'captura '+(ca.nivel||'—')));dt.append(hd);
+    const ca=c.captura||{};const hd=el('div','cad-fih');hd.append(cadLogo(c.id,tit(c).split(/[ (]/)[0],44),el('h3',null,(c.id==='ethereum'?'Ethereum y L2':c.nombre)+' · '+c.token),el('span','cad-cap '+capNivel(c),'captura '+capNivel(c)));dt.append(hd);
     dt.append(el('p','que',(c.tipo||'')+'. '+(c.aporta||'')));
     const TB=[['res','Resumen'],['uso','Uso y seguridad'],['apo','Qué aporta'],['capas','Capas e ISO 20022'],['hechos','Hechos por capacidad'],['hitos','Hitos y noticias'],['enl','Enlaces y sesgos']];
     const PN={};TB.forEach(([k])=>PN[k]=el('div','cad-pn'));
     // Resumen
     PN.res.append(ocBloque(c));
-    {const pc=el('p','nota-v');pc.append(el('b',null,'Captura de valor del token: '+(ca.nivel||'—')+'. '),document.createTextNode((ca.mecanismo||'')+((ca.supuestos||[]).length?' Supuestos: '+ca.supuestos.join('; ')+'.':'')));PN.res.append(pc)}
+    {const pc=el('p','nota-v');pc.append(el('b',null,'Captura de valor del token: '+capNivel(c)+' (según la regla). '),document.createTextNode((ca.nivel&&ca.nivel!==capNivel(c)?'Razonamiento del juicio manual anterior, que decía «'+ca.nivel+'»: ':'')+(ca.mecanismo||'')+((ca.supuestos||[]).length?' Supuestos: '+ca.supuestos.join('; ')+'.':'')));PN.res.append(pc)}
     {const rg=ca.regla,lq=ca.liquidez;if(rg){const bx=el('div','cad-regla');bx.append(el('b',null,'Regla de captura (C329): '+rg.nivel+' · '+((rg.papel&&PAPELT[rg.papel])||rg.necesidad.replace('_',' '))+' · consumo '+rg.consumo.replace('_',' ')));const ul2=el('ul','cad-lst');if(lq){ul2.append(el('li',null,'Liquidez del token: capitalización '+fmM(lq.cap_musd)+', volumen 24 h '+fmM(lq.vol24_musd)+', rotación '+num(lq.rotacion_pct,1)+' %'+(lq.total?', circulante '+num(lq.circulante/lq.total*100,0)+' % de la oferta total':'')+' [S: CoinGecko, '+lq.d+'].'));if(lq.fees30_musd!=null)ul2.append(el('li',null,'Comisiones pagadas por los usuarios: '+fmM(lq.fees30_musd)+' en 30 días (≈ '+num(lq.fees_anual_pct_cap,2)+' % de la capitalización al año) [S: DefiLlama]. Cuentan cualquier moneda: es un techo de la demanda del token.'));if(lq.dex30_musd!=null)ul2.append(el('li',null,'Intercambios descentralizados en la cadena: '+fmM(lq.dex30_musd)+' en 30 días [S: DefiLlama]. Mide dónde se mueve el mercado, no quién pone la liquidez (market makers: sin dato).'))}else ul2.append(el('li',null,'Sin dato de liquidez del token.'));if(rg.inmovilizado)ul2.append(el('li',null,'Parte del token inmovilizada en staking: ≈ '+num(rg.inmovilizado.pct,1)+' % ['+rg.inmovilizado.n+', '+rg.inmovilizado.d+'; '+rg.inmovilizado.f+']. Inmovilizar token no es bueno ni malo por sí solo: reduce la oferta líquida pero no prueba demanda.'));if(rg.peso_pct!=null)ul2.append(el('li',null,'Peso: el valor tokenizado ('+fmM(rg.valor_tokenizado_musd)+', RWA.xyz [S]) equivale al '+num(rg.peso_pct,1)+' % de la capitalización del token. Ese valor no queda bloqueado en el token: es una escala, no demanda.'));if(rg.discrepa)ul2.append(el('li',null,'La regla difiere del juicio manual anterior ('+ca.nivel+'): hay que decidir cuál se sostiene con fuente.'));if(rg.atipico)ul2.append(el('li',null,'[VERIFICAR] La cifra de comisiones supera el 20 % de la capitalización al año: puede ser un dato mal medido.'));bx.append(ul2);PN.res.append(bx)}}
     PN.uso.append(usoSeg(c));PN.apo.append(apFicha(c));
     // Capas e ISO 20022
