@@ -76,3 +76,13 @@ Resuelto por navegador: D04 China (ChinaBond, navegador integrado, 29-oct).
 - **X (x.com): legible con la sesión de Joel**; búsquedas `from:cuenta` con `javascript_tool`. Es nivel [S].
 
 - 16-dic-2026 (Chrome con sesión de Joel): FinCEN news-room y FDIC press-releases se leen bien (FinCEN con último 10-dic; FDIC con último 27-nov). IOSCO/news da «Access denied» (zona de miembros). Axios Pro crypto-deals da 404. congress.gov muestra «Verificación de seguridad» (detección de bots): no se esquiva; vía = clave api.data.gov o abrirlo Joel a mano.
+
+## 27-dic-2026 (prueba de tres bloqueos con Chrome)
+- **consilium.europa.eu: cargó**, tras una pantalla de verificación que en un momento pidió marcar «soy humano» (no la marcó Claude). Conclusiones del Consejo Europeo del 16-dic: la página solo anuncia Ucrania, Moldavia y ampliación.
+- **congreso.es (votaciones): cargó.** Ya figura la XVI Legislatura (2026-Actualidad), sin votaciones.
+- **CME FedWatch: cargó** (bajar hasta el recuadro). Reunión del 27-ene-2027: subida 85,0 %, sin cambio 15,0 %, bajada 0,0 %; tipo actual 4,00-4,25 % (leído 27-dic, mercado cerrado).
+- **Segunda tanda (27-dic), sin que saliera ninguna casilla de verificación:**
+  - congress.gov H.R. 3633: último paso 15-sep-2026, moción de Tillis para reconsiderar la votación de cloture no superada (votación nº 234). Estado: aprobada en la Cámara.
+  - ir.nasdaq.com, nota del 10-dic-2026: https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-launch-issuer-centric-venue-tokenized-equities (Latitude ATS, BNY y Payward, previsto 2T 2027, sujeto a aprobación).
+  - bitvavo.com/en/earn: XRP 0,01 %, XLM 0,04 %, ETH hasta 2,00 % anual anunciado. El blog (22-sep-2025) sigue diciendo «la mayoría» en frío, no 95 %.
+  - coinbase.com/prime/custody: más de 420 activos; la página no nombra XRP ni XLM (su lista de staking no los incluye).
