@@ -561,6 +561,8 @@ def alertas_urgentes(db, candidatas):
             print(f"Alerta urgente repetida o de un tema saturado: {n['titulo'][:70]!r}")
             continue
         n["msg_id"] = enviar_noticia(n)
+        if not n["msg_id"]:
+            continue
         n["fecha_envio"] = ahora.isoformat()
         n["valoracion"] = 0
         db["noticias"].append(n)
@@ -953,6 +955,8 @@ def importar_manuales(db):
              "evento": datos["evento"], "etiqueta": m["etiqueta"], "bulo": m["bulo"],
              "motivo_bulo": m.get("motivo_bulo", ""), "fecha_noticia": m["fecha"]}
         n["msg_id"] = enviar_noticia(n)
+        if not n["msg_id"]:
+            continue
         n["fecha_envio"] = datetime.now(timezone.utc).isoformat()
         n["valoracion"] = 0
         db["noticias"].append(n)
@@ -1035,9 +1039,8 @@ def apuntes_semana(db, semana):
     utiles = [n for n in db["noticias"] if n["fecha_envio"] >= hace_7 and n.get("valoracion") != -1]
     if not utiles:
         return None
-    lista = "\n".join(f"- [{n['tema']}] {n['titulo']}: {n['resumen']}"
-                      + (f" (Relación con sus apuntes: {n['actualiza_apuntes']})" if n.get("actualiza_apuntes") else "")
-                      for n in utiles)
+    # El resumen semanal es público: "actualiza_apuntes" sale de tu cartera y tus apuntes y no se envía
+    lista = "\n".join(f"- [{n['tema']}] {n['titulo']}: {n['resumen']}" for n in utiles)
     system = ("Redactas apuntes de estudio en español claro para un inversor particular español con XRP y XLM. "
               "Usa solo la información que se te da, sin inventar ni nombrar medios o fuentes. "
               "Marca las predicciones con [ESPECULACIÓN] y los datos dudosos con [VERIFICAR].")
@@ -1203,6 +1206,10 @@ def main():
                     print(f"Noticia repetida o de un tema saturado: {n['titulo'][:70]!r}")
                     continue
                 n["msg_id"] = enviar_noticia(n)
+                if not n["msg_id"]:
+                    if n["id"] in db["vistos"]:
+                        db["vistos"].remove(n["id"])   # no llegó: se puede volver a intentar
+                    continue
                 n["fecha_envio"] = datetime.now(timezone.utc).isoformat()
                 n["valoracion"] = 0
                 db["noticias"].append(n)

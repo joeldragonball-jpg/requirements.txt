@@ -187,14 +187,30 @@ def main():
     tema = (re.search(r"^tema:\s*(.+)$", md, re.M) or re.search(r"^# (.+)$", md, re.M))
     titulo = tema.group(1).strip() if tema else (NOMBRE or "Documento")
     ruta = f"cerebro/documentos/{hoy:%Y-%m-%d-%H%M}-{slug(titulo)}.md"
-    guardar_en_github(ruta, md + "\n", f"Cerebro: {titulo}")
-
     resumen = re.search(r"## Resumen\s*\n(.*?)(?=\n## |\Z)", md, re.S)
     texto_resumen = resumen.group(1).strip()[:900] if resumen else ""
+    # El repositorio es público: solo se publica si lo pides con #publicar en la nota o en el comentario
+    if "#publicar" not in f"{TEXTO} {COMENTARIO}".lower():
+        enviar_borrador(ruta.rsplit("/", 1)[-1], md + "\n", titulo, texto_resumen)
+        print("OK · borrador enviado por Telegram; no se ha publicado nada")
+        return
+
+    guardar_en_github(ruta, md + "\n", f"Cerebro: {titulo}")
     telegram("sendMessage", chat_id=TG_CHAT,
-             text=f"🧠 Añadido a tu cerebro: {titulo}\n\n{texto_resumen}\n\n"
+             text=f"🧠 Publicado en tu cerebro: {titulo}\n\n{texto_resumen}\n\n"
                   "Lo tienes en la app → 🧠 Cerebro → 📚 Apuntes (puede tardar un par de minutos en aparecer).")
     print(f"OK · guardado en {ruta}")
+
+
+def enviar_borrador(nombre, md, titulo, texto_resumen):
+    """Manda los apuntes como archivo a tu chat, sin guardarlos en el repositorio."""
+    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendDocument",
+                      data={"chat_id": TG_CHAT,
+                            "caption": (f"🧠 Borrador sin publicar: {titulo}\n\n{texto_resumen}"[:850]
+                                        + "\n\nPara publicarlo, reenvía el material con #publicar.")},
+                      files={"document": (nombre, md.encode("utf-8"), "text/markdown")}, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Telegram no ha recibido el borrador (error {r.status_code})")
 
 
 if __name__ == "__main__":

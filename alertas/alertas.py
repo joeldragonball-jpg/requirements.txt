@@ -267,14 +267,12 @@ def resumen(precios, cambios, cartera, estado, ahora_es):
                           f"   {eur(valor)} · {eur(pnl, sign=True)} ({fmt(pnl_pct, 1, True)} %) · medio {eur(medio, dec_precio(medio))}")
         else:
             lineas.append(f"<b>{tok}</b> {eur(p, dec_precio(p))}{ch_txt}")
+    # El estado va a la caché de un repositorio público: no se guarda el valor de la cartera
+    estado.pop("valor_ultimo_resumen", None)
     if total_val:
         pnl = total_val - total_inv
         lineas += ["", f"💼 <b>Total: {eur(total_val)}</b>",
                    f"Beneficio: {eur(pnl, sign=True)} ({fmt(pnl / total_inv * 100 if total_inv else 0, 1, True)} %)"]
-        anterior = estado.get("valor_ultimo_resumen")
-        if anterior:
-            lineas.append(f"Desde el último resumen: {eur(total_val - anterior, sign=True)}")
-        estado["valor_ultimo_resumen"] = total_val
     if MERCADOS_VISTOS:
         lineas += ["", "🌍 <b>Mercados</b>"]
         for nombre, (p, ch, moneda) in MERCADOS_VISTOS.items():
