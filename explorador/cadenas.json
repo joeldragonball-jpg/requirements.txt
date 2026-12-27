@@ -686,11 +686,11 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en el XRPL 807,5 M$ (RLUSD 764,1 M$); transferencias de stablecoins en 30 días 10.140 M$",
-          "f": "RWA.xyz, ficha XRP Ledger (leída en el navegador)",
-          "d": "2026-11-14",
+          "t": "Stablecoins en el XRPL 706,9 M$ (807,5 M$ el 14-nov). Desglose de RLUSD y transferencias a 30 días: no releídos (14-nov: RLUSD 764,1 M$; 10.140 M$ transferidos)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
+          "d": "2026-12-27",
           "n": "S",
-          "u": "https://app.rwa.xyz/networks/xrp-ledger"
+          "u": "https://app.rwa.xyz/networks"
         },
         "seguridad": {
           "t": "UNL de 35 validadores publicada por Ripple (vl.ripple.com) (decodificada por mí el 29-nov-2026: secuencia 86, 35 validadores, caduca el 28-oct-2027; la lista de la XRPL Foundation, unl.xrplf.org, también trae 35)",
@@ -701,16 +701,16 @@
           "u": "https://vl.ripple.com"
         },
         "activos": {
-          "t": "3,00 B$ distribuidos y 2,97 B$ representados (lectura 21-nov-2026); 456 activos RWA y 2.675 titulares. RWA.xyz cambió la clasificación del token de materias primas de Justoken (JMWH, ≈2,4 B$) a «distribuido»: por eso la lectura del 14-nov (642,8 M$ distribuidos, 5.210 M$ representados, puesto 10) y el «≈ 43 % del total representado» ya no son comparables; no se recalcula ese porcentaje. Muchos créditos brasileños (CRX, VERT) [VERIFICAR: la clasificación puede volver a cambiar; cifras de agregador en vivo]",
-          "f": "RWA.xyz, ficha XRP Ledger (leída en el navegador 21-nov-2026)",
-          "d": "2026-11-21",
+          "t": "3.040,8 M$ distribuidos y 3.613,2 M$ representados; 460 activos RWA. RWA.xyz reclasificó en noviembre el token de materias primas de Justoken (JMWH) a «distribuido»: no comparar con lecturas anteriores al 21-nov [cifras de agregador en vivo]",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
+          "d": "2026-12-27",
           "n": "S",
-          "u": "https://app.rwa.xyz/networks/xrp-ledger"
+          "u": "https://app.rwa.xyz/networks"
         },
         "cumplimiento": {
           "t": "Activadas en la red principal: Credentials, PermissionedDomains, PermissionedDEX, MPTokensV1, DeepFreeze y TokenEscrow",
-          "f": "Consulta «feature» al nodo público xrplcluster.com (leída hoy)",
-          "d": "2026-11-14",
+          "f": "Consulta «feature» al nodo público s1.ripple.com (27-dic-2026)",
+          "d": "2026-12-27",
           "n": "P",
           "u": "https://xrpl.org/resources/known-amendments"
         },
@@ -722,17 +722,17 @@
           "n": "P"
         },
         "rendimiento": {
-          "t": "LendingProtocol (XLS-66) y SingleAssetVault (XLS-65) siguen enabled=false en la red principal. Votos de validadores en el recuento publico: LendingProtocol 10 de 35 (umbral 28), SingleAssetVault 11 de 35 y LendingProtocolV1_1 10 de 35, el 26-dic-2026 (el 19-nov tenían 24, 25 y 24; perdieron la mayoría el 1-dic). Las dos especificaciones figuran como Draft (actualizadas 15-sep-2026). Sin staking nativo (sin cambio).",
-          "f": "Consulta feature al nodo publico xrplcluster.com (enabled=false); recuento de votos en api.xrpscan.com/api/v1/amendments (agregador de la propia API de enmiendas); xls.xrpl.org XLS-65 y XLS-66",
-          "u": "https://xrpl.org/resources/known-amendments",
-          "d": "2026-12-22",
+          "t": "LendingProtocol (XLS-66) y SingleAssetVault (XLS-65) siguen sin activar en la red principal. Votos el 27-dic: LendingProtocol 10 de 35, SingleAssetVault 11 y LendingProtocolV1_1 10 (umbral 28); el 19-nov tenían 25, 24 y 24 y perdieron la mayoría el 1-dic. Sin staking nativo.",
+          "f": "Método feature de s1.ripple.com y recuento de api.xrpscan.com/api/v1/amendments (agregador)",
+          "u": "https://livenet.xrpl.org/amendments",
+          "d": "2026-12-27",
           "n": "P"
         },
         "interop": {
-          "t": "XRPL EVM Sidechain en red principal con Axelar como primer puente de XRP (30-jun-2025). El puente nativo XChainBridge del XRPL sigue sin activar: en votación con 14,29 % de apoyo, según la tabla de enmiendas de xrpl.org (instantánea que la página fecha el 16-sep-2026). Ampliación del 19-nov-2026: La enmienda XChainBridge (puentes de libro a libro de XRPL) figura enabled=false en la API pública de rippled (método feature, s1.ripple.com, 19-nov-2026) y xrpl.org la muestra «Open for Voting» (14,29 %, lectura resumida). La única vía de puente documentada es la sidechain EVM",
-          "f": "Ripple Insights (parte interesada) y xrpl.org, «Known Amendments» (leída el 15-nov-2026); API pública rippled (s1.ripple.com), método feature, 19-nov-2026; xrpl.org, Cross-chain bridges",
-          "u": "https://xrpl.org/docs/concepts/xrpl-sidechains/cross-chain-bridges",
-          "d": "2026-11-19",
+          "t": "XRPL EVM Sidechain en red principal con Axelar como primer puente de XRP (30-jun-2025). El puente nativo XChainBridge no se activó y xrpld 3.5.0 (4-dic-2026) lo marca como obsoleto: los servidores ya no lo votan. La única vía de puente documentada es la sidechain EVM.",
+          "f": "xrpl.org, notas de xrpld 3.5.0; Ripple Insights (parte interesada)",
+          "u": "https://xrpl.org/blog/2026/xrpld-3.5.0",
+          "d": "2026-12-27",
           "n": "P"
         },
         "regulacion": {
@@ -843,6 +843,27 @@
           "n": "P",
           "futuro": true,
           "cal": true
+        },
+        {
+          "fecha": "2026-12-04",
+          "t": "xrpld 3.5.0: nueva enmienda fixCleanup3_5_0 (arreglos, entre ellos de bóvedas y préstamos) y XChainBridge marcada como obsoleta",
+          "u": "https://xrpl.org/blog/2026/xrpld-3.5.0",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-23",
+          "t": "Ripple y la XRPL Foundation adelantan el plan poscuántico: firmas listas para votación de validadores a finales del 1T-2027 y transición completa a lo largo de 2027",
+          "u": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-31",
+          "t": "Activación prevista de fixCleanup3_5_0 (hacia las 20:28 UTC) si mantiene al menos 28 de 35 votos; el 27-dic tenía 34. Aún no está activada",
+          "u": "https://livenet.xrpl.org/amendments",
+          "n": "P",
+          "futuro": true
         }
       ],
       "sesgos": [
@@ -1112,11 +1133,11 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins 445,4 M$ de capitalización y 23.710 M$ transferidos en 30 días (+108 %): mucha rotación sobre poca oferta",
-          "f": "RWA.xyz, ficha Stellar (leída en el navegador)",
-          "d": "2026-11-14",
+          "t": "Stablecoins 615,9 M$ (445,4 M$ el 14-nov). Transferencias a 30 días no releídas (14-nov: 23.710 M$)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
+          "d": "2026-12-27",
           "n": "S",
-          "u": "https://app.rwa.xyz/networks/stellar"
+          "u": "https://app.rwa.xyz/networks"
         },
         "seguridad": {
           "t": "Consenso SCP con validadores de nivel 1; congelar y recuperar activos por línea de confianza (la doc oficial confirma SCP/FBA; «nivel 1» y la recuperación por línea de confianza no salen en esa página [VERIFICAR])",
@@ -1127,11 +1148,11 @@
           "u": "https://developers.stellar.org/docs/learn/fundamentals/stellar-consensus-protocol"
         },
         "activos": {
-          "t": "4.662,8 M$ distribuidos, 4.ª red tras Ethereum, BNB Chain y Solana (+31,6 % en 30 días). Plataformas: Spiko 2.100 M$, Franklin Benji 1.300 M$, Ondo 539 M$, Realiz 500 M$, Circle 378 M$ (la tabla de plataformas no suma igual que el total)",
-          "f": "RWA.xyz, ficha Stellar (leída en el navegador)",
-          "d": "2026-11-14",
+          "t": "5.062,0 M$ distribuidos (3.ª red tras Ethereum y BNB Chain) y 76,6 M$ representados. Desglose por plataforma no releído (lectura 14-nov: Spiko, Franklin Benji, Ondo, Realiz y Circle)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
+          "d": "2026-12-27",
           "n": "S",
-          "u": "https://app.rwa.xyz/networks/stellar"
+          "u": "https://app.rwa.xyz/networks"
         },
         "cumplimiento": {
           "t": "DTC conectará su servicio de tokenización con Stellar en el 1S-2027 (si es la 1.ª o 2.ª red pública: fuentes discrepan [VERIFICAR]); el emisor puede autorizar, congelar y recuperar activos",
@@ -1278,6 +1299,34 @@
           "futuro": true,
           "aprox": true,
           "cal": true
+        },
+        {
+          "fecha": "2026-11-23",
+          "t": "Protocolo 30 «Bell» en la red principal: verificación de firmas poscuánticas dentro de contratos",
+          "u": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-14",
+          "t": "Borrador CAP-0091 (firmas de transacción con la clave completa), paso previo a los firmantes poscuánticos; sin versión de protocolo asignada",
+          "u": "https://github.com/stellar/stellar-protocol/blob/master/core/cap-0091.md",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "t": "Crossmint ofrece firmantes poscuánticos en Stellar y MoneyGram completa una firma poscuántica con ellos (según la SDF)",
+          "u": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-21",
+          "t": "Balance 2026 de la SDF: activos reales por encima de 6.000 M$ el 17-dic (cifra de la fundación; RWA.xyz daba 5.139 M$ el 27-dic) y 10 organizaciones validadoras de nivel 1",
+          "u": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -1584,10 +1633,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 22,4 M$; USDC 48 M$ (DefiLlama, 9-oct)",
-          "f": "RWA.xyz; dossier panorama",
+          "t": "Stablecoins en la cadena 23,9 M$. La cifra de USDC (48 M$, DefiLlama, 9-oct) no se ha releído y no es comparable con esta",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -1598,10 +1647,10 @@
           "n": "S"
         },
         "activos": {
-          "t": "88,3 M$ distribuidos y 70,3 M$ representados",
-          "f": "RWA.xyz",
+          "t": "53,9 M$ distribuidos y 69,1 M$ representados",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -1772,6 +1821,20 @@
           "futuro": true,
           "cal": true,
           "f": "Página de estado de Hedera, mantenimiento programado (leída el 15-nov-2026)"
+        },
+        {
+          "fecha": "2026-12-10",
+          "t": "Hedera acelera su plan poscuántico: claves de cuenta ML-DSA-87 en red de pruebas en el 1T-2027; red principal después, sin fecha",
+          "u": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-29",
+          "t": "Actualización de la red principal a v0.79 (programada, 18:00 UTC)",
+          "u": "https://status.hedera.com/",
+          "n": "P",
+          "futuro": true
         }
       ],
       "sesgos": [
@@ -1980,10 +2043,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 135.765 M$ (la mayor)",
-          "f": "RWA.xyz",
+          "t": "Stablecoins en la cadena 135.867 M$ (la mayor)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -1994,10 +2057,10 @@
           "n": "S"
         },
         "activos": {
-          "t": "15.153,5 M$ distribuidos (1.ª red): BUIDL, Ondo, fondos monetarios y deuda",
-          "f": "RWA.xyz",
+          "t": "14.886,0 M$ distribuidos (1.ª red) y 109,2 M$ representados: BUIDL, Ondo, fondos monetarios y deuda",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -2123,6 +2186,20 @@
           "futuro": true,
           "aprox": true,
           "cal": true
+        },
+        {
+          "fecha": "2026-11-23",
+          "t": "La Fundación Ethereum declara la protección poscuántica su máxima prioridad y propone firmas basadas en hash",
+          "u": "https://blog.ethereum.org/en/2026/11/23/pqai-0",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2027-01-26",
+          "t": "Glamsterdam en la red principal (programada, 14:40 UTC)",
+          "u": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12",
+          "n": "P",
+          "futuro": true
         }
       ],
       "sesgos": [
@@ -2534,10 +2611,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 13.874 M$",
-          "f": "RWA.xyz",
+          "t": "Stablecoins en la cadena 12.329 M$",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -2548,10 +2625,10 @@
           "u": "https://solana.com/upgrades/alpenglow"
         },
         "activos": {
-          "t": "5.144,6 M$ distribuidos (3.ª red); 1,03 M de titulares de RWA",
-          "f": "RWA.xyz",
+          "t": "4.741,4 M$ distribuidos (4.ª red) y 125,9 M$ representados; 1,15 M de titulares de RWA",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -3084,10 +3161,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 12.583 M$; 96 M de titulares de stablecoins",
-          "f": "RWA.xyz",
+          "t": "Stablecoins en la cadena 12.177 M$; 103 M de titulares de stablecoins",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -3098,11 +3175,11 @@
           "n": "P"
         },
         "activos": {
-          "t": "6.270 M$ distribuidos (2.ª red). La tabla de plataformas incluye stablecoins (USDT y USDC vía Binance Bridge, USD1); entre los RWA destacan iBENJI de Franklin (1.531 M$ en la ficha de RWA.xyz, clase de Tesoro EE. UU., jurisdicción Islas Vírgenes Británicas, 4 tenedores; la cifra de ~760 M$ no se reproduce en esta lectura), USYC de Circle, BUIDL, USDY de Ondo y acciones tokenizadas bStocks",
-          "f": "RWA.xyz, ficha BNB Chain (leída en el navegador)",
-          "d": "2026-11-14",
+          "t": "6.721,3 M$ distribuidos (2.ª red). Desglose por producto no releído (14-nov: iBENJI de Franklin, USYC de Circle, BUIDL, USDY de Ondo y acciones tokenizadas bStocks)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
+          "d": "2026-12-27",
           "n": "S",
-          "u": "https://app.rwa.xyz/networks/bnb-chain"
+          "u": "https://app.rwa.xyz/networks"
         },
         "cumplimiento": {
           "t": "La documentación de BNB Chain presenta una pila de «privacidad programable» para instituciones: Intelligent Privacy Pool (Brevis y 0xbow, prueba ZK de que los fondos no vienen de direcciones sancionadas), ZKredit (identidad/crédito con pruebas) y cifrado totalmente homomórfico con Zama y «claves de visualización» para reguladores. Es el posicionamiento y hoja de ruta del propio proyecto; no consta cuántas instituciones lo usan",
@@ -3233,6 +3310,13 @@
           "futuro": true,
           "cal": true,
           "f": "Notas de la versión v1.8.2 de bsc (GitHub de BNB Chain, 3-nov-2026; leídas el 15-nov-2026)"
+        },
+        {
+          "fecha": "2026-12-17",
+          "t": "BSC v1.8.3: la bifurcación Hooke (red de pruebas, 21-dic) añade verificación de firmas ML-DSA-65 y SLH-DSA; sin fecha en la red principal",
+          "u": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -3513,10 +3597,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 717 M$",
-          "f": "RWA.xyz",
+          "t": "Stablecoins en la cadena 916 M$",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -3527,10 +3611,10 @@
           "u": "https://raw.githubusercontent.com/avalanche-foundation/ACPs/main/ACPs/77-reinventing-subnets/README.md"
         },
         "activos": {
-          "t": "1.413,9 M$ distribuidos y 11.403,5 M$ representados; BUIDL ~900 M$ según un medio [S]",
-          "f": "RWA.xyz; C50",
+          "t": "1.247,4 M$ distribuidos y 11.403,1 M$ representados",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -3930,10 +4014,10 @@
       ],
       "matriz": {
         "liquidez": {
-          "t": "Stablecoins en la cadena 2.771 M$",
-          "f": "RWA.xyz",
+          "t": "Stablecoins en la cadena 2.667 M$",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "seguridad": {
@@ -3944,10 +4028,10 @@
           "n": "P"
         },
         "activos": {
-          "t": "447,6 M$ distribuidos y 713 M$ representados",
-          "f": "RWA.xyz",
+          "t": "296,1 M$ distribuidos y 452,9 M$ representados",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -4093,6 +4177,13 @@
           "n": "P",
           "futuro": true,
           "f": "Blog de Polygon, 18-mar-2026 (releído el 15-nov-2026; parte interesada)"
+        },
+        {
+          "fecha": "2026-12-14",
+          "t": "Bifurcación Salvador en la red principal: recupera POL de cinco direcciones bloqueadas, por cambio de protocolo",
+          "u": "https://github.com/0xPolygon/bor/releases/tag/v2.13.0",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -4452,10 +4543,10 @@
           "n": "P"
         },
         "activos": {
-          "t": "374.118 M$ representados y 0 distribuidos (la mayor cifra «representada» de RWA.xyz)",
-          "f": "RWA.xyz",
+          "t": "407.220 M$ representados y 1,2 M$ distribuidos (la mayor cifra «representada» de RWA.xyz)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -4600,6 +4691,20 @@
           "n": "P",
           "futuro": true,
           "f": "DTCC, notas del 11-dic-2025 y del 28-oct-2026 (leídas el 15-nov-2026)"
+        },
+        {
+          "fecha": "2026-12-10",
+          "t": "CCIL (cámara de compensación de la India) anuncia que integrará Canton; sin fecha de puesta en marcha",
+          "u": "https://investmentguruindia.com/newsdetail/the-clearing-corporation-of-india-limited-selects-canton-network-to-advance-onchain-institutional-settlement801106",
+          "n": "S",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-19",
+          "t": "Firmas poscuánticas ML-DSA-65 opcionales en MainNet (anunciado por la Canton Foundation; que se completó lo recoge la prensa y el foro)",
+          "u": "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -4849,6 +4954,20 @@
           "fecha": "2026-09-30",
           "t": "Chainlink presenta Fulcrum: flujo de repo y colateral entre cadenas (CRE + CCIP + Data Streams); demostración con DTCC en Sibos 2026; no custodia ni es contraparte",
           "u": "https://chain.link/blog/introducing-chainlink-fulcrum",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "t": "Evaluaciones de estabilidad de stablecoins de S&P Global Ratings en Canton vía Chainlink DataLink",
+          "u": "https://www.prnewswire.com/news-releases/chainlink-builds-on-collaboration-with-sp-global-ratings-bringing-stablecoin-stability-assessments-to-canton-network-302961314.html",
+          "n": "P",
+          "futuro": false
+        },
+        {
+          "fecha": "2026-12-15",
+          "t": "Datos en tiempo real de NYSE publicados en cadena con Chainlink DataLink",
+          "u": "https://www.prnewswire.com/news-releases/chainlink-brings-nyses-real-time-data-onchain-for-30-trillion-in-us-stocks-and-etfs-302967174.html",
           "n": "P",
           "futuro": false
         }
@@ -5154,10 +5273,10 @@
           "u": "https://dev.algorand.co/concepts/protocol/staking-rewards/"
         },
         "activos": {
-          "t": "39,4 M$ distribuidos (1 activo)",
-          "f": "RWA.xyz",
+          "t": "31,4 M$ distribuidos (1 activo)",
+          "f": "RWA.xyz, tabla de redes (leída en el navegador el 27-dic-2026)",
           "u": "https://app.rwa.xyz/networks",
-          "d": "2026-11-14",
+          "d": "2026-12-27",
           "n": "S"
         },
         "cumplimiento": {
@@ -5297,6 +5416,13 @@
           "n": "P",
           "futuro": true,
           "f": "Algorand Foundation, 18-jun-2026 (leído el 15-nov-2026; parte interesada)"
+        },
+        {
+          "fecha": "2026-12-14",
+          "t": "go-algorand 5.1.2: trabajo preparatorio para cuentas ML-DSA, sin activar y sin cambio de protocolo",
+          "u": "https://github.com/algorand/go-algorand/releases/tag/v5.1.2-stable",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -5556,6 +5682,13 @@
           "futuro": true,
           "cal": true,
           "f": "ESMA, rulebook de MiCA, art. 143, y registro provisional (leídos el 15-nov-2026)"
+        },
+        {
+          "fecha": "2026-12-24",
+          "t": "XDPoSChain v3.0.0-testnet-3: quema de la comisión base, solo en red de pruebas",
+          "u": "https://github.com/XinFinOrg/XDPoSChain/releases/tag/v3.0.0-testnet-3",
+          "n": "P",
+          "futuro": false
         }
       ],
       "sesgos": [
@@ -6011,6 +6144,13 @@
           "n": "P",
           "futuro": true,
           "f": "Blog de IOTA, informe del 3T-2026 del 13-oct-2026 (leído el 15-nov-2026; parte interesada)"
+        },
+        {
+          "fecha": "2026-12-16",
+          "t": "IOTA v1.38.2 para la red principal (versión de protocolo 43)",
+          "u": "https://github.com/iotaledger/iota/releases/tag/v1.38.2",
+          "n": "P",
+          "futuro": false
         }
       ],
       "tipos_activo": {
@@ -6437,6 +6577,13 @@
             "u": "https://crypto.news/xrp-ledger-order-book-volume-jumps-79-as-traders-fall/",
             "d": "2026-11-15",
             "n": "S"
+          },
+          {
+            "t": "Libro XRP/RLUSD el 27-dic: spread ≈0,05 %; ofertas a ±1 % por ≈68 mil $ (venta) y ≈66 mil $ (compra). Instantánea, solo libro, sin AMM.",
+            "f": "nodo público s1.ripple.com (book_offers)",
+            "u": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/path-and-order-book-methods/book_offers",
+            "d": "2026-12-27",
+            "n": "P"
           }
         ],
         "falta": "Market makers con nombre y su cuota: sin fuente pública (búsqueda negativa el 15-nov)."
@@ -6458,6 +6605,13 @@
             "f": "nodo público xrplcluster.com, método amm_info",
             "u": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/path-and-order-book-methods/amm_info",
             "d": "2026-11-17",
+            "n": "P"
+          },
+          {
+            "t": "Pool XRP/RLUSD el 27-dic (ledger validado 109.262.256): ≈2,05 M XRP y ≈1,65 M RLUSD; comisión de negociación 0,315 %. Un solo par; instantánea, no volumen.",
+            "f": "nodo público s1.ripple.com, método amm_info",
+            "u": "https://xrpl.org/docs/references/http-websocket-apis/public-api-methods/path-and-order-book-methods/amm_info",
+            "d": "2026-12-27",
             "n": "P"
           }
         ],
@@ -7277,7 +7431,7 @@
     "filas": [
       {
         "cuando": "Sin fecha (antes 9 y 11-dic)",
-        "que": "XRPL: SingleAssetVault y LendingProtocol + V1_1 perdieron la mayoría el 1-dic; la activación de diciembre queda cancelada y no hay fecha nueva. El 4-dic salió xrpld 3.5.0 con arreglos de bóvedas y préstamos (enmienda fixCleanup3_5_0); el 5-dic siguen sin mayoría [P]. [17-dic] fixCleanup3_5_0 logra mayoría (20:28 UTC): activación el 31-dic si la mantiene; Vault 11 y Lending 10 de 35 siguen sin ella [P/S]. [22-dic] fixCleanup3_5_0 la mantiene, con 33 de 35 votos [P/S] [25 y 26-dic] 34 de 35",
+        "que": "XRPL: SingleAssetVault y LendingProtocol + V1_1 perdieron la mayoría el 1-dic; la activación de diciembre queda cancelada y no hay fecha nueva. El 4-dic salió xrpld 3.5.0 con arreglos de bóvedas y préstamos (enmienda fixCleanup3_5_0); el 5-dic siguen sin mayoría [P]. [17-dic] fixCleanup3_5_0 logra mayoría (20:28 UTC): activación el 31-dic si la mantiene; Vault 11 y Lending 10 de 35 siguen sin ella [P/S]. [22-dic] fixCleanup3_5_0 la mantiene, con 33 de 35 votos [P/S] [25 y 26-dic] 34 de 35 [27-dic] 34 de 35; Vault 11, Lending 10 y V1_1 10 de 35",
         "celda": {
           "t": "Leído por mí el 2-dic-2026 en el objeto Amendments del libro mayor validado (s1.ripple.com): sin mayoría para ninguna de las tres desde el ledger 108.697.601 (1-dic, 16:51 UTC); antes de ese punto tenían mayoría (Vault desde el 25-nov; préstamos desde el 27-nov). Causa según prensa: problemas hallados en la verificación formal del código de préstamos; faltan arreglos, verificación independiente y volver a votar [S, comunicado oficial sin leer].",
           "f": "Libro mayor del XRPL (objeto Amendments) y livenet.xrpl.org/amendments",
@@ -7341,6 +7495,61 @@
           "d": "2026-11-29",
           "n": "S"
         }
+      },
+      {
+        "cuando": "29-dic-2026",
+        "que": "Hedera: actualización de la red principal a v0.79",
+        "celda": {
+          "t": "Mantenimiento programado «Mainnet Upgrade to v0.79».",
+          "f": "status.hedera.com",
+          "u": "https://status.hedera.com/",
+          "d": "2026-12-27",
+          "n": "P"
+        }
+      },
+      {
+        "cuando": "31-dic-2026",
+        "que": "XRPL: activación prevista de fixCleanup3_5_0",
+        "celda": {
+          "t": "Mayoría desde el 17-dic 20:28 UTC; se activa a las dos semanas si la mantiene. 34 de 35 votos el 27-dic.",
+          "f": "Objeto Amendments del libro mayor validado (s1.ripple.com)",
+          "u": "https://livenet.xrpl.org/amendments",
+          "d": "2026-12-27",
+          "n": "P"
+        }
+      },
+      {
+        "cuando": "26-ene-2027",
+        "que": "Ethereum: bifurcación Glamsterdam en la red principal",
+        "celda": {
+          "t": "Programada para las 14:40:23 UTC.",
+          "f": "go-ethereum v1.17.12",
+          "u": "https://github.com/ethereum/go-ethereum/releases/tag/v1.17.12",
+          "d": "2026-12-23",
+          "n": "P"
+        }
+      },
+      {
+        "cuando": "Ene-2027",
+        "que": "XRPL: hoja de ruta técnica poscuántica",
+        "celda": {
+          "t": "Ripple y la XRPLF anuncian más detalle en enero.",
+          "f": "xrpl.org (parte interesada)",
+          "u": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+          "d": "2026-12-23",
+          "n": "P"
+        }
+      },
+      {
+        "cuando": "1T-2027",
+        "que": "XRPL y Stellar: firmas poscuánticas para cuentas",
+        "celda": {
+          "t": "XRPL: propuesta de código a votación a finales del 1T-2027. Stellar: fase 2 (firma híbrida en cuentas clásicas). Son objetivos, no activaciones.",
+          "f": "xrpl.org y stellar.org (partes interesadas)",
+          "u": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl",
+          "d": "2026-12-23",
+          "n": "P"
+        }
       }
     ]
   },
@@ -7384,7 +7593,7 @@
     "n": "D"
   },
   "cuantica": {
-    "_actualizado": "2026-12-07",
+    "_actualizado": "2026-12-27",
     "nota": "Qué pasa si un ordenador cuántico (o un atajo matemático encontrado con IA) rompe las firmas de hoy: secp256k1 (bitcoin, Ethereum, XRPL) y Ed25519 (XRPL, Stellar, Solana, Hedera). Nadie ha roto nada todavía. Lo que mide esta tabla es lo preparada que está cada red para cambiar de firma sin perder fondos, que es lo que mirará un banco o un custodio antes de usarla.",
     "escala": {
       "A": "Firma poscuántica ya en producción para cuentas de usuarios",
@@ -7426,37 +7635,37 @@
       {
         "red": "XRP Ledger",
         "grado": "B",
-        "hoy": "Cuentas con rotación de claves nativa: se cambia la clave sin cambiar la dirección. Firmas poscuánticas (ML-DSA) en una red de pruebas (AlphaNet). Desde el 3-dic hay dos PR en borrador en rippled, sin fusionar y dirigidos a una rama de desarrollo, no a la versión publicada: ML-DSA-44 (enmienda «Quantum», #8815) y UOV (enmienda «QuantumUOV», #8825).",
-        "plan": "Hoja de ruta oficial (20-abr): transición completa a más tardar en 2028, con enmienda propia y plan «Q-Day» (dejar de aceptar firmas clásicas y recuperar cuentas con pruebas de conocimiento cero). El adelanto a 2027 es una declaración del CEO (4-dic), no está en ese artículo. Lo de las claves de un solo uso tampoco figura en él [VERIFICAR].",
-        "algoritmos": "ML-DSA en pruebas y en PR borrador; UOV en PR borrador; SLH-DSA, híbridas y P-384 en estudio [S]",
+        "hoy": "Cuentas con rotación de claves nativa: se cambia la clave sin cambiar la dirección. Ninguna firma poscuántica en la red principal. La XRPLF probó cuatro algoritmos en AlphaNet (red experimental), entre ellos ML-DSA, y Project Eleven con Ripple una firma híbrida en DevNet. Los PR #8815 (ML-DSA-44) y #8825 (UOV) de rippled seguían en borrador y sin fusionar el 27-dic.",
+        "plan": "Ripple y la XRPL Foundation (23-dic): proponer el código de firmas poscuánticas a votación de validadores a finales del 1T-2027 y completar la transición a lo largo de 2027 (antes, 2028). Hoja de ruta técnica en enero de 2027. Incluirá herramientas de migración y una guía para cuentas dormidas o con claves perdidas.",
+        "algoritmos": "ML-DSA probado en AlphaNet; ML-DSA-44 y UOV en PR borrador",
         "celda": {
-          "t": "Ripple (20-abr-2026): «targeting full transition no later than 2028». rippled #8815 (3-dic, borrador): ML-DSA-44 tras la enmienda «Quantum». Garlinghouse en X (4-dic): «This is a top priority for 2027» [D] (x.com/bgarlinghouse/status/2128639787938492692).",
+          "t": "23-dic-2026: «post-quantum signatures ready for validator vote by the end of Q1 2027, with the full mainnet PQ transition to follow through 2027».",
           "n": "P",
-          "f": "ripple.com y github.com/XRPLF/rippled (parte interesada)",
-          "d": "2026-12-03",
-          "u": "https://github.com/XRPLF/rippled/pull/8815"
+          "f": "xrpl.org, Ripple y XRPL Foundation (parte interesada)",
+          "d": "2026-12-23",
+          "u": "https://xrpl.org/blog/2026/accelerating-post-quantum-readiness-on-xrpl"
         },
-        "lectura": "A favor: rotación de claves nativa y ya hay código propuesto. En contra: son borradores sin revisar ni fusionar, no hay enmienda en votación y la fecha de 2027 solo la ha dicho el CEO de la empresa interesada [RAZONADO]."
+        "lectura": "A favor: rotación de claves nativa, pruebas hechas y fecha ya publicada por Ripple y la XRPLF. En contra: no hay enmienda en votación y el código sigue en borrador; la fecha es un objetivo de partes interesadas [RAZONADO]."
       },
       {
         "red": "Stellar",
         "grado": "B",
-        "hoy": "Desde el Protocolo 30 «Bell» (mainnet, 23-nov-2026), los contratos de Soroban verifican firmas ML-DSA: las cuentas de contrato ya pueden usar autorización poscuántica. Las cuentas clásicas siguen con Ed25519.",
-        "plan": "Actualización del 4-dic: la fase 2 (firmantes poscuánticos en las cuentas clásicas, sin cambiar la dirección) se adelanta al 1T-2027. Fase 3: la SDF estaría preparada en el 2T-2027 para retirar Ed25519, pero la retirada se decidirá según la amenaza y con la comunidad. Todavía no hay CAP publicada para la fase 2 (revisado el 7-dic). Cuentas dormidas: mecanismo de recuperación por debatir.",
+        "hoy": "Desde el Protocolo 30 «Bell» (mainnet, 23-nov-2026), los contratos de Soroban verifican firmas ML-DSA. El 17-dic Crossmint empezó a ofrecer firmantes poscuánticos en sus carteras sin cambiar de dirección (según la SDF). Las cuentas clásicas siguen con Ed25519.",
+        "plan": "Fase 2 (firma híbrida ML-DSA + Ed25519 en cuentas clásicas, sin cambiar la dirección) con objetivo 1T-2027. El 14-dic se publicó el borrador CAP-0091, paso previo (firmas que nombran la clave completa). Fase 3: la SDF estaría preparada en el 2T-2027 para retirar Ed25519, pero se decidirá según la amenaza y con la comunidad.",
         "algoritmos": "ML-DSA-44, 65 y 87 en contratos (CAP-87); híbrido con Ed25519 y SLH-DSA en estudio",
         "celda": {
-          "t": "SDF (4-dic-2026): «Stage 2 is our priority, and we are moving it up to Q1 2027». Protocolo 30 en mainnet con CAP-87.",
+          "t": "Balance 2026 de la SDF: firmantes poscuánticos de Crossmint el 17-dic y fase 2 adelantada al 1T-2027. CAP-0091 en borrador (14-dic).",
           "n": "P",
-          "f": "stellar.org (fundación, parte interesada)",
-          "d": "2026-12-04",
-          "u": "https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update"
+          "f": "stellar.org y github.com/stellar (fundación, parte interesada)",
+          "d": "2026-12-21",
+          "u": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review"
         },
-        "lectura": "Ya hay algo en producción, aunque solo para contratos. La dirección separada de la clave facilita migrar [RAZONADO]."
+        "lectura": "Ya se usa en producción, pero solo por contratos; las cuentas clásicas no lo tienen todavía, por eso se mantiene en B [RAZONADO]."
       },
       {
         "red": "Algorand",
         "grado": "A",
-        "hoy": "Cuentas nativas Falcon-1024 en mainnet desde la versión 5.0.0 (agosto de 2026): son opcionales, las de Ed25519 siguen funcionando y pagan más comisión porque la firma ocupa más. «State proofs» con Falcon desde 2022.",
+        "hoy": "Cuentas nativas Falcon-1024 en mainnet desde la versión 5.0.0 (agosto de 2026): son opcionales, las de Ed25519 siguen funcionando y pagan más comisión porque la firma ocupa más. «State proofs» con Falcon desde 2022. La 5.1.2 (14-dic) prepara cuentas ML-DSA sin activarlas; no consta que Falcon-512 nativo esté activo el 27-dic.",
         "plan": "Hoja de ruta oficial: Falcon-512 nativo «a final de año» y multifirma poscuántica nativa antes de terminar 2026; artículo sobre un VRF poscuántico a principios de 2027; mensajes de consenso (Ed25519) aún sin migrar. Resiliencia amplia a finales de 2027.",
         "algoritmos": "Falcon (FN-DSA; el estándar FIPS 206 sigue «en desarrollo» en el NIST, sin borrador público)",
         "celda": {
@@ -7471,17 +7680,17 @@
       {
         "red": "Hedera",
         "grado": "C",
-        "hoy": "Hash SHA-384 en los árboles de Merkle de bloques y estado (HIP-1424, aprobada; Hedera la aceptó el 27-may-2026): el hash de la red ya es poscuántico. Las firmas siguen siendo Ed25519 o ECDSA.",
-        "plan": "Hoja de ruta oficial (10-abr): TLS poscuántico; firma de eventos híbrida Ed25519 + FN-DSA cuando haya borrador de Falcon; tipo de clave poscuántico para usuarios previsto para 2027 una vez final FIPS 206. Si FIPS 206 se retrasa, usarán ML-DSA. Lo del cifrado AES-256 no está en la HIP-1424 [VERIFICAR].",
-        "algoritmos": "FN-DSA (Falcon); ML-DSA como alternativa",
+        "hoy": "Hash SHA-384 en los árboles de Merkle de bloques y estado (HIP-1424, aprobada) y cifrado AES-256: esas dos piezas ya se consideran poscuánticas. Las firmas siguen siendo Ed25519 o ECDSA.",
+        "plan": "Artículo del 10-dic: plan acelerado. Claves de cuenta ML-DSA-87 en red de pruebas en el 1T-2027; después, red principal, TLS y firma de los nodos de consenso, sin fecha publicada para esos pasos. Ya no espera a FIPS 206 (Falcon).",
+        "algoritmos": "ML-DSA-87",
         "celda": {
-          "t": "Blog de Hedera (10-abr-2026): «A new post-quantum key type for users is targeted for 2027. If FIPS 206 is delayed, Dilithium (ML-DSA) will be used instead of Falcon». HIP-1424 (Approved, aceptada el 27-may-2026): SHA-384.",
+          "t": "«In Q1 2027, Hedera plans to introduce post-quantum account keys (ML-DSA-87) for users on testnet».",
           "n": "P",
-          "f": "hedera.com y github.com/hiero-ledger (parte interesada)",
-          "d": "2026-04-10",
-          "u": "https://hedera.com/blog/post-quantum-cryptography-and-blockchain/"
+          "f": "hedera.com (parte interesada)",
+          "d": "2026-12-10",
+          "u": "https://hedera.com/blog/roadmap-to-post-quantum-cryptography-on-hedera/"
         },
-        "lectura": "La base de hash está aprobada (HIP-1424). Las firmas siguen sin cambiar; el plan prefiere Falcon pero prevé ML-DSA si el estándar se retrasa, así que no depende solo de FIPS 206 [RAZONADO]."
+        "lectura": "Cambia Falcon por ML-DSA y adelanta las pruebas. Sigue en C porque no hay fecha de producción; cuando llegue a la red de pruebas pasaría a B [RAZONADO]."
       },
       {
         "red": "Solana",
@@ -7502,28 +7711,28 @@
         "red": "Ethereum (y sus L2)",
         "grado": "C",
         "hoy": "Sin firma poscuántica nativa en las cuentas de mainnet.",
-        "plan": "EIP-8141 (abstracción de cuentas: cada cuenta podrá cambiar de firma) prevista para la actualización Hegotá; infraestructura poscuántica completa hacia 2029 («Lean Ethereum»). Firmas basadas en hash a largo plazo.",
+        "plan": "La Fundación Ethereum la declara su máxima prioridad (23-nov) y propone firmas basadas en hash. En Devcon se planteó diciembre de 2028 como objetivo; el plazo interno sigue siendo 2029, con revisión prevista en enero. EIP-8141 (cada cuenta podrá cambiar de firma) está prevista para Hegotá, sin fecha.",
         "algoritmos": "Basados en hash (preferidos), otros en estudio",
         "celda": {
-          "t": "Hoja de ruta de ethereum.org y de Vitalik Buterin (feb y jul-2026)",
+          "t": "Serie «PQAI» del blog de la Fundación Ethereum (desde el 23-nov-2026).",
           "n": "P",
-          "f": "ethereum.org",
-          "d": "2026-12-04",
-          "u": "https://ethereum.org/roadmap/security/quantum-resistance/"
+          "f": "blog.ethereum.org",
+          "d": "2026-11-23",
+          "u": "https://blog.ethereum.org/en/2026/11/23/pqai-0"
         },
-        "lectura": "El plan es serio, pero el horizonte es 2029 y la red es muy grande: coordinar lleva más tiempo [RAZONADO]."
+        "lectura": "Plan serio y con prioridad alta, pero sin firma poscuántica en mainnet; la red es muy grande y coordinar lleva tiempo [RAZONADO]."
       },
       {
         "red": "Bitcoin",
         "grado": "C",
         "hoy": "BIP-360 (P2MR) es un borrador desde el 11-feb-2026: un tipo de salida nuevo, sin firma poscuántica todavía. Unos 6,9 millones de BTC están en carteras con la clave pública ya visible.",
-        "plan": "BIP-361 (borrador) propone retirar por fases las firmas antiguas. 3 a 6-dic: nuevas propuestas de firma ML-DSA para P2MR en el repositorio de BIP (#2381 cerrada sin fusionar; #2395 y #2398 abiertas). La propuesta de Rubin (4-dic) es de prensa [S]. Sin fecha ni consenso.",
+        "plan": "BIP-361 (borrador) propone retirar por fases las firmas antiguas. BIP-360 sigue en borrador (retoques el 15 y 18-dic). De las propuestas ML-DSA para P2MR, #2395 se cerró sin fusionar (dic) y #2398 sigue abierta. Sin fecha ni consenso.",
         "algoritmos": "Basados en hash (SHRINCS, propuestas); ML-DSA en propuestas abiertas sin aceptar",
         "celda": {
-          "t": "Repositorio oficial de BIP: BIP-360 «Pay-to-Merkle-Root (P2MR)», Consensus (soft fork), estado Draft. Sin implementación en Bitcoin Core ni fecha de activación. La propuesta de Rubin (4-dic) y la cifra de 6,9 M BTC (Coinbase) son de prensa [S].",
+          "t": "Repositorio oficial de BIP: BIP-360 «Pay-to-Merkle-Root (P2MR)», estado Draft (27-dic). Sin implementación en Bitcoin Core ni fecha de activación. La propuesta de Rubin (4-dic) y la cifra de 6,9 M BTC (Coinbase) son de prensa [S].",
           "n": "P",
           "f": "github.com/bitcoin/bips",
-          "d": "2026-12-04",
+          "d": "2026-12-27",
           "u": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
         },
         "lectura": "La red más difícil de coordinar y sin acuerdo sobre las monedas dormidas. Es el mayor riesgo para el sector, por tamaño [RAZONADO]."
@@ -7545,23 +7754,23 @@
       },
       {
         "red": "Canton Network",
-        "grado": "C",
-        "hoy": "ML-DSA disponible detrás de un indicador experimental (no activado por defecto). Varios socios ya lo prueban. El 7-dic un usuario del foro reporta que con ML-DSA-65 aún fallan flujos de firmante externo en v3.8.0 (sin confirmar por Digital Asset) y DA responde que está revisando el soporte y que habrá noticias pronto.",
-        "plan": "Implantar firma y cifrado poscuánticos en 6-12 meses desde ago-2026; luego soporte en carteras, MPC, exchanges y SDK, y por último migrar las partes. Se estudian modos híbridos (ML-DSA + ECDSA). Sin fechas cerradas.",
-        "algoritmos": "ML-DSA (experimental); híbridos en estudio",
+        "grado": "A",
+        "hoy": "Desde el 19-dic, firmas ML-DSA-65 en MainNet, opcionales: hay que mover los activos a una cartera compatible y usar un validador configurado. La clave raíz del espacio de nombres aún no se puede rotar [S].",
+        "plan": "1T-2027: cambiar a claves poscuánticas en carteras y validadores existentes. 1S-2027: ML-DSA-87, SLH-DSA y cifrado poscuántico. Antes de julio de 2027: conjunto completo en la red.",
+        "algoritmos": "ML-DSA-65; ML-DSA-87 y SLH-DSA previstos",
         "celda": {
-          "t": "Digital Asset (26-ago): «ML-DSA based signing currently available in Canton behind an experimental flag», plan a 6-12 meses. 7-dic: «Expect to hear more shortly».",
+          "t": "Canton Foundation (18-dic): «December 19, 2026 – Participants can opt in by moving assets to a compatible wallet». Un mensaje del foro del 22-dic ya da por hecho el despliegue.",
           "n": "P",
-          "f": "forum.canton.network (empleado de Digital Asset, parte interesada)",
-          "d": "2026-12-07",
-          "u": "https://forum.canton.network/t/da-position-on-post-quantum-cryptography/7877"
+          "f": "canton.foundation (parte interesada) y forum.canton.network",
+          "d": "2026-12-18",
+          "u": "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/"
         },
-        "lectura": "Ya hay posición oficial de Digital Asset, aunque en un foro y no en una hoja de ruta con fechas. Pesa por los bancos que lo usan. El 1-dic DA lee el resultado de Anthropic como que afecta a ML-DSA y ML-KEM, mientras el CIRG dice que hoy no los compromete [RAZONADO]."
+        "lectura": "Sube de C a A: la firma está disponible en producción para quien la elija. Matices: no es la opción por defecto, el apoyo de carteras y custodios es desigual y la finalización del cambio no se ha leído en una nota oficial posterior [RAZONADO]."
       },
       {
         "red": "Cardano",
         "grado": "C",
-        "hoy": "Sin firma poscuántica en producción. Investigación de Input Output (programa Cardano Vision 2026) y varias propuestas abiertas en el repositorio oficial de CIP.",
+        "hoy": "Sin firma poscuántica en producción. Investigación de Input Output (programa Cardano Vision 2026) y varias propuestas abiertas en el repositorio oficial de CIP (#1341 y #1346-#1348, todas abiertas el 27-dic).",
         "plan": "IOR: sustituir firmas y KES de Ouroboros, VRF poscuántico, prototipo y estrategia de migración. Propuestas abiertas: CIP-0197, CIP-0206, hoja KES con ML-DSA-44 (#1341) y, desde el 7-dic, tres borradores: migración de credenciales (#1346), retirada de firmas Ed25519 con cuenta atrás de al menos un año (#1347) y qué hacer con el valor no recuperado (#1348). Sin fechas.",
         "algoritmos": "ML-DSA, SLH-DSA, Falcon en estudio (KES)",
         "celda": {
@@ -7606,17 +7815,17 @@
       {
         "red": "BNB Chain",
         "grado": "C",
-        "hoy": "Sin firma poscuántica en producción. Informe propio (14-may-2026): con ML-DSA-44 en las transacciones y pqSTARK en el consenso, las pruebas pierden en torno al 40-50 % de rendimiento (40 % menos de transacciones por segundo en transferencias simples; 35 % en carga mixta).",
-        "plan": "Hoja de ruta BEP-713 (borrador, PR abierto) en cuatro fases: verificación en contratos, red P2P, firmas y cuentas (migración opcional sin cambiar de dirección) y consenso. BEP-736 (precompilados ML-DSA-44 y SLH-DSA, borrador) ya está en el repositorio. Sin fechas en las BEP; la prensa habla de red de pruebas hacia enero de 2027 [S].",
-        "algoritmos": "ML-DSA-44, SLH-DSA-SHA2-128s; pqSTARK en el informe de mayo",
+        "hoy": "Sin firma poscuántica en la red principal. La v1.8.3 (17-dic) la prueba en la red de pruebas: verificación de ML-DSA-65 y SLH-DSA (BEP-736, bifurcación Hooke, 21-dic). Informe propio (14-may-2026): con ML-DSA-44 en transacciones y pqSTARK en consenso, las pruebas pierden en torno al 40-50 % de rendimiento.",
+        "plan": "Hoja de ruta BEP-713 (borrador, PR abierto el 27-dic) en cuatro fases: verificación en contratos, red P2P, firmas y cuentas (migración opcional sin cambiar de dirección) y consenso. Sin fecha para la red principal.",
+        "algoritmos": "ML-DSA-65 y SLH-DSA-SHA2-128s en red de pruebas; pqSTARK en el informe de mayo",
         "celda": {
-          "t": "BEP-736 «Post-Quantum Signature Verification Precompiles» (estado Draft) y BEP-713 «PQC Migration Roadmap for BSC» (Draft, github.com/bnb-chain/BEPs/pull/713). Informe del 14-may en bnbchain.org: «~40–50% in tests».",
+          "t": "BSC v1.8.3: «BEP-736 introduces native verification of ML-DSA-65 and SLH-DSA-SHA2-128s signatures at the Hooke hard fork» (red de pruebas).",
           "n": "P",
-          "f": "github.com/bnb-chain y bnbchain.org (parte interesada)",
-          "d": "2026-12-03",
-          "u": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-736.md"
+          "f": "github.com/bnb-chain (parte interesada)",
+          "d": "2026-12-17",
+          "u": "https://github.com/bnb-chain/bsc/releases/tag/v1.8.3"
         },
-        "lectura": "Pasa de solo investigación a plan por fases, aún en borrador y sin fechas oficiales: sigue en C. El informe muestra el coste real de migrar: firmas más grandes y menos capacidad [RAZONADO]."
+        "lectura": "Primer paso en red de pruebas, limitado a verificar firmas en contratos; las cuentas no cambian. Sigue en C [RAZONADO]."
       },
       {
         "red": "Avalanche y Polygon",
@@ -7635,15 +7844,16 @@
       }
     ],
     "vigilar": [
-      "Ripple: qué anuncia «a final de año», si los PR #8815 y #8825 de rippled salen de borrador y cuándo se vota la enmienda.",
-      "Stellar: publicación de la CAP de firmantes poscuánticos para cuentas clásicas (fase 2, 1T-2027).",
+      "XRPL: hoja de ruta técnica en enero de 2027 y propuesta de firmas a votación a finales del 1T-2027; si los PR #8815 y #8825 salen de borrador.",
+      "Stellar: CAP de firmantes poscuánticos para cuentas clásicas (fase 2, 1T-2027) y avance de CAP-0091.",
       "Solana: si llega a mainnet el 31-mar-2027.",
       "NIST: primer borrador público y versión final de FIPS 206 (Falcon), clave para Algorand, Hedera y Solana.",
       "Bitcoin: si BIP-360 sale del borrador y qué se acuerda con las monedas dormidas.",
       "Si el resultado de Anthropic sobre retículos afecta a Falcon (retículos NTRU) [VERIFICAR].",
-      "Bancos e infraestructuras (DTCC, SWIFT, BIS): qué exigen en seguridad cuántica a las redes que usan."
+      "Bancos e infraestructuras (DTCC, SWIFT, BIS): qué exigen en seguridad cuántica a las redes que usan.",
+      "Hedera: claves ML-DSA-87 en red de pruebas (1T-2027). Canton: cambio de claves en carteras existentes (1T-2027)."
     ],
     "sesgos": "Ripple, la SDF, XDC y el resto de fundaciones son parte interesada al hablar de su propia red. Genfinity es un medio cercano a las comunidades de XRP y Hedera. Las cifras de prensa sin documento propio van como [S].",
-    "cotejo": "4-dic (C448): Algorand, Solana, Hedera, Bitcoin y Ethereum cotejados en la fuente oficial (nivel P). Siguen en [S]: Canton, Cardano, BNB Chain, NEAR, Sui y lo que la prensa añade (HIP-1424, 6,9 M BTC). 4-dic (agente): pasan a P Canton (foro oficial de Digital Asset: ML-DSA experimental, plan a 6-12 meses), Cardano (IOG y CIP abiertas), XDC (xdc.network/labs), Hedera (HIP-1424 existe y está aprobada; el AES-256 no figura en ella) y Avalanche/Polygon (sin propuesta en sus repositorios ACP/PIP). NEAR y Sui se separan: NEAR sigue en A (ML-DSA-65 en nearcore 2.13); Sui baja a B (testnet; mainnet en el 1T-2027). CIRG (cirg.org, 30-nov; Boneh, Peikert, Micciancio, Lyubashevsky y otros): el ataque no compromete hoy ML-KEM ni ML-DSA y recomienda seguir migrando, usar el nivel más alto, híbridos y agilidad; no dice nada de Falcon/FN-DSA [VERIFICAR]. Sigue en S: BNB Chain. 7-dic: XRP Ledger pasa de D a P (ripple.com y PR en borrador de rippled) y BNB Chain de S a P (BEP-713 y BEP-736); ningún grado cambia. Stellar adelanta la fase 2 al 1T-2027 (blog del 4-dic). FIPS 206: la web del NIST (CSRC) dice «in development» y no hay borrador público en csrc.nist.gov/pubs/fips/206/ipd (404). Queda sin cotejar en fuente oficial lo marcado [S]."
+    "cotejo": "4-dic (C448): Algorand, Solana, Hedera, Bitcoin y Ethereum cotejados en la fuente oficial (nivel P). Siguen en [S]: Canton, Cardano, BNB Chain, NEAR, Sui y lo que la prensa añade (HIP-1424, 6,9 M BTC). 4-dic (agente): pasan a P Canton (foro oficial de Digital Asset: ML-DSA experimental, plan a 6-12 meses), Cardano (IOG y CIP abiertas), XDC (xdc.network/labs), Hedera (HIP-1424 existe y está aprobada; el AES-256 no figura en ella) y Avalanche/Polygon (sin propuesta en sus repositorios ACP/PIP). NEAR y Sui se separan: NEAR sigue en A (ML-DSA-65 en nearcore 2.13); Sui baja a B (testnet; mainnet en el 1T-2027). CIRG (cirg.org, 30-nov; Boneh, Peikert, Micciancio, Lyubashevsky y otros): el ataque no compromete hoy ML-KEM ni ML-DSA y recomienda seguir migrando, usar el nivel más alto, híbridos y agilidad; no dice nada de Falcon/FN-DSA [VERIFICAR]. Sigue en S: BNB Chain. 7-dic: XRP Ledger pasa de D a P (ripple.com y PR en borrador de rippled) y BNB Chain de S a P (BEP-713 y BEP-736); ningún grado cambia. Stellar adelanta la fase 2 al 1T-2027 (blog del 4-dic). FIPS 206: la web del NIST (CSRC) dice «in development» y no hay borrador público en csrc.nist.gov/pubs/fips/206/ipd (404). Queda sin cotejar en fuente oficial lo marcado [S]. 27-dic: releídos en origen xrpl.org, stellar.org, CAP-0091, hedera.com, blog de Ethereum, repositorios de rippled, BIP, BSC, Algorand y CIP y la Canton Foundation. Canton sube de C a A; los demás grados no cambian. FIPS 206 sigue sin borrador público (csrc.nist.gov/pubs/fips/206/ipd da 404). Solana, XDC, NEAR, Sui y Avalanche/Polygon no se releyeron."
   }
 }
