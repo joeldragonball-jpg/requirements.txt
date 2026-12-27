@@ -1,0 +1,2305 @@
+{
+ "_actualizado": "2026-12-27",
+ "aviso": "Oferta, bloqueos y liquidez de los tokens de las redes de Cadenas. Sin recomendaciones ni previsiones de precio. Las cifras de profundidad y volumen son una instantánea (domingo 27-dic-2026, ≈00:44 UTC, en festivos: probablemente por debajo de un día laborable [R]); no comparan calidad de redes.",
+ "leyenda": {
+  "P": "fuente primaria leída (si habla de sí misma, parte interesada)",
+  "S": "secundaria o agregador",
+  "V": "[VERIFICAR] no leído o sin confirmar",
+  "R": "[RAZONADO] deducido de las fuentes"
+ },
+ "tokens": {
+  "xrpl": {
+   "red": "xrpl",
+   "token": "XRP",
+   "emision": {
+    "t": "No hay emisión: los 100.000 M XRP se crearon al inicio. Libro mayor 109262180: 99.985,505 M XRP existentes. Inflación 0 %.",
+    "u": "https://xrpl.org/docs/introduction/what-is-xrp",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Ripple declara 36.809.481.946 XRP en su poder y 31.700.000.000 XRP colocados en escrow (custodia en el propio libro con liberación por fechas), a 30-sep-2026 (parte interesada). Lo que se libera del escrow puede volver a bloquearse; el calendario neto futuro no lo fija el protocolo [R].",
+    "u": "https://ripple.com/xrp/",
+    "d": "2026-09-30",
+    "n": "P"
+   },
+   "quema": {
+    "t": "Cada transacción destruye su comisión (mínimo de referencia 10 gotas = 0,00001 XRP). Acumulado desde el inicio: 14,5 M XRP (cálculo propio: 100.000 M menos existentes).",
+    "u": "https://xrpl.org/docs/concepts/transactions/transaction-cost",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "1 XRP por cuenta y 0,2 XRP por cada objeto (línea de confianza, oferta, etc.). No se gastan; se recuperan en parte al borrar el objeto o la cuenta. Las dos primeras líneas de confianza de una cuenta nueva no exigen incremento.",
+    "u": "https://xrpl.org/docs/concepts/accounts/reserves",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Sin staking: el consenso no usa depósito del token.",
+    "u": "https://ripple.com/xrp/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Arf (liquidez de corto plazo en RLUSD sobre XRPL, anunciado 22-oct-2026): presta stablecoin, no es un market maker de XRP. Nota primaria no localizada.",
+     "u": "https://crypto.news/ripple-arf-rlusd-settlement-liquidity-xrpl/",
+     "d": "2026-10-22",
+     "n": "S"
+    },
+    {
+     "t": "Market makers del libro XRPL con nombre y cuota: sin fuente pública (búsquedas del 17-nov y 27-dic).",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 63746614746.0,
+     "unidad": "XRP",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ripple",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 99985531706.0,
+     "unidad": "XRP",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ripple",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 100000000000.0,
+     "unidad": "XRP",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ripple",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 623.7,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ripple",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "XRP/USD",
+      "spread_pct": 0.0125,
+      "compra_2pct_musd": 7.558,
+      "venta_2pct_musd": 3.672,
+      "u": "https://api.exchange.coinbase.com/products/XRP-USD/book?level=2",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "XRP/USD",
+      "spread_pct": 0.0025,
+      "compra_2pct_musd": 3.244,
+      "venta_2pct_musd": 3.101,
+      "u": "https://api.kraken.com/0/public/Depth?pair=XRPUSD&count=500",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "XRP/USDT",
+      "spread_pct": 0.0125,
+      "compra_2pct_musd": 1.367,
+      "venta_2pct_musd": 1.208,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=XRPUSDT&limit=5000",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 153.5,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "stellar": {
+   "red": "stellar",
+   "token": "XLM",
+   "emision": {
+    "t": "Sin emisión desde octubre de 2019. La cabecera del libro 66208161 marca 105.444 M XLM, pero 55.442 M están en una cuenta sin firmas posibles (peso maestro 0): existentes utilizables = 50.002 M XLM (cálculo propio). Inflación 0 %.",
+    "u": "https://horizon.stellar.org/accounts/GALAXYVOIDAOPZTDLHILAJQKCVVFMD4IKLXLSZV5YHO7VY74IWZILUTO",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "La Stellar Development Foundation conserva una parte según su mandato; la página de divulgación dice «unos 30.000 M» de 50.000 M (cifra antigua frente a unos 35.780 M en circulación que da el agregador). Saldo actual de SDF: sin cotejar. No hay escrow de protocolo con calendario.",
+    "u": "https://stellar.org/learn/lumens",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Las comisiones van a una bolsa («fee pool») que nadie usa: fuera de circulación pero no destruidas. Saldo: 11,3 M XLM.",
+    "u": "https://developers.stellar.org/docs/learn/fundamentals/fees-resource-limits-metering",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Saldo mínimo de 1 XLM por cuenta y 0,5 XLM por cada subentrada (línea de confianza, oferta, firmante, dato). Se libera al borrar la subentrada.",
+    "u": "https://developers.stellar.org/docs/learn/fundamentals/lumens",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Sin staking. Los depósitos en fondos de liquidez quedan en el fondo hasta retirarlos.",
+    "u": "https://developers.stellar.org/docs/learn/fundamentals/liquidity-on-stellar-sdex-liquidity-pools",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Sin market maker con nombre y cuota publicados (búsqueda del 17-nov).",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 35779640184.800415,
+     "unidad": "XLM",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=stellar",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 50001786699.19707,
+     "unidad": "XLM",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=stellar",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "XLM",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=stellar",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 61.1,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=stellar",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "XLM/USD",
+      "spread_pct": 0.0295,
+      "compra_2pct_musd": 0.649,
+      "venta_2pct_musd": 0.197,
+      "u": "https://api.exchange.coinbase.com/products/XLM-USD/book?level=2",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "XLM/USD",
+      "spread_pct": 0.013,
+      "compra_2pct_musd": 0.409,
+      "venta_2pct_musd": 0.346,
+      "u": "https://api.kraken.com/0/public/Depth?pair=XLMUSD&count=500",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "XLM/USDT",
+      "spread_pct": 0.0868,
+      "compra_2pct_musd": 0.409,
+      "venta_2pct_musd": 0.412,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=XLMUSDT&limit=5000",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 118.0,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "hedera": {
+   "red": "hedera",
+   "token": "HBAR",
+   "emision": {
+    "t": "Suministro fijo de 50.000 M HBAR; liberados 44.348 M HBAR. Sin acuñación nueva.",
+    "u": "https://mainnet-public.mirrornode.hedera.com/api/v1/network/supply",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "No liberados: 5.652 M HBAR (cálculo propio). Calendario de liberación: sin leer.",
+    "u": "https://mainnet-public.mirrornode.hedera.com/api/v1/network/supply",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "quema": {
+    "t": "Quema de comisiones: no consta en lo leído.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo recuperable documentado en lo leído. Se pagan tarifas fijadas en dólares y cobradas en HBAR: alta de cuenta 0,05 $, asociar un token 0,05 $, autorizar un gasto 0,05 $, transferencia de HBAR 0,0001 $. Una cuenta debe estar asociada a un token para recibirlo.",
+    "u": "https://docs.hedera.com/hedera/networks/mainnet/fees",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Staking sin bloqueo (el saldo sigue disponible). En staking: 13.561 M HBAR.",
+    "u": "https://mainnet-public.mirrornode.hedera.com/api/v1/network/stake",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Una divulgación de Blockworks (19-ago-2026) indica que Hedera no ha publicado acuerdos con market makers (visto en extracto de búsqueda, no leída).",
+     "u": "https://blockworks.com/token-transparency/filing/hedera/hedera-2026-h2-b1-initial",
+     "d": "2026-08-19",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 44348252210.1175,
+     "unidad": "HBAR",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hedera-hashgraph",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 50000000000.0,
+     "unidad": "HBAR",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hedera-hashgraph",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 50000000000.0,
+     "unidad": "HBAR",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hedera-hashgraph",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 23.4,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hedera-hashgraph",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "HBAR/USD",
+      "spread_pct": 0.0216,
+      "compra_2pct_musd": 0.625,
+      "venta_2pct_musd": 0.28,
+      "u": "https://api.exchange.coinbase.com/products/HBAR-USD/book?level=2",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "HBAR/USD",
+      "spread_pct": 0.0216,
+      "compra_2pct_musd": 0.288,
+      "venta_2pct_musd": 0.151,
+      "u": "https://api.kraken.com/0/public/Depth?pair=HBARUSD&count=500",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "HBAR/USDT",
+      "spread_pct": 0.0216,
+      "compra_2pct_musd": 0.396,
+      "venta_2pct_musd": 0.389,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=HBARUSDT&limit=5000",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 43.3,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "ethereum": {
+   "red": "ethereum",
+   "token": "ETH",
+   "emision": {
+    "t": "Sin tope. Se emite ETH a los validadores; la emisión crece con la cantidad en staking.",
+    "u": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "inflacion": {
+    "t": "≈ +0,88 % al año (emisión menos quema, calculado sobre 7 días).",
+    "u": "https://ultrasound.money/",
+    "d": "2026-11-16",
+    "n": "S"
+   },
+   "reservas_emisor": {
+    "t": "No hay emisor con reserva de protocolo. Tenencias de la Ethereum Foundation: sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "La comisión base de cada transacción se destruye; la propina va al validador.",
+    "u": "https://ethereum.org/developers/docs/gas/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo por cuenta; hace falta ETH para pagar el gas de cada operación [R]. Las redes de capa 2 pueden tener otras condiciones.",
+    "u": "https://ethereum.org/developers/docs/gas/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Staking ≈ 44 M ETH (≈36 % del suministro). Salir exige pasar una cola que depende de la demanda.",
+    "u": "https://ultrasound.money/",
+    "d": "2026-11-16",
+    "n": "S"
+   },
+   "market_makers": [
+    {
+     "t": "Sin market maker del token con anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 122338017.59295717,
+     "unidad": "ETH",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ethereum",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 122338017.59295717,
+     "unidad": "ETH",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ethereum",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "ETH",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ethereum",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 5045.0,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ethereum",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "ETH/USD",
+      "spread_pct": 0.007,
+      "compra_2pct_musd": 10.482,
+      "venta_2pct_musd": 8.693,
+      "u": "https://api.exchange.coinbase.com/products/ETH-USD/book?level=2",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "ETH/USD",
+      "spread_pct": 0.0006,
+      "compra_2pct_musd": 11.397,
+      "venta_2pct_musd": 10.303,
+      "u": "https://api.kraken.com/0/public/Depth?pair=ETHUSD&count=500",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "ETH/USDT",
+      "spread_pct": 0.0006,
+      "compra_2pct_musd": 11.724,
+      "venta_2pct_musd": 13.809,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=ETHUSDT&limit=5000",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 44431.5,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "solana": {
+   "red": "solana",
+   "token": "SOL",
+   "emision": {
+    "t": "Sin tope. Suministro 639,9 M SOL, circulante 596,6 M SOL.",
+    "u": "https://api.mainnet-beta.solana.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "inflacion": {
+    "t": "3,50 % anual (época 1125), antes de descontar la quema.",
+    "u": "https://api.mainnet-beta.solana.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "No circulante: 43,3 M SOL según el nodo (incluye cuentas bloqueadas; desglose y calendario sin leer).",
+    "u": "https://api.mainnet-beta.solana.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "quema": {
+    "t": "50 % de la comisión base (5.000 lamports por firma) se destruye; la propina de prioridad va al validador. Visto en extracto de búsqueda de la documentación (la página respondió 429).",
+    "u": "https://solana.com/docs/core/fees/fee-structure",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Depósito mínimo por cuenta («rent»): una cuenta de token (165 bytes) exige 0,000754 SOL. Recuperable al cerrar la cuenta [VERIFICAR].",
+    "u": "https://api.mainnet-beta.solana.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Staking: 416,8 M SOL (65 % del suministro). Retirarlo exige un periodo de enfriamiento medido en épocas.",
+    "u": "https://docs.anza.xyz/consensus/stake-delegation-and-rewards",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Los AMM propietarios operados por market makers movieron parte mayoritaria del volumen DEX a comienzos de 2026 (cifra de Syndica, parte interesada); no son anuncios con nombre por token.",
+     "u": "https://blog.syndica.io/deep-dive-solana-defi-march-2026/",
+     "d": "2026-11-17",
+     "n": "S"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 596636783.7589496,
+     "unidad": "SOL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 639917594.482434,
+     "unidad": "SOL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "SOL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 1163.3,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=solana",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "SOL/USD",
+      "spread_pct": 0.0167,
+      "compra_2pct_musd": 7.101,
+      "venta_2pct_musd": 4.196,
+      "u": "https://api.exchange.coinbase.com/products/SOL-USD/book?level=2",
+      "d": "2026-12-27T00:43Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "SOL/USD",
+      "spread_pct": 0.0334,
+      "compra_2pct_musd": 3.483,
+      "venta_2pct_musd": 3.134,
+      "u": "https://api.kraken.com/0/public/Depth?pair=SOLUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "SOL/USDT",
+      "spread_pct": 0.0167,
+      "compra_2pct_musd": 2.666,
+      "venta_2pct_musd": 2.274,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=SOLUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 36105.3,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "bnb": {
+   "red": "bnb",
+   "token": "BNB",
+   "emision": {
+    "t": "No se ha leído ningún mecanismo de emisión nueva. Máximo declarado por el agregador 200 M BNB; circulante 131,5 M BNB.",
+    "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=binancecoin",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_emisor": {
+    "t": "Tenencias de Binance y de la fundación: sin fuente leída.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Dos quemas: parte de la comisión de gas en cada bloque (BEP-95) y una quema trimestral por fórmula según precio medio y bloques. La dirección «dEaD» de BSC tiene 18,15 M BNB (no es el total histórico quemado).",
+    "u": "https://raw.githubusercontent.com/bnb-chain/BEPs/master/BEPs/BEP95.md",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo; gas en BNB [R].",
+    "u": "https://docs.bnbchain.org/bnb-smart-chain/introduction/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Staking delegado a validadores; cantidad bloqueada y plazo de salida sin leer.",
+    "u": "https://docs.bnbchain.org/bnb-smart-chain/staking/overview/",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 131507838.24,
+     "unidad": "BNB",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=binancecoin",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 131507838.24,
+     "unidad": "BNB",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=binancecoin",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 200000000.0,
+     "unidad": "BNB",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=binancecoin",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 294.6,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=binancecoin",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "BNB/USD",
+      "spread_pct": 0.0214,
+      "compra_2pct_musd": 0.289,
+      "venta_2pct_musd": 0.244,
+      "u": "https://api.exchange.coinbase.com/products/BNB-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "BNB/USD",
+      "spread_pct": 0.0385,
+      "compra_2pct_musd": 0.353,
+      "venta_2pct_musd": 0.243,
+      "u": "https://api.kraken.com/0/public/Depth?pair=BNBUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "BNB/USDT",
+      "spread_pct": 0.0214,
+      "compra_2pct_musd": 3.132,
+      "venta_2pct_musd": 3.31,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=BNBUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 22975.1,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "avalanche": {
+   "red": "avalanche",
+   "token": "AVAX",
+   "emision": {
+    "t": "Tope 720 M AVAX; 360 M acuñados al inicio y el resto como recompensa a validadores. Suministro actual de la cadena P: 477,3 M AVAX (metodología distinta a la del agregador).",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "inflacion": {
+    "t": "La doc dice que seguirá siendo casi siempre inflacionario; tasa neta anual actual sin calcular.",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_emisor": {
+    "t": "Desbloqueos y tenencias de la fundación: sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Las comisiones se destruyen.",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo en la C-Chain; gas en AVAX [R]. Las L1 propias pueden usar otro token de gas.",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "En staking: 219,1 M AVAX, bloqueados por el plazo elegido (de 48 h a 1 año), sin recorte («slashing»).",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 447109608.8916777,
+     "unidad": "AVAX",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=avalanche-2",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 472111601.9160411,
+     "unidad": "AVAX",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=avalanche-2",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 720000000.0,
+     "unidad": "AVAX",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=avalanche-2",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 109.4,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=avalanche-2",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "AVAX/USD",
+      "spread_pct": 0.0174,
+      "compra_2pct_musd": 0.409,
+      "venta_2pct_musd": 0.229,
+      "u": "https://api.exchange.coinbase.com/products/AVAX-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "AVAX/USD",
+      "spread_pct": 0.0523,
+      "compra_2pct_musd": 0.594,
+      "venta_2pct_musd": 0.468,
+      "u": "https://api.kraken.com/0/public/Depth?pair=AVAXUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "AVAX/USDT",
+      "spread_pct": 0.0174,
+      "compra_2pct_musd": 0.209,
+      "venta_2pct_musd": 0.109,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=AVAXUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 1331.9,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "polygon": {
+   "red": "polygon",
+   "token": "POL",
+   "emision": {
+    "t": "Sin tope fijo: 10.000 M iniciales y emisión anual efectiva del 2 % desde junio de 2025 (1 % validadores, 1 % tesorería), modificable por gobernanza. Contrato en Ethereum: 10.775 M POL.",
+    "u": "https://docs.polygon.technology/pos/concepts/tokens/pol/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Tesorería comunitaria alimentada por la emisión; saldo sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "La comisión base se destruye (EIP-1559).",
+    "u": "https://docs.polygon.technology/pos/concepts/tokens/pol/",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo; gas en POL [R].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Staking en validadores; cantidad y plazo de salida sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 10588794404.11001,
+     "unidad": "POL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=polygon-ecosystem-token",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 10588794404.11001,
+     "unidad": "POL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=polygon-ecosystem-token",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "POL",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=polygon-ecosystem-token",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 25.1,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=polygon-ecosystem-token",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "POL/USD",
+      "spread_pct": 0.0535,
+      "compra_2pct_musd": 0.114,
+      "venta_2pct_musd": 0.099,
+      "u": "https://api.exchange.coinbase.com/products/POL-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "POL/USD",
+      "spread_pct": 0.0714,
+      "compra_2pct_musd": 0.24,
+      "venta_2pct_musd": 0.146,
+      "u": "https://api.kraken.com/0/public/Depth?pair=POLUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "POL/USDT",
+      "spread_pct": 0.0178,
+      "compra_2pct_musd": 0.073,
+      "venta_2pct_musd": 0.088,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=POLUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 4325.1,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "canton": {
+   "red": "canton",
+   "token": "CC",
+   "emision": {
+    "t": "Canton Coin se acuña por rondas como recompensa a validadores, super validadores y aplicaciones, y se destruye al comprar tráfico (modelo quema-acuñación). Sin tope en el agregador; cifras de emisión anual no publicadas en lo leído.",
+    "u": "https://docs.canton.network/overview/understand/canton-coin",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_emisor": {
+    "t": "Reparto y desbloqueos: sin leer. El agregador da circulante = total.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Para operar en el sincronizador global se convierte CC en créditos de tráfico no transferibles; precio fijado en dólares por voto de los super validadores; hay una franja gratuita que se recarga. Cantidad total quemada: el Scan oficial deniega el acceso (16 y 18-nov).",
+    "u": "https://docs.canton.network/overview/understand/canton-coin",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Sin reserva por cuenta documentada en lo leído; lo que se precisa son créditos de tráfico.",
+    "u": "https://docs.canton.network/overview/understand/canton-coin",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "bloqueo": {
+    "t": "Bloqueos exigidos a validadores: sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio localizado (una búsqueda, 27-dic).",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 40288033863.22731,
+     "unidad": "CC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=canton-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 40288033863.22731,
+     "unidad": "CC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=canton-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "CC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=canton-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 13.6,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=canton-network",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Kraken",
+      "par": "CC/USD",
+      "spread_pct": 0.044,
+      "compra_2pct_musd": 0.309,
+      "venta_2pct_musd": 0.237,
+      "u": "https://api.kraken.com/0/public/Depth?pair=CCUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ]
+   }
+  },
+  "chainlink": {
+   "red": "chainlink",
+   "token": "LINK",
+   "emision": {
+    "t": "Contrato ERC-20 con 1.000 M LINK de suministro total.",
+    "u": "https://ethereum-rpc.publicnode.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Fuera de circulación según el agregador: ≈221,9 M LINK (cálculo propio); titularidad y calendario sin leer.",
+    "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=chainlink",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "No consta quema.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "No es una cadena: no hay reserva por cuenta. Usar CCIP permite pagar en LINK o en otros activos con recargo (ejemplo de la tabla: 0,45 $ en LINK frente a 0,50 $ en otro activo).",
+    "u": "https://docs.chain.link/ccip/billing",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Staking v0.2: las recompensas bloqueadas maduran en 90 días; retirar reinicia el plazo. Reserva de LINK: 6,68 M LINK al 15-nov-2026 (metrics.chain.link/reserve).",
+    "u": "https://chain.link/economics/staking",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 778099970.424884,
+     "unidad": "LINK",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=chainlink",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 1000000000.0,
+     "unidad": "LINK",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=chainlink",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 1000000000.0,
+     "unidad": "LINK",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=chainlink",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 91.4,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=chainlink",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "LINK/USD",
+      "spread_pct": 0.0128,
+      "compra_2pct_musd": 0.647,
+      "venta_2pct_musd": 0.488,
+      "u": "https://api.exchange.coinbase.com/products/LINK-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "LINK/USD",
+      "spread_pct": 0.0146,
+      "compra_2pct_musd": 0.568,
+      "venta_2pct_musd": 0.558,
+      "u": "https://api.kraken.com/0/public/Depth?pair=LINKUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "LINK/USDT",
+      "spread_pct": 0.0128,
+      "compra_2pct_musd": 0.278,
+      "venta_2pct_musd": 0.295,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=LINKUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ]
+   }
+  },
+  "ondo": {
+   "red": "ondo",
+   "token": "ONDO",
+   "emision": {
+    "t": "Suministro inicial 10.000 M ONDO, sin inflación programada.",
+    "u": "https://docs.ondo.foundation/ondo-token",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Circulan ≈4.869 M ONDO de 10.000 M. Próximo desbloqueo en torno al 17-18 de enero de 2027: entre ≈1.710 M y ≈1.940 M ONDO según el rastreador (no coinciden).",
+    "u": "https://defillama.com/unlocks/ondo-finance",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "No consta quema.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "No es una cadena: no hay reserva por cuenta. Los productos (USDY) se emiten y reembolsan sin exigir ONDO.",
+    "u": "https://docs.ondo.finance/general-access-products/usdy/basics",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Token de gobernanza; bloqueo obligatorio: no consta.",
+    "u": "https://docs.ondo.foundation/ondo-token",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 4869330647.0,
+     "unidad": "ONDO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ondo-finance",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 10000000000.0,
+     "unidad": "ONDO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ondo-finance",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 10000000000.0,
+     "unidad": "ONDO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ondo-finance",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 49.4,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=ondo-finance",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "ONDO/USD",
+      "spread_pct": 0.0455,
+      "compra_2pct_musd": 0.395,
+      "venta_2pct_musd": 0.214,
+      "u": "https://api.exchange.coinbase.com/products/ONDO-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "ONDO/USD",
+      "spread_pct": 0.078,
+      "compra_2pct_musd": 0.312,
+      "venta_2pct_musd": 0.217,
+      "u": "https://api.kraken.com/0/public/Depth?pair=ONDOUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "ONDO/USDT",
+      "spread_pct": 0.065,
+      "compra_2pct_musd": 0.183,
+      "venta_2pct_musd": 0.135,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=ONDOUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ]
+   }
+  },
+  "algorand": {
+   "red": "algorand",
+   "token": "ALGO",
+   "emision": {
+    "t": "Tope 10.000 M ALGO. El nodo da un total de 9.846 M ALGO.",
+    "u": "https://algorand.co/algo-dynamics",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Parte no distribuida y calendario: sin leer (circulante según agregador ≈9.088 M ALGO).",
+    "u": "https://algorand.co/algo-dynamics",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Destino de las comisiones (no consta que se destruyan).",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Saldo mínimo 0,1 ALGO por cuenta y 0,1 ALGO más por cada activo aceptado (opt-in) o creado. Comisión mínima 0,001 ALGO.",
+    "u": "https://dev.algorand.co/concepts/protocol/protocol-parameters/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "Participación en consenso en línea: 1.863 M ALGO (19 %). Si queda bloqueada: sin leer.",
+    "u": "https://mainnet-api.algonode.cloud/v2/ledger/supply",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "XBTO anunciado como market maker de Algorand (parte interesada; fecha de la nota no leída).",
+     "u": "https://www.xbto.com/resources/xbto-selected-as-market-maker-for-algorand-strengthening-liquidity-for-leading-layer-1-blockchain",
+     "d": "2026-12-27",
+     "n": "P"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 9088213230.854792,
+     "unidad": "ALGO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=algorand",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 9089900230.697182,
+     "unidad": "ALGO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=algorand",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 10000000000.0,
+     "unidad": "ALGO",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=algorand",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 41.5,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=algorand",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "ALGO/USD",
+      "spread_pct": 0.0754,
+      "compra_2pct_musd": 0.286,
+      "venta_2pct_musd": 0.148,
+      "u": "https://api.exchange.coinbase.com/products/ALGO-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "ALGO/USD",
+      "spread_pct": 0.0754,
+      "compra_2pct_musd": 0.793,
+      "venta_2pct_musd": 0.765,
+      "u": "https://api.kraken.com/0/public/Depth?pair=ALGOUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "ALGO/USDT",
+      "spread_pct": 0.1883,
+      "compra_2pct_musd": 0.188,
+      "venta_2pct_musd": 0.251,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=ALGOUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 28.6,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "xdc": {
+   "red": "xdc",
+   "token": "XDC",
+   "emision": {
+    "t": "Sin tope según el agregador (total ≈38.115 M XDC, circulante ≈22.570 M XDC). Tasa de emisión sin leer.",
+    "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_emisor": {
+    "t": "No circulante ≈15.545 M XDC (cálculo propio con el agregador); titularidad y desbloqueos sin leer.",
+    "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "quema": {
+    "t": "Sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo documentado en lo leído; gas en XDC [R].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Ser masternode exige 10 M XDC bloqueados (visto en extracto de búsqueda de la documentación y de xinfin.org, no en la página leída).",
+    "u": "https://docs.xdc.network/xdcchain/rewards/",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio localizado (una búsqueda, 27-dic).",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 22570080886.785,
+     "unidad": "XDC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 38114790582.9,
+     "unidad": "XDC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "XDC",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 2.2,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=xdce-crowd-sale",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Kraken",
+      "par": "XDC/USD",
+      "spread_pct": 0.1226,
+      "compra_2pct_musd": 0.233,
+      "venta_2pct_musd": 0.223,
+      "u": "https://api.kraken.com/0/public/Depth?pair=XDCUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 16.6,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  },
+  "quant": {
+   "red": "quant",
+   "token": "QNT",
+   "emision": {
+    "t": "Suministro declarado 14,61 M QNT, sin emisión. Aviso: el contrato ERC-20 devuelve totalSupply de 45,47 M QNT; la diferencia no está explicada con fuente primaria.",
+    "u": "https://ethereum-rpc.publicnode.com",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_emisor": {
+    "t": "Fuentes secundarias no coinciden sobre el circulante (12,07 a 14,56 M QNT).",
+    "u": "https://phemex.com/academy/what-is-quant-qnt",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Sin quema recurrente conocida (una quema en 2018, según ficha de Blockworks).",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "No es una cadena: no hay reserva por cuenta.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Fuentes secundarias: las licencias de Overledger se pagan en QNT o en dinero y se bloquea QNT durante el contrato; no hay cifra ni documento primario.",
+    "u": "https://www.capmad.com/post/qnt-a-100-overledger-licence-on-a-token-capped-at-1488-million-units",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 14556178.164081175,
+     "unidad": "QNT",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=quant-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 14612493.0,
+     "unidad": "QNT",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=quant-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 14612493.0,
+     "unidad": "QNT",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=quant-network",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 24.6,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=quant-network",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "QNT/USD",
+      "spread_pct": 0.0673,
+      "compra_2pct_musd": 0.424,
+      "venta_2pct_musd": 0.218,
+      "u": "https://api.exchange.coinbase.com/products/QNT-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "QNT/USD",
+      "spread_pct": 0.0757,
+      "compra_2pct_musd": 0.593,
+      "venta_2pct_musd": 0.499,
+      "u": "https://api.kraken.com/0/public/Depth?pair=QNTUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "QNT/USDT",
+      "spread_pct": 0.0336,
+      "compra_2pct_musd": 0.181,
+      "venta_2pct_musd": 0.197,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=QNTUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ]
+   }
+  },
+  "iota": {
+   "red": "iota",
+   "token": "IOTA",
+   "emision": {
+    "t": "Sin tope. Suministro 5.060 M IOTA. Se acuñan 767.000 IOTA por época para validadores.",
+    "u": "https://docs.iota.org/about-iota/tokenomics/proof-of-stake",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "inflacion": {
+    "t": "≈5,5 % bruto al año si la época dura un día (cálculo propio), antes de descontar la quema.",
+    "u": "https://docs.iota.org/about-iota/tokenomics/proof-of-stake",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "reservas_emisor": {
+    "t": "Desbloqueos de fundación y asignaciones: sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "Parte de la comisión de cómputo se destruye.",
+    "u": "https://docs.iota.org/about-iota/tokenomics/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_cuenta": {
+    "t": "Depósito de almacenamiento por cada objeto creado, recuperable al borrarlo.",
+    "u": "https://docs.iota.org/about-iota/tokenomics/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "bloqueo": {
+    "t": "En staking: 2.442 M IOTA (48 %). Plazo de salida sin leer.",
+    "u": "https://api.mainnet.iota.cafe",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio leído.",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 4812584962.0,
+     "unidad": "IOTA",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=iota",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 5059993182.0,
+     "unidad": "IOTA",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=iota",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": null,
+     "unidad": "IOTA",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=iota",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 3.7,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=iota",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Binance",
+      "par": "IOTA/USDT",
+      "spread_pct": 0.4107,
+      "compra_2pct_musd": 0.046,
+      "venta_2pct_musd": 0.022,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=IOTAUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ]
+   }
+  },
+  "plume": {
+   "red": "plume",
+   "token": "PLUME",
+   "emision": {
+    "t": "Suministro total 10.000 M PLUME; 20 % circulante al lanzamiento; 59 % comunidad y fundación.",
+    "u": "https://docs.plume.org/plume/tokens/plume-usdplume.md",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "reservas_emisor": {
+    "t": "Circulante ≈7.242 M PLUME según agregador; calendario de desbloqueos sin leer.",
+    "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=plume",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "quema": {
+    "t": "No consta quema.",
+    "u": "https://docs.plume.org/plume/tokens/plume-usdplume.md",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "reservas_cuenta": {
+    "t": "Sin saldo mínimo documentado; gas en PLUME.",
+    "u": "https://docs.plume.org/plume/tokens/plume-usdplume.md",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "bloqueo": {
+    "t": "Staking; cantidad y plazo sin leer.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "market_makers": [
+    {
+     "t": "Sin anuncio localizado (una búsqueda, 27-dic).",
+     "u": "",
+     "d": "2026-12-27",
+     "n": "V"
+    }
+   ],
+   "mercado": {
+    "circulante": {
+     "valor": 7242490511.0,
+     "unidad": "PLUME",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=plume",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "total": {
+     "valor": 10000000000.0,
+     "unidad": "PLUME",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=plume",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "maximo": {
+     "valor": 10000000000.0,
+     "unidad": "PLUME",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=plume",
+     "d": "2026-12-27",
+     "n": "S"
+    },
+    "volumen_24h": {
+     "valor": 4.7,
+     "unidad": "M$",
+     "u": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=plume",
+     "d": "2026-12-27",
+     "n": "S",
+     "nota": "agregado de plazas que declaran su volumen; puede incluir operativa ficticia"
+    },
+    "profundidad_2pct_cex": [
+     {
+      "plaza": "Coinbase",
+      "par": "PLUME/USD",
+      "spread_pct": 0.2288,
+      "compra_2pct_musd": 0.081,
+      "venta_2pct_musd": 0.063,
+      "u": "https://api.exchange.coinbase.com/products/PLUME-USD/book?level=2",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Kraken",
+      "par": "PLUME/USD",
+      "spread_pct": 0.1144,
+      "compra_2pct_musd": 0.038,
+      "venta_2pct_musd": 0.034,
+      "u": "https://api.kraken.com/0/public/Depth?pair=PLUMEUSD&count=500",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     },
+     {
+      "plaza": "Binance",
+      "par": "PLUME/USDT",
+      "spread_pct": 0.1144,
+      "compra_2pct_musd": 0.149,
+      "venta_2pct_musd": 0.123,
+      "u": "https://data-api.binance.vision/api/v3/depth?symbol=PLUMEUSDT&limit=5000",
+      "d": "2026-12-27T00:44Z",
+      "n": "P"
+     }
+    ],
+    "volumen_dex_red_30d": {
+     "valor": 0.1,
+     "unidad": "M$ (todos los pares de la red, no solo el token)",
+     "u": "https://api.llama.fi/overview/dexs/",
+     "d": "2026-12-26",
+     "n": "S"
+    }
+   }
+  }
+ },
+ "cambio_entre_monedas": {
+  "xrpl": {
+   "tipo": "DEX dentro del protocolo (libro y AMM)",
+   "consume_o_exige": {
+    "t": "Comisión destruida (0,00001 XRP de referencia); cuenta con reserva de 1 XRP; 0,2 XRP por línea de confianza y por oferta abierta. Cada moneda se recibe solo si hay línea de confianza.",
+    "u": "https://xrpl.org/docs/concepts/accounts/reserves",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No es obligatorio. Con auto-bridging una oferta entre dos tokens usa XRP de intermediario cuando sale más barato que el cruce directo; los pagos entre divisas pueden seguir otras rutas.",
+    "u": "https://xrpl.org/docs/concepts/tokens/decentralized-exchange/autobridging",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "fondos_retenidos": {
+    "t": "Colocar una oferta no bloquea los fondos que ofrece (puede quedar sin saldo y no ejecutarse). Lo retenido es la reserva de 0,2 XRP. Los depósitos en un AMM sí quedan en el fondo.",
+    "u": "https://xrpl.org/docs/concepts/tokens/decentralized-exchange/offers",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "≈4,1 s hasta que es definitivo (medida puntual del 26-dic); el pago entre divisas es atómico (todo o nada).",
+    "u": "explorador/comparativa-liquidacion.json",
+    "d": "2026-12-26",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El emisor de la moneda puede congelar una línea o todas, o exigir autorización; sin liquidez en el libro o en la ruta el pago falla.",
+    "u": "https://xrpl.org/docs/concepts/tokens/fungible-tokens/freezes",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "uso_real": {
+    "t": "Libro XRP/RLUSD el 26-dic: diferencial 0,045 %; a ±1 % hay 0,135 M$ de compra y 0,049 M$ de venta (sin AMM). Stablecoins en la red ≈768 M$. Volumen liquidado usando XRP como puente: no se publica.",
+    "u": "https://s1.ripple.com:51234",
+    "d": "2026-12-26",
+    "n": "P"
+   }
+  },
+  "stellar": {
+   "tipo": "DEX dentro del protocolo (libro y fondos de liquidez)",
+   "consume_o_exige": {
+    "t": "Comisión en XLM a la bolsa de comisiones; saldo mínimo 1 XLM + 0,5 XLM por línea de confianza u oferta.",
+    "u": "https://developers.stellar.org/docs/learn/fundamentals/lumens",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No es obligatorio: el «path payment» busca ruta por ofertas y fondos, con varios saltos; XLM es un salto posible entre otros.",
+    "u": "https://developers.stellar.org/docs/build/guides/transactions/path-payments",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "fondos_retenidos": {
+    "t": "Una oferta abierta genera un «pasivo de venta»: ese importe sigue en la cuenta pero no puede gastarse en otra cosa mientras la oferta exista.",
+    "u": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/accounts",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "≈5,0 s hasta que es definitivo (medida puntual del 26-dic); el path payment es una sola operación.",
+    "u": "explorador/comparativa-liquidacion.json",
+    "d": "2026-12-26",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El emisor puede exigir autorización, revocarla (congela y cancela ofertas) o recuperar el activo (clawback) si activó esas marcas; sin ruta con liquidez el pago falla.",
+    "u": "https://developers.stellar.org/docs/tokens/control-asset-access",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "uso_real": {
+    "t": "Libro XLM/USDC el 26-dic: diferencial 0,053 %; a ±1 % hay 0,009 M$ de compra y 0,084 M$ de venta (sin fondos). Stablecoins en la red ≈619 M$. Cuánto pasa por XLM como salto: sin dato.",
+    "u": "https://horizon.stellar.org",
+    "d": "2026-12-26",
+    "n": "P"
+   }
+  },
+  "ethereum": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en ETH (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://ethereum.org/developers/docs/gas/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el ETH envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "≈1.092,0 s hasta que es definitivo (medida puntual del 26-dic); son unos 18 minutos, aunque el bloque que incluye la operación sale en unos 12 s.",
+    "u": "explorador/comparativa-liquidacion.json",
+    "d": "2026-12-26",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 44.432 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "bnb": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en BNB (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://docs.bnbchain.org/bnb-smart-chain/introduction/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el BNB envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 22.975 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "avalanche": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en AVAX (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://build.avax.network/docs/primary-network/avax-token",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el AVAX envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 1.332 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "polygon": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en POL (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://docs.polygon.technology/pos/concepts/tokens/pol/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el POL envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 4.325 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "plume": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en PLUME (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://docs.plume.org/plume/tokens/plume-usdplume.md",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el PLUME envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 0 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "xdc": {
+   "tipo": "DEX por contratos (AMM o libro en contrato)",
+   "consume_o_exige": {
+    "t": "Gas en XDC (lo paga quien envía o un tercero que lo patrocine [R]) y una autorización previa («approve»/Permit2) del token que se vende.",
+    "u": "https://docs.xdc.network/xdcchain/rewards/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo: el contrato puede tener pares directos entre dos tokens. Si la ruta pasa por el XDC envuelto depende de dónde haya liquidez.",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "El contrato de la stablecoin o del token puede bloquear direcciones o pausar; sin fondo con liquidez suficiente el precio empeora o la operación se revierte.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 17 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "solana": {
+   "tipo": "DEX por programas",
+   "consume_o_exige": {
+    "t": "Comisión en SOL y depósito mínimo por cada cuenta de token que reciba la moneda (≈0,000754 SOL).",
+    "u": "https://api.mainnet-beta.solana.com",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo; depende de los fondos y programas de cada par.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio atómico; la liquidez aportada queda en el programa hasta retirarla; órdenes límite según el programa.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Bajo Alpenglow, «confirmado» y «finalizado» equivalen; sin medida propia.",
+    "u": "https://docs.anza.xyz/consensus/commitments",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El emisor puede congelar cuentas de token si conserva esa facultad; falta de liquidez revierte la operación.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 36.105 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "hedera": {
+   "tipo": "DEX por contratos (p. ej. SaucerSwap) sobre tokens nativos HTS",
+   "consume_o_exige": {
+    "t": "Tarifas en HBAR fijadas en dólares; asociar cada token (0,05 $) y autorizar el gasto (0,05 $); gas del contrato.",
+    "u": "https://docs.hedera.com/hedera/networks/mainnet/fees",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No obligatorio; los contratos usan HBAR envuelto (WHBAR) donde piden token.",
+    "u": "https://docs.saucerswap.finance/",
+    "d": "2026-11-16",
+    "n": "S"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "≈2,1 s hasta que es definitivo (medida puntual del 26-dic).",
+    "u": "explorador/comparativa-liquidacion.json",
+    "d": "2026-12-26",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El emisor de un token HTS puede tener claves de congelación o KYC [VERIFICAR por token]; falta de liquidez.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 43 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "algorand": {
+   "tipo": "DEX por contratos sobre activos nativos (ASA)",
+   "consume_o_exige": {
+    "t": "0,001 ALGO mínimo por transacción; saldo mínimo 0,1 ALGO + 0,1 ALGO por cada activo aceptado.",
+    "u": "https://dev.algorand.co/concepts/protocol/protocol-parameters/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo; grupos atómicos de hasta 16 transacciones permiten encadenar pares.",
+    "u": "https://dev.algorand.co/concepts/protocol/protocol-parameters/",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Cambio directo en AMM: atómico, nada queda retenido después. Quien aporta liquidez deja sus fondos en el contrato hasta retirarlos. Las órdenes límite dependen del contrato concreto: algunas custodian los fondos [VERIFICAR por protocolo].",
+    "u": "https://docs.uniswap.org/contracts/v4/guides/swap-routing",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "≈2,8 s hasta que es definitivo (medida puntual del 26-dic).",
+    "u": "explorador/comparativa-liquidacion.json",
+    "d": "2026-12-26",
+    "n": "P"
+   },
+   "que_puede_impedirlo": {
+    "t": "El activo puede congelarse o venir congelado por defecto si tiene dirección de congelación.",
+    "u": "https://dev.algorand.co/concepts/assets/overview/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "uso_real": {
+    "t": "Volumen DEX de la red en 30 días: 29 M$ (todos los pares). Parte que usa el token como salto: sin dato.",
+    "u": "https://api.llama.fi/overview/dexs/",
+    "d": "2026-12-26",
+    "n": "S"
+   }
+  },
+  "iota": {
+   "tipo": "DEX por contratos (Move)",
+   "consume_o_exige": {
+    "t": "Gas en IOTA y depósito de almacenamiento recuperable.",
+    "u": "https://docs.iota.org/about-iota/tokenomics/",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "No lo exige el protocolo.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Según contrato [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida propia.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "Falta de liquidez; controles del emisor según el contrato.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen DEX: sin dato en el agregador.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   }
+  },
+  "canton": {
+   "tipo": "Sin DEX público; intercambios entre partes mediante aplicaciones (entrega contra pago)",
+   "consume_o_exige": {
+    "t": "Créditos de tráfico comprados quemando Canton Coin (o franja gratuita).",
+    "u": "https://docs.canton.network/overview/understand/canton-coin",
+    "d": "2026-12-27",
+    "n": "P"
+   },
+   "token_como_puente": {
+    "t": "Canton Coin paga el tráfico; no hace de moneda puente en el intercambio [R].",
+    "u": "https://docs.canton.network/overview/understand/canton-coin",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "fondos_retenidos": {
+    "t": "Depende de la aplicación [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "tiempo_hasta_recibir": {
+    "t": "Sin medida ni acceso público [VERIFICAR].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   },
+   "que_puede_impedirlo": {
+    "t": "Red con permisos por activo: el emisor decide quién puede tenerlo [R].",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   },
+   "uso_real": {
+    "t": "Volumen público: sin dato.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "V"
+   }
+  },
+  "chainlink": {
+   "tipo": "sin DEX propio",
+   "nota": {
+    "t": "No es una cadena: CCIP mueve mensajes y tokens entre redes; el cambio de moneda se hace en los DEX o bancos de cada red. Pago de CCIP en LINK u otro activo.",
+    "u": "https://docs.chain.link/ccip/billing",
+    "d": "2026-12-27",
+    "n": "R"
+   }
+  },
+  "ondo": {
+   "tipo": "sin DEX propio",
+   "nota": {
+    "t": "No es una cadena: sus tokens viven en Ethereum y otras redes; el cambio usa los DEX y reembolsos de esas redes, sin exigir ONDO.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   }
+  },
+  "quant": {
+   "tipo": "sin DEX propio",
+   "nota": {
+    "t": "No es una cadena: Overledger conecta sistemas; no tiene DEX. Su modelo de licencias no es un requisito de las redes que conecta.",
+    "u": "",
+    "d": "2026-12-27",
+    "n": "R"
+   }
+  }
+ },
+ "casos_pagos_transfronterizos": [
+  {
+   "caso": "Stablecoin A → stablecoin B en la misma red",
+   "necesita_token_de_red": "Para comisiones y reservas (XRPL, Stellar, Algorand, Solana, IOTA) o gas (EVM, Hedera); como moneda puente, no lo exige ningún protocolo de los revisados [R].",
+   "puede_importar_la_oferta": "Escasez para comisiones: poco probable con las cantidades actuales (milésimas de dólar), salvo que una app no patrocine comisiones ni reservas y el usuario no tenga el token. Lo que decide el cambio es la profundidad del par A/B.",
+   "n": "R"
+  },
+  {
+   "caso": "CBDC o depósito tokenizado A → B",
+   "necesita_token_de_red": "Si la moneda se emite en una red pública, igual que arriba. En redes privadas o con permisos (incluidas las EVM privadas) no interviene el token público.",
+   "puede_importar_la_oferta": "El freno habitual es el permiso del emisor (quién puede tener la moneda), no la oferta del token. No se ha leído ningún caso en producción que cambie dos CBDC en estas redes públicas [VERIFICAR].",
+   "n": "R"
+  },
+  {
+   "caso": "Fiat tokenizado de moneda con poco mercado",
+   "necesita_token_de_red": "Solo si la ruta más barata pasa por él (XRPL auto-bridging, rutas de Stellar o de un agregador EVM).",
+   "puede_importar_la_oferta": "Aquí sí puede: si el par directo no existe, hace falta que haya en el momento compradores y vendedores de ambas monedas contra el intermediario (sea el token o una stablecoin). Cuenta la profundidad y la velocidad de rotación, no el suministro total.",
+   "n": "R"
+  },
+  {
+   "caso": "Banco que mantiene inventario del token para pagar a demanda",
+   "necesita_token_de_red": "Solo si decide usarlo como puente.",
+   "puede_importar_la_oferta": "A favor de que importe: un importe grande frente a la profundidad visible movería el precio de ejecución; staking, reservas y escrow reducen lo disponible. En contra: el mismo token puede usarse muchas veces al día, existen mercados fuera de la cadena y acuerdos OTC que los libros no muestran, y el banco puede usar una stablecoin.",
+   "n": "R"
+  }
+ ],
+ "notas_metodo": [
+  "Profundidad ±2 %: suma de órdenes visibles a menos del 2 % del mejor precio medio en Coinbase, Kraken y Binance (USDT). No incluye órdenes ocultas, OTC ni otras plazas. Que falte una plaza no prueba que no cotice allí.",
+  "No usar capitalización como dinero invertido: no aparece en este archivo."
+ ]
+}
