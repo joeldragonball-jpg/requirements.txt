@@ -26,6 +26,11 @@ ALIAS = {
     'Banco Popular de China (PBoC)': "People's Bank of China", 'Banco Nacional Suizo (SNB)': 'Swiss National Bank',
     'Banco de Corea (BoK)': 'Bank of Korea', 'Autoridad Monetaria de Singapur (MAS)': 'Monetary Authority of Singapore',
     'Reserva Federal (Fed)': 'Federal Reserve', 'Banco Central Europeo / Eurosistema': 'European Central Bank',
+    # 27-dic: «John Cochrane» a secas es un general de la guerra civil de EE. UU.; el de Voces es el economista (Hoover)
+    'John Cochrane': 'John H. Cochrane', 'Andréa M. Maechler': 'Andréa Maechler',
+    'Banco de México (Banxico)': 'Bank of Mexico', 'Banco de la Reserva de Australia (RBA)': 'Reserve Bank of Australia',
+    'Banco de la Reserva de la India (RBI)': 'Reserve Bank of India', 'Autoridad Monetaria de Hong Kong (HKMA)': 'Hong Kong Monetary Authority',
+    'Banco Central de los Emiratos (CBUAE)': 'Central Bank of the United Arab Emirates',
 }
 
 def norm(t):
