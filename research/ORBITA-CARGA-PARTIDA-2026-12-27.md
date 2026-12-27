@@ -30,12 +30,20 @@ En local casi no cuenta la descarga; en la tablet por wifi la diferencia deberí
 
 Capturas: `C:\Users\HP\Desktop\Orbita-capturas\2026-12-27-carga-partida\`.
 
-## Antes de unir a main: las rutinas
-`paneles.yml` ya guarda `docs/orbita/datos`. Las rutinas locales (`~/.claude/scheduled-tasks/`) que suben la Órbita nombrando ficheros **no**: W24 y W25 nombran solo `docs/orbita/index.html`, y conviene revisar W08 y W20–W23. Deben añadir `docs/orbita` entero; si no, la página publicada pediría datos que no se han subido o están viejos. No las he cambiado (están fuera del repo).
-
-Una vez en main, el bot regenera y **publica** la partición sin más pasos.
+## Rutinas
+`paneles.yml` guarda `docs/orbita/datos` y las rutinas W20–W25 también (ver el final). Una vez en main, el bot regenera y **publica** la partición sin más pasos.
 
 ## Otros límites
 - Abrir `docs/orbita/index.html` con doble clic (`file://`) no puede pedir los ficheros: esas vistas muestran el aviso. Servida por web funciona.
 - Una vista nueva que use alguno de esos datos tiene que apuntarse en `NECESITA` (`explorador/vistas.html`); las claves de cada grupo están en `PARTES` (`explorador.py`).
 - Quedan dentro y pesan: `movimientos` (759 KB) y `verificados` (663 KB), que usa el Resumen.
+
+## Botoneras (elegidas por Joel el 27-dic)
+- Bancos centrales (20) y Cumbres (52, en grupos «Hoy», «Próximas» y «Ya celebradas»): desplegable.
+- Índice «Ir a»: una fila que se desliza, con el borde degradado cuando hay más.
+- Probado a 1280×800: cada opción de los dos desplegables se pinta sin errores, sin scroll lateral; capturas en `C:\Users\HP\Desktop\Orbita-capturas\2026-12-27-botoneras\`.
+
+## Aviso sobre `probar_orbita.py`
+Espera 0,7 s por pestaña. Con la carga partida, a veces da por «vacías» pestañas que aún están pidiendo sus datos (hasta 5 en una pasada). Con 2,5 s: tres pasadas sin fallos. Conviene que espere a que desaparezca `.cargando`. El script está sin seguimiento en la carpeta principal y no lo he tocado. La primera entrada a una vista tardó en local entre 0,2 s (Empresas) y 2,2 s (Voces).
+
+Las rutinas locales W20–W25 ya suben `docs/orbita/datos` (ajustadas el 27-dic con el OK de Joel).

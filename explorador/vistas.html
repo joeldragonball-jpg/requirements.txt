@@ -354,8 +354,7 @@ small.per{color:var(--tx2);font-size:var(--fs-xs);font-weight:400}
 #estado button{margin-left:4px}#estado span[hidden]{display:none}
 /* C216 · índice fijo arriba al desplazarse y botón subir */
 .idx{position:sticky;top:0;z-index:6;flex-wrap:nowrap;overflow-x:auto}.idx>*{flex:0 0 auto;white-space:nowrap}
-/* 14-dic: índice largo en pantalla ancha = en varias filas y sin fijar (antes se cortaba a la derecha) */
-@media(min-width:700px){.idx.largo{position:static;flex-wrap:wrap;overflow:visible}}
+/* 27-dic (elegido por Joel): el índice «Ir a» es una sola fila que se desliza; el degradado del borde avisa de que hay más */
 /* 14-dic: en móvil el glosario es un icono y la página deja hueco abajo para que no tape cifras */
 @media(max-width:699px){#glos-b{font-size:0!important;width:44px;padding:0!important;opacity:.9}#glos-b::before{content:'📖';font-size:20px}main{padding-bottom:120px}}
 .mas-b{width:100%;min-height:40px;margin:6px 0;background:var(--bg);color:var(--ac);border:1px solid var(--lin);border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
@@ -521,8 +520,6 @@ details.mas>summary{cursor:pointer}
 .mes{align-items:stretch}.mes>.ev{display:flex;flex-direction:column;gap:3px;min-width:0}
 .mes>.ev .ev-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .mes>.ev>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}.mes>.ev.ev-abre{cursor:pointer}.mes>.ev>.nota-v{margin-top:auto}.mes>.ev>button{align-self:flex-start}
-.cad-sel.cum-sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;align-items:stretch}
-.cum-sel>button{text-align:left;margin:0}.cum-sel>button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fc,.cx-card{background-color:var(--s2)}.fc.fc-abre:hover{background-color:#2b2b2b}
 /* 7-dic (3) · fichas compactas */
 .fc-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
@@ -538,7 +535,7 @@ tr:has(.c2)>td:first-child{white-space:nowrap}
 .vz-mas>summary{cursor:pointer;color:var(--ac)}.vz-mas[open]{flex-basis:100%}.vz-mas>div{margin-top:4px}
 .c3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.hecho.doc-c>details.mas>summary{color:var(--ac);font-size:var(--fs-xs)}
 .mes>.ev .ev-t{-webkit-line-clamp:2}.ev-pie{margin-top:auto;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:var(--fs-xs)}.ev-pie>details.mas{margin-left:auto}.ev-pie>details.mas>summary{color:var(--ac)}.ev-pie>button{font-size:var(--fs-xs);padding:0 8px}
-.cum-sel>button[hidden]{display:none}.cum-ver{margin-top:6px}
+.desp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;color:var(--tx2)}.desp select{min-height:44px;width:min(100%,640px);font:inherit;color:var(--tx);background:var(--panel);border:1px solid var(--lin2);border-radius:8px;padding:0 10px}
 .noticias>div>h3{position:sticky;top:var(--idx-h,0px);z-index:3;background:var(--panel);padding:6px 0;margin-top:0}
 table.t-corta tr:nth-child(n+14){display:none}.noticias>div.n-corta>*:nth-child(n+12):not(.t-mas){display:none}.t-mas{display:block;margin:6px 0}
 td .seg-v small{white-space:normal;max-width:34ch}
@@ -1193,7 +1190,7 @@ function contar(sec){
       e.textContent=k<1?pre+v.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf:t;if(k<1)requestAnimationFrame(paso)};
     requestAnimationFrame(paso)})}
 /* C172 · indicador de scroll horizontal (degradado en el borde donde hay más contenido) */
-function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:document.querySelectorAll('table:not(.mat),.mis .cols2>div,details.bl,.grp,.mcol>.grp');
+function marcarScroll(e){const t=e&&e.target&&e.target.nodeType===1?[e.target]:document.querySelectorAll('table:not(.mat),.mis .cols2>div,details.bl,.grp,.mcol>.grp,nav.idx');
   t.forEach(x=>{if(!x.classList)return;const m=x.scrollWidth-x.clientWidth;x.classList.toggle('sc-d',m>4&&x.scrollLeft<m-4);x.classList.toggle('sc-i',m>4&&x.scrollLeft>4)})}
 document.addEventListener('scroll',marcarScroll,true);addEventListener('resize',()=>setTimeout(marcarScroll,50));
 /* Resumen de 2-3 líneas al principio de cada pestaña: se calcula con los datos cargados (sin IA) */
@@ -1236,6 +1233,10 @@ function resumenPestana(id){
   }catch(e){t=null}
   if(!t)return;
   const p=el('p','resu',t);const prim=sec.firstElementChild;sec.insertBefore(p,prim)}
+/* 27-dic (elegido por Joel): las listas largas de opciones van en un desplegable. grupos = [[título o '',[[valor,texto]]]] */
+function desplegable(nombre,grupos,actual,alElegir){const w=el('label','desp'),s=el('select');w.append(el('span',null,nombre),s);
+  grupos.forEach(([t,ops])=>{if(!ops.length)return;const g=t?el('optgroup'):s;if(t){g.label=t;s.append(g)}ops.forEach(([v,n])=>g.append(new Option(n,v)))});
+  s.value=actual;s.onchange=()=>alElegir(s.value);return w}
 function pintarTodo(){const id=tab,sec=$('v-'+id);
   if(faltan(NECESITA[id]).length){avisoCarga(sec);pedir(NECESITA[id]).then(()=>{if(tab===id)pintarTodo()},()=>{if(tab===id)avisoCarga(sec,true)});return}
   sec.querySelectorAll(':scope>.cargando').forEach(x=>x.remove());({resumen:pResumen,capas:pCapas,fondos:pFondos,tiempo:pTiempo,calendario:pCalendario,matriz:pMatriz,leyes:pLeyes,noticias:pNoticias,voces:pVoces,cumbres:pCumbres,geo:pGeo,bancos:pBancos,paises:pPaises,espana:pEspana,paneles:pPaneles,deuda:pDeuda,cadenas:pCadenas,empresas:pEmpresas,activos:pActivos,historia:pHistoria,metodo:pMetodo})[tab]();resumenPestana(tab);if(tab==='leyes'||tab==='cumbres')vigilaTarjetas('v-'+tab);if(['paneles','deuda','noticias','calendario','matriz','espana','paises'].includes(tab))anclas($('v-'+tab),tab);movilSecc($('v-'+tab),tab);
@@ -1487,8 +1488,7 @@ function anclas(s,tb){
   L.forEach((h,i)=>{const t=h.textContent.replace(/\s+/g,' ').trim(),dest=h.closest('details')||h,a=el('a',null,t.length>46?t.slice(0,44)+'…':t);
     dest.id='a-'+tb+'-'+i;dest.style.scrollMarginTop='54px';a.href='#'+dest.id;
     a.onclick=e=>{e.preventDefault();if(dest.tagName==='DETAILS')dest.open=true;dest.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};nav.append(a)});
-  if(L.length>8)nav.classList.add('largo');
-  s.insertBefore(nav,s.firstChild)}
+  s.insertBefore(nav,s.firstChild);requestAnimationFrame(()=>marcarScroll())}
 /* C165 · «qué cambia hoy»: 5 líneas, solo hechos y fechas, sin recomendar */
 function cambiaHoy(){
   const c=el('div','caja hoy');c.append(el('h2',null,'Qué cambia hoy ('+HOYS+')'));
@@ -3135,11 +3135,7 @@ function pCumbres(){
     if((k.seguimiento||[]).length)host.append(el('h3',null,'Qué ha pasado después (seguimiento)'),tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Novedad',f:r=>r.texto},{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>{const sp=el('span');sp.append(r.url?lk(r.fuente||'abrir',r.url):document.createTextNode(r.fuente||''));return sp}}],k.seguimiento.slice().sort((a,b)=>(b.fecha||'')<(a.fecha||'')?-1:(b.fecha||'')>(a.fecha||'')?1:0),10,'más antiguas'));
     host.append(lista('Sesgos de las fuentes',k.sesgos),lista('Contexto',k.contexto),lista('Pendiente de verificar [VERIFICAR]',k.pendientes));
     if((k.fuentes||[]).length)host.append(el('h3',null,'Fuentes'),scrollX(tabla([{t:'Nivel',f:r=>CUM.niveles[r.nivel]?CUM.niveles[r.nivel][0]:r.nivel},{t:'Fuente',f:r=>r.nombre},{t:'Nota',f:r=>r.nota},{t:'Enlace',f:r=>{const sp=el('span');sp.append(lk('abrir',r.url));return sp}}],k.fuentes)))}
-  const filaC=(tit,arr)=>{if(!arr.length)return;sel.append(el('p','nota-v',tit));const fl=el('div','cad-sel cum-sel');arr.forEach(k=>{const tx=k.fecha+' · '+k.titulo.split(' (')[0],b=el('button');b.append(el('span',null,tx));b.title=tx;b.type='button';b.dataset.id=k.id;if(k.id===cur)b.classList.add('on');b.addEventListener('click',()=>{cur=k.id;sel.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));pinta()});fl.append(b)});sel.append(fl);
-    if(arr.length>12){const ocultas=[...fl.children].slice(12).filter(x=>x.dataset.id!==cur);const bt=el('button','cum-ver');bt.type='button';let abierto=false;
-      const pon=()=>{ocultas.forEach(x=>x.hidden=!abierto);bt.textContent=abierto?'Ver menos':'Ver las '+ocultas.length+' anteriores'};bt.onclick=()=>{abierto=!abierto;pon()};pon();sel.append(bt)}};
-  if(hoyL.length)filaC('Hoy (aún sin cerrar)',hoyL);
-  filaC('Próximas cumbres (de la más cercana a la más lejana)',futC);filaC('Ya celebradas (de la más reciente a la más antigua)',pasC);
+  sel.append(desplegable('Cumbre',[['Hoy (aún sin cerrar)',hoyL.map(k=>[k.id,k.fecha+' · '+k.titulo.split(' (')[0]])],['Próximas (de la más cercana a la más lejana)',futC.map(k=>[k.id,k.fecha+' · '+k.titulo.split(' (')[0]])],['Ya celebradas (de la más reciente a la más antigua)',pasC.map(k=>[k.id,k.fecha+' · '+k.titulo.split(' (')[0]])]],cur,v=>{cur=v;pinta()}));
   c.append(sel,host);
   if((CUM.proximas||[]).length){c.append(el('h3',null,'Próximas citas a vigilar'),(()=>{const hy=new Date().toISOString().slice(0,10),a=CUM.proximas.slice().sort((x,y)=>(x.fecha||'')<(y.fecha||'')?-1:1),fu=a.filter(x=>(x.fecha||'')>=hy),pa=a.filter(x=>(x.fecha||'')<hy).reverse();return tablaCorta([{t:'Fecha',f:r=>r.fecha},{t:'Hora de España (y local)',f:r=>r.hora_es||'—'},{t:'Qué',f:r=>r.que},{t:'Estado',f:r=>r.estado},{t:'Fuente',f:r=>{if(!/^https?:/.test(r.fuente||''))return r.fuente||'—';const x=el('a',null,r.fuente.split('/')[2].replace(/^www\./,'')+' ↗');x.href=r.fuente;x.target='_blank';x.rel='noopener';return x}}],fu.concat(pa),Math.min(Math.max(fu.length,8),14),'más lejanas y ya pasadas')})())}
   c.append(el('p','nota-v',CUM.como_se_usa));
@@ -3238,7 +3234,7 @@ function pBancos0(){
   if(prox.length){plegs.push(plega('Próximas citas de todos los bancos (por fecha) · desplegar',scrollX(tabla([{t:'Fecha',f:r=>r.fecha},{t:'Banco',f:r=>r.banco},{t:'Qué',f:r=>r.que},{t:'Nivel',f:r=>NV[r.nivel]?NV[r.nivel][0]:(r.nivel||'')},{t:'Fuente',f:r=>{const sp=el('span');sp.append(lk(r.url));return sp}}],prox))))}
   const rel=[];BCE.bancos.forEach(b=>(b.dirigentes||[]).forEach(d=>{if(d.hasta&&d.hasta>=hoy.slice(0,7))rel.push({...d,banco:b.nombre})}));
   if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
-  const sel=el('div','cad-sel');let cur=BCE.bancos[0].id;const host=el('div');
+  let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
     {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:(b.pais||'')+' '+(b.pais?'':b.nombre),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:250,etiqueta:b.nombre}))}
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
@@ -3259,7 +3255,7 @@ function pBancos0(){
       for(const v of [CO.nota,CO.pendiente])if(v)host.append(el('p','nota-v',[].concat(v).join(' · ')))}
     const NO=[].concat(b.notas||[]);
     if(NO.length){const u=el('ul');NO.forEach(x=>u.append(el('li',null,x)));host.append(el('h4',null,'Notas y [VERIFICAR]'),u)}}
-  BCE.bancos.forEach(b=>{const x=el('button',null,b.nombre.split(' (')[0]);x.type='button';if(b.id===cur)x.classList.add('on');x.addEventListener('click',()=>{cur=b.id;[...sel.children].forEach(y=>y.classList.toggle('on',y===x));pinta()});sel.append(x)});
+  const sel=desplegable('Banco central',[['',BCE.bancos.map(b=>[b.id,b.nombre.split(' (')[0]])]],cur,v=>{cur=v;pinta()});
   c.append(sel,host,...plegs,el('p','nota-v',BCE.como_se_usa||''));
   const r=bRutas();
   if(r){const sub=el('div','cad-sel');const vistas=[['Bancos y sus normas',c],['Cómo se mueve el dinero entre países',r]];
@@ -5015,7 +5011,6 @@ function cadNav(S,cab){
   bl.forEach((b,i)=>{if(!b.id)b.id='cad-sec-'+i;b.style.scrollMarginTop='54px';const h=b.querySelector('h2');
     let t=h.textContent.replace(/\s*\(.*$/,'').replace(/:.*$/,'').trim();if(t.length>40)t=t.slice(0,t.lastIndexOf(' ',40)>14?t.lastIndexOf(' ',40):40)+'…';
     const a=el('a',null,t);a.href='#'+b.id;a.title=h.textContent;a.onclick=e=>{e.preventDefault();b.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};nv.append(a)});
-  if(bl.length>8)nv.classList.add('largo');
   S.insertBefore(nv,S.firstChild)}
 /* 7-dic · Hitos medibles de XRPL y Stellar (explorador/hitos-redes.json). Las cifras de «hoy» salen de tokenizado.json y cadenas-onchain.json. */
 function cxHitos(){
