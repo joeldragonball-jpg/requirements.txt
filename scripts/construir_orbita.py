@@ -70,13 +70,15 @@ def main():
     except Exception as e:
         print("aviso: etf_historial no se actualizó:", e)
     sincronizar_manuales()
-    html = explorador._html(None, publico=True)
-    if "privado" in html.lower() and "contraste-tesis" in html.lower():
+    partes = {}
+    html = explorador._html(None, publico=True, aparte=partes)
+    todo = html + "".join(partes.values())      # los controles de privacidad miran también los ficheros aparte
+    if "privado" in todo.lower() and "contraste-tesis" in todo.lower():
         sys.exit("La página pública menciona archivos de privado/: no se escribe.")
     # C205: además, ninguna conclusión de la tesis privada (huellas de privado/) puede acabar en la página pública
     sys.path.insert(0, str(RAIZ / "scripts"))
     import huellas_privado
-    if huellas_privado.buscar(html):
+    if huellas_privado.buscar(todo):
         sys.exit("La página pública contiene texto de la tesis privada (privado/): no se escribe.")
     import hashlib
     build = hashlib.sha1(html.encode("utf-8")).hexdigest()[:10]
@@ -88,13 +90,16 @@ def main():
             'k();document.addEventListener("visibilitychange",function(){if(!document.hidden)k()});setInterval(k,600000)})()</script>') % (build, build)
     html = html.replace("<head>", "<head>" + auto + CABECERA, 1)
     SALIDA.mkdir(parents=True, exist_ok=True)
+    (SALIDA / "datos").mkdir(exist_ok=True)
+    for grupo, texto in partes.items():     # antes que la página, para que nunca apunte a un fichero que falta
+        (SALIDA / "datos" / f"{grupo}.json").write_text(texto, encoding="utf-8", newline="\n")
     (SALIDA / "index.html").write_text(html, encoding="utf-8")
     (SALIDA / "version.txt").write_text(build + "\n", encoding="utf-8", newline="\n")
     (SALIDA / "manifest.webmanifest").write_text(
         '{"name":"Órbita · Tablero de inteligencia","short_name":"Órbita","start_url":"./","scope":"./","display":"standalone",'
         '"background_color":"#050816","theme_color":"#050816","icons":[{"src":"../assets/orbita.png","sizes":"256x256","type":"image/png"}]}',
         encoding="utf-8")
-    print(f"docs/orbita/index.html: {len(html) // 1024} KB (versión pública, sin privado/)")
+    print(f"docs/orbita/index.html: {len(html) // 1024} KB (versión pública, sin privado/) + {sum(map(len, partes.values())) // 1024} KB en datos/")
 
 
 if __name__ == "__main__":

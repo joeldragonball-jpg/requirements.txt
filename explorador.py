@@ -2,6 +2,7 @@
 país × tema, mapa mundi, noticias, voces y paneles de datos, más la documentación relacionada (research, dossiers, apuntes y glosario).
 Solo lee archivos del repositorio (explorador/, informes/, cerebro/): sin IA, sin APIs, sin coste.
 Seguridad: el JSON se incrusta como datos (no como código) y el HTML/JS pinta todo con textContent, nunca con innerHTML."""
+import hashlib
 import json
 import re
 import tomllib
@@ -303,8 +304,17 @@ def _novedades(hoy_iso, dias=7):
     return sorted(out, key=lambda x: (x["fecha"], x["archivo"]), reverse=True)
 
 
-def _html(conceptos, publico=False):
-    """publico=True: versión para publicar (docs/orbita/) SIN nada de privado/ (contraste y cruce con la tesis)."""
+# grupo -> claves de datos que solo usan algunas vistas (quién las pide: NECESITA en explorador/vistas.html)
+PARTES = {"voces": ["voces"], "cumbres": ["cumbres"], "composicion": ["composicion"],
+          "cadenas": ["cadenas", "cadenas_historial", "cadenas_onchain", "aporta_redes", "escenarios_redes"],
+          "espana": ["espana", "espana_presupuesto", "espana_votaciones", "espana_judicial", "espana_cifras", "espana_leyes",
+                     "espana_contratacion", "espana_subvenciones", "espana_empresas", "espana_politica", "espana_empleados",
+                     "espana_energia", "espana_recaudacion"]}
+
+
+def _html(conceptos, publico=False, aparte=None):
+    """publico=True: versión para publicar (docs/orbita/) SIN nada de privado/ (contraste y cruce con la tesis).
+    aparte: dict vacío que se rellena con {grupo: texto JSON} de los datos grandes; la página los pide al entrar en su vista."""
     plantilla = (CARPETA / "mapa.html").read_text(encoding="utf-8")
     datos = json.loads((CARPETA / "datos.json").read_text(encoding="utf-8"))
     rel = _relacionados(json.dumps(conceptos or [], ensure_ascii=False, sort_keys=True), _firma())
@@ -445,6 +455,12 @@ def _html(conceptos, publico=False):
     hoy = date.today().isoformat()
     datos["calendario"] = {"hoy": hoy, "temas": TEMAS, "eventos": _calendario(hoy, _version()), "pasados": _pasados(hoy, datos.get("movimientos", []))}
     datos["novedades"] = _novedades(hoy)
+    if aparte is not None:        # carga partida (solo la Órbita publicada): los datos grandes salen a docs/orbita/datos/
+        datos["_aparte"] = {}
+        for grupo, claves in PARTES.items():
+            t = json.dumps({k: datos.pop(k, None) for k in claves}, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+            aparte[grupo] = t
+            datos["_aparte"][grupo] = {"v": hashlib.sha1(t.encode("utf-8")).hexdigest()[:10]}
     # Dentro de <script type="application/json"> hay que evitar que el texto cierre la etiqueta
     texto = json.dumps(datos, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
     _vt = (CARPETA / "vistas.html").read_text(encoding="utf-8")
