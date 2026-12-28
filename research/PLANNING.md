@@ -1,19 +1,19 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-27 22:12 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-28 05:48 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
+**Hoy (máx. 3):** R00 Apertura del día · W01 Tipos de interés · Gemini Noticias XRP / XLM de las últimas 24 h
 **Periódicas (próxima):** W01 12-28 · W02 12-29 · W08 12-30 · W05 12-31⚠ · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C331 (12-25) · C61 (12-25) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 847 commits · 386 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 854 commits · 386 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
-## Hoy (dom 2026-12-27): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 50 días
-- Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
+## Hoy (lun 2026-12-28): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 50 días
+- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-12-26 · `research/prompts/W01-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -24,7 +24,13 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
-Hechas en este periodo: W01, W02, W03, W04, W06, W07, W08, W09, W10
+- W02 · Deuda y subastas · ~2 % · cada martes · último 2026-12-22 · `research/prompts/W02-*.md`
+- W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-23 · `research/prompts/W03-*.md`
+- W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-25 · `research/prompts/W06-*.md`
+- W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-25 · `research/prompts/W09-*.md`
+- W01 · Tipos de interés · ~2 % · cada lunes · último 2026-12-26 · `research/prompts/W01-*.md`
+- W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-26 · `research/prompts/W10-*.md`
+Hechas en este periodo: W04, W07, W08
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -49,29 +55,26 @@ Hechas en este periodo: W01, W02, W03, W04, W06, W07, W08, W09, W10
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [media] 2026-10-25 (63 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- [media] 2026-10-25 (63 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-28 (60 d) · EE. UU. avisa al Golfo
-- [media] 2026-11-01 (56 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
-- [media] 2026-11-03 (54 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (53 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (53 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (52 d) · 31 %
+- [media] 2026-10-25 (64 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
+- [media] 2026-10-25 (64 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-28 (61 d) · EE. UU. avisa al Golfo
+- [media] 2026-11-01 (57 d) · Binance registra salidas netas de 5.800 M$ al reanudar retiradas.
+- [media] 2026-11-03 (55 d) · ataca objetivos iranies en el Estrecho de Ormuz
+- [media] 2026-11-04 (54 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- [media] 2026-11-04 (54 d) · Las probabilidades de CLARITY bajan al 31 %
+- [media] 2026-11-05 (53 d) · 31 %
 - … y 64 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (14) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (31) → W06 · 21 llevan más de 14 días
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
-- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (8) → rutina de cada tema (ver explorador/frescura.json) · verdes 75, amarillos 5, rojos 0, grises 3. Amarillos: composicion, conflictos-gd
+- 🟡 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (10) → rutina de cada tema (ver explorador/frescura.json) · verdes 73, amarillos 7, rojos 0, grises 3. Amarillos: composicion, conflictos-gd
 
 ## Bots con problema
-- ninguno
+- Vigilancia on-chain
 
 ## Calendario: ya pasaron (10 días) y qué falta decidir
-- 2026-12-17 · Reunión del BCE (alto) → ✓ revisado (hecho)
-- 2026-12-17 · Zona euro: IPCA definitivo de noviembre (Eurostat) (medio) → ✓ revisado (hecho)
-- 2026-12-17 · Reino Unido: decisión del Banco de Inglaterra (Bank Rate hoy 4,00 %) (alto) → ✓ revisado (hecho)
 - 2026-12-18 · Reunión del Banco de Japón (medio) → ✓ revisado (hecho)
 - 2026-12-23 · PCE de noviembre y PIB de EE. UU. (3.ª estimación) (medio) → ✓ revisado (hecho)
 - 2026-12-23 · España: PIB del 3T (Contabilidad Nacional Trimestral, INE) (medio) → ✓ revisado (hecho)
