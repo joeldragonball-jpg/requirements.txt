@@ -5051,9 +5051,9 @@
         "refuta": "Brent claramente por debajo de 90 $ con flujos normalizados."
       },
       "revisar_en": "2026-12-31",
-      "comprobado_el": "2026-12-26",
+      "comprobado_el": "2026-12-28",
       "proxima_cita": "2026-12-31",
-      "nota_verificacion": "[S] Goldman 90 $ Q4-26 (OPIS); riesgo >130 $ en escenario Hormuz, no 125. [26-dic, C479] Brent en 90,53 $ el 24-dic a las 11:24 de Nueva York (Khaleej Times), junto a la previsión de 90 $; no es precio de cierre.",
+      "nota_verificacion": "[S] Goldman 90 $ Q4-26 (OPIS); riesgo >130 $ en escenario Hormuz, no 125. [26-dic, C479] Brent en 90,53 $ el 24-dic a las 11:24 de Nueva York (Khaleej Times), junto a la previsión de 90 $; no es precio de cierre. | [28-dic, W20b] [S] Brent (futuro BZ=F, Yahoo) en 87,91 $ el 28-dic por la tarde, con la sesión abierta: por debajo de los 90 $ de la previsión de Goldman. No es precio de cierre.",
       "anadido": "2026-11-10",
       "sesgo": {
         "tipo": "propio",
@@ -12236,14 +12236,14 @@
         "url": "https://api.xrpscan.com/api/v1/amendments"
       },
       "nota": "[Auditoría 15-dic] No se pudo reproducir. XRPScan (API leída hoy, 15-dic) y un servidor XRPL (método feature) muestran LendingProtocol, LendingProtocolV1_1 y SingleAssetVault sin activar, sin mayoría registrada y con 9-10 de 35 validaciones (umbral 28). La API da el estado actual, no el histórico, así que el «30/35 el 27-nov» ni se confirma ni se descarta: o el apoyo cayó después (algo coherente con que se esté rehaciendo el préstamo, v614) o la lectura del 1-dic era errónea. No es una contradicción demostrada. Mirar el histórico en livenet.xrpl.org/amendments. [25-dic] Resuelto: el libro mayor histórico sí guarda aquella mayoría, que se perdió el 1-dic.",
-      "comprobado_el": "2026-12-25",
+      "comprobado_el": "2026-12-28",
       "anadido": "2026-12-01",
       "sesgo": {
         "tipo": "parte_interesada",
         "nota": "Datos on-chain de votos de validadores del XRPL: son hechos verificables en el ledger, pero los validadores (incluida Ripple) tienen intereses en el resultado de las enmiendas; leer el voto, no la intención.",
         "origen": "revisado a mano 2026-12-07"
       },
-      "nota_verificacion": "[7-dic, W20b] [P] Cambio: el objeto Amendments del libro mayor validado (ledger 108.831.533, xrplcluster.com) no registra ninguna mayoría, y XRPScan da 10/35 (SingleAssetVault) y 9/35 (LendingProtocol y V1_1), umbral 28; las tres sin activar. Las fechas del 9 y 11-dic ya no valen. Sustituye la nota del 6-dic. | [14-dic, W20] [P] XRPScan y libro mayor validado (ledger 108.976.459): LendingProtocol y V1_1 9/35, SingleAssetVault 10/35, umbral 28; sin mayoría registrada ni activación. Sin cambios desde el 7-dic. | [22-dic, W20] [P] XRPScan (22-dic): LendingProtocol y V1_1 10/35, SingleAssetVault 11/35, umbral 28. El libro mayor validado (ledger 109.155.561) solo registra una mayoría, la de fixCleanup3_5_0, desde el 17-dic a las 20:28 UTC: se activaría hacia el 31-dic si la mantiene. Ripple anunció el 1-dic que retiraba sus votos a préstamos y bóvedas (@RippleXDev), lo que explica que el apoyo de noviembre cayera. El «30/35» de noviembre sigue sin poder reproducirse. | [C479 22-dic] Libro mayor y XRPScan leídos el 22-dic (servidor rippled 3.5.0, ledger 109.159.472) [P]: LendingProtocol 10/35, LendingProtocolV1_1 10/35 y SingleAssetVault 11/35 (umbral 28), ninguna activada ni con mayoría. La mayoría del 27-nov ya no existe. | [25-dic, W06] [P] Confirmada con el histórico del libro mayor (objeto Amendments, xrplcluster.com): el 27-nov a las 23:16 UTC (ledger 108.615.533) constan con mayoría SingleAssetVault desde el 25-nov 19:38 UTC y LendingProtocol y LendingProtocolV1_1 desde el 27-nov 14:22 UTC. La mayoría seguía el 1-dic a las 09:38 UTC (ledger 108.691.133) y ya no estaba a las 21:42 UTC (ledger 108.701.933). El recuento exacto de 30/35 no sale del libro mayor; lo leyó el repo el 29-nov en data.xrpl.org (v270).",
+      "nota_verificacion": "[7-dic, W20b] [P] Cambio: el objeto Amendments del libro mayor validado (ledger 108.831.533, xrplcluster.com) no registra ninguna mayoría, y XRPScan da 10/35 (SingleAssetVault) y 9/35 (LendingProtocol y V1_1), umbral 28; las tres sin activar. Las fechas del 9 y 11-dic ya no valen. Sustituye la nota del 6-dic. | [14-dic, W20] [P] XRPScan y libro mayor validado (ledger 108.976.459): LendingProtocol y V1_1 9/35, SingleAssetVault 10/35, umbral 28; sin mayoría registrada ni activación. Sin cambios desde el 7-dic. | [22-dic, W20] [P] XRPScan (22-dic): LendingProtocol y V1_1 10/35, SingleAssetVault 11/35, umbral 28. El libro mayor validado (ledger 109.155.561) solo registra una mayoría, la de fixCleanup3_5_0, desde el 17-dic a las 20:28 UTC: se activaría hacia el 31-dic si la mantiene. Ripple anunció el 1-dic que retiraba sus votos a préstamos y bóvedas (@RippleXDev), lo que explica que el apoyo de noviembre cayera. El «30/35» de noviembre sigue sin poder reproducirse. | [C479 22-dic] Libro mayor y XRPScan leídos el 22-dic (servidor rippled 3.5.0, ledger 109.159.472) [P]: LendingProtocol 10/35, LendingProtocolV1_1 10/35 y SingleAssetVault 11/35 (umbral 28), ninguna activada ni con mayoría. La mayoría del 27-nov ya no existe. | [25-dic, W06] [P] Confirmada con el histórico del libro mayor (objeto Amendments, xrplcluster.com): el 27-nov a las 23:16 UTC (ledger 108.615.533) constan con mayoría SingleAssetVault desde el 25-nov 19:38 UTC y LendingProtocol y LendingProtocolV1_1 desde el 27-nov 14:22 UTC. La mayoría seguía el 1-dic a las 09:38 UTC (ledger 108.691.133) y ya no estaba a las 21:42 UTC (ledger 108.701.933). El recuento exacto de 30/35 no sale del libro mayor; lo leyó el repo el 29-nov en data.xrpl.org (v270). | [28-dic, W20b] [P] XRPScan (28-dic): LendingProtocol y LendingProtocolV1_1 10/35 y SingleAssetVault 11/35 (umbral 28), sin activar. La enmienda de correcciones fixCleanup3_5_0 sigue con mayoría (34/35) desde el 17-dic a las 20:28 UTC: si la mantiene, se activa hacia el 31-dic a las 20:28 UTC.",
       "aplicacion": "distinto",
       "revisar_en": "2027-01-02",
       "contexto": "XRPL es la red de XRP; sus cambios («enmiendas») se votan entre validadores. LendingProtocol (préstamos) y SingleAssetVault (bóvedas) necesitan más del 80 %.",
@@ -19206,24 +19206,24 @@
       "tokens": [],
       "usos": [],
       "fuente": {
-        "n": "Investing.com sobre el 8-K de Strategy; sin releer aquí",
-        "url": "https://www.sec.gov/Archives/edgar/data/0001050446/000119312526488929/mstr-20261207.htm"
+        "n": "8-K de Strategy del 28-dic-2026 (SEC), leído",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm"
       },
-      "comprobado_el": "2026-12-17",
+      "comprobado_el": "2026-12-28",
       "anadido": "2026-12-09",
       "sesgo": {
         "tipo": "prensa",
         "nota": "[Auditoría 13-dic] Leído el 8-K del 7-dic (SEC): 292,7 M$ de recompra de STRC pagados con venta de MSTR. Además compró 500 BTC (24,1 M$); no constan ventas. El mNAV sigue dependiendo de la definición. Próximo 8-K: 14-dic."
       },
       "hasta": "2027-01-31",
-      "revisar_en": "2026-12-28",
+      "revisar_en": "2027-01-04",
       "vigilar": {
         "confirma": "8-K semanales con nuevas recompras de STRC y compras de BTC marginales.",
         "refuta": "STRC vuelve a 100 $ o mNAV por encima de 1,22 con compras grandes de BTC."
       },
       "nota": "[Auditoría 14-dic noche] Leído el 8-K del 14-dic (SEC), semana del 7 al 13-dic: vendió 5.548.373 acciones MSTR (364,9 M$ netos): 307,2 M$ para recomprar 3.341.810 STRC (≈91,93 $ por acción, cálculo propio), 23,8 M$ para comprar 500 BTC (media 47.590 $) y 33,9 M$ a caja. No constan ventas de BTC: tenencia 853.500 (853.000 el 6-dic + 500). Programa de recompra de crédito digital ampliado de 4.000 a 5.000 M$; quedan 1.290 M$. Reserva en dólares 3.680 M$ y caja 847,4 M$. Se cumple la señal de «confirma» (nueva recompra y compra de BTC marginal). mNAV no recalculado.",
       "contexto": "Strategy acumula bitcoin; MSTR son sus acciones ordinarias y STRC sus preferentes. mNAV compara lo que vale en bolsa con su bitcoin; bajo 1, vale menos.",
-      "nota_verificacion": "[17-dic, W20b] [P] 8-K de Strategy del 14-dic (sec.gov, leído hoy): del 7 al 13-dic recompró 3.341.810 STRC por 307,2 M$ y compró solo 500 BTC por 23,8 M$ (47.590 $ de media), con 364,9 M$ netos de vender 5.548.373 MSTR. Total 853.500 BTC a 75.392 $ de coste medio. Tercera semana seguida: la recompra de preferentes pesa más que la compra de BTC; ninguna venta de BTC. Programa de recompra ampliado de 4.000 a 5.000 M$."
+      "nota_verificacion": "[17-dic, W20b] [P] 8-K de Strategy del 14-dic (sec.gov, leído hoy): del 7 al 13-dic recompró 3.341.810 STRC por 307,2 M$ y compró solo 500 BTC por 23,8 M$ (47.590 $ de media), con 364,9 M$ netos de vender 5.548.373 MSTR. Total 853.500 BTC a 75.392 $ de coste medio. Tercera semana seguida: la recompra de preferentes pesa más que la compra de BTC; ninguna venta de BTC. Programa de recompra ampliado de 4.000 a 5.000 M$. | [28-dic, W20b] [P] 8-K de Strategy del 28-dic (sec.gov, leído): del 21 al 27-dic recompró 2.477.886 STRC por 242,6 M$, pagadas con la venta de 4.870.765 acciones MSTR (300 M$ netos; 57,4 M$ a caja). Esta semana no compró ni vendió bitcoin: 855.000 BTC a 75.340 $ de coste medio. La recompra se repite y la compra de BTC baja a cero en la semana."
     },
     {
       "id": "v548",
@@ -19710,7 +19710,7 @@
         "n": "GitHub 0xPolygon/bor",
         "url": "https://github.com/0xPolygon/bor/releases"
       },
-      "comprobado_el": "2026-12-19",
+      "comprobado_el": "2026-12-28",
       "anadido": "2026-12-10",
       "nota": "Precedente de intervención en una red pública; cuantía solo por prensa [VERIFICAR].",
       "sesgo": {
@@ -19718,13 +19718,13 @@
         "nota": "Precedente de intervención en una red pública; cuantía solo por prensa [VERIFICAR].",
         "origen": "revisado a mano 2026-12-10"
       },
-      "revisar_en": "2026-12-28",
+      "revisar_en": "2027-01-04",
       "vigilar": {
         "confirma": "Bifurcación activada el 14-dic",
         "refuta": "Aplazamiento o retirada"
       },
       "contexto": "Polygon es una cadena de bloques y POL su moneda; una «bifurcación» es un cambio de sus reglas, aquí para recuperar fondos en direcciones bloqueadas.",
-      "nota_verificacion": "[19-dic, W20b] [P] RPC público de Polygon (publicnode y drpc, consultados hoy): la cadena pasó la altura de activación 99.034.200 el 14-dic (el bloque 99.036.984 lleva hora 15:09 UTC) y sigue produciendo bloques; en el foro oficial no hay nota posterior a la activación (último aviso: Heimdall v0.14.4, 15-dic, sin bifurcación). Que el contrato haya movido ya los ~70,49 M de POL de las 5 direcciones no lo he leído en la cadena [VERIFICAR].",
+      "nota_verificacion": "[19-dic, W20b] [P] RPC público de Polygon (publicnode y drpc, consultados hoy): la cadena pasó la altura de activación 99.034.200 el 14-dic (el bloque 99.036.984 lleva hora 15:09 UTC) y sigue produciendo bloques; en el foro oficial no hay nota posterior a la activación (último aviso: Heimdall v0.14.4, 15-dic, sin bifurcación). Que el contrato haya movido ya los ~70,49 M de POL de las 5 direcciones no lo he leído en la cadena [VERIFICAR]. | [28-dic, W20b] [P] Lista de versiones de Bor en GitHub (leída): después de la v2.13.0 han salido la v2.13.1 (21-dic) y la v2.13.2 (22-dic). El movimiento de los ~70,49 M de POL desde las 5 direcciones sigue sin leerse en la cadena [VERIFICAR].",
       "aplicacion": "cumplido"
     },
     {
@@ -27500,6 +27500,81 @@
       },
       "nota": "Confirmado que lo dijo; los efectos que anuncia son su previsión [ESPECULACIÓN].",
       "contexto": "Responde a la ley estadounidense que limita vender chips de inteligencia artificial a China; un semiconductor o chip es el componente que hace los cálculos."
+    },
+    {
+      "id": "v808",
+      "tipo": "declaracion",
+      "cuando": "2026-12-28",
+      "capas": [
+        "politica"
+      ],
+      "redes": [],
+      "tokens": [],
+      "usos": [],
+      "aplicacion": "sin_plazo",
+      "comprobado_el": "2026-12-28",
+      "anadido": "2026-12-28",
+      "revisar_en": "2027-01-04",
+      "quien": "Donald Trump (presidente de EE. UU.), sobre el ataque a Cuba",
+      "texto": "Anuncia que, por orden suya, el ejército ha atacado Cuba para eliminar su programa de drones y misiles, que la operación ha sido un éxito total y que habrá un ataque mucho más severo si Cuba hace algún movimiento ofensivo.",
+      "nivel": "P",
+      "conf": "confirmada",
+      "fuente": {
+        "n": "Truth Social, @realDonaldTrump, leído el 28-dic",
+        "url": "https://truthsocial.com/@realDonaldTrump"
+      },
+      "nota": "Confirmado que lo dijo. Que Cuba tuviera armas ofensivas es su afirmación: Cuba lo niega y Al Jazeera señala que no ha publicado pruebas. NBC recoge que en la rueda de prensa habló de una «fase 1» que «no es el final» [S].",
+      "contexto": "Es el primer ataque directo de EE. UU. contra Cuba desde la invasión de Bahía de Cochinos (1961); un dron es un avión sin piloto."
+    },
+    {
+      "id": "v809",
+      "tipo": "declaracion",
+      "cuando": "2026-12-28",
+      "capas": [
+        "politica"
+      ],
+      "redes": [],
+      "tokens": [],
+      "usos": [],
+      "aplicacion": "sin_plazo",
+      "comprobado_el": "2026-12-28",
+      "anadido": "2026-12-28",
+      "revisar_en": "2027-01-04",
+      "quien": "Bruno Rodríguez (ministro de Exteriores de Cuba)",
+      "texto": "Declara en nombre de la República de Cuba la ruptura de las relaciones diplomáticas con el gobierno de Estados Unidos.",
+      "nivel": "P",
+      "conf": "confirmada",
+      "fuente": {
+        "n": "Cancillería de Cuba en X (@CubaMINREX), vídeo del 28-dic",
+        "url": "https://x.com/CubaMINREX/status/2137549485400088615"
+      },
+      "nota": "Según Expansión, anunció además un plazo para que salga el personal diplomático estadounidense y la suspensión de las devoluciones de migrantes cubanos; esas medidas no se han leído en un documento oficial [S].",
+      "contexto": "Romper relaciones es cerrar la representación diplomática normal entre dos países; la última ruptura entre ambos fue en 1961."
+    },
+    {
+      "id": "v810",
+      "tipo": "declaracion",
+      "cuando": "2026-12-28",
+      "capas": [
+        "politica"
+      ],
+      "redes": [],
+      "tokens": [],
+      "usos": [],
+      "aplicacion": "sin_plazo",
+      "comprobado_el": "2026-12-28",
+      "anadido": "2026-12-28",
+      "revisar_en": "2027-01-04",
+      "quien": "Chuck Schumer y Mark Warner (senadores demócratas de EE. UU.)",
+      "texto": "Dicen que la Casa Blanca no les informó antes del ataque a Cuba, aunque Trump afirma que se avisó al Congreso.",
+      "nivel": "S",
+      "conf": "compatible",
+      "fuente": {
+        "n": "CNBC (28-dic), leído",
+        "url": "https://www.cnbc.com/2026/12/28/cuba-precision-strike-trump-missile.html"
+      },
+      "nota": "Matiz: el presidente de la Cámara, el republicano Mike Johnson, dice que Marco Rubio le avisó antes. El republicano Mike Lee pregunta por qué no se pidió autorización al Congreso.",
+      "contexto": "Los dos forman parte de la «Banda de los Ocho», los ocho jefes del Congreso a los que el Gobierno suele avisar de operaciones militares y de inteligencia."
     }
   ],
   "canales": [

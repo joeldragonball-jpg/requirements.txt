@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-28 14:33 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-28 18:20 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C331 (12-25) · C61 (12-25) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 861 commits · 402 movimientos nuevos o reescritos · 79 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 867 commits · 402 movimientos nuevos o reescritos · 82 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (lun 2026-12-28): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 51 días
