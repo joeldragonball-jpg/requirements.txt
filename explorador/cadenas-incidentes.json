@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-26 04:22 UTC",
+  "generado_utc": "2026-12-28 07:20 UTC",
   "nivel": "S",
-  "ventana": "2025-12-26 a 2026-12-26",
+  "ventana": "2025-12-28 a 2026-12-28",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1448,
-  "incidentes_sin_red_mapeada": 184,
+  "total_incidentes_en_fuente": 1453,
+  "incidentes_sin_red_mapeada": 183,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,26 @@
     },
     "ethereum": {
       "base": {
-        "n": 108,
-        "importe_usd": 247915163.49,
-        "ultimo": "2026-12-25",
+        "n": 111,
+        "importe_usd": 248006686.85,
+        "ultimo": "2026-12-26",
         "casos": [
+          {
+            "fecha": "2026-12-26",
+            "nombre": "Curve DEX",
+            "importe_usd": 55000,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-26",
+            "nombre": "BOSS Token",
+            "importe_usd": 36523.36,
+            "tecnica": "Reentrancy",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-25",
             "nombre": "Sifi",
@@ -167,6 +183,14 @@
               "Optimism",
               "polygon"
             ]
+          },
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Launchnodes (Lido)",
+            "importe_usd": null,
+            "tecnica": "Unknown",
+            "recuperado_usd": null,
+            "otras_redes": []
           },
           {
             "fecha": "2026-12-22",
@@ -213,30 +237,6 @@
             "nombre": "Ammalgam DLEX",
             "importe_usd": 13000,
             "tecnica": "Liquidation Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-15",
-            "nombre": "PoolTogether V3",
-            "importe_usd": 157000,
-            "tecnica": "Improper Access Control",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-14",
-            "nombre": "NiftyConnect",
-            "importe_usd": 12900,
-            "tecnica": "Signature Verification Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-05",
-            "nombre": "TokenWorks",
-            "importe_usd": null,
-            "tecnica": "Arbitrary External Call",
             "recuperado_usd": null,
             "otras_redes": []
           }
@@ -347,10 +347,22 @@
         ]
       },
       "cex": {
-        "n": 4,
-        "importe_usd": 6800740000,
-        "ultimo": "2026-11-02",
+        "n": 5,
+        "importe_usd": 6886740000,
+        "ultimo": "2026-12-25",
         "casos": [
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Coinbase",
+            "importe_usd": 86000000,
+            "tecnica": "Deposit Logic Flaw",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "Arbitrum",
+              "Optimism"
+            ]
+          },
           {
             "fecha": "2026-11-02",
             "nombre": "Mercado Bitcoin",
@@ -411,10 +423,18 @@
     },
     "solana": {
       "base": {
-        "n": 23,
-        "importe_usd": 376013684.7,
-        "ultimo": "2026-12-17",
+        "n": 24,
+        "importe_usd": 376096134.7,
+        "ultimo": "2026-12-25",
         "casos": [
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Umbra Privacy V1",
+            "importe_usd": 82450,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-17",
             "nombre": "Drift Trade",
@@ -486,22 +506,6 @@
             "tecnica": "Rounding Error",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-10-13",
-            "nombre": "Gamdom",
-            "importe_usd": 4208000,
-            "tecnica": "Key Leaked via Infrastructure",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Arbitrum",
-              "Optimism",
-              "TRON",
-              "Bitcoin",
-              "bnb",
-              "ethereum",
-              "polygon"
-            ]
           }
         ]
       },
@@ -575,8 +579,8 @@
     },
     "bnb": {
       "base": {
-        "n": 69,
-        "importe_usd": 99950981.9,
+        "n": 68,
+        "importe_usd": 99821081.9,
         "ultimo": "2026-12-21",
         "casos": [
           {
