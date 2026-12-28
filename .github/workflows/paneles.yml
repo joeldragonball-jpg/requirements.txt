@@ -26,13 +26,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      # El script solo usa la biblioteca estándar. Si una fuente falla conserva el dato anterior; sale con 1 solo si un lector se ha roto
-      # o una serie lleva más de 7 días sin leerse (4 si es un 403; scripts/fallos_lectura.py).
+      # Si una fuente falla conserva el dato anterior. Sale con 1 si un lector se ha roto
+      # o la copia falta o ha caducado (scripts/fallos_lectura.py).
       # C201: rellena sin IA ni claves el paro/IPC/PIB de EE. UU. (FRED) y el tipo de Suecia (Riksbank); si falla, conserva lo anterior.
       - name: Automatizar datos manuales
         id: manuales
         continue-on-error: true
         run: python scripts/automatizar_manuales.py
+
+      # PortWatch se consulta una sola vez. «datos» resume el mismo archivo diario.
+      - name: Leer tráfico de Ormuz (PortWatch)
+        id: ormuz
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python scripts/leer_portwatch.py
 
       - name: Descargar los datos
         id: datos
@@ -107,12 +114,6 @@ jobs:
         id: tokenizado
         continue-on-error: true
         run: python scripts/leer_tokenizado.py
-
-      # 25-nov: tráfico diario en Ormuz (IMF PortWatch). Sin IA ni claves; si falla conserva lo anterior.
-      - name: Leer tráfico de Ormuz (PortWatch)
-        id: ormuz
-        continue-on-error: true
-        run: python scripts/leer_portwatch.py
 
       # 25-nov: lectores que ya existían pero no corrían solos (auditoría de automatizaciones). Sin IA ni claves; cada uno con tope
       # de tiempo y continue-on-error: si una fuente falla, conserva el archivo anterior y el resto del trabajo sigue.

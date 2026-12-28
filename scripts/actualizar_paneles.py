@@ -24,7 +24,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_diario  # noqa: E402
 import yahoo_futuros  # noqa: E402
-from fallos_lectura import SinDato, SinSeries, clasificar  # noqa: E402
+import leer_portwatch  # noqa: E402
+from fallos_lectura import SinDato, SinSeries, clasificar, fallo_con_previo  # noqa: E402
+from reintentos_http import ReintentosHTTP, es_temporal  # noqa: E402
 
 SALIDA = Path(__file__).resolve().parent.parent / "explorador" / "paneles.json"
 URL_TIC = "https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt"
@@ -75,13 +77,24 @@ NOMBRES_TIC = {
 }
 
 
+REINTENTOS = ReintentosHTTP(25)  # segundos extra compartidos por BCE, BIS y EIA en toda la pasada
+DIAS_MENSUAL = 90
+DIAS_TRIMESTRAL = 185
+
+
+def _bajar(peticion, timeout):
+    if urllib.parse.urlsplit(peticion.full_url).hostname in ("data-api.ecb.europa.eu", "stats.bis.org", "www.eia.gov"):
+        return REINTENTOS.leer(peticion, min(timeout, 20))
+    with urllib.request.urlopen(peticion, timeout=timeout) as r:
+        return r.read()
+
+
 def descargar(url, accept=None):
     cab = {"User-Agent": "Mozilla/5.0"}
     if accept:
         cab["Accept"] = accept
     peticion = urllib.request.Request(url, headers=cab)
-    with urllib.request.urlopen(peticion, timeout=40) as r:
-        datos = r.read()
+    datos = _bajar(peticion, 40)
     if datos[:2] == b"\x1f\x8b":            # el Banco de España responde comprimido aunque no se le pida
         datos = gzip.decompress(datos)
     return datos.decode("utf-8", errors="replace")
@@ -331,8 +344,7 @@ PAISES_BIS = {"CH": "Suiza", "CN": "China", "HK": "Hong Kong", "ID": "Indonesia"
 def leer_tipos_bis():
     """Último tipo oficial de 17 bancos centrales según el BIS (Data Portal, SDMX CSV) [P vía BIS]. El BIS puede ir días por detrás del banco central."""
     peticion = urllib.request.Request(URL_BIS_TIPOS, headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0", "User-Agent": "cartera-joel/1.0 (uso personal)"})
-    with urllib.request.urlopen(peticion, timeout=30) as r:
-        texto = r.read().decode("utf-8")
+    texto = _bajar(peticion, 30).decode("utf-8")
     filas, fallos = [], []
     for f in csv.DictReader(io.StringIO(texto)):
         try:
@@ -396,7 +408,6 @@ def leer_defensa():
     return {"fuente": "https://data.worldbank.org/indicator/MS.MIL.XPND.GD.ZS", "nivel": "P", "paises": filas, "fallos": fallos}
 
 
-URL_PORTWATCH = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query"
 LIQUIDEZ_MANUAL = Path(__file__).resolve().parent.parent / "explorador" / "liquidez-manual.json"
 
 
@@ -415,6 +426,9 @@ CREDITO = (("euribor12", "Euríbor a 12 meses (media del mes)", "Zona euro", "FM
 def leer_credito():
     """Euríbor, hipotecas nuevas y crédito a hogares y empresas (BCE, API abierta) [P]: dato, mes anterior, hace 12 meses y los últimos 13 meses."""
     salida = {"fuente": "https://data.ecb.europa.eu/", "fuente_nombre": "BCE, Freddie Mac, Banco de Inglaterra, Reserva Federal (H.8) y Banco de Japón", "nivel": "P", "series": [], "fallos": []}
+    previas = (PREVIO.get("credito") or {}).get("series", [])
+    por_id = {s["id"]: [s] for s in previas}
+    conservadas = []
     for sid, nombre, pais, clave, unidad in CREDITO:
         try:
             texto = _json_url(f"https://data-api.ecb.europa.eu/service/data/{clave}?lastNObservations=13&format=csvdata", cabeceras={"Accept": "text/csv"}, t=20)
@@ -424,14 +438,23 @@ def leer_credito():
             salida["series"].append({"id": sid, "nombre": nombre, "pais": pais, "unidad": unidad, "clave": clave, "valor": v[-1][1], "fecha": v[-1][0],
                                      "anterior": v[-2][1], "hace_12m": v[0][1] if len(v) == 13 else None, "serie": [x[1] for x in v]})
         except Exception as e:
-            salida["fallos"].append(f"crédito {sid}: {type(e).__name__}: {e}")
+            anterior = por_id.get(sid, [])
+            salida["fallos"].append(fallo_con_previo(f"crédito {sid}", e, anterior, DIAS_MENSUAL))
+            conservadas.extend(anterior)
     for leer in (_credito_freddie, _credito_boe, _credito_fed_h8, _credito_boj, _credito_bls):
         try:
             salida["series"] += leer()
         except Exception as e:
-            salida["fallos"].append(f"crédito {leer.__name__}: {type(e).__name__}: {e}")
+            etiqueta = f"crédito {leer.__name__}"
+            if leer is _credito_bls:
+                anterior = [s for s in previas if s["id"].startswith("bls_")]
+                salida["fallos"].append(fallo_con_previo(etiqueta, e, anterior, DIAS_TRIMESTRAL))
+                conservadas.extend(anterior)
+            else:
+                salida["fallos"].append(f"{etiqueta}: {type(e).__name__}: {e}")
     if not salida["series"]:
         raise SinSeries("ninguna serie de crédito disponible", salida["fallos"])
+    salida["series"].extend(conservadas)
     return salida
 
 
@@ -532,7 +555,7 @@ def _credito_bls():
                                "expectativa": e[-1][1] if e and e[-1][0] == v[-1][0] else None})
             except Exception as ex:
                 if not (area == "ES" and "404" in str(ex)):
-                    raise ValueError(f"BLS {area} {sid}: {type(ex).__name__}: {ex}")
+                    raise
     if not salida:
         raise ValueError("BLS sin series")
     return salida
@@ -598,8 +621,9 @@ def leer_materias():
     try:
         salida["spot_eia"] = _spot_eia()
     except Exception as e:
-        salida["fallos"].append(f"spot EIA: {type(e).__name__}: {e}")
         previo = (PREVIO.get("materias") or {}).get("spot_eia")
+        anteriores = (previo or {}).get("series", [])
+        salida["fallos"].append(fallo_con_previo("spot EIA", e, anteriores, 14))
         if previo:
             salida["spot_eia"] = previo
     if not salida["materias"]:
@@ -616,15 +640,7 @@ def _spot_eia():
     """Precios spot diarios de la EIA (oficial [P], sin clave): se lee la tabla HTML pública «histórico diario» (filas = semanas, 5 columnas lun-vie)."""
     salida = {"fuente": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm", "nivel": "P", "series": []}
     for id_, nombre, unidad, url, yahoo in URL_EIA_SPOT:
-        html_ = None
-        for intento in range(3):
-            try:
-                html_ = descargar(url)
-                break
-            except Exception:
-                time.sleep(2 * (intento + 1))
-        if html_ is None:
-            raise ValueError(f"{id_}: no se pudo descargar")
+        html_ = descargar(url)
         puntos = []
         for m in re.finditer(r"<td class='B6'>(?:&nbsp;)*\s*(\d{4}) (\w{3})-\s*(\d{1,2}) to [^<]*</td>((?:\s*<td class='B3'>[^<]*</td>){5})", html_):
             try:
@@ -651,28 +667,24 @@ def _spot_eia():
 
 
 def leer_ormuz():
-    """Barcos al día por el estrecho de Ormuz (IMF PortWatch, API abierta; dato propio del FMI con retraso de días) [P]."""
+    """Resume el archivo de leer_portwatch.py, que se ejecuta antes en el workflow."""
     import collections
-    params = urllib.parse.urlencode({"where": "portname='Strait of Hormuz' AND date >= '2026-01-01'", "outFields": "date,n_total,n_tanker",
-                                     "orderByFields": "date ASC", "resultRecordCount": "500", "f": "json"})
-    for intento in range(8):  # el servidor de ArcGIS devuelve a ratos «Invalid URL» (400) con la misma consulta: se reintenta
-        respuesta = json.loads(descargar(f"{URL_PORTWATCH}?{params}"))
-        if "features" in respuesta:
-            break
-        time.sleep(3)
-    if "features" not in respuesta:   # 4-nov-2026: la capa devuelve «Invalid URL» (400) siempre, también desde Chrome: cambio del servidor del FMI, no un fallo a ratos
-        raise ValueError(f"PortWatch no devuelve datos tras 8 intentos (respuesta: {respuesta.get('error')}); se conserva el último dato leído")
-    datos = respuesta["features"]
-    filas = [(f["attributes"]["date"][:10], f["attributes"]["n_total"] or 0, f["attributes"]["n_tanker"] or 0) for f in datos]
-    if not filas:
-        raise ValueError("PortWatch no devolvió datos")
+    datos, ultima = leer_portwatch.leer_archivo()
+    leer_portwatch.comprobar_vigencia(ultima, datetime.now(timezone.utc).date())
+    filas = [(f["fecha"], f["total"], f["petroleros"]) for f in datos["serie"]]
     meses = collections.defaultdict(list)
     for fecha, total, petro in filas:
-        meses[fecha[:7]].append((total, petro))
-    mensual = [{"mes": m, "dias": len(v), "total": round(sum(x[0] for x in v) / len(v), 1), "petroleros": round(sum(x[1] for x in v) / len(v), 1)} for m, v in sorted(meses.items())]
+        if fecha >= "2026-01-01":
+            meses[fecha[:7]].append((total, petro))
+    mensual = {m: {"mes": m, "dias": len(v), "total": round(sum(x[0] for x in v) / len(v), 1),
+                   "petroleros": round(sum(x[1] for x in v) / len(v), 1)} for m, v in meses.items()}
+    inicio = filas[0][0]
+    for mes in (PREVIO.get("ormuz") or {}).get("mensual", []):
+        if mes["mes"] + "-01" < inicio:
+            mensual[mes["mes"]] = mes  # conserva los meses que ya no están completos en la ventana diaria
     ultimos = filas[-7:]
-    return {"fuente": "https://portwatch.imf.org/", "nivel": "P", "ultimo": {"fecha": filas[-1][0], "total": filas[-1][1], "petroleros": filas[-1][2]},
-            "media_7d": round(sum(x[1] for x in ultimos) / len(ultimos), 1), "mensual": mensual}
+    return {"fuente": leer_portwatch.PORTAL + "/", "nivel": "P", "ultimo": {"fecha": filas[-1][0], "total": filas[-1][1], "petroleros": filas[-1][2]},
+            "media_7d": round(sum(x[1] for x in ultimos) / len(ultimos), 1), "mensual": [mensual[m] for m in sorted(mensual)], "leido": datos["leido"]}
 
 
 def leer_liquidez():
@@ -689,8 +701,7 @@ def leer_liquidez():
     ant = f"{int(ult[:4]) - 1}{ult[4:]}" if ult else ""
     peticion = urllib.request.Request("https://data-api.ecb.europa.eu/service/data/BSI/M.U2.Y.V.M30.X.I.U2.2300.Z01.A?lastNObservations=13&format=csvdata",
                                       headers={"Accept": "text/csv", "User-Agent": "cartera-joel/1.0 (uso personal)"})
-    with urllib.request.urlopen(peticion, timeout=40) as r:
-        m3 = [(f["TIME_PERIOD"], float(f["OBS_VALUE"])) for f in csv.DictReader(io.StringIO(r.read().decode("utf-8")))]
+    m3 = [(f["TIME_PERIOD"], float(f["OBS_VALUE"])) for f in csv.DictReader(io.StringIO(_bajar(peticion, 40).decode("utf-8")))]
     manual = json.loads(LIQUIDEZ_MANUAL.read_text(encoding="utf-8")) if LIQUIDEZ_MANUAL.exists() else {}
     us_previo = (PREVIO.get("liquidez") or {}).get("us") if isinstance(PREVIO, dict) else None
     if m2:
@@ -707,8 +718,7 @@ def leer_liquidez():
 def _json_url(url, datos=None, cabeceras=None, t=40):
     # «Accept» no es opcional: FRED deja colgada la petición que no lo lleva (visto el 26-dic-2026)
     c = {"User-Agent": "cartera-joel/1.0 (uso personal)", "Accept": "*/*", **(cabeceras or {})}
-    with urllib.request.urlopen(urllib.request.Request(url, data=datos, headers=c), timeout=t) as r:
-        return r.read().decode("utf-8", "replace")
+    return _bajar(urllib.request.Request(url, data=datos, headers=c), t).decode("utf-8", "replace")
 
 
 def _yoy_de_indices(serie):
@@ -798,7 +808,10 @@ def leer_inflacion():
             if retraso > 3:
                 fallos.append(f"inflacion {pid}: el último dato es de {fecha} ({retraso} meses de retraso); revisar la fuente")
         except Exception as e:
-            fallos.append(f"inflacion {pid}: {type(e).__name__}: {e}")
+            if pid in ("jp", "cn"):
+                fallos.append(fallo_con_previo(f"inflacion {pid}", e, [previo[pid]] if pid in previo else [], DIAS_MENSUAL))
+            else:
+                fallos.append(f"inflacion {pid}: {type(e).__name__}: {e}")
             if pid in previo:
                 paises.append(previo[pid])
     if not paises:
@@ -1080,7 +1093,9 @@ def leer_tipos():
         anadir("ue", "Zona euro", "BCE (facilidad de depósito)", _pct(n), n, f, pv, hoy_iso, "BCE, data-api.ecb.europa.eu (FM, DFR)",
                "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html")
     except Exception as e:
-        fallos.append(f"tipo BCE: {type(e).__name__}: {e}")
+        anteriores = [p for p in (PREVIO.get("tipos_vivos") or {}).get("paises", []) if p["jur"] == "ue"]
+        fallos.append(fallo_con_previo("tipo BCE", e, anteriores, 7, campo="dato_de"))
+        filas.extend(anteriores)
     try:    # Banco de Inglaterra: Bank Rate (primaria)
         meses = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
         fmt = lambda t: f"{t.day:02d}/{meses[t.month - 1]}/{t.year}"
@@ -1143,6 +1158,7 @@ def _num(x):
 def leer_bonos():
     """Rendimientos de bonos y letras por plazo (3M a 30A) de fuentes oficiales abiertas. Sin IA."""
     out, fallos = [], []
+    previo = PREVIO.get("bonos") or {}
 
     def anade(pais, nombre, nivel, fuente, plazos, prev, fecha, hist10=None, url=None):
         out.append({"id": pais, "nombre": nombre, "nivel": nivel, "fuente": fuente, "fecha": fecha, "plazos": plazos,
@@ -1152,7 +1168,11 @@ def leer_bonos():
         try:
             f()
         except Exception as e:
-            fallos.append(f"{nombre}: {type(e).__name__}: {e}")
+            if nombre == "Zona euro":
+                anteriores = [p for p in previo.get("paises", []) if p["id"] == "EUR"]
+                fallos.append(fallo_con_previo(nombre, e, anteriores, 7))
+            else:
+                fallos.append(f"{nombre}: {type(e).__name__}: {e}")
 
     def eeuu():
         filas = sorted(csv.DictReader(io.StringIO(descargar(URL_UST))), key=lambda r: datetime.strptime(r["Date"], "%m/%d/%Y"))
@@ -1277,10 +1297,12 @@ def leer_bonos():
             mensual[c] = {"nombre": n, "mes": fechas[int(idx[-1])], "valor": round(obs[idx[-1]][0], 3),
                           "mes_ant": fechas[int(idx[-2])], "valor_ant": round(obs[idx[-2]][0], 3)}
         except Exception as e:
-            fallos.append(f"BCE mensual {c}: {type(e).__name__}: {e}")
+            anterior = (previo.get("mensual10") or {}).get(c)
+            fallos.append(fallo_con_previo(f"BCE mensual {c}", e, [anterior] if anterior else [], DIAS_MENSUAL, campo="mes"))
+            if anterior:
+                mensual[c] = anterior
     paises = {p["id"]: p for p in out}
-    previo = (PREVIO.get("bonos") or {}).get("paises") or []
-    for p in previo:                              # si una fuente falla, se conserva el dato anterior (con su fecha)
+    for p in previo.get("paises", []):             # si una fuente falla, se conserva el dato anterior (con su fecha)
         if p["id"] not in paises:
             out.append(p)
     return {"paises": out, "mensual10": mensual, "fallos": fallos,
@@ -1297,7 +1319,13 @@ def leer_deuda():
         try:
             rend[pais] = funcion()
         except Exception as e:
-            fallos.append(f"{pais}: {type(e).__name__}: {e}")
+            if pais == "EUR":
+                anterior = ((PREVIO.get("deuda") or {}).get("rendimientos") or {}).get(pais)
+                fallos.append(fallo_con_previo(pais, e, [anterior] if anterior else [], 7))
+                if anterior:
+                    rend[pais] = anterior
+            else:
+                fallos.append(f"{pais}: {type(e).__name__}: {e}")
 
     def ust():
         filas = list(csv.DictReader(io.StringIO(descargar(URL_UST))))
@@ -1439,6 +1467,8 @@ def leer_bis_deuda():
     salida = {"fuente": "https://data.bis.org/", "fuente_nombre": "Banco de Pagos Internacionales (BIS)", "nivel": "P", "series": [], "fallos": []}
     paises = {"ES": "España", "XM": "Zona euro", "US": "EE. UU.", "DE": "Alemania", "FR": "Francia", "CN": "China"}
     sect = {"P": "total sector privado", "H": "hogares", "N": "empresas no financieras"}
+    previas = (PREVIO.get("bis_deuda") or {}).get("series", [])
+    conservadas = []
 
     def pedir(ruta, pedazo):
         texto = _json_url(f"https://stats.bis.org/api/v2/data/dataflow/BIS/{ruta}/{pedazo}?lastNObservations=5&format=csv", t=40)
@@ -1460,16 +1490,24 @@ def leer_bis_deuda():
                 salida["series"].append({"id": f"{tema}_{pa.lower()}_{se.lower()}", "tema": tema, "nombre": f"{nombre}: {sect.get(se, se)}", "pais": paises.get(pa, pa), "sector": sect.get(se, se),
                                          "unidad": unidad, "clave": f"BIS {ruta} {pa}.{se}", "valor": v[-1][1], "fecha": f, "anterior": v[-2][1],
                                          "hace_4t": v[0][1] if len(v) == 5 else None, "serie": [p[1] for p in v]})
+            if not any(s["tema"] == tema for s in salida["series"]):
+                raise ValueError("la respuesta no contiene series BIS utilizables")
         except Exception as e:
-            salida["fallos"].append(f"BIS {tema}: {type(e).__name__}: {e} [VERIFICAR] clave alternativa por probar")
+            anteriores = [s for s in previas if s["tema"] == tema]
+            salida["fallos"].append(fallo_con_previo(f"BIS {tema}", e, anteriores, DIAS_TRIMESTRAL))
+            ids = {s["id"] for s in salida["series"]}
+            conservadas.extend(s for s in anteriores if s["id"] not in ids)
     if not salida["series"]:
         raise SinSeries("BIS sin series", salida["fallos"])
+    salida["series"].extend(conservadas)
     return salida
 
 
 def leer_banca():
     """Solvencia y morosidad de los bancos españoles (BCE, dataset SUP, supervisión bancaria) [P]; trimestral, últimos 5 puntos. Códigos confirmados leyendo cada serie (título del BCE)."""
     salida = {"fuente": "https://data.ecb.europa.eu/", "fuente_nombre": "BCE, supervisión bancaria (SUP)", "nivel": "P", "series": [], "fallos": []}
+    por_id = {s["id"]: [s] for s in (PREVIO.get("banca") or {}).get("series", [])}
+    conservadas = []
     defs = (("npl", "I7000", "Morosidad (NPL): préstamos dudosos / préstamos", "%", False), ("cet1", "I4008", "Capital de máxima calidad (CET1)", "% de activos ponderados", True),
             ("lcr", "I3017", "Ratio de cobertura de liquidez (LCR, mínimo 100 %)", "%", True), ("nsfr", "I3214", "Ratio de financiación estable (NSFR, mínimo 100 %)", "%", True))
     for sid, cod, nombre, unidad, _ in defs:
@@ -1488,9 +1526,12 @@ def leer_banca():
                                          "enlace": f"https://data.ecb.europa.eu/data/datasets/SUP/SUP.{clave}", "valor": v[-1][1], "fecha": v[-1][0].replace("-Q", "-T"), "anterior": v[-2][1],
                                          "hace_4t": v[0][1] if len(v) == 5 else None, "serie": [p[1] for p in v]})
             except Exception as e:
-                salida["fallos"].append(f"banca {sid} {grupo}: {type(e).__name__}: {e}")
+                anterior = por_id.get(f"{sid}_{grupo.lower()}", [])
+                salida["fallos"].append(fallo_con_previo(f"banca {sid} {grupo}", e, anterior, DIAS_TRIMESTRAL))
+                conservadas.extend(anterior)
     if not salida["series"]:
         raise SinSeries("BCE SUP sin series", salida["fallos"])
+    salida["series"].extend(conservadas)
     return salida
 
 
@@ -1543,7 +1584,7 @@ LIMITE_S = 600  # tope total de descarga (el paso del workflow corta a los 12 mi
 
 
 def main():
-    global PREVIO
+    global PREVIO, REINTENTOS
     previo = {}
     SOLO = set(sys.argv[1:])  # opcional: «python scripts/actualizar_paneles.py spreads estres bis_deuda» lee solo esas claves y conserva el resto
     if SALIDA.exists():
@@ -1552,6 +1593,7 @@ def main():
         except Exception:
             previo = {}
     PREVIO = previo
+    REINTENTOS = ReintentosHTTP(25)
     salida = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     fallos, leidos = [], set()   # fallos: (bloque, mensaje, causas)
     limite = time.monotonic() + LIMITE_S
@@ -1570,11 +1612,21 @@ def main():
             continue
         try:
             salida[clave] = funcion()
-            salida[clave]["leido"] = salida["leido"]
+            salida[clave].setdefault("leido", salida["leido"])
             leidos.add(clave)     # solo cuentan los fallos de lo leído hoy, no los guardados en bloques antiguos
             fallos += [(clave, f, None) for f in salida[clave].get("fallos", [])]
         except Exception as e:
-            fallos.append((clave, f"{clave}: {type(e).__name__}: {e}", getattr(e, "causas", None)))
+            anterior = previo.get(clave) or {}
+            if clave == "divisas" and es_temporal(e):
+                mensaje = fallo_con_previo(clave, e, anterior.get("divisas", []), 7)
+            elif clave == "liquidez" and es_temporal(e):
+                mensaje = fallo_con_previo(clave, e, [anterior["ea"]] if "ea" in anterior else [], DIAS_MENSUAL)
+            elif clave == "tipos_bis" and es_temporal(e) and not anterior.get("paises"):
+                mensaje = fallo_con_previo(clave, e, [], 7)
+            else:
+                tipo = "FalloTemporal" if es_temporal(e) else type(e).__name__
+                mensaje = f"{clave}: {tipo}: {e}"
+            fallos.append((clave, mensaje, getattr(e, "causas", None)))
             if clave in previo:
                 salida[clave] = previo[clave]
         print(f"[tiempo] {clave}: {time.monotonic() - t0:.1f} s")
@@ -1638,9 +1690,9 @@ def main():
     for f in sin_dato:
         print("SIN DATO en la fuente (no es un fallo):", f)
     for f in temporales:
-        print("AVISO (se conserva lo anterior si existía):", f)
-        if os.environ.get("GITHUB_ACTIONS") and "HTTP Error 403" in f:   # a la vista aunque aún no sea error
-            print(f"::warning::Fuente que rechaza (403), se reintentará: {f}")
+        print("AVISO:", f)
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning::{f}")
     for f in graves:
         print("ERROR:", f)
         if os.environ.get("GITHUB_ACTIONS"):
