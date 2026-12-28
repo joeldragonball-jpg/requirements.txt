@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-28 07:34 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-28 08:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W01 Tipos de interés · Gemini Noticias XRP / XLM de las últimas 24 h
+**Hoy (máx. 3):** Gemini Noticias XRP / XLM de las últimas 24 h
 **Periódicas (próxima):** W01 12-28 · W02 12-29 · W08 12-30 · W05 12-31⚠ · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
@@ -13,7 +13,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Hoy (lun 2026-12-28): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 51 días
-- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-12-26 · `research/prompts/W01-*.md`
+- Fija de hoy (lunes: semana de bancos centrales): **W01 Tipos de interés** (~2 %) · último 2026-12-28 · `research/prompts/W01-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Noticias XRP / XLM de las últimas 24 h** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -28,9 +28,8 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-23 · `research/prompts/W03-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-25 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-25 · `research/prompts/W09-*.md`
-- W01 · Tipos de interés · ~2 % · cada lunes · último 2026-12-26 · `research/prompts/W01-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-26 · `research/prompts/W10-*.md`
-Hechas en este periodo: W04, W07, W08
+Hechas en este periodo: W01, W04, W07, W08
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -83,6 +82,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 
 ## Calendario: próximos 14 días de impacto y qué los cubre
 - 2026-12-30 · España: IPC adelantado de diciembre (INE) (medio) → cubre W01 (Datos macro y tipos)
+- 2026-12-30 · EE. UU.: actas de la reunión de la Fed del 8-9 de diciembre (medio) → cubre W01 (Tipos de interés)
 - 2026-12-31 · Cierre del ejercicio fiscal 2026 (medio) → sin rutina: valorar research EV
 - 2026-12-31 · DTCC: Collateral AppChain en producción (previsto en el 4T d (medio) → cubre W04 (ETF y flujos)
 - 2026-12-31 · Swift: libro mayor en vivo con al menos 19 bancos (previsto  (medio) → sin rutina: valorar research EV
@@ -93,7 +93,6 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
 - 2027-01-08 · UE: posible fin del plazo de ESMA para servicios con stablec (medio) → cubre W03 (Regulación por países)
 - 2027-01-08 · Empleo EE. UU. (informe de diciembre de 2026) (alto) → cubre W01 (Datos macro y tipos)
-- 2027-01-09 · EE. UU.: entra en vigor la orden de FinCEN que veta las tran (medio) → sin rutina: valorar research EV
 
 ## Predicciones que vencen en 14 días
 - #2 · 2026-12-31 · Patrick McHenry, citado por Despeja La X
@@ -107,9 +106,9 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 
 ## Próximas fechas clave
 - 2026-12-30 · España: IPC adelantado de diciembre (INE)
+- 2026-12-30 · EE. UU.: actas de la reunión de la Fed del 8-9 de diciembre
 - 2026-12-31 · Cierre del ejercicio fiscal 2026
 - 2027-01-01 · Modelo 721 (criptomonedas en custodia extranjera)
 - 2027-01-01 · España: SMI de 1.286 euros/mes y revalorización de pensiones 2027
 - 2027-01-03 · EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarity en esta legislatura)
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat)
-- 2027-01-08 · Empleo EE. UU. (informe de diciembre de 2026)
