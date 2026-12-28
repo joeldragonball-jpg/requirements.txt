@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-28 13:20 UTC",
+  "generado_utc": "2026-12-28 21:43 UTC",
   "nivel": "S",
   "ventana": "2025-12-28 a 2026-12-28",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1453,
-  "incidentes_sin_red_mapeada": 183,
+  "total_incidentes_en_fuente": 1468,
+  "incidentes_sin_red_mapeada": 189,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -153,10 +153,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 111,
-        "importe_usd": 248006686.85,
-        "ultimo": "2026-12-26",
+        "n": 115,
+        "importe_usd": 248473274.85,
+        "ultimo": "2026-12-28",
         "casos": [
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Swerve",
+            "importe_usd": 112837,
+            "tecnica": "Incorrect Share Accounting",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-26",
             "nombre": "Curve DEX",
@@ -193,6 +201,27 @@
             "otras_redes": []
           },
           {
+            "fecha": "2026-12-24",
+            "nombre": "Pala NFT Marketplace",
+            "importe_usd": 751,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Klaytn",
+              "polygon"
+            ]
+          },
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Magic Eden",
+            "importe_usd": null,
+            "tecnica": "Token Approval Abuse",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base"
+            ]
+          },
+          {
             "fecha": "2026-12-22",
             "nombre": "CoTrader (Bancor LM fund)",
             "importe_usd": 13976.79,
@@ -201,52 +230,43 @@
             "otras_redes": []
           },
           {
+            "fecha": "2026-12-22",
+            "nombre": "CoinTool (MultiSender)",
+            "importe_usd": 353000,
+            "tecnica": "Proxy Upgrade Hijack",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "bnb"
+            ]
+          },
+          {
             "fecha": "2026-12-19",
             "nombre": "Panoptic V2",
             "importe_usd": 404500,
             "tecnica": "Incorrect Fee Accounting",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-18",
-            "nombre": "Auric Network",
-            "importe_usd": null,
-            "tecnica": "Improper Access Control",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-18",
-            "nombre": "TokenWorks",
-            "importe_usd": null,
-            "tecnica": "Arbitrary External Call",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-17",
-            "nombre": "Flex",
-            "importe_usd": 1180.53,
-            "tecnica": "Missing Input Validation",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-16",
-            "nombre": "Ammalgam DLEX",
-            "importe_usd": 13000,
-            "tecnica": "Liquidation Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
       "puentes": {
-        "n": 31,
-        "importe_usd": 371042562.378132,
-        "ultimo": "2026-12-24",
+        "n": 32,
+        "importe_usd": 371375954.378132,
+        "ultimo": "2026-12-28",
         "casos": [
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Ultron (Bridge)",
+            "importe_usd": 333392,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "avalanche",
+              "bnb",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-12-24",
             "nombre": "Butter Network",
@@ -335,19 +355,11 @@
               "WAX",
               "solana"
             ]
-          },
-          {
-            "fecha": "2026-10-19",
-            "nombre": "Vara Bridge",
-            "importe_usd": 12776,
-            "tecnica": "Proof Verifier Bug",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
       "cex": {
-        "n": 5,
+        "n": 6,
         "importe_usd": 6886740000,
         "ultimo": "2026-12-25",
         "casos": [
@@ -361,6 +373,17 @@
               "Base",
               "Arbitrum",
               "Optimism"
+            ]
+          },
+          {
+            "fecha": "2026-12-23",
+            "nombre": "BitMart",
+            "importe_usd": null,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "bnb",
+              "solana"
             ]
           },
           {
@@ -552,10 +575,21 @@
         ]
       },
       "cex": {
-        "n": 1,
+        "n": 2,
         "importe_usd": 40000000,
-        "ultimo": "2026-11-02",
+        "ultimo": "2026-12-23",
         "casos": [
+          {
+            "fecha": "2026-12-23",
+            "nombre": "BitMart",
+            "importe_usd": null,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "bnb",
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-11-02",
             "nombre": "Mercado Bitcoin",
@@ -579,10 +613,44 @@
     },
     "bnb": {
       "base": {
-        "n": 68,
-        "importe_usd": 99821081.9,
-        "ultimo": "2026-12-21",
+        "n": 72,
+        "importe_usd": 100628443.59,
+        "ultimo": "2026-12-26",
         "casos": [
+          {
+            "fecha": "2026-12-26",
+            "nombre": "Velo Finance",
+            "importe_usd": 425451,
+            "tecnica": "Private Key Compromised",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-24",
+            "nombre": "XimFlow (XMF)",
+            "importe_usd": 20310.69,
+            "tecnica": "Withdrawal Logic Flaw",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Wombat Exchange",
+            "importe_usd": 8600,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-22",
+            "nombre": "CoinTool (MultiSender)",
+            "importe_usd": 353000,
+            "tecnica": "Proxy Upgrade Hijack",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-12-21",
             "nombre": "Reflecto USD (RUSD)",
@@ -630,52 +698,27 @@
             "tecnica": "Arithmetic Error",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-29",
-            "nombre": "POTS Money",
-            "importe_usd": 5724519,
-            "tecnica": "Private Key Compromised",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-26",
-            "nombre": "SVT",
-            "importe_usd": 56800,
-            "tecnica": "Swap Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-24",
-            "nombre": "Biswap V3",
-            "importe_usd": 51000,
-            "tecnica": "Incorrect Share Accounting",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-19",
-            "nombre": "Fluidkey",
-            "importe_usd": 1600000,
-            "tecnica": "Database Breach",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "Base",
-              "Optimism",
-              "Arbitrum",
-              "ethereum",
-              "polygon"
-            ]
           }
         ]
       },
       "puentes": {
-        "n": 14,
-        "importe_usd": 29386797,
-        "ultimo": "2026-12-24",
+        "n": 15,
+        "importe_usd": 29720189,
+        "ultimo": "2026-12-28",
         "casos": [
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Ultron (Bridge)",
+            "importe_usd": 333392,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "avalanche",
+              "ethereum",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-12-24",
             "nombre": "Butter Network",
@@ -773,24 +816,25 @@
               "Arbitrum",
               "ethereum"
             ]
-          },
-          {
-            "fecha": "2026-05-20",
-            "nombre": "MAP Protocol",
-            "importe_usd": 110000,
-            "tecnica": "Infinite Mint",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "ethereum"
-            ]
           }
         ]
       },
       "cex": {
-        "n": 1,
+        "n": 2,
         "importe_usd": 40000000,
-        "ultimo": "2026-11-02",
+        "ultimo": "2026-12-23",
         "casos": [
+          {
+            "fecha": "2026-12-23",
+            "nombre": "BitMart",
+            "importe_usd": null,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "ethereum",
+              "solana"
+            ]
+          },
           {
             "fecha": "2026-11-02",
             "nombre": "Mercado Bitcoin",
@@ -860,10 +904,23 @@
         ]
       },
       "puentes": {
-        "n": 2,
-        "importe_usd": 983868,
-        "ultimo": "2026-07-26",
+        "n": 3,
+        "importe_usd": 1317260,
+        "ultimo": "2026-12-28",
         "casos": [
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Ultron (Bridge)",
+            "importe_usd": 333392,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "bnb",
+              "ethereum",
+              "polygon"
+            ]
+          },
           {
             "fecha": "2026-07-26",
             "nombre": "ChainConnect",
@@ -935,8 +992,8 @@
     },
     "polygon": {
       "base": {
-        "n": 21,
-        "importe_usd": 16957317.47,
+        "n": 22,
+        "importe_usd": 16958068.47,
         "ultimo": "2026-12-25",
         "casos": [
           {
@@ -947,6 +1004,17 @@
             "recuperado_usd": null,
             "otras_redes": [
               "Optimism",
+              "ethereum"
+            ]
+          },
+          {
+            "fecha": "2026-12-24",
+            "nombre": "Pala NFT Marketplace",
+            "importe_usd": 751,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Klaytn",
               "ethereum"
             ]
           },
@@ -1036,22 +1104,27 @@
               "Base",
               "ethereum"
             ]
-          },
-          {
-            "fecha": "2026-09-21",
-            "nombre": "DoinGud",
-            "importe_usd": 35486,
-            "tecnica": "Swap Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
       "puentes": {
-        "n": 3,
-        "importe_usd": 4283868,
-        "ultimo": "2026-12-24",
+        "n": 4,
+        "importe_usd": 4617260,
+        "ultimo": "2026-12-28",
         "casos": [
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Ultron (Bridge)",
+            "importe_usd": 333392,
+            "tecnica": null,
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "avalanche",
+              "bnb",
+              "ethereum"
+            ]
+          },
           {
             "fecha": "2026-12-24",
             "nombre": "Butter Network",
