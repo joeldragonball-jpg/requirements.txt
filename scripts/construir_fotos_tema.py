@@ -12,6 +12,7 @@ MAXF = 6      # fotos por tema (antes 4: se repetían mucho)
 MALAS = re.compile(r'tsunami|hokusai|church|duga|gold bullion bar.*chip|chip gold|ponte|bridge|wine|vino|cathedral interior|sculpture|statue of|bust of|monument|dragon|toy|lego|cartoon|illustration|engraving|a view of the|lithograph|mechanism|diagram|figure|spectra|chart|coolant|thermal|\bpaste\b|^\d{6}-R-\d', re.I)  # 010400-R-…: fotos de archivo en blanco y negro
 # Descartadas a ojo: el título parece bueno pero la foto no sirve.
 VETADAS = {
+ 'The Rare Earth Industry- Including the Manufacture of Incandescent Mantles, Pyrophoric Alloys, and Electrical Glow Lamps - DPLA - 2462ff00d7b6951c3eea2566a210e289 (page 42).jpg',  # página de libro casi en blanco
  'Chahar Youyi Houqi - Xidajing-Dengjia open pit mine - Daliuhaoxiang town IMG 4084 Ulanqab Inner Mongolia.jpg',  # vista aérea sin mina reconocible
  'Open Pit Mine, Near Iron Mountain Area, Utah (73262911).jpg',  # mina de hierro, no tierras raras
  '010412-R-464-018 (33442142306).jpg',
