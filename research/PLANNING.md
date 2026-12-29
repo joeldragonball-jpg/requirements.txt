@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-29 11:40 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-29 13:15 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C331 (12-25) · C61 (12-25) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 869 commits · 414 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 2 commits · 0 movimientos nuevos o reescritos · 77 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mar 2026-12-29): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 52 días
@@ -53,6 +53,7 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+- [alta] 2026-12-29 (0 d) · La deuda pública se abarata y sus intereses suben este martes 29-dic: el bono de EE. UU. a 10 años rinde 5,09 
 - [media] 2026-10-25 (65 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (65 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-28 (62 d) · EE. UU. avisa al Golfo
@@ -60,8 +61,7 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 - [media] 2026-11-03 (56 d) · ataca objetivos iranies en el Estrecho de Ormuz
 - [media] 2026-11-04 (55 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
 - [media] 2026-11-04 (55 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (54 d) · 31 %
-- … y 65 más en el Seguimiento
+- … y 73 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (14) → W03 · Se revisan con la rutina de países
