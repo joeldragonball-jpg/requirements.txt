@@ -1,9 +1,9 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-29 07:35 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-29 08:19 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W02 Deuda y subastas · Gemini Macro y tipos
+**Hoy (máx. 3):** Gemini Macro y tipos
 **Periódicas (próxima):** W02 12-29 · W08 12-30 · W05 12-31⚠ · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W01 01-04 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
@@ -24,12 +24,11 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
 - W05 · Verificación por lotes · ~3 % · cada jueves · último 2026-12-04 · ATRASADA · `research/prompts/W05-*.md`
-- W02 · Deuda y subastas · ~2 % · cada martes · último 2026-12-22 · `research/prompts/W02-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-23 · `research/prompts/W03-*.md`
 - W06 · Voces y predicciones · ~3 % · cada viernes · último 2026-12-25 · `research/prompts/W06-*.md`
 - W09 · Resumen semanal · ~1,5 % · cada viernes · último 2026-12-25 · `research/prompts/W09-*.md`
 - W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-26 · `research/prompts/W10-*.md`
-Hechas en este periodo: W01, W04, W07, W08
+Hechas en este periodo: W01, W02, W04, W07, W08
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
