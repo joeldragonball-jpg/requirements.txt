@@ -1,0 +1,125 @@
+/* Vistas que aún no se han rehecho: mismos colores y letra que la Mezcla */
+html[data-tema=c]{--bg:#16202e;--panel:#1d2a3b;--lin:#31435a;--lin2:#41556f;--tx:#eef1f4;--tx2:#aebbcb;--ac:#ffd166;--nul:#1d2a3b;--s0:#121a26;--s1:#1d2a3b;--s2:#28384d;--zebra:rgba(255,255,255,.035);--serif:"Sitka Banner","Sitka Text",Georgia,"Noto Serif",serif}
+
+#v-noticias .nota[hidden],#v-noticias [hidden]{display:none!important}
+.mzTabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--lin);margin:14px 0}
+.mzTabs button{background:transparent;color:var(--tx2);border:none;border-bottom:3px solid transparent;padding:11px 15px;font-size:15px;cursor:pointer}
+.mzTabs button[aria-pressed=true]{color:var(--ac);border-color:currentColor}
+#v-noticias .nota{border:0;border-bottom:2px solid var(--lin2);border-radius:0;padding:20px 12px;margin:0;background:none;display:flow-root}
+#v-noticias .nota .tit-n{font:600 clamp(21px,1.65vw,30px)/1.22 var(--serif);color:var(--tx);display:block;max-height:none;overflow:visible;margin:0 0 12px}
+#v-noticias .nota .pie,#v-noticias .cab{font-size:14px;color:var(--tx2);margin:6px 0}
+#v-noticias .nota .ver-b{margin:12px 0 0;padding:12px 16px;background:var(--s2);font-size:15px;line-height:1.55;border-radius:4px;overflow-wrap:anywhere}
+#v-noticias .ver-b a{display:block;color:var(--ac)}
+#v-noticias .ver{white-space:normal;display:inline;font-size:15px;overflow:visible}
+#v-noticias .noticias>div{min-width:0}
+#v-noticias .nota figure{margin:0}
+#v-noticias nav.idx,body:has(#v-noticias:not([hidden]):not([style*="display: none"])) #v-noticias nav.idx{display:none!important}
+#v-noticias .nota .ver-b .ver{color:var(--tx)}
+#v-tiempo .barra input[type=text]{min-width:190px;flex:1}
+#v-tiempo .barra details{flex-basis:auto!important}
+#v-tiempo .grid2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(295px,1fr);gap:18px}
+#v-tiempo .grid2 h2,#v-tiempo .lado h3{font:600 21px/1.2 var(--serif)}
+#v-tiempo .lado{max-height:62vh;overflow:auto;background:var(--s0);padding:14px}
+#v-tiempo .carril{min-height:38px;border-bottom:1px solid var(--lin)}
+#v-tiempo .nodo:focus{outline:3px solid var(--tx)}
+#v-tiempo .hecho{font-size:15px;line-height:1.45}
+#v-tiempo .ruler{position:sticky;top:0;background:var(--panel);z-index:2}
+.mzIndice,.mzRuta{display:flex;align-items:center;gap:14px;padding:13px 15px;background:var(--s2);margin-bottom:12px}
+.mzIndice select{flex:1;min-width:0;font-size:15px}
+.mzRuta{justify-content:space-evenly;font:600 22px var(--serif)}.mzRuta strong{color:var(--ac)}
+.mzFull{position:fixed!important;inset:0;z-index:9999;background:var(--bg);overflow:auto;padding:16px}
+#v-deuda .caja h2,#v-bancos .caja h2{font:600 24px/1.3 var(--serif)}
+#v-deuda h3,#v-bancos h3{text-transform:none;letter-spacing:normal}
+.mzHitos{display:flex;gap:14px;overflow:auto;padding:14px 0;scroll-snap-type:x proximity}
+.mzHitos button{flex:0 0 235px;text-align:left;background:none;border:0;border-top:2px solid var(--ac);padding:10px 8px;white-space:normal;scroll-snap-align:start}
+.mzHitos strong,.mzHitos span{display:block;color:var(--ac);font:600 19px var(--serif)}
+.mzHitos span{color:var(--tx)}.mzHitos small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--tx2)}
+.mzHito:focus{outline:2px solid var(--ac)}
+#v-cadenas .cad-subbar{display:flex;flex-wrap:wrap;gap:4px}
+#v-cadenas .cad-subbar button{border-radius:3px}
+#v-cadenas .mzCadBloque{margin:8px 0;border:1px solid var(--lin);background:var(--panel)}
+#v-cadenas .mzCadBloque>summary{cursor:pointer;padding:12px 15px;color:var(--tx);font:600 19px/1.3 var(--serif)}
+#v-paneles h2,#v-matriz h2,#v-cadenas h2{font:600 23px/1.2 var(--serif)}
+#v-paneles th,#v-matriz th{font-size:14px;text-transform:none}
+#v-leyes>[hidden]{display:none!important}
+#v-leyes h2,#v-cumbres h2,#v-espana h2{font:600 23px/1.2 var(--serif)}
+#v-leyes h3,#v-cumbres h3,#v-espana h3{text-transform:none;letter-spacing:normal;font-size:16px}
+#v-leyes .mzTabs button{max-width:320px;white-space:normal;text-align:left}
+.mzGrupos,.mzCaras{display:flex;flex-wrap:wrap;gap:12px}
+.mzCaras span{display:inline-flex;align-items:center;gap:8px}
+.mzGrupos button,#v-geo .cad-sel button{border-radius:4px!important;font-size:15px}
+#v-geo h2,#v-paises h2{font:600 23px/1.2 var(--serif)}
+#v-geo .item{border-bottom:1px solid var(--lin);padding:12px 0}
+.mzTratados article{display:grid;grid-template-columns:minmax(200px,28%) 1fr;gap:10px 24px}
+.mzTratados article p{margin:0}.mzTratados article a{color:var(--ac)}
+#v-voces .mzOrigen{display:inline-block;color:var(--ac);padding:6px 0;overflow-wrap:anywhere}
+#v-voces .mzFalta{display:block;color:var(--ac);font-size:14px}
+#v-voces .voz-fechas{line-height:1.55}
+#v-voces .vz-pie{overflow-wrap:anywhere}
+#v-metodo .caja>div[hidden]{display:none!important}
+#v-metodo h2{font:600 30px var(--serif)}
+#v-metodo .caja>div:not(.mzTabs){display:grid;grid-template-columns:30% 1fr;gap:12px 24px;border-bottom:1px solid var(--lin);padding:14px 0}
+#v-metodo .caja h3{font:600 21px var(--serif);text-transform:none;letter-spacing:normal;color:var(--ac);margin:0}
+#v-metodo p{font-size:16px;line-height:1.55;margin:0}
+.mzZoom{position:absolute;bottom:40px;left:16px;display:flex;gap:4px;z-index:20}
+.mzZoom button,.mzControles button{min-width:36px;height:34px;background:#1d2a3b;color:#eef1f4;border:1px solid #53667c;border-radius:6px;cursor:pointer}
+.mzControles{display:flex;gap:6px;margin:12px 0}
+.mzMapaGrande{position:fixed!important;inset:0;z-index:5000;background:var(--bg)!important;overflow:auto;margin:0!important;padding:14px!important}
+.mzMapaGrande .mapa-i{min-height:50vh}.mzMapaGrande .mi-t{display:grid;align-content:center;min-height:88px;font-size:16px}
+#velas-capa [role=dialog]>div:first-child{overflow-x:auto;scrollbar-width:thin}
+.mzMosaico{position:relative;display:block!important;height:clamp(390px,57vh,880px);overflow:hidden}
+.mzMosaico .mi-t{border:2px solid var(--bg);border-radius:5px!important;display:grid;align-content:center;justify-items:center;box-sizing:border-box;cursor:pointer;line-height:1.15;padding:2px!important}
+.mzMosaico .mi-t:hover,.mzMosaico .mi-t:focus{outline:2px solid var(--ac);outline-offset:-3px}
+.mzMosaico .mi-t small{font-size:12px}
+.mzMosaico .mi-t b{font-size:17px}
+.mzMapaGrande .mzControles{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0}
+
+/* Controles t?ctiles y textos legibles en las vistas antiguas. */
+button,summary{min-height:32px} button{box-sizing:border-box} .mzPlegado{margin:8px 0;color:var(--tx2);font-size:13px}
+
+/* Respetar las pesta?as y preservar el tama?o m?nimo en los gr?ficos antiguos. */
+#v-cadenas .cad-sub[hidden],#v-leyes [hidden],#v-espana [hidden]{display:none!important}
+:is(#v-deuda,#v-paneles,#v-espana,#v-cadenas,#v-leyes) svg text{font-size:max(12px,1em)}
+
+/* Las tablas anchas se desplazan dentro del apartado. */
+.vista,.vista :is(.caja,.lado,.grid2,.cols2,.cols3,.grp,details){min-width:0}
+.vista :is(.caja,.lado,details,td,th){overflow-wrap:anywhere}
+.vista div:has(>table){min-width:0;max-width:100%}
+.vista .mzTabla{overflow-x:auto;max-width:100%}
+#v-matriz table.mat{min-width:760px}
+#v-tiempo .grid2>*{min-width:0}
+@media(max-width:1030px){
+  #v-matriz .grid2{grid-template-columns:minmax(0,1fr)}
+  #v-matriz .lado{position:static;max-height:none}
+}
+@media(max-width:870px){
+  #v-tiempo .grid2{grid-template-columns:minmax(0,1fr)}
+  #v-tiempo .lado{max-height:none}
+  .mzTratados article{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:950px){
+  .vista :not(.mzTabla)>table:not(.mat,.cad-mat){display:block;max-width:100%;overflow-x:auto}
+}
+
+/* Miniatura con crédito completo. Los gráficos insertados conservan su propio ancho. */
+#v-geo .item{display:flow-root}
+#v-geo .item>div:has(>img),#v-noticias .nota>.mzFoto:has(>img){
+  float:left;width:min(34%,220px)!important;height:auto!important;min-height:96px;
+  margin:2px 14px 8px 0!important
+}
+#v-geo .item>div:has(>img)>img:not([aria-hidden]),
+#v-noticias .nota>.mzFoto:has(>img)>img:not([aria-hidden]){aspect-ratio:3/2;height:auto!important}
+#v-geo .item>div:has(>img)>small,#v-noticias .mzFoto:has(>img)>small{
+  position:relative!important;display:block;padding:4px 6px!important;
+  background:var(--s2)!important;color:var(--tx)!important;font-size:12px!important
+}
+#v-noticias .nota .ver-b{display:flow-root}
+
+
+#v-paneles .masonry [hidden]{display:none!important}
+#v-paneles .temas-panel{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#v-paneles .temas-panel button[aria-pressed=true]{color:var(--ac);border-color:var(--ac)}
+/* Segundo nivel de índice */
+.sub-fuera{display:none!important}.sub-solo{column-span:all!important;grid-column:1/-1!important;width:100%!important;max-width:none!important}
+.sub-indice{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;column-span:all}.sub-indice button{cursor:pointer;min-height:36px;font-size:12px}
+.sub-indice button[aria-pressed=true]{color:var(--ac);border-color:var(--ac)}
