@@ -2873,10 +2873,10 @@ function pNoticias(){
       cab.append(el('span','tipo-f','Fuente: '+(m.nivel==='P'?'primaria':m.nivel==='S'?'prensa':'sin clasificar')));
       if(m.caduca)cab.append(el('span',null,'caduca '+m.caduca));
       const vf=verifNoticia(m);
-      const vb=el('div','ver-b '+vf.cl);vb.append(el('span','ver '+vf.cl,vf.t));if(vf.por){const pq=el('div','nota-v','Por qué: '+vf.por);pq.style.marginTop='4px';vb.append(pq)}
+      const vb=el('div','ver-b '+vf.cl);/* si la etiqueta ya repite el «por qué», se deja la etiqueta corta y su fecha */const rep=vf.por&&vf.t.includes(vf.por.slice(-60)),fv=(vf.t.match(/\d{4}-\d\d-\d\d$/)||[''])[0];vb.append(el('span','ver '+vf.cl,rep?vf.t.split(' · ')[0]+(fv?' · '+fv:''):vf.t));if(vf.por){const pq=el('div','nota-v','Por qué: '+vf.por);pq.style.marginTop='4px';vb.append(pq)}
       const pie=el('div','pie');pie.append(document.createTextNode(m.actor));
       if(m.url){pie.append(document.createTextNode(' · '));const a=el('a',null,'abrir noticia');a.href=m.url;a.target='_blank';pie.append(a)}
-      const tn=el('div','txt tit-n',m.texto);if(m.url){tn.style.cursor='pointer';tn.title='Leer aquí';tn.onclick=()=>abrirLector(m.url,m.texto)}const bn=bannerEntidad(m.texto+' '+(m.actor||''),120);if(bn)n.append(bn);n.append(tn);
+      const corte=m.texto.split(/(?<!\b(?:EE|UU|núm|art|Sr|St|aprox|vs))\. (?=[A-ZÁÉÍÓÚÑ«¿])/),tn=el('div','txt tit-n',corte[0]+(corte.length>1?'.':''));if(m.url){tn.style.cursor='pointer';tn.title='Leer aquí';tn.onclick=()=>abrirLector(m.url,m.texto)}const bn=bannerEntidad(m.texto+' '+(m.actor||''),120);if(bn)n.append(bn);n.append(tn);if(corte.length>1)n.append(el('p','mzCuerpo',corte.slice(1).join('. ')));
       n.append(cab,vb,pie);
       return n};
   const cols=el('div','noticias');

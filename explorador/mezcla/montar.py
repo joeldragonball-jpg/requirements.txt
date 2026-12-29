@@ -51,7 +51,7 @@ def adaptar(v):
     })
   });
   act(CAD_SUB.some(x=>x[0]===cadSub)?cadSub:'res')}""")
-    cambia("n.append(cab,vb,pie);","""n.append(tn,cab,pie);
+    cambia("n.append(cab,vb,pie);","""n.append(tn);const cu=n.querySelector(':scope>.mzCuerpo');if(cu)n.append(cu);n.append(cab,pie);
       if(bn){bn.classList.add('mzFoto');n.append(bn)}
       const fuente=typeof m.fuente==='string'&&m.fuente.trim();
       if(fuente){
