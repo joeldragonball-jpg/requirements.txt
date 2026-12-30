@@ -285,6 +285,10 @@ def ultimo_w(ident):
     """Fecha del último informe de la rutina (archivos informes/research/AAAA-MM-DD-Wxx-*.md)."""
     patrones = [f"*-{ident}-*.md"] + EQUIV.get(ident, [])        # también cuenta lo hecho antes de que existiera la rutina
     fechas = [f.name[:10] for pat in patrones for f in (RAIZ / "informes" / "research").glob(pat) if re.match(r"\d{4}-\d{2}-\d{2}", f.name)]
+    if ident == "W05":      # desde el 8-dic la verificación por lotes se anota como apartado del consolidado
+        consolidado = RAIZ / "informes" / "research" / "verificaciones-consolidado.md"
+        if consolidado.exists():
+            fechas += re.findall(r"^## .*W05.*?(\d{4}-\d{2}-\d{2})", consolidado.read_text(encoding="utf-8"), re.M)
     f_git = _fechas_commit_rutina().get(ident)      # 6-dic: la rutina pudo acabar bien y subir con otro nombre de informe
     if f_git:
         fechas.append(f_git)

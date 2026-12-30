@@ -142,3 +142,9 @@ button,summary{min-height:32px} button{box-sizing:border-box} .mzPlegado{margin:
 :is(#v-cadenas,#v-paneles) .mzTabla tr:first-child>th,#v-cadenas .cad-env>table.cad-tkt tr:first-child>th{position:sticky;top:0;z-index:3;background:var(--panel);box-shadow:0 2px 0 var(--ac)}
 :is(#v-cadenas,#v-paneles) .mzTabla tr:first-child>th:first-child{z-index:4}
 #v-cadenas .mzTabla td:first-child{min-width:96px;overflow-wrap:normal;word-break:normal}
+
+/* Hechos geopoliticos: foto y credito junto al texto, en filas compactas. */
+#v-geo .item{padding:8px 0}
+#v-geo .item>div:has(>img){width:130px!important;min-height:0;margin:2px 12px 4px 0!important}
+#v-geo .item>div:has(>img)>small{overflow-wrap:break-word;word-break:normal;font-size:12px!important;line-height:1.25}
+#v-geo .item p{margin:4px 0}
