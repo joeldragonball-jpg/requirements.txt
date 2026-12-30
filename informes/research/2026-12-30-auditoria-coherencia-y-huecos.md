@@ -83,3 +83,6 @@ Con el enlace de Egipto, quedan cinco celdas con etapa y sin enlace: UE (ETF), I
 
 ## No revisado en esta pasada
 Los 1008 enlaces (comprobados por la mañana), las tareas vigiladas (revisadas hoy o el 27-dic) y la web de la CFTC, que pide un control anti-robots que no se salta.
+
+## Duplicados borrados (30-dic, con el OK de Joel)
+D2 y E7 cerrados. Borrados el evento `ev-2026-12-11-aie-informe-petroleo` (con su marca en `eventos/revisados.json`) y la voz v690. Lo único que añadían se ha pasado al evento de la AIE que queda y a v683.

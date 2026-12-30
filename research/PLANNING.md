@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-30 15:17 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-30 15:20 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (8):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 874 commits · 442 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 877 commits · 442 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-30): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 53 días
@@ -46,7 +46,6 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 ## Auditorías abiertas
 - E4 (Baja): Abierto: poner siempre el mes del contrato.
 - E5 (Baja): Abierto: contar por canal de origen.
-- D2 (Baja): Abierto. Dos eventos para el informe de la AIE del 11-dic. Unirlos exige borrar uno; el sobrante es ev-2026-12
 - D4 (Baja): Abierto. El canal Despeja La X sigue escrito de decenas de formas.
 - D5 (Media): En parte. Singapur ya tiene enlace oficial; la celda BRICS resume a varios bancos y no admite uno solo.
 - D6 (Media): Abierto. Nueve plazos vencen mañana, 31-dic (v014, v041, v286, v287, v290, v291, v447, v456, v761). Se cierran
@@ -54,7 +53,6 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 - A5 (Baja): Matizado. En 104 de 814 voces habla el canal, pero 261 llegaron a través de sus vídeos (32 %). El «94 de 792» 
 - A7 (Baja): Abierto. 38 de 225 celdas sin etapa. El 27-dic se dividió entre 263, un total distinto; 24 de las 38 son de po
 - B3 (Baja): Abierto: es una decisión de diseño de Joel.
-- E7 (Baja): Resultado añadido [S, FIA, 16-dic]. Abierto: unirlas exige borrar una.
 - E8 (Baja): Abierto: fallo solo del mensaje final. El bucle de la línea 450 reutiliza la variable r; las comprobaciones se
 - Auditoría mensual W08: última semana del mes (miércoles)
 
