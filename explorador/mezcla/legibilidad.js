@@ -20,7 +20,8 @@
     zona.querySelectorAll('details:not([data-mz-abierto])').forEach(d=>{
       const titulo=d.querySelector(':scope>summary')?.textContent.trim()||'';
       d.dataset.mzAbierto='1';
-      if(!d.matches('.voz-mas,.msec-nota')&&!soloControles.test(titulo)){
+      /* los apéndices muy largos se quedan plegados (30-dic) */
+      if(!d.matches('.voz-mas,.msec-nota,#v-paises details.cerrado-por-defecto,#v-cumbres details.mas')&&!soloControles.test(titulo)){
         d.dataset.auto='1';d.open=true;
       }
     });

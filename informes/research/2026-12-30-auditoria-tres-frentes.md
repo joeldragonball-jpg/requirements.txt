@@ -37,3 +37,6 @@ Ideas sin pestañas nuevas: resumen de 3 líneas por vista, botón "volver arrib
 
 ## Arreglado el mismo día
 Dato 1 (OPEP) y dato 2 (Japón, ahora con The Block 27-oct-2025) corregidos; la cifra del gráfico de la noticia ya sale como Bitcoin (comprobado a 1024x768, con caso añadido en scripts/prueba_datos_orbita.py). El resto del plan sigue pendiente.
+
+## Segunda tanda (30-dic noche)
+Cumbres 57->7 pantallas y Países 36->10 (apéndices plegados); encabezados de la matriz sin cortes (ahora la tabla se desliza de lado); marca «dato viejo» en tipos del BIS e inflación de Japón (la de energía EIA no se ve en la vista nueva); matices de Cuba, Japón, Corea, Senado, BCE y carta a la SEC. Pendiente: Leyes por país sigue en 21 pantallas y Bonos en 17; scripts/probar_orbita.py da plazos de carga agotados al azar.
