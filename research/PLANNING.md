@@ -1,19 +1,19 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-30 07:32 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-30 08:14 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W08 Auditoría mensual · Gemini Cripto y regulación
+**Hoy (máx. 3):** Gemini Cripto y regulación
 **Periódicas (próxima):** W08 12-30 · W05 12-31⚠ · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06 · W04 01-14
 **Bloqueadas (0):** ninguna
 **Parciales (6):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y 
-**Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C331 (12-25) · C61 (12-25) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31)
+**Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 886 commits · 437 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 886 commits · 435 movimientos nuevos o reescritos · 62 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (mié 2026-12-30): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 53 días
-- Fija de hoy (último miércoles del mes: auditoría mensual): **W08 Auditoría mensual** (~4 %) · último 2026-12-27 · `research/prompts/W08-*.md`
+- Fija de hoy (último miércoles del mes: auditoría mensual): **W08 Auditoría mensual** (~4 %) · último 2026-12-30 · `research/prompts/W08-*.md`
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
 - Gemini del día: toca **Cripto y regulación** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
@@ -42,11 +42,15 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 - C483 ◐ en parte · Modelo propio pequeño de noticias (verificado frente a bulo) y velas: aplazado a · Opus L · ~ · `Sigue CLAUDE.md (español, sin recomendaciones). Revisa cuántos ejemplos etiquetados hay en eventos/verificados.json y los votos del bot, y el resultado del experimento Kronos; propone modelo abierto, coste y prueba local con 100 noticias antes de entrenar nada. Sin API de Anthropic ni descargas sin permiso.`
 
 ## Auditorías abiertas
-- D2 (Baja): Abierto: unir en uno.
-- D3 (Baja): Abierto: voces.json lo edita otra sesión.
-- D4 (Baja): Abierto: normalizar.
-- D5 (Media): Abierto.
-- D6 (Media): Abierto: cerrarlos el 1-ene o el 2-ene.
+- E4 (Baja): Abierto: poner siempre el mes del contrato.
+- E5 (Baja): Abierto: contar por canal de origen.
+- D2 (Baja): Abierto. Dos eventos para el informe de la AIE del 11-dic. Unirlos exige borrar uno; el sobrante es ev-2026-12
+- D4 (Baja): Abierto. El canal Despeja La X sigue escrito de decenas de formas.
+- D5 (Media): En parte. Singapur ya tiene enlace oficial; la celda BRICS resume a varios bancos y no admite uno solo.
+- D6 (Media): Abierto. Nueve plazos vencen mañana, 31-dic (v014, v041, v286, v287, v290, v291, v447, v456, v761). Se cierran
+- A3 (Baja): Abierto. Mismas 6 celdas con etapa y sin enlace, todas S: UE ETF, Indonesia (3), Egipto CBDC, Etiopía custodia
+- A5 (Baja): Matizado. En 104 de 814 voces habla el canal, pero 261 llegaron a través de sus vídeos (32 %). El «94 de 792» 
+- A7 (Baja): Abierto. 38 de 225 celdas sin etapa. El 27-dic se dividió entre 263, un total distinto; 24 de las 38 son de po
 - Auditoría mensual W08: última semana del mes (miércoles)
 
 ## Verificaciones abiertas ([VERIFICAR]; las cierra W05 o W08)
@@ -86,12 +90,12 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-31 · DTCC: Collateral AppChain en producción (previsto en el 4T d (medio) → cubre W04 (ETF y flujos)
 - 2026-12-31 · Swift: libro mayor en vivo con al menos 19 bancos (previsto  (medio) → sin rutina: valorar research EV
 - 2026-12-31 · Comité de Basilea: actualización de la revisión del estándar (medio) → sin rutina: valorar research EV
+- 2026-12-31 · Binance: cierre previsto de las cuentas afectadas en España, (medio) → sin rutina: valorar research EV
 - 2027-01-01→03-31 · Modelo 721 (criptomonedas en custodia extranjera) (medio) → sin rutina: valorar research EV
 - 2027-01-01 · España: SMI de 1.286 euros/mes y revalorización de pensiones (medio) → sin rutina: valorar research EV
 - 2027-01-03 · EE. UU.: fin del 119.º Congreso (límite para aprobar la Clar (alto) → cubre W06 (Voces y predicciones)
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
 - 2027-01-08 · UE: posible fin del plazo de ESMA para servicios con stablec (medio) → cubre W03 (Regulación por países)
-- 2027-01-08 · Empleo EE. UU. (informe de diciembre de 2026) (alto) → cubre W01 (Datos macro y tipos)
 
 ## Predicciones que vencen en 14 días
 - #2 · 2026-12-31 · Patrick McHenry, citado por Despeja La X
@@ -107,7 +111,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2026-12-30 · España: IPC adelantado de diciembre (INE)
 - 2026-12-30 · EE. UU.: actas de la reunión de la Fed del 8-9 de diciembre
 - 2026-12-31 · Cierre del ejercicio fiscal 2026
+- 2026-12-31 · Binance: cierre previsto de las cuentas afectadas en España, Francia, Italia y Polonia
 - 2027-01-01 · Modelo 721 (criptomonedas en custodia extranjera)
 - 2027-01-01 · España: SMI de 1.286 euros/mes y revalorización de pensiones 2027
 - 2027-01-03 · EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarity en esta legislatura)
-- 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat)
