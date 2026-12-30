@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-30 13:12 UTC",
+  "generado_utc": "2026-12-30 21:45 UTC",
   "nivel": "S",
   "ventana": "2025-12-30 a 2026-12-30",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1474,
-  "incidentes_sin_red_mapeada": 190,
+  "total_incidentes_en_fuente": 1479,
+  "incidentes_sin_red_mapeada": 193,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -169,8 +169,8 @@
     },
     "ethereum": {
       "base": {
-        "n": 115,
-        "importe_usd": 248473274.85,
+        "n": 117,
+        "importe_usd": 248708847.85,
         "ultimo": "2026-12-28",
         "casos": [
           {
@@ -178,6 +178,14 @@
             "nombre": "Swerve",
             "importe_usd": 112837,
             "tecnica": "Incorrect Share Accounting",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
+          {
+            "fecha": "2026-12-28",
+            "nombre": "Parallel Lending",
+            "importe_usd": 10679,
+            "tecnica": "Withdrawal Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
           },
@@ -217,6 +225,18 @@
             "otras_redes": []
           },
           {
+            "fecha": "2026-12-25",
+            "nombre": "Tizi",
+            "importe_usd": 224894,
+            "tecnica": "Proxy Upgrade Hijack",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "Sei",
+              "plume"
+            ]
+          },
+          {
             "fecha": "2026-12-24",
             "nombre": "Pala NFT Marketplace",
             "importe_usd": 751,
@@ -242,24 +262,6 @@
             "nombre": "CoTrader (Bancor LM fund)",
             "importe_usd": 13976.79,
             "tecnica": "Spot Price Manipulation",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-12-22",
-            "nombre": "CoinTool (MultiSender)",
-            "importe_usd": 353000,
-            "tecnica": "Proxy Upgrade Hijack",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "bnb"
-            ]
-          },
-          {
-            "fecha": "2026-12-19",
-            "nombre": "Panoptic V2",
-            "importe_usd": 404500,
-            "tecnica": "Incorrect Fee Accounting",
             "recuperado_usd": null,
             "otras_redes": []
           }
@@ -1420,10 +1422,23 @@
     },
     "plume": {
       "base": {
-        "n": 0,
-        "importe_usd": 0,
-        "ultimo": null,
-        "casos": []
+        "n": 1,
+        "importe_usd": 224894,
+        "ultimo": "2026-12-25",
+        "casos": [
+          {
+            "fecha": "2026-12-25",
+            "nombre": "Tizi",
+            "importe_usd": 224894,
+            "tecnica": "Proxy Upgrade Hijack",
+            "recuperado_usd": null,
+            "otras_redes": [
+              "Base",
+              "Sei",
+              "ethereum"
+            ]
+          }
+        ]
       },
       "puentes": {
         "n": 0,
