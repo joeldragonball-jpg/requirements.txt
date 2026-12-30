@@ -11,6 +11,7 @@ import collections
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -67,11 +68,16 @@ def main():
     historico = {d["fecha"]: d for d in previo.get("bdns", {}).get("dias", [])}
     for k in range(1, DIAS_BDNS + 1):
         dia = hoy - timedelta(days=k)
-        try:
-            d = bdns_dia(dia)
-            historico[d["fecha"]] = d
-        except Exception as e:
-            fallos.append(f"BDNS {dia:%Y-%m-%d}: {type(e).__name__}: {e}")
+        for intento in (1, 2):  # la BDNS a veces devuelve algo que no es JSON y a la segunda responde bien
+            try:
+                d = bdns_dia(dia)
+                historico[d["fecha"]] = d
+                break
+            except Exception as e:
+                if intento == 2:
+                    fallos.append(f"BDNS {dia:%Y-%m-%d}: {type(e).__name__}: {e}")
+                else:
+                    time.sleep(5)
     dias = [historico[f] for f in sorted(historico)]
     try:
         placsp = placsp_conteo()
@@ -98,7 +104,9 @@ def main():
         print(f"PLACSP: {placsp['entradas_feed']} entradas en el feed, {len(placsp['por_dia'])} días")
     for f in fallos:
         print("AVISO (se conserva lo anterior si existía):", f)
-    return 1 if fallos else 0
+    # Un par de días sueltos sin leer conservan el dato anterior y se anotan en «fallos»; el paso solo falla si la fuente está caída.
+    caidos = sum(f.startswith("BDNS") for f in fallos)
+    return 1 if caidos > 3 or any(f.startswith("PLACSP") for f in fallos) else 0
 
 
 if __name__ == "__main__":
