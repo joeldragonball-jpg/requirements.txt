@@ -89,6 +89,7 @@ pon('tipos',()=>{const c=new Function('BCE','collage','el','LOCN','LOCT','IMGB',
 Promise.all(Object.entries(R).map(async([k,v])=>[k,await Promise.resolve(v).catch(e=>'ERROR '+e.message)])).then(x=>console.log(JSON.stringify(Object.fromEntries(x))));
 """
 TIPOS = [   # (texto real de la Órbita, ilustración esperada)
+    ("En Kraken: bitcoin a unos 48.337 $, XRP a 0,744 $. Frente a las 7:02, bitcoin baja un 0,7 %, XRP un 1,7 % y XLM un 3 %.", "0,7 % | Bitcoin · baja | -1"),
     ("El BCE sube los tipos al 2,75 % por tercera vez este año.", "2,75 % | Banco Central Europeo / Eurosistema · tipo oficial | 1"),
     ("El Banco de Japón sube tipos al 1,5 %, máximo en 31 años.", "1,5 % | Banco de Japón · tipo oficial | 1"),
     ("El Banco de Japón sube su tipo de referencia a un día de alrededor del 1,25 % a alrededor del 1,5 %, en vigor el 21-dic, por 7 votos a 2.", "1,5 % | Banco de Japón · tipo oficial | 1"),
