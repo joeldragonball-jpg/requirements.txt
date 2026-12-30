@@ -427,6 +427,13 @@ def cloudflare():
             if runs:
                 t = datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
                 h = round((AHORA - t).total_seconds() / 3600, 1)
+            if h is None or h > max_h:   # el listado filtrado a veces llega atrasado: se contrasta con el listado sin filtros
+                r3 = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{arch}/runs", params={"per_page": 20}, headers=_cabeceras())
+                nuevas = [x["created_at"] for x in r3.json().get("workflow_runs", []) if x.get("event") == "workflow_dispatch"] if r3.ok else []
+                h3 = round((AHORA - datetime.fromisoformat(max(nuevas).replace("Z", "+00:00"))).total_seconds() / 3600, 1) if nuevas else None
+                if h3 is None or h3 <= max_h:   # sin dato fiable, no se da por caído
+                    hubo_error = True
+                    continue
         except Exception:
             hubo_error = True
             continue
@@ -621,7 +628,7 @@ def construir(con_sesiones=True, nube=False):
     for w in ws:
         w["creado"] = altas.get(w["archivo"], "")[:10] or antes.get(w["archivo"])
         w["hist"] = historial(w["archivo"])
-        if "error" in w["hist"] and "error" not in previo.get(w["archivo"], {"error": 1}):
+        if "error" in w["hist"] and previo.get(w["archivo"], {}).get("total_7d"):   # un anterior vacío no se reutiliza
             w["hist"] = dict(previo[w["archivo"]], antigua=True)
         w["semaforo"] = semaforo(w)
     out = {"generado": AHORA.isoformat()[:16] + "Z", "workflows": ws, "choques_cron": choques(ws),
