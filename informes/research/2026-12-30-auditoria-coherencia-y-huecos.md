@@ -59,3 +59,27 @@ Macro: alta en tipos, media en materias primas (E4). Regulación: media-alta. Ri
 ## Dos cosas a vigilar
 1. Los nueve plazos del 31-dic, Binance incluido: el cierre de cuentas en España solo consta por prensa y correos a clientes [S].
 2. Que las voces nuevas no lleven nivel P si lo leído es prensa.
+
+# Segunda pasada (30-dic, 16:10)
+
+La W08 se lanzó otra vez a mano. No repite la de la mañana: comprueba que sigue en pie, mira lo añadido después y revisa lo que aquella dejó sin mirar (B2, B3, B4 y el resto de voces P).
+
+**Comprobadores después de corregir:** `revisar_explorador.py`, 0 avisos en 1253 movimientos; `coherencia.py`, 19 cifras y 0 avisos; `validar_ids.py`, 589 ids y 0 fallos.
+
+| Id | Gravedad | Hallazgo | Estado |
+|---|---|---|---|
+| B2 | Media | ETF de Hong Kong: 451 M US$ frente a «$4.3 billion». No se contradicen: son 451 M US$ a 30-jun-2026 [P, informe trimestral de la SFC] y 4.300 M a 31-mar-2026 [P, informe anual de la SFC]. | **Cerrado.** El informe anual solo pone «$»; que sean dólares de Hong Kong es cálculo propio: +90 % y +55 % desde el lanzamiento solo cuadran así. |
+| B3 | Baja | El calendario no distingue «cumplido» de «sin revisar». | Abierto: es una decisión de diseño de Joel. |
+| B4 | Baja | Moneda digital de Egipto: se dudaba si el E-Pound era de Marruecos. Es de Egipto [S, Enterprise, 7-jul-2026], en prueba de concepto y con 2030 como objetivo aproximado. | **Cerrada la duda de país.** Falta un documento del banco central que confirme la fase [VERIFICAR]. |
+| E6 | Media | Dos citas ya oficiales faltaban en el calendario: debate de investidura en España (12 y 13-ene) [P, Congreso] y relevo en la presidencia del BCE (8-feb) [P, Servicio Exterior de la UE]. | **Corregido:** dos eventos nuevos. |
+| E7 | Baja | v683 y v690 son el mismo mensaje de la CFTC (mesa sobre derivados 24/7), y ambas seguían «sin leer el resultado» 15 días después. | Resultado añadido [S, FIA, 16-dic]. Abierto: unirlas exige borrar una. |
+| E8 | Baja | `revisar_explorador.py` termina diciendo «Radar regulatorio: 0 celdas» cuando hay 225. | Abierto: fallo solo del mensaje final. El bucle de la línea 450 reutiliza la variable `r`; las comprobaciones se hacen antes y sí recorren las celdas. Arreglo: cambiar el nombre de esa variable. |
+
+## Niveles de evidencia
+De 815 voces, 345 son P. Se ha mirado el dominio de todas y la ficha de las 47 que no enlazan a un organismo o empresa evidente (X, YouTube, transcripciones, notas de prensa). Ninguna más baja de nivel: enlazan a la cuenta oficial, la transcripción o el comunicado del propio autor. No se ha releído la fuente de las 345.
+
+## Egipto y A3
+Con el enlace de Egipto, quedan cinco celdas con etapa y sin enlace: UE (ETF), Indonesia (tres) y Etiopía (custodia).
+
+## No revisado en esta pasada
+Los 1008 enlaces (comprobados por la mañana), las tareas vigiladas (revisadas hoy o el 27-dic) y la web de la CFTC, que pide un control anti-robots que no se salta.
