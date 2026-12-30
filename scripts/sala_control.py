@@ -118,6 +118,11 @@ def historial(archivo):
             return {"error": f"HTTP {r.status_code}"}
         dj = r.json()
         runs = dj.get("workflow_runs", [])
+        if not runs:   # GitHub a veces responde «0 ejecuciones» con las ejecuciones ahí: se contrasta sin filtro de fecha antes de dar rojo
+            r3 = _get(f"https://api.github.com/repos/{REPO}/actions/workflows/{archivo}/runs", params={"per_page": 1}, headers=_cabeceras(), timeout=20)
+            ult3 = r3.json().get("workflow_runs", []) if r3.ok else None
+            if ult3 is None or (ult3 and ult3[0]["created_at"] >= (AHORA - timedelta(days=7)).strftime("%Y-%m-%d")):
+                return {"error": "GitHub devolvió el historial vacío"}
         total_api = dj.get("total_count", len(runs))
         fallos_api = None
         if total_api > len(runs):   # la página llega a 100: pedir solo el contador de fallos
