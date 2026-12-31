@@ -129,6 +129,12 @@ jobs:
           python scripts/leer_validadores.py || { echo "::warning::Paso fallido: leer_validadores.py"; f=1; }
           exit $f
 
+      # leer_liquidez.py necesita pdftotext (PDF del Banco de Japón) y la imagen de GitHub no siempre lo trae
+      - name: Instalar pdftotext
+        continue-on-error: true
+        timeout-minutes: 4
+        run: command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+
       - name: Leer liquidez global (Fed, BCE, BoJ, PBoC)
         id: liquidez
         continue-on-error: true
