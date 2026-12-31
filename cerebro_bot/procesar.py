@@ -217,5 +217,7 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        telegram("sendMessage", chat_id=TG_CHAT, text=f"❌ No he podido añadir {NOMBRE or 'el material'} a tu cerebro: {e}")
-        raise
+        # Los errores de red incluyen la dirección completa, y esa dirección lleva la clave del bot: se tapa siempre
+        error = str(e).replace(TG_TOKEN, "***") if TG_TOKEN else str(e)
+        telegram("sendMessage", chat_id=TG_CHAT, text=f"❌ No he podido añadir {NOMBRE or 'el material'} a tu cerebro: {error}")
+        raise SystemExit(f"{type(e).__name__}: {error}") from None

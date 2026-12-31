@@ -2879,9 +2879,18 @@ function verifNoticia(m){
   if(imp&&dias(m.fecha)>7)return {cl:'alerta',t:'◐ Sin contrastar (más de 7 días)'};
   return {cl:'sc',t:'◐ Sin contrastar'};
 }
+/* BOE y SEC leídos en su fuente (explorador/oficiales.json) */
+function bOficiales(fp){
+  const O=D.oficiales;if(!O||!(O.items||[]).length||(fp&&fp!=='es'&&fp!=='eeuu'))return null;
+  const L=O.items.filter(x=>!fp||x.org===(fp==='es'?'BOE':'SEC')).sort((a,b)=>b.fecha.localeCompare(a.fecha));if(!L.length)return null;
+  const c=el('div','caja'),det=el('details');det.dataset.mzAbierto='1';det.className='cerrado-por-defecto';/* nace plegado: que la capa de legibilidad no lo abra */const su=el('summary',null,'Documentos oficiales del BOE y la SEC, explicados en claro ('+L.length+') · el último, del '+L[0].fecha);su.style.cssText='cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px';su.prepend(el('span',null,'▸'));det.ontoggle=()=>su.firstChild.textContent=det.open?'▾':'▸';det.append(su,el('p','nota-v',O.nota+' Revisado: '+O._actualizado+'.'));c.append(det);
+  const g=el('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:10px';
+  L.forEach(x=>{const d=el('div','cx-card');const et=el('small',null,x.org+' · '+x.fecha);et.style.display='block';d.append(et,el('b',null,x.titulo),el('p',null,'En claro: '+x.en_claro),el('div','nota-v',x.estado));const a=el('a',null,'leer el documento ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';d.append(a);g.append(d)});
+  det.append(g);return c}
 function pNoticias(){
   setTimeout(()=>{const n=[...document.querySelectorAll('nav.idx')].find(x=>x.offsetHeight);document.documentElement.style.setProperty('--idx-h',(n&&getComputedStyle(n).position==='sticky'?n.offsetHeight:0)+'px')},400);
   const s=$('v-noticias');s.textContent='';
+  {const bo=bOficiales($('fpais').value);if(bo)s.append(bo)}
   const c=el('div','caja');c.append(el('h2',null,'Antigüedad de la noticia (24 h · 7 días · 30 días)'));
   const g={n24:[],n7:[],n30:[],arch:[],prox:[]};
   for(const m of D.movimientos.filter(paisOk)){const a=dias(m.fecha);if(a<0)g.prox.push(m);else if(a<=1)g.n24.push(m);else if(a<=7)g.n7.push(m);else if(a<=30)g.n30.push(m);else g.arch.push(m)}
@@ -3869,6 +3878,8 @@ function pHistoria(){const s=$('v-historia');s.textContent='';const c=el('div','
   T.forEach(([n],i)=>{const b=el('button','vela-bt',n);b.type='button';b.onclick=()=>pinta(i);bar.append(b)});
   const f=el('input');f.type='search';f.placeholder='Ficha de un tema: DTCC, Japón, BCE…';f.style.cssText='margin:8px 0;padding:8px 10px;width:min(360px,100%);min-height:40px;background:var(--bg);color:var(--tx);border:1px solid var(--lin);border-radius:8px;font:inherit';f.onkeydown=e=>{if(e.key==='Enter'&&f.value.trim().length>2)fichaTema(f.value.trim())};
   c.append(el('h2',null,'Historia, hilos y relaciones'),f,bar,host);s.append(c);pinta(Math.min(hiSub,T.length-1))}
+/* Solo se abren direcciones web o de correo: un enlace con otro esquema (javascript:, data:…) no hace nada y el texto se queda. */
+['click','auxclick','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&!a.download&&/^[a-z][a-z0-9+.-]*:/i.test(a.getAttribute('href').trim())&&!/^(https?|mailto):/i.test(a.getAttribute('href').trim()))e.preventDefault()},true));
 /* Enlace caído: se abre la copia de Internet Archive (scripts/salud_fuentes.py). La fuente original no se toca. */
 ['click','auxclick','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;const c=(D.rotos||{})[a.getAttribute('href')];if(c){a.setAttribute('href',c);a.title='La página original ya no está; se abre la copia de Internet Archive'}},true));
 function pMetodo(){
@@ -5351,7 +5362,7 @@ function cxOferta(){
   const c=cxCaja('Cada token: cuánto hay, qué se quema, qué se bloquea y cuánto se puede cambiar','cad-oferta');
   c.append(el('p','nota-v',J.aviso+' Actualizado: '+J._actualizado+'.'));
   c.append(el('p','nota-v','En claro: «en circulación» es la parte del total que ya está suelta. «Profundidad ±2 %» es cuánto hay en órdenes visibles antes de mover el precio un 2 % (en Coinbase, Kraken y Binance); para pagos grandes importa más que la cantidad de monedas que existen.'));
-  const L=Object.entries(J.tokens).map(([id,t])=>({id,t,m:t.mercado||{}}));
+  const L=Object.entries(J.tokens||{}).map(([id,t])=>({id,t,m:t.mercado||{}}));
   const val=(m,k)=>m[k]&&m[k].valor!=null?m[k].valor:null;
   const mill=x=>x==null?cxVac():miles(num(x/1e6,x<1e8?1:0))+' M';
   const marca=()=>el('span','cx-vac','[VERIFICAR]');
@@ -5375,7 +5386,7 @@ function cxOferta(){
   c.append(el('p','nota-v','Cantidades y volumen: CoinGecko (agregador; el volumen puede incluir operativa ficticia). Profundidad: libros de cada plaza leídos una sola vez.'));
   c.append(el('h3',null,'Elige un token para ver el detalle y sus fuentes'));
   botones=el('div','cad-sel');L.forEach(r=>{const b=el('button','cad-bt',r.t.token);b.type='button';b.dataset.id=r.id;b.onclick=()=>ver(r.id);botones.append(b)});
-  c.append(botones,host);ver(L[0].id);
+  c.append(botones,host);if(L.length)ver(L[0].id);else host.append(el('p','cx-vac','Sin datos de tokens en esta actualización.'));
   const P=J.casos_pagos_transfronterizos||[];
   if(P.length)c.append(el('h3',null,'En un pago entre países, ¿hace falta el token?'),scrollX(tabla([{t:'Caso',f:r=>r.caso},{t:'¿Necesita el token de la red?',f:r=>r.necesita_token_de_red},{t:'¿Importa la cantidad que hay?',f:r=>r.puede_importar_la_oferta}],P)),el('p','nota-v','[RAZONADO]: deducido de las fuentes; no es una previsión de precio.'));
   return c}
@@ -5734,7 +5745,7 @@ let PAN_MODO='otros';
 function curvaBonos(){
   const M=D.mercados;if(!M)return null;const R=M.filas.filter(f=>f.bloque==='Bonos'&&/Curva del Tesoro/.test(f.nombre)&&f.valor!=null);
   const pl=r=>{const m=r.nombre.match(/· (\d+) (meses|años)/);return m?(m[2]==='meses'?+m[1]/12:+m[1]):null};
-  const pts=R.map(r=>({x:pl(r),y:r.valor,n:r.nombre.replace(/.*· /,'').replace(/ \(.*/,''),pb:r.v1,f:r.fecha})).filter(p=>p.x!=null).sort((a,b)=>a.x-b.x);if(pts.length<3)return null;
+  const pts=R.map(r=>({x:pl(r),y:r.valor,n:r.nombre.replace(/.*· /,'').replace(/ \(.*/,'').replace(/[<>&]/g,''),pb:r.v1,f:r.fecha})).filter(p=>p.x!=null).sort((a,b)=>a.x-b.x);if(pts.length<3)return null;
   const c=el('div','caja');c.append(el('h2',null,'Curva de rendimientos del Tesoro de EE. UU.'));const g=el('div');g.style.cssText='display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:center';
   const W=720,H=300,pd=44,mn=Math.min(...pts.map(p=>p.y))-.2,mx=Math.max(...pts.map(p=>p.y))+.2,X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-mn)/(mx-mn)*(H-2*pd);
   let sv='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Curva de rendimientos">';

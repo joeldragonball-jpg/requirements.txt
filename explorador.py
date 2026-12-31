@@ -340,6 +340,10 @@ def _html(conceptos, publico=False, aparte=None):
         datos["paneles"] = json.loads((CARPETA / "paneles.json").read_text(encoding="utf-8"))
     except Exception:
         datos["paneles"] = None
+    try:                              # 31-dic: BOE y SEC leídos y resumidos (los añade la rutina de noticias)
+        datos["oficiales"] = json.loads((CARPETA / "oficiales.json").read_text(encoding="utf-8"))
+    except Exception:
+        datos["oficiales"] = None
     try:                              # 1-dic: qué se está votando, aprobando o aplicando ahora (XRPL, Stellar, regulación)
         datos["en_curso"] = json.loads((CARPETA / "en-curso.json").read_text(encoding="utf-8"))
     except Exception:
