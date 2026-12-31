@@ -1,10 +1,10 @@
 {
-  "generado_utc": "2026-12-31 13:14 UTC",
+  "generado_utc": "2026-12-31 21:46 UTC",
   "nivel": "S",
   "ventana": "2025-12-31 a 2026-12-31",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1479,
-  "incidentes_sin_red_mapeada": 193,
+  "total_incidentes_en_fuente": 1483,
+  "incidentes_sin_red_mapeada": 195,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
     "Atribución doble: un hack de puente suele figurar en las dos redes que conecta; no sumar importes entre redes.",
@@ -674,10 +674,18 @@
     },
     "bnb": {
       "base": {
-        "n": 72,
-        "importe_usd": 100628443.59,
-        "ultimo": "2026-12-26",
+        "n": 73,
+        "importe_usd": 100772143.59,
+        "ultimo": "2026-12-30",
         "casos": [
+          {
+            "fecha": "2026-12-30",
+            "nombre": "FlashMall",
+            "importe_usd": 143700,
+            "tecnica": "Missing Input Validation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-26",
             "nombre": "Velo Finance",
@@ -749,14 +757,6 @@
             "nombre": "MSTFinance",
             "importe_usd": 1185474,
             "tecnica": "Reward Logic Flaw",
-            "recuperado_usd": null,
-            "otras_redes": []
-          },
-          {
-            "fecha": "2026-11-29",
-            "nombre": "EYEONTHESKY (EOS)",
-            "importe_usd": 68700,
-            "tecnica": "Arithmetic Error",
             "recuperado_usd": null,
             "otras_redes": []
           }
@@ -1083,10 +1083,18 @@
     },
     "polygon": {
       "base": {
-        "n": 22,
-        "importe_usd": 16958068.47,
-        "ultimo": "2026-12-25",
+        "n": 23,
+        "importe_usd": 17091579.47,
+        "ultimo": "2026-12-30",
         "casos": [
+          {
+            "fecha": "2026-12-30",
+            "nombre": "WhaleBit CES",
+            "importe_usd": 133511,
+            "tecnica": "Spot Price Manipulation",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-25",
             "nombre": "Sifi",
@@ -1183,18 +1191,6 @@
             "tecnica": "Withdrawal Logic Flaw",
             "recuperado_usd": null,
             "otras_redes": []
-          },
-          {
-            "fecha": "2026-09-24",
-            "nombre": "Limit Break Payment Processor",
-            "importe_usd": 1800000,
-            "tecnica": "Token Approval Abuse",
-            "recuperado_usd": null,
-            "otras_redes": [
-              "ApeChain",
-              "Base",
-              "ethereum"
-            ]
           }
         ]
       },
