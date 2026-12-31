@@ -77,7 +77,7 @@ def adaptar(v):
     cambia("hechos y noticias en las últimas 24 horas y ","hechos y noticias entre hoy y ayer y ")
     cambia("en la última semana. Lo que más se repite: ","desde hace siete días. Lo que más se repite: ")
     cambia("Los datos fechados con su fuente van en columnas por antigüedad; lo anterior a 30 días pasa al archivo.","El archivo reúne todos los hechos pasados.")
-    cambia("ctl.append(dcp);","ctl.insertBefore(q,sr);ctl.append(dcp);q.setAttribute('aria-label','Buscar en los hechos');")
+    cambia("ctl.append(dcp);","ctl.append(dcp);q.setAttribute('aria-label','Buscar en los hechos');")
     cambia("n.onclick=()=>{selMov=mv;pTiempo()};eje.append(n)", """n.onclick=()=>{selMov=mv;pTiempo()};n.setAttribute('role','button');n.tabIndex=0;n.setAttribute('aria-label',n.title);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}};eje.append(n)""")
     cambia("g.append(izq,lado);c.append(g);s.append(c);","""if(selMov){const volver=el('button',null,'Volver a los hechos');volver.onclick=()=>{selMov=null;pTiempo()};lado.prepend(volver)}
     izq.prepend(el('h2',null,tot+' movimientos en '+(D.capas.length-capasOff.size)+' capas'));

@@ -1266,7 +1266,7 @@ function resumenPestana(id){
   let t=null;
   try{
   if(id==='noticias'){const n1=rec(1).length,n7=rec(7).length,top=cn(rec(7),m=>capaNom(m.capa)).slice(0,2).map(x=>x[0]).join(' y ');t=n1+' hechos y noticias en las últimas 24 horas y '+n7+' en la última semana. Lo que más se repite: '+(top||'—')+'. Los datos fechados con su fuente van en columnas por antigüedad; lo anterior a 30 días pasa al archivo.'}
-  else if(id==='tiempo'){const r=rec(30),top=cn(r,m=>capaNom(m.capa)).slice(0,3).map(x=>x[0]+' ('+x[1]+')').join(', ');t=M.length+' hechos en '+D.capas.length+' capas; '+r.length+' en los últimos 30 días ('+top+'). Pulsa un punto para ver el hecho completo, su fuente y su nivel de certeza a la derecha.'}
+  else if(id==='tiempo'){const r=rec(30),top=cn(r,m=>capaNom(m.capa)).slice(0,3).map(x=>x[0]+' ('+x[1]+')').join(', ');t=M.length+' hechos en '+D.capas.length+' capas; '+r.length+' en los últimos 30 días ('+top+'). Pulsa un punto para ver el hecho completo, su fuente y su nivel de certeza.'}
   else if(id==='calendario'){const K=D.calendario_oficial,ev=K?(K.eventos||[]).filter(e=>e.fecha>=HOYS).sort((a,b)=>a.fecha<b.fecha?-1:1):[];const alto=ev.filter(e=>/alto/i.test(e.impacto||e.importancia||''));const prox=ev.slice(0,2).map(e=>e.fecha.slice(5)+' '+e.evento).join(' · ');t=ev.length+' citas oficiales por delante'+(prox?'. Las siguientes: '+prox:'')+'. La hora es la del país del organismo salvo que se diga otra.'}
   else if(id==='fondos'){const ix=((P&&P.indices||{}).indices||[]).filter(x=>x.cambio_1d!=null&&!/futuro|vix/i.test(x.nombre)).sort((a,b)=>b.cambio_1d-a.cambio_1d);if(ix.length){const a=ix[0],b=ix[ix.length-1];t='Último día: '+a.nombre+' '+(a.cambio_1d>0?'+':'')+num(a.cambio_1d,2)+' % es lo que más sube y '+b.nombre+' '+(b.cambio_1d>0?'+':'')+num(b.cambio_1d,2)+' % lo que menos. Debajo, ETF cripto, 13F, salidas a bolsa y tu seguimiento; pulsa «Ver velas» en cualquier fila.'}}
   else if(id==='empresas'){const n=((D.fichas_activos||{}).fichas||[]).filter(f=>/^emp-/.test(f.id)).length;t='Las 20 mayores de cada índice con su peso y rentabilidad por plazos, y '+n+' fichas de empresas con cifras de la SEC. La capitalización va en miles de millones de dólares («mil M$»).'}
@@ -2388,7 +2388,7 @@ function panelesGrupo(gid){
   return L}
 
 /* ---------- 3 · Línea de tiempo ---------- */
-let capasOff=new Set(),rango='30',buscaTL='',soloRx=false,focoTL='';
+let capasOff=new Set(),rango='30',buscaTL='',soloRx=false,focoTL='',tlCapas=false,tlVisto=null;
 /* C224 · foco por potencia o conflicto con color propio; los conflictos salen primero en «Lo más reciente» */
 const POT_TL=[['EE. UU.','#d6d6da',['EE. UU.']],['China','#ff6b6b',['China','Hong Kong','Taiwán']],['Rusia','#bdbdc2',['Rusia']],['UE','#2fe08f',['Unión Europea','Zona euro','Alemania','Francia','Italia']],['India','#ff9f43',['India']],['Japón','#ffd166',['Japón']],['Reino Unido','#e6e6e8',['Reino Unido']],['España','#ff8fb1',['España']]];
 const CONF_TL=['Irán','Rusia','Ucrania','Israel','Palestina','Siria','Yemen','Taiwán'];
@@ -2402,9 +2402,9 @@ function pTiempo(){
   const sr=el('select');for(const [v,t] of [['7','Últimos 7 días'],['14','Últimos 14 días'],['30','Últimos 30 días'],['90','Últimos 90 días'],['365','Último año'],['todo','Todo el periodo']]){const o=el('option',null,t);o.value=v;if(v===rango)o.selected=true;sr.append(o)}
   sr.onchange=()=>{rango=sr.value;pTiempo()};
   const q=el('input');q.type='text';q.placeholder='Buscar (Pontes, OCC, DTCC…)';q.value=buscaTL;q.oninput=()=>{buscaTL=q.value;clearTimeout(q.t);q.t=setTimeout(pTiempo,250)};
-  ctl.append(el('span',null,'Rango'),sr,q);
-  const dcp=el('details');dcp.style.cssText='flex-basis:100%';dcp.open=capasOff.size>0;
-  const scp=el('summary',null,'Capas visibles: '+(D.capas.length-capasOff.size)+' de '+D.capas.length);scp.style.cursor='pointer';dcp.append(scp);
+  const lr=el('label',null,'Rango ');lr.append(sr);ctl.append(q,lr);
+  const dcp=el('details');dcp.className='cerrado-por-defecto';dcp.dataset.mzAbierto='1';dcp.open=tlCapas;dcp.ontoggle=()=>{tlCapas=dcp.open;dcp.style.flexBasis=dcp.open?'100%':'auto'};
+  const scp=el('summary',null,'Elegir capas: '+(D.capas.length-capasOff.size)+' de '+D.capas.length);scp.style.cursor='pointer';dcp.append(scp);
   const wcp=el('div');wcp.style.cssText='display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px';dcp.append(wcp);
   for(const cp of D.capas){const l=el('label');const k=el('input');k.type='checkbox';k.checked=!capasOff.has(cp.id);k.onchange=()=>{k.checked?capasOff.delete(cp.id):capasOff.add(cp.id);pTiempo()};l.append(k,document.createTextNode(' '+cp.nombre));wcp.append(l)}
   ctl.append(dcp);
@@ -2415,7 +2415,7 @@ function pTiempo(){
   chipF('conf','⚔ Conflictos y guerras','#ff6b6b');POT_TL.forEach(x=>chipF(x[0],x[0],x[1]));
   c.append(fb);
   if(reac.length)c.append(panelReac());
-  else{const nrx=D.movimientos.filter(m=>!reacMotivo(m)).length;const ay=el('div','rx-ayuda');const ic=el('i');ay.append(ic,el('b',null,''+nrx+' hechos tienen reacción de precios'),document.createTextNode(': los puntos con aro claro. Haz clic en uno y pulsa «Ver reacción» (hasta 3 a la vez) para superponer Brent, bitcoin, stablecoins, etc. alrededor de esa fecha.'));c.append(ay)}
+  else{const nrx=D.movimientos.filter(m=>!reacMotivo(m)).length;c.append(el('p','nota-v','Los puntos con aro claro ('+nrx+') tienen reacción de precios: toca uno y pulsa «Ver reacción» para comparar hasta 3.'))}
   const g=el('div','grid2');const izq=el('div');
   let ini=new Date(Math.min(...D.movimientos.map(m=>+new Date(m.fecha))));
   if(rango!=='todo'){const x=new Date(HOY);x.setDate(x.getDate()-Number(rango));ini=x}
@@ -2446,6 +2446,8 @@ function pTiempo(){
     if(!vis.length)lado.append(el('p','nota-v','Ningún movimiento con este rango o filtro; prueba «Todo el periodo».'))}
   else fichaMov(lado,selMov);
   g.append(izq,lado);c.append(g);s.append(c);
+  /* en tablet estrecha la ficha queda debajo del gráfico: al tocar un punto se baja hasta ella */
+  if(selMov&&selMov!==tlVisto&&lado.offsetTop>izq.offsetTop+40)lado.scrollIntoView({block:'start',behavior:'smooth'});tlVisto=selMov;
 }
 /* C213 · enlaces entre datos: de un hecho, evento o voz se salta a la ficha de país, a la línea de tiempo (por capa o país) o a Voces */
 const saltar=id=>{try{if(window.parent&&window.parent.irVista&&window.parent!==window)return window.parent.irVista(id)}catch(e){}ir(id)};
