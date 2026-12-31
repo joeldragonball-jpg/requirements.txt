@@ -26,6 +26,10 @@ MAX_SIN_LEER = 48 * 3600     # segundos
 FASES = {"RDG1": "primera lectura", "RDG2": "segunda lectura", "RDG3": "conciliación (tercera lectura)"}
 
 
+class CierreAnunciado(Exception):
+    """La Eurocámara avisa de que el servicio está cerrado (vacaciones): no es un fallo del bot."""
+
+
 def bajar(expediente, intentos=3):
     req = urllib.request.Request(API.format(expediente), headers={"User-Agent": "cartera-github/1.0", "Accept": "application/ld+json"})
     for n in range(1, intentos + 1):
@@ -33,6 +37,8 @@ def bajar(expediente, intentos=3):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read(8_000_000))
         except urllib.error.HTTPError as e:
+            if e.code == 503 and b"Planned holiday closure" in e.read(20_000):
+                raise CierreAnunciado from e
             if n == intentos or e.code < 500:      # un 4xx no mejora reintentando (y un 429 no se insiste)
                 raise
         except Exception:
@@ -111,13 +117,16 @@ def main():
     expedientes = json.loads(LISTA.read_text(encoding="utf-8"))["expedientes"]
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    fallos = []
+    fallos, cerrados = [], 0
     for n, x in enumerate(expedientes):
         ident = x["id"]
         if n:
             time.sleep(2)
         try:
             fase, ref, actos = leer(bajar(ident), ident)
+        except CierreAnunciado:
+            cerrados += 1
+            continue
         except Exception as e:  # noqa: BLE001
             fallos.append(f"{ident} ({type(e).__name__} {getattr(e, 'code', '')})".replace(" )", ")"))
             continue
@@ -132,6 +141,8 @@ def main():
         guardar(estado)      # tras cada expediente: si falla un envío posterior, no se repiten los ya avisados
         print(f"{ident}: {len(lineas)} novedades{' (primera vez: solo se apuntó)' if previo is None else ''}. Fase {fase or '?'}, {len(actos)} actos.")
     rojo = False
+    if cerrados:
+        print(f"::notice::Servicio de la Eurocámara cerrado por vacaciones (aviso suyo): {cerrados} expedientes sin mirar.")
     if len(fallos) == len(expedientes):     # no se lee nada: solo es un error si dura más de 48 h
         rojo = time.time() - estado.setdefault("_todo_falla_desde", time.time()) > MAX_SIN_LEER
     else:
