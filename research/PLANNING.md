@@ -1,18 +1,18 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-31 05:50 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-31 07:13 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** R00 Apertura del día · W05 Verificación por lotes · Gemini ETF y flujos
+**Hoy (máx. 3):** W05 Verificación por lotes · Gemini ETF y flujos
 **Periódicas (próxima):** W05 12-31 · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06 · W04 01-14 · W08 01-27
 **Bloqueadas (1):** C507 (Joel elige)
 **Parciales (8):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (12-31) · C340 (12-31) · C341 (12-31) · C342 (12-31) · C68B (12-31) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 904 commits · 441 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 905 commits · 453 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-31): solo lo casi obligatorio
-- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 53 días
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 54 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -62,13 +62,13 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
 - [alta] 2026-12-30 (1 d) · Actas de la Fed de diciembre: fuente primaria.
 - [alta] 2026-12-30 (1 d) · La Fed respaldó la subida y ve la inflación «estancada».
+- [alta] 2026-12-30 (1 d) · Donald Trump estudia volver a los ataques a gran escala contra Irán para forzarle a negociar, según responsabl
 - [media] 2026-10-25 (67 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (67 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-28 (64 d) · EE. UU. avisa al Golfo
 - [media] 2026-11-03 (58 d) · ataca objetivos iranies en el Estrecho de Ormuz
 - [media] 2026-11-04 (57 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (57 d) · Las probabilidades de CLARITY bajan al 31 %
-- … y 66 más en el Seguimiento
+- … y 72 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
@@ -83,8 +83,8 @@ Hechas en este periodo: W01, W02, W04, W07, W08
 ## Calendario: ya pasaron (10 días) y qué falta decidir
 - 2026-12-23 · PCE de noviembre y PIB de EE. UU. (3.ª estimación) (medio) → ✓ revisado (hecho)
 - 2026-12-23 · España: PIB del 3T (Contabilidad Nacional Trimestral, INE) (medio) → ✓ revisado (hecho)
-- 2026-12-30 · España: IPC adelantado de diciembre (INE) (medio) → ⏳ SIN research: decidir (EV)
-- 2026-12-30 · EE. UU.: actas de la reunión de la Fed del 8-9 de diciembre (medio) → ⏳ SIN research: decidir (EV)
+- 2026-12-30 · España: IPC adelantado de diciembre (INE) (medio) → ✓ revisado (hecho)
+- 2026-12-30 · EE. UU.: actas de la reunión de la Fed del 8-9 de diciembre (medio) → ✓ revisado (hecho)
 «✓ cubierto» exige que el informe de la rutina tenga una línea `Eventos leídos: <fecha o título>`; sin ella solo consta que la rutina se ejecutó (C256).
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
