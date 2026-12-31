@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-31 22:08 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-31 22:39 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -6,10 +6,10 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Hoy (máx. 3):** Gemini ETF y flujos
 **Periódicas (próxima):** W05 12-31 · W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06 · W04 01-14 · W08 01-27
 **Bloqueadas (1):** C507 (Joel elige)
-**Parciales (8):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · …
+**Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Pasar Noticias, Línea de tiempo, Deuda y bancos, F · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 892 commits · 462 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 890 commits · 463 movimientos nuevos o reescritos · 63 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-31): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ✓ · racha 54 días
@@ -37,7 +37,6 @@ Hechas en este periodo: W01, W02, W04, W05, W07, W08
 - C474 ◐ en parte · Bloque España: justicia, contratos, subvenciones y cuentas ·   · ~ · ``
 - C476 · Bloque Diseño de la Órbita y el móvil ·   · ~ · ``
 - C477 · Seguridad: tus pasos en los paneles (doble factor, tope de gasto, tokens, Worker ·   · ~ · ``
-- C479 ◐ en parte · Auditoría de todas las voces (releer fuentes, retranscribir, fotogramas) antes d · Sonnet L · ~ · `Auditar explorador/voces.json (~640): releer fuente primaria de cada voz, re-transcribir/traducir vídeos, sacar fotogramas cuando el presentador enseñe algo, graduar veredictos sin ser radical; no fiarse de notas viejas. Pedido por Joel 11-dic.`
 - C483 ◐ en parte · Modelo propio pequeño de noticias (verificado frente a bulo) y velas: aplazado a · Opus L · ~ · `Sigue CLAUDE.md (español, sin recomendaciones). Revisa cuántos ejemplos etiquetados hay en eventos/verificados.json y los votos del bot, y el resultado del experimento Kronos; propone modelo abierto, coste y prueba local con 100 noticias antes de entrenar nada. Sin API de Anthropic ni descargas sin permiso.`
 - C506 ◐ en parte · Órbita · Rediseño: auditoría de 67 vistas y tres maquetas de Hoy, Cadenas y Voce · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. El estilo elegido es Mezcla. Lee explorador/mezcla/ (base.js, pantallas.js, carcasa.js, montar.py; carpeta excluida en .git/info/exclude) y maqueta/rediseno/. Pasa la siguiente sección con datos vivos; se activa con ORBITA_MEZCLA=1 y se ve con python maqueta/orbita_prueba/abrir.py. Un solo escritor; no publiques sin su OK.`
 - C507 ◐ en parte · Sala de control · Rediseño: auditoría de 11 pantallas, tres maquetas completas ( · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. Lee maqueta/sala/AUDITORIA.md y mejoras.js. Aplica a scripts/sala_plantilla.html y scripts/sala_control.py la propuesta y las mejoras que Joel elija; publica solo estados, nunca textos de sesiones. No toques tareas programadas ni publiques sin su OK.`
@@ -71,7 +70,7 @@ Hechas en este periodo: W01, W02, W04, W05, W07, W08
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
-- 🔴 Voces: Voces sin confirmar (31) → W06 · 24 llevan más de 14 días
+- 🔴 Voces: Voces sin confirmar (30) → W06 · 23 llevan más de 14 días
 - 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (21) → rutina de cada tema (ver explorador/frescura.json) · verdes 66, amarillos 15, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (7) → W21 · Último dato 2026-12-24; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
