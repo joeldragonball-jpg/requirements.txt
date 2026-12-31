@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-31 14:33 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-31 15:38 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (8):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 911 commits · 460 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 915 commits · 459 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-31): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 54 días
@@ -72,7 +72,7 @@ Hechas en este periodo: W01, W02, W04, W05, W07, W08
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
 - 🔴 Voces: Voces sin confirmar (31) → W06 · 24 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (22) → rutina de cada tema (ver explorador/frescura.json) · verdes 63, amarillos 16, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (21) → rutina de cada tema (ver explorador/frescura.json) · verdes 65, amarillos 15, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 - 🟡 ETF de XRP: Serie diaria de flujos (último día) (7) → W21 · Último dato 2026-12-24; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 
