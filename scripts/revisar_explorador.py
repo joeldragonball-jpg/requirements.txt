@@ -359,6 +359,59 @@ if RUTA_REC.exists():
 else:
     aviso("recaudación", "no existe explorador/espana-recaudacion.json (python scripts/espana_recaudacion.py)")
 
+# Por usos: comprobar la estructura y la procedencia de los registros.
+def revisar_usos():
+    try:
+        obj = json.loads((RUTA.parent / "usos.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        aviso("usos.json", f"No se puede leer: {exc}")
+        return
+    def campos(x, donde, tipos):
+        if not isinstance(x, dict):
+            aviso(donde, "Debe ser un objeto")
+            return False
+        for k, tipo in tipos.items():
+            if k not in x or not isinstance(x[k], tipo) or (tipo is str and not x[k].strip()):
+                aviso(donde, f"Falta {k} o tiene tipo incorrecto")
+        return True
+    def registros(x, k, donde, tipos, fuente=False):
+        a = x.get(k, [])
+        if not isinstance(a, list):
+            return
+        for i, v in enumerate(a):
+            dn = f"{donde}.{k}[{i}]"
+            if campos(v, dn, tipos) and fuente:
+                campos(v, dn, {"fecha": str, "fuente": str, "u": str, "nivel": str})
+                if v.get("u") and not str(v["u"]).startswith(("https://", "http://")):
+                    aviso(dn, "u debe ser un enlace http o https")
+                if v.get("nivel") and v["nivel"] not in ("P", "S", "V", "R"):
+                    aviso(dn, "Nivel desconocido")
+    if not campos(obj, "usos.json", {"porque": dict, "usos": list, "calendario": list}):
+        return
+    pq = obj.get("porque") if isinstance(obj.get("porque"), dict) else {}
+    campos(pq, "usos.porque", {"resumen": str, "bloques": list, "dichos": list})
+    registros(pq, "bloques", "usos.porque", {"t": str, "claro": str, "datos": list, "a_favor": list, "en_contra": list})
+    for i, b in enumerate(pq.get("bloques", []) if isinstance(pq.get("bloques"), list) else []):
+        if isinstance(b, dict):
+            registros(b, "datos", f"usos.porque.bloques[{i}]", {"v": str, "que": str}, True)
+    registros(pq, "dichos", "usos.porque", {"quien": str, "cargo": str, "dijo": str, "cita": str, "claro": str}, True)
+    registros(obj, "usos", "usos", {"id": str, "nombre": str, "claro": str, "fase": str, "velocidad": str, "cuanto": list, "quien": list, "ley": str, "moneda": dict, "creer": list, "frena": list})
+    for i, uso in enumerate(obj.get("usos", []) if isinstance(obj.get("usos"), list) else []):
+        if not isinstance(uso, dict):
+            continue
+        dn = f"usos.usos[{i}]"
+        registros(uso, "cuanto", dn, {"v": str, "que": str}, True)
+        registros(uso, "quien", dn, {"quien": str, "que": str, "redes": list, "fase": str}, True)
+        campos(uso.get("moneda"), dn + ".moneda", {"si": str, "no": str, "decide": str})
+        if uso.get("velocidad") not in ("ya", "2027", "largo"):
+            aviso(dn, "Velocidad desconocida")
+    registros(obj, "calendario", "usos", {"velocidad": str, "que": str, "uso": str}, True)
+    for i, x in enumerate(obj.get("calendario", []) if isinstance(obj.get("calendario"), list) else []):
+        if isinstance(x, dict) and x.get("velocidad") not in ("ya", "2027", "largo"):
+            aviso(f"usos.calendario[{i}]", "Velocidad desconocida")
+
+revisar_usos()
+
 # ---- C264: pestaña Cadenas (explorador/cadenas.json): fuentes, fechas, niveles y sin NaN
 RUTA_CAD = RUTA.parent / "cadenas.json"
 TOKEN_OK = ("sí", "parcial", "mínimo", "no", "sin dato")
