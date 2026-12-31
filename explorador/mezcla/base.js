@@ -79,10 +79,11 @@ const TEMAS={riesgos:'Guerras y riesgos',liquidez:'Tipos y dinero',liquidacion:'
 const sinRepe=L=>{const o=[];for(const n of L){const p=pal(n.t);if(!o.some(x=>dias(x.f)-dias(n.f)<=2&&[...p].filter(w=>x.p.has(w)).length>=2))o.push({...n,p})}return o};
 function deHecho(m,i){const[a,b]=sin(m.texto).split(/\s*En claro:\s*/),F=frases(a),t=titulo(F[0]),corta=t.length<F[0].replace(/ (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo) \d{1,2}-[a-z]{3}/,'').length-8,low=(m.texto+' '+m.actor).toLowerCase(),ph=FOTOS.find(x=>low.includes(x.m)),z=[].concat(m.pais_id||[])[0];
  return{id:'mv'+i,f:m.fecha,t,que:(corta?F:F.slice(1)).join(' '),por:b?may(b):'',tema:TEMAS[m.capa]||((PD.capas||[]).find(c=>c.id===m.capa)||{}).nombre||'',fu:sin(String(m.fuente||'').split(';')[0]),u:m.url,tipo:m.nivel==='P'?'oficial':'prensa',nota:m.nota_bot||0,...(ph?{img:'n/'+ph.f,cred:[ph.c,ph.a].filter(Boolean).join(', ').replace(' · ',', ')}:{}),icon:B[{UE:'EA',EU:'EA'}[z]||z]}}
+/* la foto se pone al final, sobre la lista ya filtrada y ordenada */
 let AUTO;const autoN=()=>AUTO??=sinRepe((PD.movimientos||[]).filter(m=>m.origen==='noticia'&&m.fecha<=HOY&&dias(m.fecha)>=-5&&!/^Google News/.test(m.actor)&&m.texto.length>130).map(deHecho).sort((a,b)=>(b.nota+dias(b.f)*1.5)-(a.nota+dias(a.f)*1.5)));
 const fijada=n=>n.fija&&dias(n.fija)>=0?1:0;
-let NT;const NOT=()=>NT??=(()=>{const d=TX.diario,edad=dias(d.fecha);if(edad<-1||edad>0)return autoN();
- return sinRepe([...d.noticias,...autoN()]).sort((a,b)=>fijada(b)-fijada(a)||b.f.localeCompare(a.f))})();
+let NT;const NOT=()=>NT??=(()=>{const d=TX.diario,edad=dias(d.fecha);if(edad<-1||edad>0)return autoN().map(conFoto);
+ return sinRepe([...d.noticias,...autoN()]).sort((a,b)=>fijada(b)-fijada(a)||b.f.localeCompare(a.f))})().map(conFoto);
 /* agenda: las citas explicadas a mano, más las del calendario vivo que falten */
 const QUITA=TX.quita||[];
 const ZONAS=[['Redes cripto',/XRPL|Stellar|Ethereum|Ripple/],['España',/Espa[ñn]a|Modelo 7\d\d|[Cc]ampaña de la renta/],['EE. UU.',/EE\. ?UU|Fed\b|FOMC/],['Europa',/Zona euro|BCE|\bUE\b|Reino Unido|Suiza|Noruega|Suecia|Francia/],['América',/Brasil|México|Canadá|Argentina/],['Asia',/Jap[oó]n|China|Corea|India|Singapur|Australia|Nueva Zelanda|Hong Kong/]];
@@ -94,8 +95,8 @@ let AGD;const TODO=()=>{if(AGD)return AGD;const EV=((PD.calendario||{}).eventos|
  const C=TX.citas.map((c,i)=>{const x={...c,id:'ci'+i};if(c.busca){const e=EV.find(e=>e.titulo.includes(c.busca)&&Math.abs(dias(e.fin)-dias(c.f))<60);if(e){us.add(e);if(!(c.f>=e.ini&&c.f<=e.fin))x.f=e.fin}}return x});
  const L=EV.filter(e=>!us.has(e)&&e.fin>=HOY&&(e.impacto==='alto'||e.impacto==='medio'&&!e.aprox)&&!/subasta/i.test(e.titulo)&&!QUITA.some(q=>e.titulo.includes(q))).map((e,i)=>{const largo=dias(e.fin)-dias(e.ini)>10,t=llano(e.titulo),z=(ZONAS.find(z=>z[1].test(e.titulo))||['Mundo'])[0],b=BZ.find(b=>b[1].test(e.titulo)),dom=/^[\w.-]+\.[a-z]{2,}(\/|$)/.test(e.fuente||'');return{id:'ev'+i,f:largo?e.ini:e.fin,t,corto:may(t.replace(b?/^(España|EE\. UU\.|UE|Zona euro y UE|Zona euro|Japón|China|Brasil|Reino Unido): /:/^$/,'').replace(/ \([^)]*\)/g,'').replace('≈ ','').trim()),zona:z,tema:/decide tipos/.test(t)?'Bancos centrales':/^(Empleo|Inflación|PIB)/.test(t)?'Datos':(tm[e.tema]||{}).nombre||'',alto:e.impacto==='alto',que:sin(e.detalle),fu:e.fuente||'',u:dom?'https://'+e.fuente:'',icon:b&&B[b[0]],duda:e.aprox?'[VERIFICAR] Fecha aproximada.':''}})
   .filter(e=>e.f>=HOY&&!C.some(c=>Math.abs(dias(c.f)-dias(e.f))<=1&&(c.t===e.t||[...pal(c.t+' '+(c.busca||''))].filter(w=>pal(e.t).has(w)).length>=2)));
- return AGD=[...C.filter(c=>c.f>=HOY).map(c=>({...c,alto:1})),...L].sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:(b.alto||0)-(a.alto||0))};
-const HECHAS=()=>TX.citas.filter(c=>c.f<HOY).map((c,i)=>({...c,id:'hc'+i}));
+ return AGD=[...C.filter(c=>c.f>=HOY).map(c=>({...c,alto:1})),...L].map(conFoto).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:(b.alto||0)-(a.alto||0))};
+const HECHAS=()=>TX.citas.filter(c=>c.f<HOY).map((c,i)=>conFoto({...c,id:'hc'+i}));
 /* marcas de los gráficos */
 const marcas=k=>TX.marcas[k].map((m,i)=>({...m,id:k[0]+i,que:m.q||''}));
 const MK=marcas('general'),MKC=marcas('cripto'),MKP=marcas('petroleo'),MKH=marcas('historia').map(m=>{

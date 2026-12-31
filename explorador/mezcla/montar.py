@@ -19,13 +19,16 @@ def _cambia(texto, viejo, nuevo):
 def pagina():
     fotos = AQUI.parents[1] / "docs" / "orbita" / "img" / "n" / "indice.json"
     fotos = fotos.read_text(encoding="utf-8") if fotos.exists() else "[]"
+    temas = AQUI.parents[1] / "docs" / "orbita" / "img" / "tema.json"
+    temas = json.loads(temas.read_text(encoding="utf-8")) if temas.exists() else {}
+    temas = json.dumps({k: [[x["f"], ", ".join(y for y in (x.get("a"), x.get("l")) if y)] for x in v.get("fotos", [])] for k, v in temas.items()})
     vistas = (AQUI.parent / "vistas.html").read_text(encoding="utf-8")
     meta = vistas.split('<script id="metadatos-orbita">', 1)[1].split("</script>", 1)[0]
-    js = "\n".join([meta, *(lee(n) for n in ("base.js", "graficos.js", "pantallas.js"))])
+    js = "\n".join([meta, *(lee(n) for n in ("base.js", "fotos.js", "graficos.js", "pantallas.js"))])
     return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'
             + lee("estilo.css") + '</style></head><body class="m"><div id="app"></div><script id="textos" type="application/json">'
             + _script(json.dumps(json.loads(lee("textos.json")), ensure_ascii=False)) + '</script><script id="fotos" type="application/json">'
-            + _script(json.dumps(json.loads(fotos), ensure_ascii=False)) + "</script><script>" + js + "</script></body></html>")
+            + _script(json.dumps(json.loads(fotos), ensure_ascii=False)) + '</script><script id="temas" type="application/json">' + temas + "</script><script>" + js + "</script></body></html>")
 
 
 def montar(plantilla, vistas):
@@ -83,7 +86,7 @@ def adaptar(v):
     cambia("if(soloEnt)return best;","if(soloEnt)return best;if(!best||/^tema:/.test(best)||bi>3)for(const [rx,sl] of TEMAS_RX){const m=PAISES_T.has(sl)&&(!Object.keys(LOCT).length||((LOCT[sl]||{}).fotos||[]).length)&&rx.exec(t);if(m&&m.index<=3)return'tema:'+sl}")
     # Mantener toda la informaci?n accesible con p?ginas m?s cortas.
     cambia("const VPG=innerWidth<=820?10:40", "const VPG=10")
-    cambia("const tanda=innerWidth<700?8:20,ocultas=[]", "const tanda=8,ocultas=[]")
+    cambia("const tanda=innerWidth<700?8:20,ocultas=", "const tanda=8,ocultas=")
     cambia("let pag=24,cur=[]", "let pag=8,cur=[]")
     cambia("pag=24;pintaA()", "pag=8;pintaA()")
     cambia("pag+=24", "pag+=8")

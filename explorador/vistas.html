@@ -700,7 +700,9 @@ const dias=f=>Math.floor((HOY-new Date(f+'T00:00:00'))/864e5);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const cert=f=>f==='P'?'🛡':(f==='S'?'◐':'△');
 const bcl=n=>n==='P'?'P':(n&&n[0]==='S'?'S':'V');
-const num=(x,d=1)=>x==null||isNaN(x)?'—':Number(x).toLocaleString('es-ES',{maximumFractionDigits:d,minimumFractionDigits:d>1&&Math.abs(x)<100?Math.min(d,2):0});
+/* toLocaleString monta un formateador nuevo en cada llamada (5 s en España en la tablet): se guardan */
+const NF=new Map(),nfES=o=>{const k=o.minimumFractionDigits+'|'+o.maximumFractionDigits+'|'+(o.useGrouping||'');let f=NF.get(k);if(!f){f=new Intl.NumberFormat('es-ES',o);NF.set(k,f)}return f};
+const num=(x,d=1)=>x==null||isNaN(x)?'—':nfES({maximumFractionDigits:d,minimumFractionDigits:d>1&&Math.abs(x)<100?Math.min(d,2):0}).format(Number(x));
 const usd=x=>x==null?'—':'$'+(Math.abs(x)>=1e12?num(x/1e12,2)+' billones':Math.abs(x)>=1e9?num(x/1e9,1)+' mil M':Math.abs(x)>=1e6?num(x/1e6,0)+' M':num(x,0));
 /* C164 · separador de miles también en números de 4 cifras (es-ES no agrupa 1234) */
 const miles=t=>typeof t!=='string'?t:t.replace(/(?<![\d.,])\d{4,}(?=,\d|[^\d.,]|$)/g,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
@@ -1736,7 +1738,7 @@ function gridTarjetas(arr,min){const g=el('div');g.style.cssText='display:grid;g
 const ENT=[[/\bSEC\b|Securities and Exchange|Comisión del Mercado de Valores de EE/,'U.S. Securities and Exchange Commission'],[/CFTC/,'Commodity Futures Trading Commission'],[/XRPL|XRP Ledger/,'XRP Ledger'],[/Ripple/,'Ripple (company)'],[/\bXRP\b/,'XRP'],[/Stellar|\bXLM\b/,'Stellar (payment network)'],[/DeFi|finanzas descentralizadas/i,'Decentralized finance'],[/Ethereum|\bEther\b/,'Ethereum'],[/Solana/,'Solana (blockchain platform)'],[/Bitcoin|\bBTC\b/,'Bitcoin'],[/stablecoin/i,'Stablecoin'],[/Strategy|MicroStrategy/,'Strategy Inc'],[/Coinbase/,'Coinbase'],[/BlackRock/,'BlackRock'],[/Nvidia|NVIDIA/,'Nvidia'],[/Tesla/,'Tesla, Inc.'],[/Apple/,'Apple Inc.'],[/Microsoft/,'Microsoft'],[/Reserva Federal|\bFed\b|FOMC|Powell|Williams \(Fed|Fed de Nueva York/,'Federal Reserve System'],[/Banco de Inglaterra|Bank of England/,'Bank of England'],[/Banco de Jap[oó]n|\bBoJ\b/,'Bank of Japan'],[/Banco de Rusia/,'Central Bank of Russia'],[/\bBCE\b|Lagarde|Banco Central Europeo/,'European Central Bank'],[/euro digital/i,'Digital euro'],[/Ormuz|Hormuz/,'Strait of Hormuz'],[/OTAN|NATO/,'NATO'],[/ONU|Naciones Unidas|Consejo de Seguridad/,'United Nations'],[/FMI\b|Fondo Monetario/,'International Monetary Fund'],[/BRICS/,'BRICS'],[/OPEP/,'OPEC'],[/Trump/,'Donald Trump'],[/Congreso de EE|Senado de EE|Senado\b(?!\s+de\s+(?:Brasil|Espa|Argent|M[eé]x|Chile|Colombia|Franc|Ital|Canad|Jap))/,'United States Congress'],[/Ucrania/,'Ukraine'],[/Rusia/,'Russia'],[/Ir[aá]n/,'Iran'],[/Israel/,'Israel'],[/China|chino|Pekín/i,'China'],[/India/,'India'],[/Jap[oó]n/,'Japan'],[/Corea/,'South Korea'],[/Singapur/,'Singapore'],[/Brasil/,'Brazil'],[/Argentina/,'Argentina'],[/Venezuela/,'Venezuela'],[/Comisión Europea|Consejo Europeo|Parlamento Europeo|Unión Europea/,'European Union'],[/Espa[nñ]a|Congreso de los Diputados/,'Spain'],[/petr[oó]leo|Brent|OPEC/i,'Petroleum'],[/\boro\b/i,'Gold'],[/chips?\b|semiconductor/i,'Semiconductor device'],[/\bETF\b/,'Exchange-traded fund'],[/tokeniza/i,'Tokenization (data security)'],[/inflaci[oó]n|IPC/i,'Inflation'],[/tipos de inter[eé]s|tipos oficiales/i,'Interest rate']];
 const ENT_OFF=new Set(['Petroleum','Gold','Inflation','Interest rate','Semiconductor device','Exchange-traded fund','China','India','Japan','South Korea','Singapore','Brazil','Iran','Israel','Ukraine','Russia','Spain','European Union','Strait of Hormuz','Tokenization (data security)']);
 const ENT2=[[/Araj[aá]mia|Arakhamia/,'Davyd Arakhamia'],[/Bruno Rodr[ií]guez/,'Bruno Rodríguez Parrilla'],[/SK Hynix/,'SK Hynix'],[/Wells Fargo/,'Wells Fargo'],[/BNP Paribas/,'BNP Paribas'],[/Banco de Israel/,'Bank of Israel'],[/USDC|USD Coin/,'USD Coin'],[/Tether|USDT/,'Tether (company)'],[/\bCircle\b/,'Circle (company)'],[/\bFSB\b|Consejo de Estabilidad Financiera/,'Financial Stability Board'],[/\bBIS\b|Banco de Pagos Internacionales/,'Bank for International Settlements'],[/\bG20\b/,'G20'],[/MiCA/,'Markets in Crypto-Assets'],[/Standard Chartered/,'Standard Chartered'],[/HSBC/,'HSBC'],[/J\.?P\.? ?Morgan/,'JPMorgan Chase'],[/\bBNY\b/,'BNY Mellon'],[/Euroclear/,'Euroclear'],[/Kraken/,'Kraken (company)'],[/\bDBS\b/,'DBS Bank'],[/HKMA|Autoridad Monetaria de Hong Kong/,'Hong Kong Monetary Authority'],[/\bMAS\b|Autoridad Monetaria de Singapur/,'Monetary Authority of Singapore'],[/FDIC/,'Federal Deposit Insurance Corporation'],[/\bOCC\b/,'Office of the Comptroller of the Currency'],[/FinCEN/,'Financial Crimes Enforcement Network'],[/IOSCO/,'International Organization of Securities Commissions'],[/FATF|GAFI/,'Financial Action Task Force'],[/Swift\b|SWIFT/,'SWIFT'],[/Putin/,'Vladimir Putin'],[/Avalanche/,'Avalanche (blockchain platform)'],[/Securitize/,'Securitize'],[/Visa\b|Mastercard/,'Visa Inc.'],[/Citi(group)?\b/,'Citigroup'],[/Goldman Sachs/,'Goldman Sachs'],[/Morgan Stanley/,'Morgan Stanley'],[/Fidelity/,'Fidelity Investments'],[/Vanguard/,'The Vanguard Group'],[/Amazon/,'Amazon (company)'],[/Alphabet|Google\b/,'Google'],[/\bMeta\b/,'Meta Platforms'],[/OpenAI/,'OpenAI'],[/Anthropic/,'Anthropic'],[/Sherrod Brown/,'Sherrod Brown'],[/Jensen Huang/,'Jensen Huang'],[/Jonathan Heath/,'Jonathan Heath'],[/Comisión Europea|European Commission/,'European Commission'],[/\bDTCC\b/,'Depository Trust & Clearing Corporation'],[/\bFOMC\b/,'Federal Open Market Committee'],[/\bNSA\b/,'National Security Agency'],[/Hernández de Cos/,'Pablo Hernández de Cos'],[/Paxos/,'Paxos (company)'],[/Broadridge/,'Broadridge Financial Solutions'],[/\bTSMC\b/,'TSMC'],[/\bNIST\b/,'National Institute of Standards and Technology'],[/Kalshi/,'Kalshi'],[/Polymarket/,'Polymarket'],[/Banco Mundial|World Bank/,'World Bank'],[/Jane Street/,'Jane Street Capital'],[/Basel Committee|Comité de Basilea|\bBCBS\b/,'Basel Committee on Banking Supervision'],[/Guardia Revolucionaria|\bIRGC\b/,'Islamic Revolutionary Guard Corps'],[/State Street/,'State Street Corporation'],[/Fl[aá]vio Bolsonaro/,'Flávio Bolsonaro'],[/Fuad Hussein/,'Fuad Hussein'],[/Norges Bank/,'Norges Bank'],[/Bank Indonesia|Banco de Indonesia/,'Bank Indonesia'],[/Banco de Corea|Bank of Korea/,'Bank of Korea'],[/Tesoro de (EE|Estados Unidos)|\bOFAC\b/,'United States Department of the Treasury'],[/Departamento de Estado/,'United States Department of State'],[/Tribunal de Cuentas(?! Europeo)/,'Court of Auditors (Spain)'],[/Eisenkot/,'Gadi Eisenkot'],[/\bNYSE\b|Bolsa de Nueva York/,'New York Stock Exchange'],[/\bESMA\b/,'European Securities and Markets Authority'],[/\bFCA\b|Financial Conduct Authority/,'Financial Conduct Authority'],[/\bNasdaq\b(?!-100)/,'Nasdaq'],[/\bBinance\b/,'Binance'],[/Riksbank/,'Sveriges Riksbank'],[/\bTillis\b/,'Thom Tillis'],[/Cloudflare/,'Cloudflare'],[/\bNCUA\b/,'National Credit Union Administration'],[/ICE Futures|Intercontinental Exchange/,'Intercontinental Exchange'],[/\bDIFC\b/,'Dubai International Financial Centre'],[/Mike Johnson/,'Mike Johnson'],[/Arabia Saud[ií]/,'Saudi Arabia'],[/Indonesia/,'Indonesia'],[/Hong Kong/,'Hong Kong'],[/CENTCOM/,'United States Central Command'],[/Cayetana Álvarez de Toledo/,'Cayetana Álvarez de Toledo'],[/Francina Armengol|\bArmengol\b/,'Francina Armengol'],[/\bWarsh\b/,'Kevin Warsh'],[/\bBessent\b/,'Scott Bessent'],[/\bWaller\b/,'Christopher Waller'],[/\bHammack\b/,'Beth Hammack'],[/Mary (?:C\. )?Daly/,'Mary C. Daly'],[/Zelensk[iy]+/,'Volodymyr Zelenskyy'],[/\bRutte\b/,'Mark Rutte'],[/\bGuterres\b/,'António Guterres'],[/Wall Street(?! Journal)/,'Wall Street'],[/Bank of America|\bBofA\b/,'Bank of America'],[/\bStripe\b/,'Stripe, Inc.'],[/\bCME\b/,'CME Group'],[/Citadel Securities/,'Citadel Securities'],[/\bASEAN\b/,'ASEAN'],[/\bIrak\b/,'Iraq'],[/\bKuwait\b/,'Kuwait'],[/\bCanadá/,'Canada'],[/\bFrancia\b/,'France'],[/\bAlemania\b/,'Germany'],[/Taiw[aá]n/,'Taiwan'],[/\bVietnam\b/,'Vietnam'],[/\bPolonia\b/,'Poland'],[/Sudáfrica/,'South Africa'],[/\bASML\b/,'ASML'],[/Franklin Templeton/,'Franklin Templeton'],[/Garlinghouse/,'Brad Garlinghouse'],[/\bLummis\b/,'Cynthia Lummis'],[/Eurostat/,'Eurostat'],[/\bAIE\b|Agencia Internacional de la Energía/,'International Energy Agency'],[/\bBOE\b|Boletín Oficial del Estado/,'Boletín Oficial del Estado'],[/\bItalia\b/,'Italy'],[/\bSuiza\b/,'Switzerland'],[/\bAustralia\b/,'Australia'],[/\bNoruega\b/,'Norway'],[/Turqu[ií]a/,'Turkey'],[/\bM[eé]xico\b/,'Mexico'],[/Reino Unido/,'United Kingdom'],[/\bMilei\b/,'Javier Milei'],[/\bBowman\b/,'Michelle Bowman'],[/\bSelic\b|\bCopom\b|\bBCB\b/,'Banco Central do Brasil'],[/Banxico|Banco de M[eé]xico/,'Bank of Mexico'],[/\bRBI\b|Banco de la Reserva de la India/,'Reserve Bank of India'],[/\bRBA\b|Banco de la Reserva de Australia/,'Reserve Bank of Australia'],[/CBUAE/,'Central Bank of the United Arab Emirates'],[/\bStubb\b/,'Alexander Stubb'],[/\bA(?:ra|ragh)[gq]?chi\b/,'Abbas Araghchi'],[/Joseph Aoun/,'Joseph Aoun'],[/\bFeij[oó]o\b/,'Alberto Núñez Feijóo'],[/Santiago Abascal|\bAbascal\b/,'Santiago Abascal'],[/Rand Paul/,'Rand Paul'],[/Bill Cassidy/,'Bill Cassidy'],[/Felipe VI|consultas del Rey/,'Felipe VI'],[/Warren Buffett|Berkshire/,'Warren Buffett'],[/\bUKMTO\b/,'United Kingdom Maritime Trade Operations'],[/Hezbol[aá]/,'Hezbollah'],[/\bhut[ií]es?\b/i,'Yemen'],[/\bFinlandia\b/,'Finland'],[/\bCuba\b/,'Cuba'],[/\bYemen\b/,'Yemen'],[/L[ií]bano/,'Lebanon'],[/\bSomalia\b/,'Somalia'],[/\bOmán\b/,'Oman'],[/Bruno Rodr[ií]guez/,'Bruno Rodríguez Parrilla'],[/Amir Yaron/,'Amir Yaron'],[/Pezeshki[aá]n/,'Masoud Pezeshkian'],[/Al[ií] al[ -]Zaidi/,'Ali al-Zaidi'],[/Klitschko/,'Vitali Klitschko'],[/M[oó]nica Garc[ií]a/,'Mónica García'],[/Turki al[ -]Maliki/,'Turki al-Maliki'],[/Sumitomo Mitsui|\bSMBC\b/,'Sumitomo Mitsui Banking Corporation'],[/\bSBI\b/,'SBI Group'],[/Bolsa de Mosc[uú]|\bMOEX\b/,'Moscow Exchange'],[/Middle East Airlines/,'Middle East Airlines'],[/Asamblea General de (?:la ONU|las Naciones Unidas)/,'United Nations General Assembly'],[/\bINE\b|Instituto Nacional de Estad[ií]stica/,'National Statistics Institute (Spain)'],[/\bRubio\b/,'Marco Rubio'],[/Wang Yi\b/,'Wang Yi'],[/\bMiliband\b/,'Ed Miliband'],[/John Healey/,'John Healey'],[/\bWaltz\b/,'Mike Waltz'],[/D[ií]az-Canel/,'Miguel Díaz-Canel'],[/\bUBS\b/,'UBS'],[/BTG Pactual/,'BTG Pactual'],[/Ita[uú] Unibanco|\bItaú\b/,'Itaú Unibanco'],[/Banco Santander|Santander Brasil/,'Banco Santander'],[/\bB3\b/,'B3 (stock exchange)'],[/\bBybit\b/,'Bybit'],[/\bNaver\b/,'Naver Corporation'],[/\bNakilat\b/,'Nakilat'],[/\bChile\b/,'Chile'],[/Bielorrusia/,'Belarus'],[/\bCatar\b/,'Qatar'],[/Kazajist[aá]n/,'Kazakhstan'],[/Emiratos/,'United Arab Emirates']];
-const TEMAS_RX=[[/NSA|criptograf[ií]a|poscu[aá]ntic|cu[aá]ntic|ciberseguridad|ciberataque|hackeo|hackers?\b|robo de (?:fondos|criptomonedas)|Chainalysis/i,'ciber'],[/bonos?\b|deuda|Tesoro de EE|letras del Tesoro|rendimiento del bono|curva de (?:bonos|tipos)/i,'deuda'],[/tribunal|juez|jueza|demanda|sentencia|Supremo|fallo judicial|fiscal[ií]a/i,'justicia'],[/petr[oó]leo|crudo|Brent|\bWTI\b|OPEP|barril/i,'petroleo'],[/gas natural|\bGNL\b|gasoducto/i,'gas'],[/\boro\b|lingote/i,'oro'],[/\bchips?\b|semiconductor|TSMC/i,'chips'],[/Wall Street|\bbolsas?\b|S&P|Nasdaq|Dow Jones|Stoxx|Ibex/i,'bolsa'],[/Ormuz|Hormuz|UKMTO/i,'ormuz'],[/buques?[- ]tanque|petroleros?|tanker/i,'petrolero'],[/portacontenedor|mercante|buques? de carga|graneleros?/i,'buque'],[/buques?\b|naval|puerto|contenedor|marítim/i,'puerto'],[/arancel|tariff|comercio exterior|exportaci/i,'comercio'],[/Reserva Federal|\bFed\b|\bBCE\b|banco central|Banco de (?:Jap[oó]n|Inglaterra|Espa[nñ]a|Corea|Canad[aá])|Banco Popular de China/i,'bancocentral'],[/red el[eé]ctrica|electricidad|apag[oó]n|subestaci[oó]n/i,'electricidad'],[/SpaceX|Starship|Starlink|sat[eé]lites?\b|cohete espacial/i,'espacio'],[/inflaci|\bIPC\b|\bCPI\b|\bIPCA\b|precios/i,'inflacion'],[/vivienda|hipoteca|alquiler/i,'vivienda'],[/solar|fotovoltaic/i,'solar'],[/e[oó]lic/i,'eolica'],[/nuclear|uranio/i,'nuclear'],[/tierras raras|minerales cr[ií]ticos|galio|germanio/i,'tierrasraras'],[/cobre|litio|miner[ií]a/i,'cobre'],[/trigo|fertilizante|cereal|\burea\b/i,'trigo'],[/centros? de datos|inteligencia artificial|\bIA\b/,'datacenter'],[/\bpagos?\b|tarjeta/i,'pagos'],[/China|chino|Pek[ií]n|Shenzhen/,'china'],[/Jap[oó]n|Tokio/,'japon'],[/India/,'india'],[/Rusia|Kremlin|Mosc[uú]/,'rusia'],[/Ucrania|Kiev/,'ucrania'],[/Ir[aá]n\b|Teher[aá]n/,'iran'],[/Israel|Gaza/,'israel'],[/Comisi[oó]n Europea|Consejo Europeo|Parlamento Europeo|Uni[oó]n Europea|\bUE\b|Eurogrupo/,'ue'],[/Reino Unido|Londres|Inglaterra/,'londres'],[/Espa[nñ]a|Madrid|Congreso de los Diputados/,'madrid'],[/Casa Blanca|Capitolio|Congreso de EE|Senado de EE|\bEE\. ?UU\./,'washington'],[/Brasil/,'brasil'],[/M[eé]xico|mexican/i,'mexico'],[/Argentina|argentin/,'argentina'],[/Singapur/,'singapur'],[/Corea/,'corea'],[/misil|dron|defensa|ej[eé]rcito|fragata|OTAN|NATO|armament/i,'militar'],[/cumbre|\bG7\b|reuni[oó]n de l[ií]deres|Consejo de Seguridad|Naciones Unidas|\bONU\b/i,'diplomacia'],[/cripto|Bitcoin|\bBTC\b/i,'cripto'],[/empleo|paro\b|n[oó]minas|payroll/i,'trabajo'],[/\bbancos?\b/i,'banco']];
+const TEMAS_RX=[[/XRP Ledger|\bXRPL\b/i,'cripto'],[/NSA|criptograf[ií]a|poscu[aá]ntic|cu[aá]ntic|ciberseguridad|ciberataque|hackeo|hackers?\b|robo de (?:fondos|criptomonedas)|Chainalysis/i,'ciber'],[/bonos?\b|deuda|Tesoro de EE|letras del Tesoro|rendimiento del bono|curva de (?:bonos|tipos)/i,'deuda'],[/tribunal|juez|jueza|demanda|sentencia|Supremo|fallo judicial|fiscal[ií]a/i,'justicia'],[/petr[oó]leo|crudo|Brent|\bWTI\b|OPEP|barril/i,'petroleo'],[/gas natural|\bGNL\b|gasoducto/i,'gas'],[/\boro\b|lingote/i,'oro'],[/\bchips?\b|semiconductor|TSMC/i,'chips'],[/Wall Street|\bbolsas?\b|S&P|Nasdaq|Dow Jones|Stoxx|Ibex/i,'bolsa'],[/Ormuz|Hormuz|UKMTO/i,'ormuz'],[/buques?[- ]tanque|petroleros?|tanker/i,'petrolero'],[/portacontenedor|mercante|buques? de carga|graneleros?/i,'buque'],[/buques?\b|naval|puerto|contenedor|marítim/i,'puerto'],[/arancel|tariff|comercio exterior|exportaci/i,'comercio'],[/Reserva Federal|\bFed\b|\bBCE\b|banco central|Banco de (?:Jap[oó]n|Inglaterra|Espa[nñ]a|Corea|Canad[aá])|Banco Popular de China/i,'bancocentral'],[/red el[eé]ctrica|electricidad|apag[oó]n|subestaci[oó]n/i,'electricidad'],[/SpaceX|Starship|Starlink|sat[eé]lites?\b|cohete espacial/i,'espacio'],[/inflaci|\bIPC\b|\bCPI\b|\bIPCA\b|precios/i,'inflacion'],[/vivienda|hipoteca|alquiler/i,'vivienda'],[/solar|fotovoltaic/i,'solar'],[/e[oó]lic/i,'eolica'],[/nuclear|uranio/i,'nuclear'],[/tierras raras|minerales cr[ií]ticos|galio|germanio/i,'tierrasraras'],[/cobre|litio|miner[ií]a/i,'cobre'],[/trigo|fertilizante|cereal|\burea\b/i,'trigo'],[/centros? de datos|inteligencia artificial|\bIA\b/,'datacenter'],[/\bpagos?\b|tarjeta/i,'pagos'],[/China|chino|Pek[ií]n|Shenzhen/,'china'],[/Jap[oó]n|Tokio/,'japon'],[/India/,'india'],[/Rusia|Kremlin|Mosc[uú]/,'rusia'],[/Ucrania|Kiev/,'ucrania'],[/Ir[aá]n\b|Teher[aá]n/,'iran'],[/Israel|Gaza/,'israel'],[/Comisi[oó]n Europea|Consejo Europeo|Parlamento Europeo|Uni[oó]n Europea|\bUE\b|Eurogrupo/,'ue'],[/Reino Unido|Londres|Inglaterra/,'londres'],[/Espa[nñ]a|Madrid|Congreso de los Diputados/,'madrid'],[/Casa Blanca|Capitolio|Congreso de EE|Senado de EE|\bEE\. ?UU\./,'washington'],[/Brasil/,'brasil'],[/M[eé]xico|mexican/i,'mexico'],[/Argentina|argentin/,'argentina'],[/Singapur/,'singapur'],[/Corea/,'corea'],[/misil|dron|defensa|ej[eé]rcito|fragata|OTAN|NATO|armament/i,'militar'],[/cumbre|\bG7\b|reuni[oó]n de l[ií]deres|Consejo de Seguridad|Naciones Unidas|\bONU\b/i,'diplomacia'],[/cripto|Bitcoin|\bBTC\b/i,'cripto'],[/empleo|paro\b|n[oó]minas|payroll/i,'trabajo'],[/\bbancos?\b/i,'banco']];
 function entidadDe(t,soloEnt){t=t||'';let best=null,bi=1e9;const all=ENT.concat(ENT2);for(const [rx,ti] of all){if(ENT_OFF.has(ti))continue;const m=rx.exec(t);if(m&&m.index<bi){bi=m.index;best=ti}}
   if(soloEnt)return best;/* 19-dic: gana el tema más específico (el primero de la lista: Ormuz y petroleros antes que Irán), no el que aparece antes en la frase */for(const [rx,sl] of TEMAS_RX){if(Object.keys(LOCT).length&&!((LOCT[sl]||{}).fotos||[]).length)continue;/* un tema aún sin fotos no tapa al siguiente */const m=rx.exec(t);if(m&&PAISES_T.has(sl)&&m.index>90)continue;if(m&&m.index<=bi+(best&&!/^tema:/.test(best)?0:1e9)){best='tema:'+sl;break}}return best}
 function hashT(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return Math.abs(h)}
@@ -1798,7 +1800,8 @@ function tipoEnTexto(texto){const t=String(texto||'');if(!/tipos?|tasa|inter[eé
 function colTipos(texto,alto){const r=tipoEnTexto(texto);if(!r||r.duda)return null;
   const bk=((BCE||{}).bancos||[]).find(b=>b.id===r.id);if(!bk)return null;const d0=(bk.dirigentes||[]).find(d=>!d.hasta||d.hasta>=new Date().toISOString().slice(0,7))||(bk.dirigentes||[])[0];
   return collage({pais:(bk.pais||'')+' '+bk.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:alto,cifra:{v:r.v,dir:r.dir,l:bk.nombre+(r.pb?' · variación':' · tipo oficial')}})}
-function bannerEntidad(texto,alto,ancho){{const nt=String(texto||'').toLowerCase().replace(/\s+/g,' ');const fn=LOCN.find(x=>nt.indexOf(x.m)>=0);if(fn){const w=el('div');w.style.cssText='position:relative;overflow:hidden;border-radius:6px;margin-bottom:8px;height:'+(alto||110)+'px'+(ancho?';width:'+ancho+'px;flex:0 0 '+ancho+'px':'');const im=document.createElement('img');im.alt=fn.c||'';im.style.cssText='width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;display:block';im.onerror=()=>w.remove();im.src=IMGB+'n/'+fn.f;const c=el('small',null,(fn.c||'')+' · '+(fn.a||'Wikimedia Commons'));c.style.cssText='position:absolute;left:0;bottom:0;right:0;padding:2px 8px;font-size:11px;color:#fff;background:linear-gradient(transparent,#000b);text-align:left';w.append(im,c);return w}}
+function bannerEntidad(texto,alto,ancho){{const nt=String(texto||'').toLowerCase().replace(/\s+/g,' ');/* 31-dic: si la noticia empieza hablando de un banco central, va su edificio y no el de otro */
+  const fn=LOCN.find(x=>nt.indexOf(x.m)>=0)||(()=>{const h=[[/reserva federal|\bfed\b|\bfomc\b/,'fed-1.jpg'],[/banco central europeo|\bbce\b/,'bce-1.jpg'],[/banco de jap[oó]n/,'boj-1.jpg'],[/banco de inglaterra/,'boe-1.jpg'],[/banco de corea/,'bok-1.jpg']].map(([rx,f])=>[rx.exec(nt)?.index??1e9,f]).sort((a,b)=>a[0]-b[0])[0];return h[0]<60?LOCN.find(x=>x.f===h[1]):null})();if(fn){const w=el('div');w.style.cssText='position:relative;overflow:hidden;border-radius:6px;margin-bottom:8px;height:'+(alto||110)+'px'+(ancho?';width:'+ancho+'px;flex:0 0 '+ancho+'px':'');const im=document.createElement('img');im.alt=fn.c||'';im.style.cssText='width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;display:block';im.onerror=()=>w.remove();im.src=IMGB+'n/'+fn.f;const c=el('small',null,(fn.c||'')+' · '+(fn.a||'Wikimedia Commons'));c.style.cssText='position:absolute;left:0;bottom:0;right:0;padding:2px 8px;font-size:11px;color:#fff;background:linear-gradient(transparent,#000b);text-align:left';w.append(im,c);return w}}
   if(!ancho&&alto>=70){const ct=colTipos(texto,Math.max(alto,110));if(ct)return ct;/* banco y tipos sin cifra clara: solo vale el dato macro si el texto empieza por él («El paro de Japón sube al 2,5 %») */const tt=tipoEnTexto(texto),du=tt&&tt.duda;const cm=(!du||/^(?:El |La )?(?:IPC|inflaci[oó]n|PIB|PCE|desempleo|paro)\b(?![^%]*Tokio)[^;:\d%]*\d+(?:[.,]\d+)?\s?%/i.test(texto))&&colMacro(texto,Math.max(alto,110));if(cm)return cm;const cq=!du&&colMercado(texto,Math.max(alto,110));if(cq)return cq}const ti=entidadDe(texto);if(!ti)return null;
   const w=el('div');w.style.cssText='display:none;position:relative;overflow:hidden;border-radius:6px;margin-bottom:8px;height:'+(alto||110)+'px'+(ancho?';width:'+ancho+'px;flex:0 0 '+ancho+'px':'');
   const im=document.createElement('img');im.alt=ti;
@@ -2853,10 +2856,15 @@ function tip(ev,x,j,t){
 }
 
 /* ---------- 6 · Noticias ---------- */
-function normT(x){return (x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+/* 31-dic: se recuerda lo ya calculado; en la tablet se repetía miles de veces */
+const cacheNormT=new Map(),cacheVerifNoticia=new WeakMap();
+function normT(x){const k=x||'';let v=cacheNormT.get(k);if(v===undefined){v=k.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();if(cacheNormT.size>5000)cacheNormT.clear();cacheNormT.set(k,v)}return v}
 /* El TIPO de fuente (primaria/prensa) no es la verificación. Primaria = confirmada sola; el resto, según eventos/verificados.json. */
 function verifNoticia(m){
   /* Cruce flexible: «contiene» (>=25 caracteres normalizados) dentro del texto + fecha del registro a ±3 días de la noticia (si el registro trae fecha). */
+  const clave=[m.texto,m.fecha,m.origen,m.nota_bot,HOYS].join('\0'),prev=cacheVerifNoticia.get(m),registros=D.verificados;
+  if(prev&&prev.clave===clave&&prev.registros===registros&&prev.longitud===(registros||[]).length)return prev.resultado;
+  const guardar=resultado=>(cacheVerifNoticia.set(m,{clave,registros,longitud:(registros||[]).length,resultado}),resultado);
   const tx=normT(m.texto),f0=Date.parse((m.fecha||'').slice(0,10));
   const reg=(D.verificados||[]).find(v=>{const c=normT(v.contiene).trim();if(c.length<25||!tx.includes(c))return false;
     const fv=Date.parse((v.fecha||'').slice(0,10));return isNaN(fv)||isNaN(f0)||Math.abs(fv-f0)<=3*864e5});
@@ -2894,12 +2902,11 @@ function pNoticias(){
   for(const k of ['n24','n7','n30']){
     const col=el('div');col.append(el('h3',null,tit[k]+' ('+g[k].length+')'));
     if(!g[k].length){col.append(el('div','nota n30','Nada en este tramo.'));if(ultM)col.append(el('div','nota-v','Lo último registrado: '+ultM.fecha+' · '+ultM.actor+' ('+dias(ultM.fecha)+' días).'))}
-    const tanda=innerWidth<700?8:20,ocultas=[];
-    for(const m of g[k].sort((a,b)=>a.fecha<b.fecha?1:-1)){
-      const n=mk(m,k);
-      col.append(n);if(col.querySelectorAll(':scope>.nota').length>tanda){n.hidden=true;ocultas.push(n)}}
+    const tanda=innerWidth<700?8:20,ocultas=g[k].sort((a,b)=>a.fecha<b.fecha?1:-1).slice();
+    const agregar=()=>ocultas.splice(0,tanda).forEach(m=>col.append(mk(m,k)));
+    agregar();
     if(ocultas.length){const b=el('button','mas-b');b.type='button';const rot=()=>{b.textContent='Ver '+Math.min(tanda,ocultas.length)+' más (quedan '+ocultas.length+' noticias)'};rot();
-      b.onclick=()=>{ocultas.splice(0,tanda).forEach(x=>x.hidden=false);if(ocultas.length){rot();col.append(b)}else b.remove()};col.append(b)}
+      b.onclick=()=>{b.remove();agregar();if(ocultas.length){rot();col.append(b)}};col.append(b)}
     cols.append(col)}
   c.append(cols);
   if(g.prox.length){const dp=el('details');dp.open=true;dp.append(el('summary',null,'Próximas (planificadas, aún no han ocurrido): '+g.prox.length));
@@ -5792,7 +5799,7 @@ function pEspana(){
   const EM=(D.espana_empleados&&D.espana_empleados.secciones)||[],EMP=r=>{if(r._emp)return r._emp;const q=EM.find(z=>z.seccion===r.seccion);return q&&q.empleados!=null?{emp:q.empleados,comp:q.comparable!==false,nota:q.nota||''}:{emp:null}};
   if(!E&&!B){s.append(el('p','nota-v','Sin datos de España: faltan explorador/espana.json y espana-presupuesto.json.'));return}
   const c=el('div','caja');c.append(el('h2',null,'España: cuánto entra, a dónde va cada euro y quién lo recibe'));
-  const fx=(v,d)=>v==null?'—':v.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),n1=v=>fx(v,1),n0=v=>fx(v,0);
+  const fx=(v,d)=>v==null?'—':typeof v==='number'?nfES({minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}).format(v):v.toLocaleString('es-ES'),n1=v=>fx(v,1),n0=v=>fx(v,0);
   const lnk=(u,t='fuente')=>{const a=el('a',null,t);a.href=u;a.target='_blank';a.rel='noopener';return a};
   const conL=(tx,...ns)=>{const d=el('div');if(tx)d.append(corto(tx,'nota-v',150));d.append(...ns);return d};
   /* C247: explicación llana siempre visible (sin plegar) de 3-4 frases por tabla */
@@ -6433,7 +6440,7 @@ function temaFichas(cs,temas,escala){
 /* Texto de las vistas, incluidas las etiquetas de gráficos escalados. */
 (()=>{
   const ajustes=new WeakMap();
-  const medidos=new WeakMap();   // elemento -> escala con la que ya se midió
+  let medidos=new WeakMap();   // elemento -> escala con la que ya se midió
   let pendiente=0;
 
   function enlazarTexto(n){
@@ -6467,55 +6474,53 @@ function temaFichas(cs,temas,escala){
     if(inicio){piezas.append(texto.slice(inicio));n.replaceWith(piezas)}
   }
 
-  function ajustarLetra(e){
-    let escala=e.currentCSSZoom??zoomAct();
-    if(e instanceof SVGTextContentElement){
-      const m=e.getScreenCTM();
-      if(!m)return;
-      escala=Math.hypot(m.c,m.d);
+  // Se procesan únicamente ramas visibles y las que pasan a mostrarse.
+  const raices=new Set();
+  function visible(e){
+    if(!e||!e.isConnected||e.closest('[hidden],.vista:not(.on)'))return false;
+    for(let d=e.closest('details:not([open])');d;d=d.parentElement?.closest('details:not([open])')){
+      const resumen=d.querySelector(':scope > summary');if(!resumen||!resumen.contains(e))return false;
     }
-    if(!escala)return;
-    // medir 50.000 elementos en cada toque se nota en la tablet: el texto HTML ya medido no se repite
-    if(!(e instanceof SVGElement)&&medidos.get(e)===escala)return;
-    medidos.set(e,escala);
-    const anterior=ajustes.get(e);
-    if(anterior&&e.style.fontSize===anterior.aplicado){
-      if(anterior.escala===escala)return;
-      e.style.setProperty('font-size',anterior.valor,anterior.prioridad);
-    }
-    ajustes.delete(e);
-    const minimo=12/escala;
-    if(parseFloat(getComputedStyle(e).fontSize)<minimo){
-      const valor=e.style.fontSize,prioridad=e.style.getPropertyPriority('font-size');
-      e.style.setProperty('font-size',Math.ceil(minimo*1000)/1000+'px','important');
-      ajustes.set(e,{valor,prioridad,escala,aplicado:e.style.fontSize});
-    }
+    return true;
   }
-
+  function programar(n){if(n)raices.add(n);if(!pendiente)pendiente=setTimeout(revisar,30)}
   function revisar(){
     pendiente=0;
-    const letras=new Set(document.querySelectorAll('input:not([type=hidden]),select,textarea'));
-    const fuentes=[];
-    const nodos=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    while(nodos.nextNode()){
-      const n=nodos.currentNode,e=n.parentElement;
-      if(!n.nodeValue.trim()||!e||e.closest('script,style,svg title,svg desc'))continue;
-      letras.add(e);
-      if(!e.closest('svg')&&/https?:\/\//i.test(n.nodeValue))fuentes.push(n);
+    const letras=new Set(),fuentes=[],nuevas=[...raices];raices.clear();
+    for(const raiz of nuevas){
+      if(!raiz.isConnected)continue;
+      const padre=raiz.nodeType===Node.ELEMENT_NODE?raiz:raiz.parentElement;
+      if(!visible(padre))continue;
+      const recoger=n=>{const e=n.parentElement;if(n.nodeValue.trim()&&visible(e)&&!e.closest('script,style,svg title,svg desc')){letras.add(e);if(!e.closest('svg')&&/https?:\/\//i.test(n.nodeValue))fuentes.push(n)}};
+      if(raiz.nodeType===Node.TEXT_NODE)recoger(raiz);
+      else{
+        if(raiz.matches('input:not([type=hidden]),select,textarea'))letras.add(raiz);
+        raiz.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(e=>{if(visible(e))letras.add(e)});
+        const nodos=document.createTreeWalker(raiz,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){
+          if(n.nodeType===Node.TEXT_NODE)return NodeFilter.FILTER_ACCEPT;
+          if(n.matches('script,style,[hidden],.vista:not(.on),svg title,svg desc'))return NodeFilter.FILTER_REJECT;
+          if(n.parentElement?.matches('details:not([open])')&&!n.matches('summary'))return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_SKIP;
+        }});
+        while(nodos.nextNode())recoger(nodos.currentNode);
+      }
     }
-    for(const e of letras)ajustarLetra(e);
-    fuentes.forEach(enlazarTexto);
+    const lista=[...letras];let i=0;
+    function tanda(){
+      const lote=lista.slice(i,i+250).filter(e=>visible(e)&&(!e.checkVisibility||e.checkVisibility()));i+=250;
+      // Restaurar primero los tamaños anteriores cuando cambia la escala.
+      const escalas=lote.map(e=>{if(e instanceof SVGTextContentElement){const m=e.getScreenCTM();return m?Math.hypot(m.c,m.d):0}return e.currentCSSZoom??zoomAct()});
+      lote.forEach((e,j)=>{const a=ajustes.get(e);if(a&&a.escala!==escalas[j]&&e.style.fontSize===a.aplicado){e.style.setProperty('font-size',a.valor,a.prioridad);ajustes.delete(e)}});
+      const cambios=[];
+      lote.forEach((e,j)=>{const escala=escalas[j];if(!escala)return;if(!(e instanceof SVGElement)&&medidos.get(e)===escala)return;medidos.set(e,escala);const anterior=ajustes.get(e);if(anterior&&e.style.fontSize===anterior.aplicado&&anterior.escala===escala)return;ajustes.delete(e);const minimo=12/escala;if(parseFloat(getComputedStyle(e).fontSize)<minimo)cambios.push([e,escala,minimo,e.style.fontSize,e.style.getPropertyPriority('font-size')])});
+      cambios.forEach(([e,escala,minimo,valor,prioridad])=>{e.style.setProperty('font-size',Math.ceil(minimo*1000)/1000+'px','important');ajustes.set(e,{valor,prioridad,escala,aplicado:e.style.fontSize})});
+      if(i<lista.length)setTimeout(tanda,0);
+    }
+    tanda();fuentes.forEach(n=>{if(n.isConnected&&visible(n.parentElement))enlazarTexto(n)});
   }
-  // setTimeout y no requestAnimationFrame: también tiene que correr con la pestaña en segundo plano
-  const programar=()=>{if(!pendiente)pendiente=setTimeout(revisar,30)};
-  new MutationObserver(cambios=>{
-    if(cambios.some(c=>[...c.addedNodes].some(n=>n.nodeType===Node.ELEMENT_NODE||
-      !medidos.has(c.target)||/https?:\/\//i.test(n.nodeValue))))programar();
-  }).observe(document.body,{childList:true,subtree:true});
-  addEventListener('resize',programar);
-  document.addEventListener('click',programar,true);
-  document.addEventListener('change',programar,true);
-  document.addEventListener('toggle',programar,true);
-  programar();
+  new MutationObserver(cambios=>{for(const c of cambios){if(c.type==='attributes'){if(c.attributeName!=='style'||/display|visibility/i.test((c.oldValue||'')+';'+c.target.getAttribute('style')))programar(c.target)}else c.addedNodes.forEach(n=>programar(n))}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open','class','style'],attributeOldValue:true});
+  addEventListener('resize',()=>{medidos=new WeakMap();programar(document.body)});
+  document.addEventListener('toggle',e=>{if(e.target.open)programar(e.target)},true);
+  programar(document.body);
 })();
 </script></body></html>

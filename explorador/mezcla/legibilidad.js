@@ -13,25 +13,32 @@
     }
   }
 
+  const raices=new Set();
   function revisar(){
     pendiente=0;
     const zona=document.querySelector('.vista.on');
-    if(!zona)return;
-    zona.querySelectorAll('details:not([data-mz-abierto])').forEach(d=>{
-      const titulo=d.querySelector(':scope>summary')?.textContent.trim()||'';
-      d.dataset.mzAbierto='1';
-      /* los apéndices muy largos se quedan plegados (30-dic) */
-      if(!d.matches('.voz-mas,.msec-nota,#v-paises details.cerrado-por-defecto,#v-cumbres details.mas')&&!soloControles.test(titulo)){
-        d.dataset.auto='1';d.open=true;
+    if(!zona){raices.clear();return}
+    for(const raiz of raices){
+      if(!raiz.isConnected||!(raiz===zona||zona.contains(raiz)))continue;
+      const detalles=[];
+      if(raiz.nodeType===Node.ELEMENT_NODE){
+        if(raiz.matches('details:not([data-mz-abierto])'))detalles.push(raiz);
+        detalles.push(...raiz.querySelectorAll('details:not([data-mz-abierto])'));
       }
-    });
-    const nodos=document.createTreeWalker(zona,NodeFilter.SHOW_TEXT);
-    while(nodos.nextNode()){
-      const n=nodos.currentNode,e=n.parentElement;
-      if(e?.closest(ficha)&&!e.closest('a,script,style,svg')&&/undefined/i.test(n.nodeValue))fuenteSinDato(n);
+      detalles.forEach(d=>{
+        const titulo=d.querySelector(':scope>summary')?.textContent.trim()||'';
+        d.dataset.mzAbierto='1';
+        if(!d.matches('.voz-mas,.msec-nota,#v-paises details.cerrado-por-defecto,#v-cumbres details.mas')&&!soloControles.test(titulo)){
+          d.dataset.auto='1';d.open=true;
+        }
+      });
+      const tratar=n=>{const e=n.parentElement;if(e?.closest(ficha)&&!e.closest('a,script,style,svg')&&/undefined/i.test(n.nodeValue))fuenteSinDato(n)};
+      if(raiz.nodeType===Node.TEXT_NODE)tratar(raiz);
+      else{const nodos=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT);while(nodos.nextNode())tratar(nodos.currentNode)}
     }
+    raices.clear();
   }
-  const programar=()=>{if(!pendiente)pendiente=requestAnimationFrame(revisar)};
-  new MutationObserver(programar).observe(document.body,{childList:true,subtree:true});
-  programar();
+  const programar=n=>{if(n)raices.add(n);if(!pendiente)pendiente=requestAnimationFrame(revisar)};
+  new MutationObserver(cambios=>{for(const c of cambios){if(c.type==='attributes'){if(c.target.matches('.vista.on'))programar(c.target)}else c.addedNodes.forEach(programar)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  programar(document.querySelector('.vista.on'));
 })();
