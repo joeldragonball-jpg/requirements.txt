@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import yahoo_diario  # noqa: E402
 import yahoo_futuros  # noqa: E402
 import leer_portwatch  # noqa: E402
+import vias_reserva  # noqa: E402
 from fallos_lectura import SinDato, SinSeries, clasificar, fallo_con_previo  # noqa: E402
 from reintentos_http import ReintentosHTTP, es_temporal  # noqa: E402
 
@@ -343,10 +344,38 @@ PAISES_BIS = {"CH": "Suiza", "CN": "China", "HK": "Hong Kong", "ID": "Indonesia"
 
 def leer_tipos_bis():
     """Último tipo oficial de 17 bancos centrales según el BIS (Data Portal, SDMX CSV) [P vía BIS]. El BIS puede ir días por detrás del banco central."""
-    peticion = urllib.request.Request(URL_BIS_TIPOS, headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0", "User-Agent": "cartera-joel/1.0 (uso personal)"})
-    texto = _bajar(peticion, 30).decode("utf-8")
+    def primaria():
+        peticion = urllib.request.Request(URL_BIS_TIPOS, headers={"Accept": "application/vnd.sdmx.data+csv;version=1.0.0", "User-Agent": "cartera-joel/1.0 (uso personal)"})
+        texto = _bajar(peticion, 30).decode("utf-8")
+        datos = list(csv.DictReader(io.StringIO(texto)))
+        import math
+        def valida(x):
+            try:
+                return bool(x["REF_AREA"] and x["TIME_PERIOD"]) and math.isfinite(float(x["OBS_VALUE"]))
+            except (KeyError, ValueError, TypeError):
+                return False
+        if not any(valida(x) for x in datos):
+            raise ValueError("BIS sin tipos utilizables")
+        return datos
+
+    def reserva():
+        ultimos = {}
+        for f in vias_reserva.filas_bis("WS_CBPOL"):
+            cod = f.get("REF_AREA")
+            if f.get("FREQ") == "D" and cod in PAISES_BIS and f.get("OBS_VALUE"):
+                if cod not in ultimos or f["TIME_PERIOD"] > ultimos[cod]["TIME_PERIOD"]:
+                    ultimos[cod] = f
+        if not ultimos:
+            raise ValueError("BIS sin tipos de reserva")
+        return list(ultimos.values())
+
+    anteriores = {x["id"]: x.get("dato_de", "") for x in (PREVIO.get("tipos_bis") or {}).get("paises", []) if not x.get("url")}
+    def vigente(datos):
+        fechas = {x["REF_AREA"]: x["TIME_PERIOD"] for x in datos}
+        return all(fechas.get(k, "") >= fecha for k, fecha in anteriores.items())
+    datos, usada = vias_reserva.elegir("tipos BIS", primaria, reserva, "BIS archivos completos", vigente)
     filas, fallos = [], []
-    for f in csv.DictReader(io.StringIO(texto)):
+    for f in datos:
         try:
             cod = f["REF_AREA"]
             valor = float(f["OBS_VALUE"])
@@ -363,6 +392,10 @@ def leer_tipos_bis():
             if f["id"] == m.get("id") and m["dato_de"] >= f["dato_de"]:
                 filas[i] = {**f, "num": m["num"], "valor": m["valor"], "dato_de": m["dato_de"], "banco": m["banco"], "fuente": m["fuente"], "url": m["url"]}
     filas.sort(key=lambda x: -x["num"])
+    if usada:
+        for f in filas:
+            if not f.get("url"):
+                f.update(via="reserva", fuente_usada="BIS archivos completos")
     return {"fuente": "https://data.bis.org/topics/CBPOL", "nivel": "P", "paises": filas, "fallos": fallos,
             "nota": "Argentina: sin tipo de política desde jul-2025 (el BCRA ya no fija uno); no comparable. Fed, BCE, BoE, Canadá y Brasil van por su fuente primaria en «tipos_vivos»."}
 
@@ -619,7 +652,12 @@ def leer_materias():
         except Exception as e:
             salida["fallos"].append(f"materia {simbolo}: {type(e).__name__}: {e}")
     try:
-        salida["spot_eia"] = _spot_eia()
+        previo = (PREVIO.get("materias") or {}).get("spot_eia") or {}
+        anteriores = {x["id"]: x["fecha"] for x in previo.get("series", [])}
+        def vigente(d):
+            fechas = {x["id"]: x["fecha"] for x in d["series"]}
+            return all(fechas.get(k, "") >= v for k, v in anteriores.items())
+        salida["spot_eia"], _ = vias_reserva.elegir("spot EIA", _spot_eia, _spot_fred, "FRED (copia de la EIA)", vigente)
     except Exception as e:
         previo = (PREVIO.get("materias") or {}).get("spot_eia")
         anteriores = (previo or {}).get("series", [])
@@ -664,6 +702,21 @@ def _spot_eia():
                                  "cambio_1m": round((v1 / ref[-1][1] - 1) * 100, 1) if ref and ref[-1][1] else None, "url": url, "futuro_yahoo": yahoo})
     return salida
 
+
+
+def _spot_fred():
+    ids = ("DCOILBRENTEU", "DCOILWTICO", "DHHNGSP")
+    salida = {"fuente": "FRED (copia de la EIA)", "fuente_usada": "FRED (copia de la EIA)", "via": "reserva", "nivel": "P", "series": []}
+    desde = (datetime.now(timezone.utc) - timedelta(days=100)).strftime("%Y-%m-%d")
+    for (id_, nombre, unidad, _, yahoo), codigo in zip(URL_EIA_SPOT, ids):
+        texto = descargar(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={codigo}&cosd={desde}")
+        puntos = sorted((x["observation_date"], float(x[codigo])) for x in csv.DictReader(io.StringIO(texto)) if x.get(codigo) not in (None, "", "."))
+        if len(puntos) < 10:
+            raise ValueError(f"{codigo}: menos de 10 datos")
+        (f0, v0), (f1, v1) = puntos[-2:]
+        ref = [p for p in puntos if p[0] <= (datetime.strptime(f1, "%Y-%m-%d") - timedelta(days=28)).strftime("%Y-%m-%d")]
+        salida["series"].append({"id": id_, "nombre": nombre, "unidad": unidad, "valor": v1, "fecha": f1, "cambio_1d": round((v1 / v0 - 1) * 100, 2) if v0 else None, "cambio_1m": round((v1 / ref[-1][1] - 1) * 100, 1) if ref and ref[-1][1] else None, "url": f"https://fred.stlouisfed.org/series/{codigo}", "futuro_yahoo": yahoo, "via": "reserva", "fuente_usada": "FRED (copia de la EIA)"})
+    return salida
 
 
 def leer_ormuz():
@@ -781,11 +834,24 @@ def leer_inflacion():
         v = [(f"{x['D3N'].split()[1]}-{pt[x['D3N'].split()[0]]:02d}", float(x["V"])) for x in r[1:]]
         return v[-1][1], v[-2][1], v[-1][0]
 
+    reservas_cpi = set()
     def bis_cpi(geo):
         def f():
-            texto = _json_url(f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.{geo}.628?lastNObservations=15&format=csv", t=20)
-            serie = [(x["TIME_PERIOD"], float(x["OBS_VALUE"])) for x in csv.DictReader(io.StringIO(texto))]
-            return _yoy_de_indices(serie)
+            def primaria():
+                texto = _json_url(f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.{geo}.628?lastNObservations=15&format=csv", t=20)
+                serie = [(x["TIME_PERIOD"], float(x["OBS_VALUE"])) for x in csv.DictReader(io.StringIO(texto))]
+                return _yoy_de_indices(serie)
+            def reserva():
+                serie = [(x["TIME_PERIOD"], float(x["OBS_VALUE"])) for x in vias_reserva.filas_bis("WS_LONG_CPI") if x.get("FREQ") == "M" and x.get("REF_AREA") == geo and x.get("UNIT_MEASURE") == "628" and x.get("OBS_VALUE") not in ("", ".", None)]
+                resultado = _yoy_de_indices(sorted(serie)[-15:])
+                if resultado[0] is None or resultado[1] is None:
+                    raise ValueError("BIS sin índices suficientes para calcular la inflación")
+                return resultado
+            anterior = previo.get(geo.lower(), {}).get("fecha", "")
+            resultado, usada = vias_reserva.elegir(f"inflacion {geo.lower()}", primaria, reserva, "BIS archivos completos", lambda d: d[2] >= anterior)
+            if usada:
+                reservas_cpi.add(geo.lower())
+            return resultado
         return f
 
     fuentes = [
@@ -805,6 +871,8 @@ def leer_inflacion():
             ia, ant, fecha = f()
             retraso = (datetime.now(timezone.utc).year - int(fecha[:4])) * 12 + datetime.now(timezone.utc).month - int(fecha[5:7])
             paises.append({"id": pid, "pais": pais, "serie": serie, "interanual": ia, "anterior": ant, "fecha": fecha, "retraso_meses": retraso, "fuente": url, "nivel": "S" if "[S]" in serie else "P"})
+            if pid in reservas_cpi:
+                paises[-1].update(via="reserva", fuente_usada="BIS archivos completos")
             if retraso > 3:
                 fallos.append(f"inflacion {pid}: el último dato es de {fecha} ({retraso} meses de retraso); revisar la fuente")
         except Exception as e:
@@ -1238,8 +1306,10 @@ def leer_bonos():
         hoy = datetime.now(timezone.utc)
         for cod, k in BOE_PAR.items():
             url = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=%s&Dateto=%s&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
-                   % ((hoy - timedelta(days=14)).strftime("%d/%b/%Y"), hoy.strftime("%d/%b/%Y"), cod))
+                   % ((hoy - timedelta(days=45)).strftime("%d/%b/%Y"), hoy.strftime("%d/%b/%Y"), cod))
             lineas = [l for l in descargar(url).splitlines()[1:] if l.strip()]
+            if len(lineas) < 2:
+                raise ValueError(f"Banco de Inglaterra {cod}: menos de 2 observaciones en 45 días")
             f, v = lineas[-1].split(",")
             v1[k] = round(float(v), 3)
             v0[k] = round(float(lineas[-2].split(",")[1]), 3)
@@ -1477,10 +1547,34 @@ def leer_bis_deuda():
             if f.get("OBS_VALUE"):
                 por.setdefault(f["BORROWERS_CTY"] + "|" + (f.get("TC_BORROWERS") or f.get("DSR_BORROWERS")), []).append((f["TIME_PERIOD"], float(f["OBS_VALUE"])))
         return por
+    def pedir_reserva(tema):
+        por = {}
+        for f in vias_reserva.filas_bis("WS_TC" if tema == "tc" else "WS_DSR"):
+            pais = f.get("BORROWERS_CTY")
+            sector = f.get("TC_BORROWERS") if tema == "tc" else f.get("DSR_BORROWERS")
+            if f.get("FREQ") != "Q" or not f.get("OBS_VALUE") or f.get("OBS_VALUE") == ".":
+                continue
+            if tema == "tc":
+                if pais not in ("ES", "XM", "US") or sector not in ("P", "H", "N") or any(f.get(k) != v for k, v in (("TC_LENDERS", "A"), ("VALUATION", "M"), ("UNIT_TYPE", "770"), ("TC_ADJUST", "A"))):
+                    continue
+            elif pais not in ("ES", "XM", "US", "DE", "FR", "CN") or sector != "P":
+                continue
+            k = pais + "|" + sector
+            por.setdefault(k, []).append((f["TIME_PERIOD"], float(f["OBS_VALUE"])))
+        return {k: sorted(v)[-5:] for k, v in por.items() if len(v) >= 2}
+
     for ruta, clave, tema, unidad, nombre in (("WS_TC/2.0", "Q.ES+XM+US.P+H+N.A.M.770.A", "tc", "% del PIB", "Crédito al sector privado no financiero"),
                                                ("WS_DSR/1.0", "Q.ES+XM+US+DE+FR+CN.P", "dsr", "% de la renta", "Servicio de la deuda (intereses + amortización)")):
         try:
-            por = pedir(ruta, clave)
+            def primaria():
+                datos = pedir(ruta, clave)
+                if not any(len(v) >= 2 for v in datos.values()):
+                    raise ValueError("la respuesta no contiene series BIS utilizables")
+                return datos
+            def vigente(datos):
+                fechas = {f"{tema}_{k.split('|')[0].lower()}_{k.split('|')[1].lower()}": max(v)[0].replace("-Q", "-T") for k, v in datos.items() if v}
+                return bool(datos) and all(fechas.get(x["id"], "") >= x.get("fecha", "") for x in previas if x["tema"] == tema)
+            por, usada = vias_reserva.elegir(f"BIS {tema}", primaria, lambda: pedir_reserva(tema), "BIS archivos completos", vigente)
             for k, v in sorted(por.items()):
                 pa, se = k.split("|")
                 v.sort()
@@ -1490,6 +1584,8 @@ def leer_bis_deuda():
                 salida["series"].append({"id": f"{tema}_{pa.lower()}_{se.lower()}", "tema": tema, "nombre": f"{nombre}: {sect.get(se, se)}", "pais": paises.get(pa, pa), "sector": sect.get(se, se),
                                          "unidad": unidad, "clave": f"BIS {ruta} {pa}.{se}", "valor": v[-1][1], "fecha": f, "anterior": v[-2][1],
                                          "hace_4t": v[0][1] if len(v) == 5 else None, "serie": [p[1] for p in v]})
+                if usada:
+                    salida["series"][-1].update(via="reserva", fuente_usada="BIS archivos completos")
             if not any(s["tema"] == tema for s in salida["series"]):
                 raise ValueError("la respuesta no contiene series BIS utilizables")
         except Exception as e:
@@ -1594,6 +1690,7 @@ def main():
             previo = {}
     PREVIO = previo
     REINTENTOS = ReintentosHTTP(25)
+    vias_reserva.reiniciar()
     salida = {"leido": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     fallos, leidos = [], set()   # fallos: (bloque, mensaje, causas)
     limite = time.monotonic() + LIMITE_S
