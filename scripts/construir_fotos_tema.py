@@ -15,6 +15,7 @@ VETADAS = {
  'The Rare Earth Industry- Including the Manufacture of Incandescent Mantles, Pyrophoric Alloys, and Electrical Glow Lamps - DPLA - 2462ff00d7b6951c3eea2566a210e289 (page 42).jpg',  # página de libro casi en blanco
  'Chahar Youyi Houqi - Xidajing-Dengjia open pit mine - Daliuhaoxiang town IMG 4084 Ulanqab Inner Mongolia.jpg',  # vista aérea sin mina reconocible
  'Open Pit Mine, Near Iron Mountain Area, Utah (73262911).jpg',  # mina de hierro, no tierras raras
+ 'REE deposit.jpg',  # lleva rótulos en inglés encima (esquema)
  '010412-R-464-018 (33442142306).jpg',
  'Maipu Avenue skyline in Florida, Buenos Aires Province.jpg',
  '010400-R-205-039 (32668753393).jpg',
