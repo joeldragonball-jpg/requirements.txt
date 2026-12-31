@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2026-12-31 11:41 UTC
+# PLANNING (autogenerado, no editar a mano) · 2026-12-31 13:18 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (8):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C479 falta: 232 voces (150 confirmadas y 82 compatibles) se co · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 912 commits · 452 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 2 commits · 0 movimientos nuevos o reescritos · 60 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (jue 2026-12-31): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 54 días
@@ -59,15 +59,15 @@ Hechas en este periodo: W01, W02, W04, W05, W07, W08
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+- [alta] 2026-12-31 (0 d) · El ministro de Exteriores de Irán, Abbas Araghchi, dice el jueves 31-dic que sus fuerzas armadas están listas 
+- [alta] 2026-12-31 (0 d) · El petróleo se dispara un 6 % por el posible nuevo ataque de Trump a Irán.
 - [media] 2026-10-25 (67 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (67 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-28 (64 d) · EE. UU. avisa al Golfo
 - [media] 2026-11-03 (58 d) · ataca objetivos iranies en el Estrecho de Ormuz
 - [media] 2026-11-04 (57 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
 - [media] 2026-11-04 (57 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (56 d) · 31 %
-- [media] 2026-11-05 (56 d) · Fed-OCC
-- … y 63 más en el Seguimiento
+- … y 71 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (13) → W03 · Se revisan con la rutina de países
