@@ -2,8 +2,8 @@
 
 Lo regenera `python scripts/medicion_predicciones.py` desde `informes/predicciones.md`. Son opiniones [ESPECULACIÓN], no hechos. Un % de acierto por fuente solo aparece con n ≥ 5 predicciones resueltas; con menos sería inventado.
 
-- Total: **101** · abiertas 51 · acertó 20 · falló 11 · otro 19
-- Vencidas sin resultado: **1** #39
+- Total: **101** · abiertas 50 · acertó 21 · falló 11 · otro 19
+- Vencidas sin resultado: **0** (ninguna)
 - Sin fecha límite parseable: **15** (no se pueden dar por vencidas) #1, #13, #50, #63, #64, #65, #67, #69, #71, #72, #79, #85, #86, #89, #95
 
 | Fuente | n | abiertas | resueltas | acertó | falló | % acierto |
@@ -13,7 +13,7 @@ Lo regenera `python scripts/medicion_predicciones.py` desde `informes/prediccion
 | BCE | 4 | 4 | 0 | 0 | 0 | — (n resueltas = 0 < 5) |
 | EIA | 2 | 1 | 1 | 1 | 0 | — (n resueltas = 1 < 5) |
 | Donald Trump | 2 | 0 | 2 | 0 | 2 | — (n resueltas = 2 < 5) |
-| AEAT | 2 | 2 | 0 | 0 | 0 | — (n resueltas = 0 < 5) |
+| AEAT | 2 | 1 | 1 | 1 | 0 | — (n resueltas = 1 < 5) |
 | Goldman Sachs | 2 | 0 | 2 | 2 | 0 | — (n resueltas = 2 < 5) |
 | Brad Garlinghouse | 2 | 0 | 0 | 0 | 0 | — (n resueltas = 0 < 5) |
 | Richard Blumenthal | 2 | 1 | 0 | 0 | 0 | — (n resueltas = 0 < 5) |
