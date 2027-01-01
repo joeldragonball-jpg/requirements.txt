@@ -287,6 +287,7 @@ details.mas{margin:2px 0 6px;color:var(--tx2);font-size:var(--fs-xs)}details.mas
 .letra{display:inline-flex;gap:3px;align-items:center}.letra button{padding:2px 9px;min-width:34px}.letra output{min-width:46px;text-align:center}
 svg.sp{vertical-align:middle}
 .masonry{display:block}
+.par-bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;align-items:start;margin-bottom:12px}.par-bl>details.bl{min-width:0;overflow-x:auto;margin:0}
 .mbanda{display:flex;gap:var(--gap);align-items:flex-start;margin-bottom:clamp(5px,.6vw,10px)}
 .mcol:empty{display:none}.mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:clamp(5px,.6vw,10px)}
 .masonry>details.bl,.mcol>details.bl,.mcol>.grp{overflow-x:auto;min-width:0}
@@ -1352,7 +1353,7 @@ function nBonos(ids){
     if(p.prev&&p.prev[k]!=null){const d=(p.plazos[k]-p.prev[k])*100;const c=cambio(d,'pb',0);c.classList.add('cambio');s.append(c)}return s}});
   cols.push({t:'A 10 años, últimas semanas',f:p=>p.hist10&&p.hist10.length>1?spark(p.hist10.map(x=>x[1]),110,26):'—'});
   const w=el('div');w.append(curvaBonosPaises(ps,usados));if(!ids){const us=curvaBonos();if(us)w.append(us)}
-  const dt=el('details');dt.append(el('summary',null,'Tabla con cada plazo y el cambio del día (pb) · '+ps.length+' países × '+usados.length+' plazos'),tabla(cols,ps));w.append(dt);
+  const dt=el('details');dt.append(el('summary',null,'Tabla con cada plazo y el cambio del día (pb) · '+ps.length+' países × '+usados.length+' plazos'),tabla(cols,ps));if(!ids){dt.className='cerrado-por-defecto';dt.dataset.mzAbierto='1';dt.open=false}w.append(dt);
   const m=P.bonos.mensual10;
   if(m&&m.DE&&!ids){
     w.append(el('h3',null,'Diferencial de los bonos a 10 años frente a Alemania (media mensual del BCE, '+m.DE.mes+')'));
@@ -3375,7 +3376,7 @@ function pBancos0(){
   if(rel.length){rel.sort((a,b)=>a.hasta<b.hasta?-1:1);plegs.push(plega('Mandatos que vencen o relevos anunciados · desplegar',scrollX(tabla([{t:'Hasta',f:r=>r.hasta},{t:'Banco',f:r=>r.banco},{t:'Quién y cargo',f:r=>r.nombre+' · '+r.cargo},{t:'Nota',f:r=>r.nota||''}],rel))))}
   let cur=BCE.bancos[0].id;const host=el('div');
   function pinta(){host.textContent='';const b=BCE.bancos.find(x=>x.id===cur);
-    {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:(b.pais||'')+' '+(b.pais?'':b.nombre),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:250,etiqueta:b.nombre}))}
+    {const d0=(b.dirigentes||[]).find(d=>!d.hasta||d.hasta>=hoy.slice(0,7))||(b.dirigentes||[])[0];host.append(collage({txt:(b.pais||'')+' '+(b.pais?'':b.nombre),pais:(b.pais||'')+' '+b.nombre,quien:d0&&d0.nombre,cargo:d0&&d0.cargo,alto:170,etiqueta:b.nombre}))}
     host.append(el('h3',null,b.nombre),el('p','nota-v',[b.pais,b.rol].filter(Boolean).join(' · ')));
     {const R2=(D.pais_corredores||{}).rumbo,j=R2&&R2.rutas&&R2.rutas.bancos[b.id],m=j&&R2.paises.find(p=>p.jur===j);if(m){const bx=el('section','cad-usc');bx.append(el('h4',null,'Su modelo de dinero digital: '+m.camino),el('p',null,m.hoy));const h2=el('p');h2.append(document.createTextNode('Hacia dónde puede ir: '+m.hacia.replace(' [ESPECULACIÓN]','')+' '),cxEsp());bx.append(h2,el('p','nota-v','Qué vigilar: '+m.vigilar.replace(/ \(https[^)]*\)/,'')));host.append(bx)}}
     const RU=(D.reservas_oficiales||{}).rublo;
@@ -5825,6 +5826,10 @@ function pPaneles(dest){
     bloquesPanel.filter(b=>/^Fondos cripto/.test(b.firstElementChild.textContent)).forEach(b=>{const d=b.querySelector(':scope>div:not(.que):not(.nota-v):not(.pie-sem)');if(d&&d.children.length>2)unoAUno([...d.children],d.firstElementChild)});
   }
   c.append(mz);s.append(c);
+  /* Deuda: los dos bloques de liquidez van juntos cuando caben (las tablas de tipos no: se aplastan) */
+  if(modo==='deuda')for(const par of [[/^Liquidez/,/^Fed y Eurosistema/]]){
+    const bl=[...c.querySelectorAll('details')],dos=par.map(rx=>bl.find(b=>b.firstElementChild&&rx.test(b.firstElementChild.textContent)));
+    if(dos[0]&&dos[1]){const g=el('div','par-bl');dos[0].before(g);g.append(...dos)}}
 }
 /* ---------- España: ingresos, gasto por ministerio y quién recibe (C65 y C66). Solo cifras publicadas; lo que no existe se dice ---------- */
 function pEspana(){
