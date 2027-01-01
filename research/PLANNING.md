@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-01 21:27 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-01 21:51 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 896 commits · 480 movimientos nuevos o reescritos · 68 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 1 commits · 0 movimientos nuevos o reescritos · 68 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (vie 2027-01-01): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ✓ · racha 55 días
@@ -66,14 +66,14 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 - [media] 2026-11-04 (58 d) · Las probabilidades de CLARITY bajan al 31 %
 - [media] 2026-11-05 (57 d) · 31 %
 - [media] 2026-11-05 (57 d) · Fed-OCC
-- … y 63 más en el Seguimiento
+- … y 64 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (14) → W03 · Se revisan con la rutina de países
 - 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (5) → W03 · UE/fiscal; HK/custodia; IN/cbdc; BRICS/custodia
 - 🔴 ETF de XRP: Serie diaria de flujos (último día) (8) → W21 · Último dato 2026-12-24; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 23 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (24) → rutina de cada tema (ver explorador/frescura.json) · verdes 64, amarillos 18, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (21) → rutina de cada tema (ver explorador/frescura.json) · verdes 68, amarillos 15, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 
 ## Bots con problema
