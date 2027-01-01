@@ -1,8 +1,8 @@
 # Huecos de imágenes de la Órbita
 
-Generado: 2026-12-31
+Generado: 2027-01-01
 
-- Entidades/caras con imagen local: 419
+- Entidades/caras con imagen local: 420
 - Fotos por tema: 288 en 48 temas
 - Temas SIN fotos: ninguno
 - Temas con menos de 3: ninguno
