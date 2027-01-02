@@ -324,11 +324,16 @@ def cambio_euro():
 def petroleo():
     salida = {}
     for clave, simbolo, nombre in PETROLEO:
-        d = json.loads(descargar(URL_YAHOO.format(s=urllib.request.quote(simbolo))))["chart"]["result"][0]
-        pares = yahoo_diario.cierres(d)   # fecha de la sesión en hora de la bolsa, no la de la descarga (C132)
-        (f0, c0), (f1, c1) = pares[-2], pares[-1]
+        # 2-ene-2027: una respuesta vacía o con un solo cierre (IndexError) no debe tumbar el otro petróleo.
+        try:
+            d = json.loads(descargar(URL_YAHOO.format(s=urllib.request.quote(simbolo))))["chart"]["result"][0]
+            pares = yahoo_diario.cierres(d)   # fecha de la sesión en hora de la bolsa, no la de la descarga (C132)
+            (f0, c0), (f1, c1) = pares[-2], pares[-1]
+        except Exception as e:
+            print(f"aviso petróleo {clave}: {type(e).__name__}; se conserva el dato anterior")
+            continue
         salida[clave] = {"nombre": nombre, "valor": round(c1, 2), "cambio_1d": round((c1 / c0 - 1) * 100, 2), "fecha": f1, "moneda": "USD"}
-    return salida
+    return salida or None
 
 
 def _n(v, d=0):
@@ -983,6 +988,8 @@ def main():
             valor = funcion()
             if valor is None:
                 raise ValueError("sin datos")
+            if clave == "petroleo":
+                valor = {**previo.get(clave, {}), **valor}   # el que no respondió conserva su lectura y su fecha
             datos[clave] = valor
         except Exception as e:
             fallos.append(f"{clave}: {type(e).__name__}: {e}")
