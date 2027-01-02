@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-02 10:18 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 11:25 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 845 commits · 494 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 848 commits · 494 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2027-01-02): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 56 días
@@ -39,6 +39,7 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W07, W09, W10
 - C506 ◐ en parte · Órbita · Rediseño: auditoría de 67 vistas y tres maquetas de Hoy, Cadenas y Voce · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. El estilo elegido es Mezcla. Lee explorador/mezcla/ (base.js, pantallas.js, carcasa.js, montar.py; carpeta excluida en .git/info/exclude) y maqueta/rediseno/. Pasa la siguiente sección con datos vivos; se activa con ORBITA_MEZCLA=1 y se ve con python maqueta/orbita_prueba/abrir.py. Un solo escritor; no publiques sin su OK.`
 - C507 ◐ en parte · Sala de control · Rediseño: auditoría de 11 pantallas, tres maquetas completas ( · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. Lee maqueta/sala/AUDITORIA.md y mejoras.js. Aplica a scripts/sala_plantilla.html y scripts/sala_control.py la propuesta y las mejoras que Joel elija; publica solo estados, nunca textos de sesiones. No toques tareas programadas ni publiques sin su OK.`
 - C511 · Petróleo al contado del tablero parado en el 15-dic: leer la EIA con su API · Sonnet S · ~1 % · `Sigue CLAUDE.md; sin API de Anthropic. Con el secreto EIA_API_KEY ya creado (no lo muestres), cambia _spot_eia de scripts/actualizar_paneles.py para leer api.eia.gov/v2, pásalo por paneles.yml y comprueba que la fecha del spot avanza.`
+- C512 · Cartera: mejoras de estructura que faltan de la auditoría del 2-ene · Sonnet M · ~3 % · `Sigue CLAUDE.md; sin API de Anthropic. Mejoras 4-7 de la auditoría de estructura (Codex, 2-ene): avisar en el móvil cuando muestra una copia guardada; revisar lecturas-lentas.yml y votos.yml sin horario; separar los cálculos de cartera de app.py; dividir construir_movil.py por bloques. Una cada vez, con pruebas.`
 
 ## Auditorías abiertas
 - E4 (Baja): Abierto: poner siempre el mes del contrato.
