@@ -1,22 +1,22 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-01 22:09 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 02:22 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** Gemini Bulos y desmentidos de la semana
-**Periódicas (próxima):** W06 01-01 · W09 01-01 · W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06⚠ · W05 01-07 · W04 01-14 · W08 01-27
+**Hoy (máx. 3):** R00 Apertura del día · W10 Energía y geopolítica · W07 Research de fuentes
+**Periódicas (próxima):** W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06⚠ · W05 01-07 · W06 01-08 · W09 01-08 · W04 01-14 · W08 01-27
 **Bloqueadas (1):** C507 (Joel elige)
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 897 commits · 476 movimientos nuevos o reescritos · 68 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 1 commits · 0 movimientos nuevos o reescritos · 59 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
-## Hoy (vie 2027-01-01): solo lo casi obligatorio
-- R00 apertura ✓ · cierre ✓ · racha 55 días
-- Fija de hoy (viernes: resumen semanal): **W09 Resumen semanal** (~1,5 %) · último 2027-01-01 · `research/prompts/W09-*.md`
+## Hoy (sáb 2027-01-02): solo lo casi obligatorio
+- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 55 días
+- Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
-- Gemini del día: toca **Bulos y desmentidos de la semana** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
+- Gemini del día: toca **Evento: EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarity en esta legislatura)** · prompt `research/gemini/NOTICIAS-DIA.md` · ⏳ pendiente
 - Norma: 1 consulta ligera al día (unas 15 fuentes), sin repetirla. Rutina G (C20): una rotación por día; si Gemini avisa de límite o llegas al 80 %, se para por hoy y se anota en «parada». La cuota se comparte con NotebookLM.
 - Aviso de límite (antes del 2026-10-27): Una consulta de ~47 fuentes lanzada 2-3 veces agotó el límite; la cuota ya estaba gastada en NotebookLM.
 - Aviso de límite (2026-10-27): Tras W03 Sudáfrica+Indonesia, Deep Research queda desactivado hasta las 04:00 (hora de Madrid) del 27-oct, con el uso general en ~4 %. Hizo 200+ búsquedas web aunque el prompt pedía máx. 15 fuentes: el tope del prompt no se respeta. Límite oficial de Deep Research sin confirmar; de momento, 1 Deep Research por ventana (reinicio 04:00).
@@ -58,22 +58,22 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [media] 2026-10-25 (68 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- [media] 2026-10-25 (68 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-28 (65 d) · EE. UU. avisa al Golfo
-- [media] 2026-11-03 (59 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (58 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (58 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (57 d) · 31 %
-- [media] 2026-11-05 (57 d) · Fed-OCC
-- … y 63 más en el Seguimiento
+- [media] 2026-10-25 (69 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
+- [media] 2026-10-25 (69 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-28 (66 d) · EE. UU. avisa al Golfo
+- [media] 2026-11-03 (60 d) · ataca objetivos iranies en el Estrecho de Ormuz
+- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %
+- [media] 2026-11-05 (58 d) · 31 %
+- [media] 2026-11-05 (58 d) · Fed-OCC
+- … y 64 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
-- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (14) → W03 · Se revisan con la rutina de países
-- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (5) → W03 · UE/fiscal; HK/custodia; IN/cbdc; BRICS/custodia
-- 🔴 ETF de XRP: Serie diaria de flujos (último día) (8) → W21 · Último dato 2026-12-24; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
+- 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
+- 🔴 Radar regulatorio: Fechas previstas ya pasadas sin actualizar (13) → W03 · UE/fiscal; HK/custodia; HK/fiscal; KR/fiscal
+- 🔴 ETF de XRP: Serie diaria de flujos (último día) (9) → W21 · Último dato 2026-12-24; fuente SoSoValue (se lee con Chrome; si Cloudflare bloqu
 - 🔴 Voces: Voces sin confirmar (30) → W06 · 23 llevan más de 14 días
-- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (24) → rutina de cada tema (ver explorador/frescura.json) · verdes 64, amarillos 18, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
+- 🔴 Explorador: JSON con dato viejo o sin fecha (más de 7 días) (21) → rutina de cada tema (ver explorador/frescura.json) · verdes 68, amarillos 15, rojos 3, grises 3. Rojos: congreso-reuniones, espana-en
 - 🟡 Radar regulatorio: Celdas sin dato (14) → W03 · Más huecos: IR 3, AR 2, SV 2, MX 2, BRICS 1
 
 ## Bots con problema
@@ -89,8 +89,7 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/prompts/EV-post-evento.md`. Descartar o marcar hecho: `eventos/revisados.json`.
 
 ## Calendario: próximos 14 días de impacto y qué los cubre
-- 2027-01-01→03-31 · Modelo 721 (criptomonedas en custodia extranjera) (medio) → sin rutina: valorar research EV
-- 2027-01-01 · España: SMI de 1.286 euros/mes y revalorización de pensiones (medio) → sin rutina: valorar research EV
+- 2027-01-01→03-31 · Modelo 721 (criptomonedas en custodia extranjera) (medio) · EN CURSO → sin rutina: valorar research EV
 - 2027-01-03 · EE. UU.: fin del 119.º Congreso (límite para aprobar la Clar (alto) → cubre W06 (Voces y predicciones)
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat) (medio) → cubre W01 (Datos macro y tipos)
 - 2027-01-08 · UE: posible fin del plazo de ESMA para servicios con stablec (medio) → cubre W03 (Regulación por países)
@@ -107,10 +106,10 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - #66 · 2027-01-04 · Richard Blumenthal (senador demócrata), cartas del 5-nov
 
 ## Próximas fechas clave
-- 2027-01-01 · Modelo 721 (criptomonedas en custodia extranjera)
-- 2027-01-01 · España: SMI de 1.286 euros/mes y revalorización de pensiones 2027
 - 2027-01-03 · EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarity en esta legislatura)
 - 2027-01-06 · Zona euro: IPCA adelantado de diciembre (Eurostat)
 - 2027-01-08 · Empleo EE. UU. (informe de diciembre de 2026)
 - 2027-01-09 · EE. UU.: entra en vigor la orden de FinCEN que veta las transferencias con el exchange MEX
 - 2027-01-12 · EE. UU.: subasta del Tesoro a 10 años (enero 2027)
+- 2027-01-12 · España: debate de investidura de Alberto Núñez Feijóo (12 y 13 de enero)
+- 2027-01-13 · Inflación EE. UU. (IPC de diciembre de 2026)

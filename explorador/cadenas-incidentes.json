@@ -1,9 +1,9 @@
 {
-  "generado_utc": "2027-01-01 21:47 UTC",
+  "generado_utc": "2027-01-02 02:19 UTC",
   "nivel": "S",
-  "ventana": "2026-01-01 a 2027-01-01",
+  "ventana": "2026-01-02 a 2027-01-02",
   "fuente": "https://api.llama.fi/hacks",
-  "total_incidentes_en_fuente": 1483,
+  "total_incidentes_en_fuente": 1484,
   "incidentes_sin_red_mapeada": 194,
   "metodo": "Descarga única del listado de DefiLlama, filtro por fecha (365 días), agrupación por red con diccionario de alias y separación por bridgeHack (puentes) y por targetType=CEX (robos a exchanges centralizados, categoría aparte «cex»: no cuentan como incidente de red ni de protocolo).",
   "avisos": [
@@ -169,10 +169,18 @@
     },
     "ethereum": {
       "base": {
-        "n": 117,
-        "importe_usd": 248708847.85,
-        "ultimo": "2026-12-28",
+        "n": 118,
+        "importe_usd": 248716294.85,
+        "ultimo": "2026-12-31",
         "casos": [
+          {
+            "fecha": "2026-12-31",
+            "nombre": "ARESSHIELD",
+            "importe_usd": 7447,
+            "tecnica": "Delegatecall Hijack",
+            "recuperado_usd": null,
+            "otras_redes": []
+          },
           {
             "fecha": "2026-12-28",
             "nombre": "Swerve",
@@ -256,14 +264,6 @@
             "otras_redes": [
               "Base"
             ]
-          },
-          {
-            "fecha": "2026-12-22",
-            "nombre": "CoTrader (Bancor LM fund)",
-            "importe_usd": 13976.79,
-            "tecnica": "Spot Price Manipulation",
-            "recuperado_usd": null,
-            "otras_redes": []
           }
         ]
       },
