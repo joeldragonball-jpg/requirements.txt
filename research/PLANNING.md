@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-02 07:12 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 07:30 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -58,15 +58,15 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
-- [alta] 2027-01-02 (0 d) · Estados Unidos e Israel vuelven a atacar Irán a gran escala en la madrugada del sábado 2-ene (hora de España):
-- [alta] 2027-01-02 (0 d) · Irán responde la misma madrugada del sábado 2-ene con misiles contra Israel y ataques contra países del Golfo:
-- [alta] 2027-01-02 (0 d) · El líder supremo de Irán, Mojtaba Jamenei, era uno de los objetivos de los ataques. Donald Trump dice al New Y
-- [alta] 2027-01-02 (0 d) · La Guardia Revolucionaria de Irán anuncia que prohíbe atracar a petroleros en las terminales del Golfo Pérsico
-- [alta] 2027-01-02 (0 d) · Donald Trump advierte a Irán: si ataca instalaciones de energía de la región, la energía y otras infraestructu
-- [alta] 2027-01-02 (0 d) · La Organización de Energía Atómica de Irán dice que los ataques del sábado 2-ene alcanzaron la planta de enriq
-- [alta] 2027-01-02 (0 d) · Donald Trump convoca rueda de prensa sobre Irán el sábado 2-ene a las 15:00 (hora de España) desde Mar-a-Lago,
 - [media] 2026-10-25 (69 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- … y 74 más en el Seguimiento
+- [media] 2026-10-25 (69 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
+- [media] 2026-10-28 (66 d) · EE. UU. avisa al Golfo
+- [media] 2026-11-03 (60 d) · ataca objetivos iranies en el Estrecho de Ormuz
+- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
+- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %
+- [media] 2026-11-05 (58 d) · 31 %
+- [media] 2026-11-05 (58 d) · Fed-OCC
+- … y 65 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
