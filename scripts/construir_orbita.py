@@ -49,11 +49,14 @@ def sincronizar_manuales():
         rp = RAIZ / "explorador" / "paneles.json"
         cp = rp.read_bytes().decode("utf-8")
         pan = json.loads(cp)
-        vivo = json.loads((RAIZ / "explorador" / "liquidez-manual.json").read_text(encoding="utf-8"))
-        if isinstance(pan.get("liquidez"), dict) and pan["liquidez"].get("manual") != vivo:
-            pan["liquidez"]["manual"] = vivo
-            sep = "\r\n" if "\r\n" in cp else "\n"
-            rp.write_bytes(json.dumps(pan, ensure_ascii=False, indent=2).replace("\n", sep).encode("utf-8"))
+        if isinstance(pan.get("liquidez"), dict):
+            sys.path.insert(0, str(RAIZ / "scripts"))
+            import liquidez_comun
+            nueva = liquidez_comun.marcar(pan["liquidez"])
+            if nueva != pan["liquidez"]:
+                pan["liquidez"] = nueva
+                sep = "\r\n" if "\r\n" in cp else "\n"
+                rp.write_bytes(json.dumps(pan, ensure_ascii=False, indent=2).replace("\n", sep).encode("utf-8"))
     except Exception:
         pass
 

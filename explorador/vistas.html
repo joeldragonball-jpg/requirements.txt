@@ -1453,10 +1453,12 @@ function nEba(paises,n){
 function nEbaTop(n){
   const filas=BAN.bancos.slice().sort((a,b)=>b.total-a.total).slice(0,n);
   return tabla([{t:'Banco',f:r=>r.nombre.replace(/, S\.A\.| S\.p\.A\.| SOCIETA' PER AZIONI/gi,'').trim()},{t:'País',f:r=>r.pais_nombre},{t:'Deuda soberana en balance (miles de millones de €)',n:1,f:r=>num(r.total/1000,1)},{t:'Capital CET1 %',n:1,f:r=>num(r.cet1,1)}],filas)}
+/* Estado de cada serie de liquidez (regla en scripts/liquidez_comun.py): avisa si no se pudo releer o si ya debería haber un dato nuevo */
+function marcaLiq(x){if(!x)return '';return (x.conservado_sin_actualizar?' · ⚠ no se pudo releer':'')+(x.viejo_desde&&HOYS>x.viejo_desde?' · ⚠ dato viejo':'')}
 function nLiquidez(){
   const l=P.liquidez;const m=l.manual||{};
-  return kpis([['$'+num(l.us.valor_mil_m,2)+' billones',l.us.serie+' ('+l.us.fecha+')',cambio(l.us.interanual,'% en 12 meses',2)],[num(l.ea.interanual,2)+' %',l.ea.serie+' ('+l.ea.fecha+'): crecimiento anual',cambio(l.ea.interanual-l.ea.hace_12m,'puntos frente a hace 12 meses',2)],
-    m.jp?[num(m.jp.interanual,1)+' %',m.jp.serie+' ('+m.jp.fecha+'): crecimiento anual, '+m.jp.nivel]:null,m.cn?[num(m.cn.interanual,1)+' %',m.cn.serie+' ('+m.cn.fecha+'): crecimiento anual, '+m.cn.nivel]:null])}
+  return kpis([['$'+num(l.us.valor_mil_m,2)+' billones',l.us.serie+' ('+l.us.fecha+')'+marcaLiq(l.us),cambio(l.us.interanual,'% en 12 meses',2)],[num(l.ea.interanual,2)+' %',l.ea.serie+' ('+l.ea.fecha+'): crecimiento anual'+marcaLiq(l.ea),cambio(l.ea.interanual-l.ea.hace_12m,'puntos frente a hace 12 meses',2)],
+    m.jp?[num(m.jp.interanual,1)+' %',m.jp.serie+' ('+m.jp.fecha+'): crecimiento anual, '+m.jp.nivel+marcaLiq(m.jp)]:null,m.cn?[num(m.cn.interanual,1)+' %',m.cn.serie+' ('+m.cn.fecha+'): crecimiento anual, '+m.cn.nivel+marcaLiq(m.cn)]:null])}
 /* antigüedad de un dato en días frente a hoy; avisoViejo() devuelve un texto solo si pasa del umbral (para que un dato congelado no parezca de hoy) */
 function edadDias(f){const t=new Date(String(f).slice(0,10)+'T00:00:00Z');return isNaN(t)?null:Math.round((new Date(HOYS+'T00:00:00Z')-t)/864e5)}
 function avisoViejo(f,umbral=3){const n=edadDias(f);return n!=null&&n>umbral?'⚠ hace '+n+' días':''}
@@ -4060,9 +4062,9 @@ function bMica(){   // radar regulatorio / UE: registro provisional MiCA de ESMA
   if(es.length){c.append(el('h3',null,'CASP con autorización en España ('+es.length+')'),scrollX(tabla([{t:'Entidad',f:r=>r.comercial&&r.comercial!==r.nombre?r.nombre+' ('+r.comercial+')':r.nombre},{t:'Autorización',f:r=>vc(r.autorizacion)},{t:'Servicios',f:r=>(r.servicios||[]).join(', ')||'vacío'},{t:'Autoridad',f:r=>vc(r.autoridad)}],es)))}
   const p=metaVista(M.fecha_dato,M.fuente,'mica-registro.json',M);p.append(' · ',nivelBadge(M.nivel),' · ',lkx(M.url,'abrir ↗'),document.createTextNode(' · lo que notifican las autoridades nacionales; no es un registro definitivo.'));c.append(p);return c}
 function nFedBce(){   // liquidez neta de la Fed y activo del Eurosistema (scripts/leer_liquidez.py)
-  const L=D.liquidez_manual||{},f=L.fed,e=L.eurosistema,w=el('div'),ks=[];
-  if(f)ks.push(['$'+nvc(f.liquidez_neta,0)+' mil M','Fed: liquidez neta ('+vc(f.fecha)+')',f.liquidez_neta_hace_4_sem?cambio((f.liquidez_neta/f.liquidez_neta_hace_4_sem-1)*100,'% en 4 semanas',2):null],['$'+nvc(f.balance,0)+' mil M','Fed: balance (WALCL)'],['$'+nvc(f.tga,0)+' mil M','Tesoro: cuenta en la Fed (TGA)'],['$'+nvc(f.repo_inverso,2)+' mil M','Repo inverso ('+vc(f.repo_inverso_fecha)+')']);
-  if(e)ks.push(['€'+nvc(e.valor,0)+' mil M','Eurosistema: activo total (semana '+vc(e.fecha)+')',e.hace_4_sem?cambio((e.valor/e.hace_4_sem-1)*100,'% en 4 semanas',2):null]);
+  const L=(P.liquidez&&P.liquidez.manual)||D.liquidez_manual||{},f=L.fed,e=L.eurosistema,w=el('div'),ks=[];
+  if(f)ks.push(['$'+nvc(f.liquidez_neta,0)+' mil M','Fed: liquidez neta ('+vc(f.fecha)+')'+marcaLiq(f),f.liquidez_neta_hace_4_sem?cambio((f.liquidez_neta/f.liquidez_neta_hace_4_sem-1)*100,'% en 4 semanas',2):null],['$'+nvc(f.balance,0)+' mil M','Fed: balance (WALCL)'],['$'+nvc(f.tga,0)+' mil M','Tesoro: cuenta en la Fed (TGA)'],['$'+nvc(f.repo_inverso,2)+' mil M','Repo inverso ('+vc(f.repo_inverso_fecha)+')']);
+  if(e)ks.push(['€'+nvc(e.valor,0)+' mil M','Eurosistema: activo total (semana '+vc(e.fecha)+')'+marcaLiq(e),e.hace_4_sem?cambio((e.valor/e.hace_4_sem-1)*100,'% en 4 semanas',2):null]);
   if(!ks.length)return el('p','nota-v','vacío: liquidez-manual.json no trae ni la Fed ni el Eurosistema.');
   w.append(kpis(ks));
   for(const [n,x] of [['Fed',f],['Eurosistema',e]]){if(!x)continue;const p=el('p','nota-v');p.append(nivelBadge(x.nivel),document.createTextNode(' '+n+': '+x.serie+'. '+x.fuente));w.append(p)}

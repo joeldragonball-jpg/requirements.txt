@@ -221,6 +221,12 @@ jobs:
           curl -sSf --max-time 30 -o "$RUNNER_TEMP/truth.xml" https://www.trumpstruth.org/feed
           python scripts/leer_truth.py --archivo="$RUNNER_TEMP/truth.xml"
 
+      # 2-ene: la guarda va también ANTES de construir, para que las pantallas no se generen con un dato que luego se restaura.
+      - name: Guarda de diff antes de construir
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python scripts/guarda_diff.py --restaurar
+
       - name: Construir los datos de la versión móvil
         id: movil
         continue-on-error: true
@@ -274,10 +280,10 @@ jobs:
             GENERADOS="explorador/datos.json explorador/noticias-archivo.json docs/movil/data.json docs/movil/seguimiento.json docs/orbita/index.html docs/orbita/version.txt docs/orbita/datos docs/orbita/velas explorador/relaciones.json research/PLANNING.md"
             git checkout --ours -- $GENERADOS
             # «|| true»: estos scripts salen con error si una fuente no responde y eso no debe impedir el guardado
-            python scripts/noticias_a_orbita.py || true
-            python scripts/construir_movil.py || true
-            python scripts/construir_seguimiento.py || true
-            python scripts/construir_orbita.py || true
+            python scripts/noticias_a_orbita.py || echo "::warning::noticias_a_orbita.py falló tras el choque de publicación"
+            python scripts/construir_movil.py || echo "::warning::construir_movil.py falló tras el choque de publicación"
+            python scripts/construir_seguimiento.py || echo "::warning::construir_seguimiento.py falló tras el choque de publicación"
+            python scripts/construir_orbita.py || echo "::warning::construir_orbita.py falló tras el choque de publicación"
             git add $GENERADOS
             # Si además choca algún dato descargado (otra pasada o una rutina lo subió antes), se queda la versión de main
             # y este trabajo no falla: la siguiente pasada lo vuelve a descargar.
