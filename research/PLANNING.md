@@ -1,4 +1,4 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-02 10:06 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 10:18 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
@@ -9,7 +9,7 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 842 commits · 487 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 845 commits · 494 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2027-01-02): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 56 días
@@ -57,15 +57,15 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W07, W09, W10
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+- [alta] 2027-01-02 (0 d) · QatarEnergy, la empresa estatal de gas y petróleo de Catar, suspende el sábado 2-ene todas las operaciones en 
+- [alta] 2027-01-02 (0 d) · El puerto de Sohar, en Omán, pide a los barcos que salgan a aguas internacionales después de la amenaza de Irá
+- [alta] 2027-01-02 (0 d) · Según Bloomberg, el ejército de EE. UU. comunica a las navieras que suspende el apoyo de seguridad a los barco
+- [alta] 2027-01-02 (0 d) · La represalia de Irán del sábado 2-ene alcanza a Israel y seis países árabes: Arabia Saudí, Emiratos, Catar, B
+- [alta] 2027-01-02 (0 d) · Medios iraníes dan por muertos en los ataques a Saeed Jalili, antiguo jefe negociador nuclear, y a Ali Bagheri
 - [media] 2026-10-25 (69 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
 - [media] 2026-10-25 (69 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
 - [media] 2026-10-28 (66 d) · EE. UU. avisa al Golfo
-- [media] 2026-11-03 (60 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (58 d) · 31 %
-- [media] 2026-11-05 (58 d) · Fed-OCC
-- … y 65 más en el Seguimiento
+- … y 70 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
