@@ -287,7 +287,7 @@ details.mas{margin:2px 0 6px;color:var(--tx2);font-size:var(--fs-xs)}details.mas
 .letra{display:inline-flex;gap:3px;align-items:center}.letra button{padding:2px 9px;min-width:34px}.letra output{min-width:46px;text-align:center}
 svg.sp{vertical-align:middle}
 .masonry{display:block}
-.par-bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;align-items:start;margin-bottom:12px}.par-bl>details.bl{min-width:0;overflow-x:auto;margin:0}
+.par-bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;align-items:start;margin-bottom:12px}.par-bl>details.bl{min-width:0;overflow-x:auto;margin:0}.cu-decl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:8px;align-items:start}.cu-decl>.item{min-width:0;margin:0;overflow-wrap:anywhere}
 .mbanda{display:flex;gap:var(--gap);align-items:flex-start;margin-bottom:clamp(5px,.6vw,10px)}
 .mcol:empty{display:none}.mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:clamp(5px,.6vw,10px)}
 .masonry>details.bl,.mcol>details.bl,.mcol>.grp{overflow-x:auto;min-width:0}
@@ -3247,6 +3247,7 @@ function pCumbres(){
     const ti=el('div','alt');ti.append(el('h4',null,'En una línea'),el('p',null,k.titular||''),el('p','nota-v',k.formato||''));host.append(ti);
     if((k.declaraciones||[]).length)host.append(el('h3',null,'Declaraciones (quién dijo qué, cuándo y dónde se recoge)'));
     for(const d of (k.declaraciones||[])){const it=el('div','item');const hd=el('div');hd.append(nv(d.nivel));const c2=cf[d.conf]||cf.sin_confirmar;const b2=el('span','badge',c2[0]);b2.style.color=c2[1];b2.style.borderColor=c2[1];b2.style.background=c2[1]+'24';hd.append((iconoActor(d.quien)||cara(String(d.quien||'').replace(/\s*\(.*\)/,''),34,'persona')),b2,el('b',null,' '+d.quien+' · '+fechaVista(d.cuando)+' · '+d.tema));it.append(hd,el('div',null,d.texto));if(d.donde)it.append(el('div','nota-v','Dónde y cómo se dijo: '+d.donde));if(d.se_cumple)it.append(el('div','nota-v','Dicho → hecho: '+d.se_cumple));const m=el('small');if(d.fuente)m.append(document.createTextNode('Fuente: '+d.fuente+(d.url?' · ':'')));if(d.url)m.append(lk(d.fuente?'abrir':'abrir la fuente',d.url));it.append(m);host.append(it)}
+    {const its=[...host.querySelectorAll(':scope>.item')];if(its.length>1){const gd=el('div','cu-decl');its[0].before(gd);gd.append(...its)}}   // 2-ene: declaraciones en dos columnas
     if((k.firmado||[]).length){host.append(el('h3',null,'Lo firmado o adoptado, y cuánto concreta'));
     host.append(scrollX(tabla([{t:'Punto',f:r=>r.n+'. '+r.tema},{t:'Qué dice el texto',f:r=>r.texto},{t:'Qué concreta (y qué no)',f:r=>r.concreto},{t:'Relación con mercado',f:r=>r.mercado}],k.firmado.map((r,i)=>typeof r==='string'?{n:i+1,tema:'Comunicado',texto:r,concreto:'—',mercado:'—'}:r))))}
     if((k.bilaterales||[]).length){host.append(el('h3',null,'Las reuniones bilaterales de ese día'));for(const b of k.bilaterales){const it=el('div','item');const hd=el('div');hd.append(nv(b.nivel),el('b',null,' '+b.reunion+' · '+b.duracion));const m=el('small');m.append(document.createTextNode('Fuente: '+b.fuente+' · '),lk('abrir',b.url));it.append(hd,el('div',null,b.que_se_dijo),el('div','nota-v',b.que_no),m);host.append(it)}}
@@ -5649,8 +5650,8 @@ function bLeyesPais(fp){
       w.append(el('h3',null,'Últimos 30 días ('+it.length+')'));
       if(!it.length)w.append(el('p','nota-v','vacío: nada nuevo en los últimos 30 días para '+nomJ(id)+'.'));
       else{w.append(el('p','nota-v','De lo más reciente a lo más antiguo. Lo anterior está en «Línea del tiempo» y «Quién dijo qué».'));
-        w.append(gridTarjetas(it.slice(0,36).map(r=>{const soc=/Truth|Dicho en redes/.test(r.t);let q=r.q,cn=r.t;const m=/^(.*) \((.*)\)$/.exec(q);if(m){q=m[1];cn=m[2]||r.t}
-          return tarjetaPost({quien:q,canal:cn,fecha:r.f,texto:r.x.length>340?r.x.slice(0,r.x.lastIndexOf(' ',340))+'…':r.x,original:r.x,nivel:r.n,url:r.u,imagen:!soc,lbl:soc?null:'fuente ↗',extra:soc?[]:[r.t]})})));
+        const tj=it.slice(0,36).map(r=>{const soc=/Truth|Dicho en redes/.test(r.t);let q=r.q,cn=r.t;const m=/^(.*) \((.*)\)$/.exec(q);if(m){q=m[1];cn=m[2]||r.t}
+          return tarjetaPost({quien:q,canal:cn,fecha:r.f,texto:r.x.length>340?r.x.slice(0,r.x.lastIndexOf(' ',340))+'…':r.x,original:r.x,nivel:r.n,url:r.u,imagen:!soc,lbl:soc?null:'fuente ↗',extra:soc?[]:[r.t]})});w.append(gridTarjetas(tj.slice(0,12)));if(tj.length>12){const dm=el('details','bl cerrado-por-defecto');dm.dataset.mzAbierto='1';dm.open=false;dm.append(el('summary',null,'Ver '+(tj.length-12)+' anteriores'),gridTarjetas(tj.slice(12)));w.append(dm)}
         if(it.length>36)w.append(el('p','nota-v','Hay '+(it.length-36)+' más antiguas en «Línea del tiempo» y «Quién dijo qué».'))}
       if((P.pendientes||[]).length)w.append(el('h3',null,'Pendiente de verificar'),fichas(P.pendientes.map((x,i)=>({cab:[el('b',null,'Pendiente '+(i+1))],texto:x}))));
       return w}]);
