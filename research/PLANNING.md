@@ -1,15 +1,15 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-02 07:30 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 09:15 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** W10 Energía y geopolítica · W07 Research de fuentes · Gemini Evento: EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarit
+**Hoy (máx. 3):** Gemini Evento: EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarit
 **Periódicas (próxima):** W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06⚠ · W05 01-07 · W06 01-08 · W09 01-08 · W04 01-14 · W08 01-27
-**Bloqueadas (1):** C507 (Joel elige)
+**Bloqueadas (2):** C507 (Joel elige) · C511 (Clave de Joel)
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 839 commits · 487 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 838 commits · 487 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2027-01-02): solo lo casi obligatorio
 - R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 56 días
@@ -23,11 +23,9 @@ Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el 
 - Aviso de límite (2026-10-31): Joel propone probar 2 Deep Research al dia (lleva ~7 % semanal con Pro alto). Se prueba unos dias; si Gemini avisa de limite, vuelta a 1. Anotar en sesiones cada lanzamiento y si hubo aviso.
 
 ## Rutinas W: lo que falta este periodo (sin día fijo; se hacen cuando haya hueco, de más atrasada a menos)
-- W07 · Research de fuentes · ~3 % · 1.ª semana del mes · último 2026-12-05 · `research/prompts/W07-*.md`
 - W03 · Países (huecos del radar) · ~4 % · cada miércoles · último 2026-12-23 · ATRASADA · `research/prompts/W03-*.md`
-- W10 · Energía y geopolítica · ~2 % · fin de semana · último 2026-12-26 · `research/prompts/W10-*.md`
 - W08 · Auditoría mensual · ~4 % · última semana del mes · último 2026-12-30 · `research/prompts/W08-*.md`
-Hechas en este periodo: W01, W02, W04, W05, W06, W09
+Hechas en este periodo: W01, W02, W04, W05, W06, W07, W09, W10
 
 ## Research nuevo pendiente (por sección)
 **Centro y revisión del cerebro (C)**
@@ -40,6 +38,7 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 - C483 ◐ en parte · Modelo propio pequeño de noticias (verificado frente a bulo) y velas: aplazado a · Opus L · ~ · `Sigue CLAUDE.md (español, sin recomendaciones). Revisa cuántos ejemplos etiquetados hay en eventos/verificados.json y los votos del bot, y el resultado del experimento Kronos; propone modelo abierto, coste y prueba local con 100 noticias antes de entrenar nada. Sin API de Anthropic ni descargas sin permiso.`
 - C506 ◐ en parte · Órbita · Rediseño: auditoría de 67 vistas y tres maquetas de Hoy, Cadenas y Voce · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. El estilo elegido es Mezcla. Lee explorador/mezcla/ (base.js, pantallas.js, carcasa.js, montar.py; carpeta excluida en .git/info/exclude) y maqueta/rediseno/. Pasa la siguiente sección con datos vivos; se activa con ORBITA_MEZCLA=1 y se ve con python maqueta/orbita_prueba/abrir.py. Un solo escritor; no publiques sin su OK.`
 - C507 ◐ en parte · Sala de control · Rediseño: auditoría de 11 pantallas, tres maquetas completas ( · Opus L · ~≈8 % · `Sigue CLAUDE.md; sin API de Anthropic. Lee maqueta/sala/AUDITORIA.md y mejoras.js. Aplica a scripts/sala_plantilla.html y scripts/sala_control.py la propuesta y las mejoras que Joel elija; publica solo estados, nunca textos de sesiones. No toques tareas programadas ni publiques sin su OK.`
+- C511 · Petróleo al contado del tablero parado en el 15-dic: leer la EIA con su API · Sonnet S · ~1 % · `Sigue CLAUDE.md; sin API de Anthropic. Con el secreto EIA_API_KEY ya creado (no lo muestres), cambia _spot_eia de scripts/actualizar_paneles.py para leer api.eia.gov/v2, pásalo por paneles.yml y comprueba que la fecha del spot avanza.`
 
 ## Auditorías abiertas
 - E4 (Baja): Abierto: poner siempre el mes del contrato.
@@ -97,6 +96,7 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2027-01-09 · EE. UU.: entra en vigor la orden de FinCEN que veta las tran (medio) → sin rutina: valorar research EV
 - 2027-01-12 · EE. UU.: subasta del Tesoro a 10 años (enero 2027) (medio) → cubre W02 (Deuda y subastas)
 - 2027-01-12 · España: debate de investidura de Alberto Núñez Feijóo (12 y  (medio) → sin rutina: valorar research EV
+- 2027-01-12 · EIA: previsiones de energía a corto plazo (STEO de enero) (medio) → cubre W10 (Energía y geopolítica)
 - 2027-01-13 · Inflación EE. UU. (IPC de diciembre de 2026) (alto) → cubre W01 (Datos macro y tipos)
 - 2027-01-13 · EE. UU.: subasta del Tesoro a 30 años (enero 2027) (medio) → cubre W02 (Deuda y subastas)
 - 2027-01-13 · España: Javier Pérez Dolset declara ante el juez Pedraz (cas (medio) → sin rutina: valorar research EV
@@ -112,4 +112,4 @@ Para los «SIN research»: pide `/research EV <fecha> <título>`; usa `research/
 - 2027-01-09 · EE. UU.: entra en vigor la orden de FinCEN que veta las transferencias con el exchange MEX
 - 2027-01-12 · EE. UU.: subasta del Tesoro a 10 años (enero 2027)
 - 2027-01-12 · España: debate de investidura de Alberto Núñez Feijóo (12 y 13 de enero)
-- 2027-01-13 · Inflación EE. UU. (IPC de diciembre de 2026)
+- 2027-01-12 · EIA: previsiones de energía a corto plazo (STEO de enero)
