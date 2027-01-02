@@ -228,7 +228,7 @@ table.cad-cm{min-width:1240px;border-spacing:3px}table.cad-cm.cad-sm{min-width:1
 .cxc-mon{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:3px 0}.cxc-mon b{font-weight:700}
 .cxc-fu{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:3px 0;font-size:var(--fs-xs);line-height:1.4}.cxc-fu a{color:var(--ac)}
 .cxc detailstd .sub{color:var(--mut,#a4a4a4);font-size:var(--fs-xs);margin-top:2px}
-#mx-pais-corr td,#mx-pais-corr th{padding:3px 6px;font-size:13px;line-height:1.3;vertical-align:top}#mx-pais-corr .cad-h{margin:1px 0}#mx-pais-corr details.mas{margin-top:2px;padding-top:2px}#mx-pais-corr td>div>*{margin-top:1px;margin-bottom:1px}
+#mx-pais-corr td,#mx-pais-corr th{padding:3px 6px;font-size:13px;line-height:1.3;vertical-align:top}#mx-pais-corr td:first-child{min-width:96px;overflow-wrap:normal;word-break:normal}#mx-pais-corr .cad-h{margin:1px 0}#mx-pais-corr details.mas{margin-top:2px;padding-top:2px}#mx-pais-corr td>div>*{margin-top:1px;margin-bottom:1px}
 .mas>summary{cursor:pointer;color:var(--ac);font-size:var(--fs-xs);padding:4px 0}.cxc details.mas{border-top:1px solid var(--lin);padding-top:4px}
 @media (max-width:600px){.cxc-f{grid-template-columns:minmax(0,1fr);gap:2px}.cxc-f>dd{margin-bottom:8px}.cxc{padding:10px 11px}}
 /* C298-C301 · matriz con panel de celda, vista móvil, capas aparte y «Uso y seguridad» */
@@ -2844,7 +2844,7 @@ function pMatriz(){
   if(R.huecos&&R.huecos.length){c.append(el('h3',null,'Huecos conocidos (zonas sin cubrir)'));c.append(tabla([{t:'Zona',f:h=>h.zona},{t:'Nota',f:h=>h.nota}],R.huecos))}
   s.append(c);
   {const b=el('button','cad-bt','Leyes por país, quién dijo qué y stablecoins →');b.onclick=()=>saltar('leyes');c.append(b)}
-  {const ru=bRumbo(fp);if(ru)s.append(ru)}{const pc=bPaisCorr(fp);if(pc)s.append(pc)}
+  {const ru=bRumbo(fp);if(ru)s.append(fp?ru:cxPlegada(ru,'Ver el detalle país por país y los cuatro futuros posibles'))}{const pc=bPaisCorr(fp);if(pc)s.append(fp?pc:cxPlegada(pc,'Ver la tabla de todos los países'))}
   {const bo=bOfacSdn();if(bo)s.append(bo)}
 }
 /* Tablet/móvil: el toque emula mousemove pero nunca mouseleave, así que el tooltip se quedaba flotando al cambiar de pestaña. */
@@ -4935,12 +4935,12 @@ function cadPorUsos(){
   const lista=(pad,t,xs)=>{pad.append(el('h3',null,t));const a=arr(xs);if(!a.length){pad.append(el('p','nota-v','Sin datos'));return}const ul=el('ul');a.forEach(x=>{const li=el('li',null,typeof x==='string'?x:texto(x&&x.que));ul.append(li)});pad.append(ul)};
   const dato=x=>{x=x||{};const d=el('div');d.append(el('p',null,[x.v,x.que].filter(Boolean).join(' · ')||'Sin dato'),meta(x));return d};
   const por=cxCaja('El porqué');por.append(el('p',null,texto(P.resumen)));const gb=el('div','usos-rejilla usos-porque');por.append(gb);arr(P.bloques).forEach(b=>{b=b||{};const sec=el('section','usos-col');sec.append(el('h3',null,texto(b.t)),el('p',null,texto(b.claro)));arr(b.datos).forEach(x=>sec.append(dato(x)));lista(sec,'A favor',b.a_favor);lista(sec,'En contra',b.en_contra);gb.append(sec)});
-  por.append(el('h3',null,'Quién ha dicho qué'));if(!arr(P.dichos).length)por.append(el('p','nota-v','Sin datos'));const gd=el('div','usos-rejilla');por.append(gd);arr(P.dichos).forEach(x=>{x=x||{};const d=el('section','usos-col');d.append(el('b',null,[x.quien,x.cargo].filter(Boolean).join(' · ')||'Sin identificar'),el('p',null,texto(x.dijo)));if(x.cita)d.append(el('blockquote',null,x.cita));if(x.claro)d.append(el('p',null,x.claro));d.append(meta(x));gd.append(d)});w.append(por);
+  const dq=el('details','bl cerrado-por-defecto');dq.dataset.mzAbierto='1';dq.open=false;dq.append(el('summary',null,'Quién ha dicho qué · '+arr(P.dichos).length+' voces (toca para abrir)'));por.append(dq);if(!arr(P.dichos).length)dq.append(el('p','nota-v','Sin datos'));const gd=el('div','usos-rejilla');dq.append(gd);arr(P.dichos).forEach(x=>{x=x||{};const d=el('section','usos-col');d.append(el('b',null,[x.quien,x.cargo].filter(Boolean).join(' · ')||'Sin identificar'),el('p',null,texto(x.dijo)));if(x.cita)d.append(el('blockquote',null,x.cita));if(x.claro)d.append(el('p',null,x.claro));d.append(meta(x));gd.append(d)});
   const mapa=cxCaja('Mapa de usos'),grid=el('div','usos-rejilla'),ficha=el('div');ficha.id='usos-ficha';const usos=arr(J.usos),botones=[];
   function mostrar(i){const x=usos[i]||{};botones.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));ficha.textContent='';const c=cxCaja('Ficha: '+texto(x.nombre));const hechos=(t,a,fn)=>{c.append(el('h3',null,t));a=arr(a);if(!a.length)c.append(el('p','nota-v','Sin datos'));a.forEach(v=>c.append(fn(v||{})))};
     hechos('Cuánto hay hoy',x.cuanto,dato);hechos('Quién lo hace y en qué redes',x.quien,v=>{const d=el('div');d.append(el('p',null,[v.quien,v.que,arr(v.redes).join(', '),v.fase?fase(v.fase):''].filter(Boolean).join(' · ')||'Sin dato'),meta(v));return d});
     c.append(el('h3',null,'En qué fase está'),el('p',null,fase(x.fase)),el('h3',null,'Qué ley falta'),el('p',null,texto(x.ley)),el('h3',null,'¿Hace falta la moneda de la red?'));const cols=el('div','usos-columnas');[['Sí', 'si'],['No','no'],['Qué lo decide','decide']].forEach(([t,k])=>{const d=el('div','usos-col');d.append(el('b',null,t),el('p',null,texto((x.moneda||{})[k])));cols.append(d)});c.append(cols);lista(c,'Qué habría que ver para creerlo',x.creer);lista(c,'Qué lo frenaría',x.frena);ficha.append(c)}
-  usos.forEach((x,i)=>{x=x||{};const card=el('article','usos-tarjeta'),b=el('button',null,texto(x.nombre));b.type='button';b.setAttribute('aria-controls','usos-ficha');b.onclick=()=>{mostrar(i);ficha.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};botones.push(b);card.append(b,el('p',null,texto(x.claro)),el('p',null,fase(x.fase)+' · '+texto(x.velocidad)));const primero=arr(x.cuanto)[0];if(primero)card.append(dato(primero));else card.append(el('p','nota-v','Sin cifras'));grid.append(card)});if(!usos.length)mapa.append(el('p','nota-v','Sin usos disponibles'));mapa.append(grid,ficha);w.append(mapa);if(usos.length)mostrar(0);
+  usos.forEach((x,i)=>{x=x||{};const card=el('article','usos-tarjeta'),b=el('button',null,texto(x.nombre));b.type='button';b.setAttribute('aria-controls','usos-ficha');b.onclick=()=>{mostrar(i);ficha.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};botones.push(b);card.append(b,el('p',null,texto(x.claro)),el('p',null,fase(x.fase)+' · '+texto(x.velocidad)));const primero=arr(x.cuanto)[0];if(primero)card.append(dato(primero));else card.append(el('p','nota-v','Sin cifras'));grid.append(card)});if(!usos.length)mapa.append(el('p','nota-v','Sin usos disponibles'));mapa.append(grid,ficha);w.append(mapa,por);   // 2-ene: el mapa de usos (qué hace cada red) va antes que el porquéif(usos.length)mostrar(0);
   const cal=cxCaja('Calendario por velocidad'),columnas=el('div','usos-columnas');[['ya','Ya'],['2027','2027'],['largo','Largo plazo']].forEach(([k,t])=>{const col=el('div','usos-col');col.append(el('h3',null,t));const items=arr(J.calendario).filter(x=>x&&x.velocidad===k);if(!items.length)col.append(el('p','nota-v','Sin fechas'));items.forEach(x=>{const d=el('section');d.append(el('p',null,[x.que,x.uso].filter(Boolean).join(' · ')||'Sin dato'),meta(x));col.append(d)});columnas.append(col)});cal.append(columnas);w.append(cal);return w;
 }
 
@@ -5527,6 +5527,8 @@ function icBloque(){
 
 
 /* Dinero digital: CBDC frente a stablecoins por país y hacia dónde puede ir (explorador/dinero-digital.json) */
+// 2-ene: bloques muy largos de la Matriz: se ve el título y se abren con un toque (con un país elegido salen abiertos)
+function cxPlegada(c,rotulo){const d=el('details','bl cerrado-por-defecto');d.dataset.mzAbierto='1';d.open=false;d.append(el('summary',null,rotulo));while(c.children.length>1)d.append(c.children[1]);c.append(d);return c}
 function bRumbo(fp){
   const J=(D.pais_corredores||{}).rumbo;if(!J)return null;
   const c=cxCaja('Dinero digital: quién va con CBDC, quién con stablecoins y hacia dónde puede ir','mx-rumbo');
