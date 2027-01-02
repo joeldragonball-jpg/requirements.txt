@@ -25,6 +25,8 @@ EXCEPCIONES = [
 MAX_BAJADA_TAMANO = 0.30
 MAX_BAJADA_LISTA = 0.20
 CAMPOS_FECHA = ("leido", "actualizado", "generado")
+# 2-ene-2027: que estas claves encojan o desaparezcan es una MEJORA (la fuente ya responde), no una pérdida.
+SEÑALES_DE_FALLO = ("fallos", "errores", "conservado_sin_actualizar")
 RE_FECHA = re.compile(r"^(\d{4}-\d{2}-\d{2})")
 
 os.environ.setdefault("PYTHONIOENCODING", "utf-8")
@@ -70,6 +72,8 @@ def perdidas(a, b, ruta="", acc=None):
     graves, avisos = acc
     if isinstance(a, dict) and isinstance(b, dict):
         for k, v in a.items():
+            if k in SEÑALES_DE_FALLO:
+                continue
             if k not in b:
                 (graves if k == "revisado" else avisos).append(f"{ruta}.{k}")
             else:
@@ -117,12 +121,12 @@ def revisar(ruta):
     except Exception as e:
         return motivos + [f"JSON invalido ({e})"]
     if isinstance(a, dict) and isinstance(b, dict):
-        faltan = sorted(set(a) - set(b))
+        faltan = sorted(set(a) - set(b) - set(SEÑALES_DE_FALLO))
         if faltan:
             motivos.append("desaparecen claves de primer nivel: " + ", ".join(faltan[:8]) + (" ..." if len(faltan) > 8 else ""))
         for k, va in a.items():
             vb = b.get(k)
-            if isinstance(va, list) and isinstance(vb, list) and va and len(vb) < len(va) * (1 - MAX_BAJADA_LISTA):
+            if k not in SEÑALES_DE_FALLO and isinstance(va, list) and isinstance(vb, list) and va and len(vb) < len(va) * (1 - MAX_BAJADA_LISTA):
                 motivos.append(f"la lista '{k}' pasa de {len(va)} a {len(vb)} elementos")
     elif isinstance(a, list) and isinstance(b, list):
         if a and len(b) < len(a) * (1 - MAX_BAJADA_LISTA):
