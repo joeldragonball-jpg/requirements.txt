@@ -3895,12 +3895,13 @@ function pMetodo(){
   const s=$('v-metodo');s.textContent='';const c=el('div','caja');
   c.append(el('h2',null,'Cómo trabajamos'),el('p','nota-v','Lo que hace distinta esta página de un agregador de titulares.'));
   const bl=(t,x)=>{const d=el('div');d.style.margin='14px 0';d.append(el('h3',null,t),el('p',null,x));return d};
-  c.append(bl('Cada dato, con fecha y fuente','Al pie del bloque indicamos la fecha y la fuente que comparten sus cifras. Cuando difieren, las indicamos junto a cada cifra. Si la fuente no aporta fecha, mostramos «fecha sin dato». Si falla la actualización y sigue disponible el dato guardado, indicamos «se conserva el anterior». Marcamos [P] cuando hemos leído la fuente primaria (regulador, comunicado oficial, SEC), [S] cuando viene de prensa o de un agregador, y [V] cuando falta comprobarlo.'),
+  const rejilla=el('div','metodo-rejilla');
+  rejilla.append(bl('Cada dato, con fecha y fuente','Al pie del bloque indicamos la fecha y la fuente que comparten sus cifras. Cuando difieren, las indicamos junto a cada cifra. Si la fuente no aporta fecha, mostramos «fecha sin dato». Si falla la actualización y sigue disponible el dato guardado, indicamos «se conserva el anterior». Marcamos [P] cuando hemos leído la fuente primaria (regulador, comunicado oficial, SEC), [S] cuando viene de prensa o de un agregador, y [V] cuando falta comprobarlo.'),
    bl('Releemos antes de afirmar','Antes de dar un veredicto sobre un dato o una declaración, volvemos a la fuente original. Graduamos: confirmado, con matiz, en parte o sin confirmar; no usamos «falso» cuando algo es en parte cierto.'),
    bl('Hechos y opiniones por separado','Lo previsible o la opinión va marcado como [ESPECULACIÓN]. Mostramos el caso a favor y el caso en contra, y los sesgos de cada fuente.'),
    bl('Información, no recomendación','No decimos qué comprar ni vender. El que decide eres tú.'),
    bl('Correcciones','Si al releer algo cambia, queda anotado. La ficha mantiene la fecha del dato guardado hasta que se publique uno nuevo.'));
-  s.append(c)}
+  c.append(rejilla);s.append(c)}
 /* ---------- Portada «Hoy» (17-dic-2026): titular editorial, tres cosas, cinta de mercado, velas y calendario ---------- */
 const sumaDiasH=(f,k)=>{const d=new Date(f+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+k);return d.toISOString().slice(0,10)};
 /* 24-dic · «Qué ha cambiado»: desde la última visita, 24 h o 7 días (explorador/cambios.json) */
@@ -6401,7 +6402,7 @@ function pEspana(){
   const nav=el('div');nav.style.cssText='margin:10px 0;display:flex;gap:8px;flex-wrap:wrap';
   let panel=null;
   TEMAS.forEach(([k,nom])=>{
-    const lista=BL.filter(b=>b._t===k).sort((x,y)=>orden(k,x)-orden(k,y)),mzk=masonry();lista.forEach(b=>{b.classList.add('cerrado-por-defecto');b.open=false;mzk.append(b)});
+    const lista=BL.filter(b=>b._t===k).sort((x,y)=>orden(k,x)-orden(k,y)),mzk=masonry();lista.forEach(b=>{b.classList.add('cerrado-por-defecto');b.dataset.mzAbierto='1';b.open=false;mzk.append(b)});
     const bt=el('button','chip',nom+' · '+lista.length);bt.style.cssText='cursor:pointer;padding:6px 16px';
     if(k===subEs){bt.style.background='var(--s2)';bt.style.color='var(--tx)';bt.style.borderColor='var(--tx2)';panel=el('div');const kv=kpis(RES[k]);kv.classList.add('vivo');panel.append(kv,mzk);unoAUno(lista,mzk)}
     bt.onclick=()=>{subEs=k;pEspana()};nav.append(bt)});
