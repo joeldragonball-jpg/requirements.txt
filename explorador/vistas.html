@@ -3169,7 +3169,7 @@ function pPaises(){
   const kk=['ipc','paro','pib','deuda'].filter(k=>ind[k]).map(k=>{const x=ind[k],t=tendGen(NOMI[k],x.valor,x.anterior,x.anterior_fecha,k);let a=null;if(t){a=el('div','',t.f+' antes '+cortaUnid(x.anterior,x.unidad));a.style.cssText='font-size:.85rem;color:'+t.c}/* C135 · mini-serie de los últimos 5 años bajo la cifra grande (explorador/indicadores-historia.json) */
     let mini=null;const hs=((((D.indicadores_historia||{}).paises||{})[paisSel]||{})[k]);if(hs&&hs.v&&hs.v.length>2){const n=hs.frec==='M'?60:hs.frec==='T'?20:6,vv=hs.v.slice(-n);mini=el('div','');mini.style.marginTop='4px';mini.append(spark(vv,150,28),el('div','nota-v','últimos '+vv.length+(hs.frec==='M'?' meses':hs.frec==='T'?' trimestres':' años')+' · '+hs.p[hs.p.length-vv.length]+' a '+hs.p[hs.p.length-1]))}
     return[cortaUnid(x.valor,x.unidad),NOMI[k]+' · '+(x.fecha||'')+(paisSel==='JP'&&k==='ipc'?etiquetaDatoViejo(x.fecha,true).replace(/ · \d{4}.*/,''):''),a,mini]});
-  if(kk.length){const g=kpis(kk);g.style.maxWidth='1100px';caja.appendChild(g)}
+  if(kk.length){const g=kpis(kk);caja.appendChild(g)}
   const GR='display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;margin-top:8px';
   const celda=(nombre,valor,unidad,fecha,ant,antf,clave,tip)=>{const t=tendGen(nombre,valor,ant,antf,clave);const r=el('div','');r.style.cssText='border-bottom:1px solid var(--lin);padding:5px 0';r.title=tip||'';const a=el('div','',nombre);a.style.cssText='font-size:.85rem;color:var(--tx2)';const v=el('b','',cortaUnid(valor,unidad)+(t?' '+t.f:''));v.style.cssText='font-size:1.15rem;color:'+(t?t.c:'#ffffff');r.append(a,v,el('div','nota-v',(fecha||'sin fecha')+(ant!=null?' · antes '+cortaUnid(ant,unidad):'')));return r};
   const lst=el('div','');lst.style.cssText=GR;
@@ -3195,8 +3195,10 @@ function pGeo(){
     [...barra.children].forEach(b=>b.classList.toggle('on',b.dataset.id===cur));
     const bf=bannerEntidad(f.nombre+' '+(f.estado||''),120);if(bf)host.append(bf);const ti=el('div','alt');ti.append(el('h4',null,f.nombre+' · en una línea'),el('p',null,f.estado));if(f.revisado){const u=(f.hechos||[]).map(h=>h.fecha).sort().pop();ti.append(el('p','nota-v','Revisado el '+f.revisado+(u?' · último hecho anotado: '+u:'')))}host.append(ti);
     host.append(el('h3',null,'Hechos (del más reciente al más antiguo)'));
-    for(const h of (f.hechos||[]).slice().sort((a,b)=>a.fecha<b.fecha?1:-1)){const it=el('div','item'),hd=el('div');hd.append(nv(h.nivel));{const bh=bannerEntidad(h.texto,90);if(bh)it.append(bh)}it.append(hd,el('div',null,h.texto));
-      const p=metaVista(h.fecha,h.fuente||h.url,'geopolitica.json',G,h.id);if(h.url)p.append(' · ',lk('abrir',h.url));it.append(p);host.append(it)}
+    const hechos=(f.hechos||[]).slice().sort((a,b)=>a.fecha<b.fecha?1:-1), recientes=el('div','cu-decl'), antiguos=el('details','bl cerrado-por-defecto');antiguos.dataset.mzAbierto='1';antiguos.append(el('summary',null,'Ver hechos anteriores ('+Math.max(0,hechos.length-2)+')'));const rejillaAnt=el('div','cu-decl');antiguos.append(rejillaAnt);host.append(recientes);
+    for(const [i,h] of hechos.entries()){const it=el('div','item'),hd=el('div');hd.append(nv(h.nivel));{const bh=bannerEntidad(h.texto,90);if(bh)it.append(bh)}it.append(hd,el('div',null,h.texto));
+      const p=metaVista(h.fecha,h.fuente||h.url,'geopolitica.json',G,h.id);if(h.url)p.append(' · ',lk('abrir',h.url));it.append(p);(i<2?recientes:rejillaAnt).append(it)}
+    if(hechos.length>2)host.append(antiguos);
     if(f.efecto)host.append(el('h3',null,'Causa y posible consecuencia [ESPECULACIÓN]'),el('p',null,f.efecto));
     if((f.a_favor||[]).length)host.append(lista('Lectura que calma',f.a_favor));
     if((f.en_contra||[]).length)host.append(lista('Lectura que preocupa',f.en_contra));
@@ -3451,6 +3453,7 @@ function pVoces0(){
   const nPag=Math.max(1,Math.ceil(ord.length/VPG));window._vPag=Math.min(window._vPag||0,nPag-1);
   const pager=()=>{const p=el('div','barra');p.style.margin='6px 0';const a=el('button',null,'← Anteriores'),z=el('button',null,'Siguientes →');a.type=z.type='button';a.disabled=window._vPag<=0;z.disabled=window._vPag>=nPag-1;a.onclick=()=>{window._vPag--;pVoces()};z.onclick=()=>{window._vPag++;pVoces();const s=$('v-voces');if(s)s.scrollIntoView({block:'start'})};p.append(a,el('span','nota-v',' Página '+(window._vPag+1)+' de '+nPag+' · '+(window._vPag*VPG+1)+'–'+Math.min(ord.length,(window._vPag+1)*VPG)+' de '+ord.length+' '),z);return p};
   if(nPag>1)c.append(pager());
+  let grupoTarjetas=null;
   for(const v of ord.slice(window._vPag*VPG,(window._vPag+1)*VPG)){
     if(vOrden==='analizado'&&grupoVoz(v)!==grAnt){grAnt=grupoVoz(v);nG++;const g=el('div','voz-grupo'+(nG===1?' voz-ultimo':''));const n=nGr[grAnt];
       if(v.video&&v.video.url){g.append(el('span','voz-gfecha','Vídeo del '+fVoz(v.video.fecha)),document.createTextNode(' · '+(v.video.canal||'vídeo')+(v.video.titulo?' · «'+v.video.titulo+'»':'')+' · '+n+(n===1?' voz':' voces')+' '));const a=el('a',null,'ver vídeo ↗');a.href=v.video.url;a.target='_blank';a.rel='noopener noreferrer';g.append(a)}
@@ -3487,7 +3490,7 @@ function pVoces0(){
     pie.textContent=pie.textContent.split(' · ').slice(1).join(' · ');
     if(origen.url){const a=el('a',null,'abrir');a.href=origen.url;a.target='_blank';a.rel='noopener noreferrer';pie.append(' · ',a)}
     it.append(pie);
-    compactaVoz(it,fz);ls.append(it)}
+    compactaVoz(it,fz);(grupoTarjetas||ls).append(it)}
   c.append(ls);if(nPag>1)c.append(pager());s.append(c);
 }
 /* 29-nov · «Pistas» (antes en Cadenas > Voces y pistas) vive ahora en Voces como sub-pestaña; todo abierto, sin desplegables. Datos: explorador/cadenas-pistas.json */
