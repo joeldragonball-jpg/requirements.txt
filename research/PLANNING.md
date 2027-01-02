@@ -1,18 +1,18 @@
-# PLANNING (autogenerado, no editar a mano) · 2027-01-02 05:50 UTC
+# PLANNING (autogenerado, no editar a mano) · 2027-01-02 07:12 UTC
 
 Lo regenera `python scripts/construir_seguimiento.py` (el mismo que alimenta el Seguimiento del móvil y del PC), así que **Seguimiento y planning no pueden diverger**. `/research` sin argumento lee SOLO este archivo; con un ID, lee la fila de `research/COLA.md` y el prompt indicado aquí. Cuota: se mide con get_usage, no está aquí.
 
 ## Vista en 5 grupos (C131)
-**Hoy (máx. 3):** R00 Apertura del día · W10 Energía y geopolítica · W07 Research de fuentes
+**Hoy (máx. 3):** W10 Energía y geopolítica · W07 Research de fuentes · Gemini Evento: EE. UU.: fin del 119.º Congreso (límite para aprobar la Clarit
 **Periódicas (próxima):** W07 01-02 · W10 01-02 · W01 01-04 · W02 01-05 · W03 01-06⚠ · W05 01-07 · W06 01-08 · W09 01-08 · W04 01-14 · W08 01-27
 **Bloqueadas (1):** C507 (Joel elige)
 **Parciales (7):** C470 falta: Citi, CTO actual de Ripple, republicanos del Senad · C471 falta: Solo Bitvavo: su web pide una verificación anti-bo · C473 falta: Sin leer: FSRA (Abu Dabi) y CVM (Brasil); las Res. · C474 falta: Nota oficial o auto con las fechas de enero del ca · C483 falta: Descargar modelo (~1,4 GB, con permiso de Joel) y  · C506 falta: Línea de tiempo pasada el 1-ene-2027. Faltan: Noti · …
 **Vigiladas (12, sin cerrar; las revisa W05 o W08):** C472 (12-18) · C261 (01-07) · C340 (01-07) · C341 (01-07) · C342 (01-07) · C68B (01-07) · C230 (01-26) · C245 (01-26)
 **Hechas en 7 días (0):** ninguna
-**Actividad real en 7 días:** 838 commits · 476 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
+**Actividad real en 7 días:** 839 commits · 487 movimientos nuevos o reescritos · 61 voces añadidas (los lotes de actualidad no tienen fila en el plan)
 
 ## Hoy (sáb 2027-01-02): solo lo casi obligatorio
-- R00 apertura ⏳ pendiente · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 55 días
+- R00 apertura ✓ · cierre ⏳ pendiente (desde las 22:00, cierre de EE. UU.) · racha 56 días
 - Sin rutina fija hoy: elige por prioridad en las secciones de abajo.
 
 ## 🟣 Gemini del día (gratis, 1 consulta ligera de ~15 fuentes; Claude da el prompt, tú lo pegas en Gemini)
@@ -58,15 +58,15 @@ Hechas en este periodo: W01, W02, W04, W05, W06, W09
 - ninguna anotada
 
 ## Verificaciones pendientes con antigüedad (noticias de prensa sin contrastar y [VERIFICAR]; se anotan en eventos/verificados.json)
+- [alta] 2027-01-02 (0 d) · Estados Unidos e Israel vuelven a atacar Irán a gran escala en la madrugada del sábado 2-ene (hora de España):
+- [alta] 2027-01-02 (0 d) · Irán responde la misma madrugada del sábado 2-ene con misiles contra Israel y ataques contra países del Golfo:
+- [alta] 2027-01-02 (0 d) · El líder supremo de Irán, Mojtaba Jamenei, era uno de los objetivos de los ataques. Donald Trump dice al New Y
+- [alta] 2027-01-02 (0 d) · La Guardia Revolucionaria de Irán anuncia que prohíbe atracar a petroleros en las terminales del Golfo Pérsico
+- [alta] 2027-01-02 (0 d) · Donald Trump advierte a Irán: si ataca instalaciones de energía de la región, la energía y otras infraestructu
+- [alta] 2027-01-02 (0 d) · La Organización de Energía Atómica de Irán dice que los ataques del sábado 2-ene alcanzaron la planta de enriq
+- [alta] 2027-01-02 (0 d) · Donald Trump convoca rueda de prensa sobre Irán el sábado 2-ene a las 15:00 (hora de España) desde Mar-a-Lago,
 - [media] 2026-10-25 (69 d) · [VERIFICAR] Precio y cierre de cada adquisición de Ripple sin precio publicado (Standard Custody, Palisade, So
-- [media] 2026-10-25 (69 d) · [VERIFICAR] Integración de Chainlink CCIP en producción en SWIFT.
-- [media] 2026-10-28 (66 d) · EE. UU. avisa al Golfo
-- [media] 2026-11-03 (60 d) · ataca objetivos iranies en el Estrecho de Ormuz
-- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %, relectura 24-nov
-- [media] 2026-11-04 (59 d) · Las probabilidades de CLARITY bajan al 31 %
-- [media] 2026-11-05 (58 d) · 31 %
-- [media] 2026-11-05 (58 d) · Fed-OCC
-- … y 63 más en el Seguimiento
+- … y 74 más en el Seguimiento
 
 ## Qué se está quedando viejo (frescura)
 - 🔴 Radar regulatorio: Celdas sin revisar en más de 30 días (18) → W03 · Se revisan con la rutina de países
